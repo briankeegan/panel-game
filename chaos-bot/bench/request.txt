@@ -1315,11 +1315,13 @@
 # run 348 -- (result, 14:11-14:19 ET) DIG THE BACKLOG checked by diesAt too: 8 colours survived 4/8 -- worse: OFF (rank.c from c968d25).
 #   Lost combo s21 20585, insane s21 8764, chain s22 19859, combo s22 4906.
 # run 349 -- run 346's bot (c968d25, one game everywhere) on 7 colours: every mode re-checked on the one game. 7 colours s23-24
-chain_garbage 23 9 9 1 21600 10 colors=7
-combo_storm 23 9 9 1 21600 10 colors=7
-thicc_combo_storm 23 9 9 1 21600 10 colors=7
-insane_combo_storm 23 9 9 1 21600 10 colors=7
-chain_garbage 24 9 9 1 21600 10 colors=7
-combo_storm 24 9 9 1 21600 10 colors=7
-thicc_combo_storm 24 9 9 1 21600 10 colors=7
-insane_combo_storm 24 9 9 1 21600 10 colors=7
+# run 349 -- (result, 14:20-14:28 ET) run 346's bot on 7 colours: survived 6/8. Lost chain s24 8236 (no line), insane s24 11734 (starved).
+# run 350 -- run 346's bot on margin 4. margin 4 s25-26
+chain_garbage 25 9 9 1 21600 10 margin=4
+combo_storm 25 9 9 1 21600 10 margin=4
+thicc_combo_storm 25 9 9 1 21600 10 margin=4
+insane_combo_storm 25 9 9 1 21600 10 margin=4
+chain_garbage 26 9 9 1 21600 10 margin=4
+combo_storm 26 9 9 1 21600 10 margin=4
+thicc_combo_storm 26 9 9 1 21600 10 margin=4
+insane_combo_storm 26 9 9 1 21600 10 margin=4

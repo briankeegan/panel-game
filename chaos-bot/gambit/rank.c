@@ -1100,7 +1100,9 @@ static int compareJudged(const Judge *x, const Judge *y) {
     int32_t bx = imax(0, x->apBroke) / W, by = imax(0, y->apBroke) / W;
     if (bx != by) {
       const Judge *dig = bx > by ? x : y, *other = dig == x ? y : x;
-      if (lostOf(other) - lostOf(dig) < rankSave) return (cmpKey = __LINE__, (dig == x ? -1 : 1));
+      // (run 348: and its board not lost a break's time sooner either -- run 347 8 colours insane s21 at 6443 put a break lost at 173 over
+      // a line lost at 410, the game lost at 7115; run 346 thicc s22 at 3216, 231 over 279; run 332, 103 over 418)
+      if (lostOf(other) - lostOf(dig) < rankSave && diesAt(other) - diesAt(dig) < rankSave) return (cmpKey = __LINE__, (dig == x ? -1 : 1));
     }
   }
   // (CHAOS, STOP TIME IS A MAX, NOT A SUM: a new award only replaces what is left (checkMatches.lua awardStopTime), so panels cleared
@@ -1202,13 +1204,11 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // on this bot 5/8, run 282's before the floor 8/8)
   if (!ruleNoEnemy && !lx && !ly && x->o.j.pEven >= 0 && y->o.j.pEven >= 0) {
     int tx = x->o.j.pEven, ty = y->o.j.pEven;
-    // (run 347: the tall stack's pass never puts a sooner loss first when neither lives -- the owner: you can't choose to die. Run 346 8 colours
-    // chain s22 at 5710: a level lost at 105 put over the hold at 142 and a line at 160, the game lost at 5985)
     int tall = imax(tx, ty) >= TOWER_HIGH && (decF.under || garbageComing());
     int differ = (tx >= TOWER_ROWS) != (ty >= TOWER_ROWS) || (tx >= TOWER_ROWS && ty >= TOWER_ROWS && iabs(tx - ty) >= (tall ? 1 : TOWER_STEP));
     if (differ) {
       const Judge *f = tx < ty ? x : y, *t = tx < ty ? y : x;
-      if (!f->o.dead && diesAt(f) >= rankSave && diesAt(f) < 1e299 && ((tall && (f->o.lives || t->o.lives)) || lostAlike(f, t) || lostOf(f) >= lostOf(t)) &&
+      if (!f->o.dead && diesAt(f) >= rankSave && diesAt(f) < 1e299 && (tall || lostAlike(f, t) || lostOf(f) >= lostOf(t)) &&
           (imax(0, f->apBroke) >= imax(0, t->apBroke) || !(t->apBroke > 0)) && (f->hold || lineWalk(f) <= WALK_EARN))
         return (cmpKey = __LINE__, (f == x ? -1 : 1));
     }

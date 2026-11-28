@@ -1222,3 +1222,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   assumption it costs survival (run 342). Run 346: quiet attack removed -- one survival game everywhere; Line Clear's rows/min is the
   measure of that game's attack (11-13/min; stages ask 15-30). Raising attack in the one game is open work.
 - run 346 (13:52-14:00 ET): one game everywhere, 8 colours 6/8 -- kept c968d25. run 347: flatness floor's tall pass can't pick a sooner loss when neither lives.
+- run 347 (14:01-14:10 ET): flatness tall-pass change 4/8 -- off, rank.c from c968d25. run 348: DIG THE BACKLOG also checks diesAt (173 over 410 seen).

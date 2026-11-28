@@ -1308,6 +1308,10 @@
 #   KEPT (c968d25).
 # run 347 -- the flatness floor's tall-stack pass never puts a sooner loss first when neither lives (chain s22 5710: level lost at 105
 #   over hold 142). 8 colours s21-22
+# run 347 -- (result, 14:01-14:10 ET) the flatness floor's tall pass off where neither lives: 8 colours survived 4/8 -- worse: OFF
+#   (rank.c restored from c968d25). Lost chain s21 7757, combo s21 4995, insane s21 7115, insane s22 2453.
+# run 348 -- run 346's bot + DIG THE BACKLOG never puts a break lost a break's time sooner (by diesAt too) first (run 347 insane s21
+#   6443: 173 over 410). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

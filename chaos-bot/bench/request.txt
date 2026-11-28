@@ -1350,11 +1350,12 @@
 # run 359 -- (result, 15:38-15:42 ET) the same bot on Line Clear: won 4/8, 23.2 rows a minute (28.4 on run 355's).
 # run 360 -- no quiet play in the opening (600 frames or garbage first reaching the board); the quiet raise with one break ready. 8 colours
 #   s21-22 (Line Clear queued next on the same bot)
-chain_garbage 21 9 9 1 21600 10 colors=8
-combo_storm 21 9 9 1 21600 10 colors=8
-thicc_combo_storm 21 9 9 1 21600 10 colors=8
-insane_combo_storm 21 9 9 1 21600 10 colors=8
-chain_garbage 22 9 9 1 21600 10 colors=8
-combo_storm 22 9 9 1 21600 10 colors=8
-thicc_combo_storm 22 9 9 1 21600 10 colors=8
-insane_combo_storm 22 9 9 1 21600 10 colors=8
+# run 361 -- run 360's bot on Line Clear, queued behind it. Line Clear 15:3-6 s35-36
+challenge 35 9 9 1 21600 10 challenge=15:3
+challenge 35 9 9 1 21600 10 challenge=15:4
+challenge 35 9 9 1 21600 10 challenge=15:5
+challenge 35 9 9 1 21600 10 challenge=15:6
+challenge 36 9 9 1 21600 10 challenge=15:3
+challenge 36 9 9 1 21600 10 challenge=15:4
+challenge 36 9 9 1 21600 10 challenge=15:5
+challenge 36 9 9 1 21600 10 challenge=15:6

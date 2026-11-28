@@ -1,4 +1,4 @@
-run 46186690873, as of 2026-11-28T21:34:10Z
+run 46186690873, as of 2026-11-28T21:36:14Z
 match start: building the match (seed nil, stage nil, opponent ?)
 match start: the match is built
 match start: the match is started
@@ -150,7 +150,6 @@ memory after match: rss 7078860 kB, threads 9, lua 42967 kB
 game about to start: both players are ready
 set over: the room is closed, back in the lobby
 --- publish (the last 30 lines) ---
-[publish] 4 games finished so far; between two games of a set; the last publish 105 s ago
 [publish] publishing the games so far (4 finished)
 live: {"state":"playing","opp":"Wyniverse","since":1795898833,"at":1795898833}
 [publish] run 46186690873: 1 games added (r86, d47591d9, 1 new replays)
@@ -180,3 +179,4 @@ live: {"state":"lobby","opp":null,"since":1795901124,"at":1795901124}
 [publish] asked for the Cloudflare Pages copy
 [publish] published (attempt 1)
 live: {"state":"lobby","opp":null,"since":1795901124,"at":1795901424}
+live: {"state":"lobby","opp":null,"since":1795901124,"at":1795901726}

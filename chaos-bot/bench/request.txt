@@ -1297,11 +1297,15 @@
 # run 343 -- (result, 13:27-13:35 ET) garbage always taken as coming: 8 colours survived 3/8, none early now. Lost chain s21 6502,
 #   thicc s21 9111, insane s21 11218, thicc s22 20026, insane s22 16052 -- mid-game: the attack in the gaps between waves.
 # run 344 -- the quiet board's attack only until garbage first comes this game (a Line Clear stage: all game). 8 colours s21-22
-chain_garbage 21 9 9 1 21600 10 colors=8
-combo_storm 21 9 9 1 21600 10 colors=8
-thicc_combo_storm 21 9 9 1 21600 10 colors=8
-insane_combo_storm 21 9 9 1 21600 10 colors=8
-chain_garbage 22 9 9 1 21600 10 colors=8
-combo_storm 22 9 9 1 21600 10 colors=8
-thicc_combo_storm 22 9 9 1 21600 10 colors=8
-insane_combo_storm 22 9 9 1 21600 10 colors=8
+# run 344 -- (result, 13:37-13:45 ET) quiet attack only before the first garbage: 8 colours survived 4/8. Lost chain s21 15344, thicc
+#   s21 4612 (early), chain s22 18769, insane s22 2743 (early).
+# run 345 -- the quiet attack only once a game has gone 1200 frames with no garbage (training's first comes at 686-950, so training plays
+#   as on run 337's bot). Line Clear 15:3-6 s35-36 (does it still send enough, 20 s later)
+challenge 35 9 9 1 21600 10 challenge=15:3
+challenge 35 9 9 1 21600 10 challenge=15:4
+challenge 35 9 9 1 21600 10 challenge=15:5
+challenge 35 9 9 1 21600 10 challenge=15:6
+challenge 36 9 9 1 21600 10 challenge=15:3
+challenge 36 9 9 1 21600 10 challenge=15:4
+challenge 36 9 9 1 21600 10 challenge=15:5
+challenge 36 9 9 1 21600 10 challenge=15:6

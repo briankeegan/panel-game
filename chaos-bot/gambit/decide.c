@@ -208,7 +208,10 @@ static int readBoard_(Read *R) {
   // (run 344: quiet until garbage first comes, this game -- run 343 8 colours 3/8 (6/8 before run 340): attacking in the gaps between
   // waves lost five mid-game; a game garbage never comes to (a Line Clear stage) is quiet all game)
   if (F->known[FACT_US_CONTACT] || decQ.narr > 0 || decQ.b->ninc > 0) garbageSeen = 1;
-  int quietNow = !garbageSeen && !garbOnBoard();
+  // (run 345: and only once the game has gone QUIET_FRAMES with none -- run 344 8 colours 4/8 (6/8 on run 337's, the opening not
+  // attacking): two early losses still; a training game's first garbage comes at 686-950 frames, so the opening plays the game it did)
+  #define QUIET_FRAMES 1200
+  int quietNow = !garbageSeen && !garbOnBoard() && decQ.b->clock >= QUIET_FRAMES;
   int32_t modeNow = quietNow ? 0 : modeRule;
   int ri = oi >= 0 ? oi : pausedRule >= 0 ? pausedRule : modeNow >= 0 ? namedRule(modeNow) : chooseRule(F);
   // (THE MODE DEBOUNCED -- the owner: a board flickering at a line does not switch the mode back and forth: the enemy topped out calls

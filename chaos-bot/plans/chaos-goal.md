@@ -1216,3 +1216,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 341 (13:08-13:16 ET): chaos mode 7/8 on the quiet-attack bot (chain s28 5313, opening spent). run 342: 8 colours.
 - run 342 (13:17-13:25 ET): 8 colours 2/8 on the quiet-attack bot (4 early: time attack's no-garbage play in the opening). run 343: garbage always taken as coming -- ruleNoEnemy never set; quiet board still plays the attacking rule's aims with every guard on.
 - run 343 (13:27-13:35 ET): 8 colours 3/8 (no early losses; mid-game). run 344: quiet attack only until garbage first comes this game.
+- run 344 (13:37-13:45 ET): 8 colours 4/8 (2 early). run 345: quiet attack only after 1200 frames with no garbage ever; Line Clear first.

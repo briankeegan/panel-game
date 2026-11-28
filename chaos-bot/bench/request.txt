@@ -1301,11 +1301,14 @@
 #   s21 4612 (early), chain s22 18769, insane s22 2743 (early).
 # run 345 -- the quiet attack only once a game has gone 1200 frames with no garbage (training's first comes at 686-950, so training plays
 #   as on run 337's bot). Line Clear 15:3-6 s35-36 (does it still send enough, 20 s later)
-challenge 35 9 9 1 21600 10 challenge=15:3
-challenge 35 9 9 1 21600 10 challenge=15:4
-challenge 35 9 9 1 21600 10 challenge=15:5
-challenge 35 9 9 1 21600 10 challenge=15:6
-challenge 36 9 9 1 21600 10 challenge=15:3
-challenge 36 9 9 1 21600 10 challenge=15:4
-challenge 36 9 9 1 21600 10 challenge=15:5
-challenge 36 9 9 1 21600 10 challenge=15:6
+# run 345 -- (result, 13:46-13:50 ET) quiet attack after 1200 garbage-free frames, guards on: Line Clear won 0/8, 11.9 rows a minute
+#   (run 339 without it 11.7) -- with garbage taken as coming, the attacking rule sends no more.
+# run 346 -- the quiet attack out: one game everywhere (run 339's play, ruleNoEnemy never set). 8 colours s21-22 (6/8 on run 337's)
+chain_garbage 21 9 9 1 21600 10 colors=8
+combo_storm 21 9 9 1 21600 10 colors=8
+thicc_combo_storm 21 9 9 1 21600 10 colors=8
+insane_combo_storm 21 9 9 1 21600 10 colors=8
+chain_garbage 22 9 9 1 21600 10 colors=8
+combo_storm 22 9 9 1 21600 10 colors=8
+thicc_combo_storm 22 9 9 1 21600 10 colors=8
+insane_combo_storm 22 9 9 1 21600 10 colors=8

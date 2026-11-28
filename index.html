@@ -414,6 +414,14 @@ html.set-chaos .gs h1 { color: var(--set-accent); }
 .gs-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--color-fg-muted); margin-bottom: 8px; }
 .gs-pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--color-ok); box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-ok) 50%, transparent); }
 @media (prefers-reduced-motion: no-preference) { .gs-pulse { animation: gs-pulse 2.4s ease-out infinite; } }
+/* WHAT RANMARU IS DOING NOW (dashboard/live_now.sh writes it; the page reads it every 75 s): under the green dot */
+.gs-now { display: flex; align-items: center; gap: 8px; margin: -2px 0 10px; font-size: var(--cds-font-size-body); color: var(--color-fg-muted); }
+.gs-now[hidden] { display: none; }
+.gs-now b { color: var(--color-fg); font-weight: 600; }
+.gs-now .gs-nd { flex: none; width: 8px; height: 8px; border-radius: 50%; background: color-mix(in srgb, var(--color-fg) 35%, transparent); }
+.gs-now.on .gs-nd { background: var(--color-ok); }
+@media (prefers-reduced-motion: no-preference) { .gs-now.on .gs-nd { animation: gs-pulse 1.4s ease-out infinite; } }
+html.set-chaos .gs-now { display: none; }
 @keyframes gs-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-ok) 55%, transparent); } 70%,100% { box-shadow: 0 0 0 8px transparent; } }
 .gs h1 { font-size: clamp(1.9rem, 5.5vw, 2.6rem); letter-spacing: -.01em; }
 .gs-take { font-size: 15.5px; line-height: 1.5; max-width: 62ch; }
@@ -700,6 +708,7 @@ html.set-chaos #sec-brain, html.set-chaos .gs-nav a[href="#sec-brain"] { display
   <section class="gs-card pod-card" id="sec-last"><h2>Last kill</h2><p class="gs-note" id="last-lv">Level 10 v 10</p><button type="button" class="pod-kill" id="pod-last"></button></section>
   <header class="gs-hero">
     <div class="gs-eyebrow"><span class="gs-pulse" aria-hidden="true"></span>Live stats · updates itself after every set</div>
+    <div class="gs-now" id="gs-now" aria-live="polite" hidden></div>
     <h1 id="gs-title">Ranmaru on panelattack.com</h1>
     <p class="gs-take" id="gs-take" data-source="games versions"></p>
     <p class="gs-take gs-dep" id="gs-dep" data-source="versions" hidden></p>
@@ -2932,6 +2941,36 @@ function projectPlan(G, seq, cursor) {
     el.appendChild(b);
   });
   
+  // WHAT RANMARU IS DOING NOW: status/live-ranmaru.json on the bot-status branch (dashboard/live_now.sh), read through GitHub's API every
+  // 75 s while the tab is in view: 48 calls an hour, under the 60 GitHub allows a visitor (refused: it waits 10 minutes). Its "at" is refreshed every 5 minutes;
+  // older than 12, the bot is gone and the line is hidden. The opponent is named only where this page already names them.
+  (function () {
+    if (document.documentElement.classList.contains('set-chaos')) return;
+    const el = document.getElementById('gs-now'); if (!el) return;
+    const URL_ = 'https://api.github.com/repos/briankeegan/panel-game/contents/status/live-ranmaru.json?ref=bot-status';
+    let st = null, waitUntil = 0;
+    const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const mins = (s) => { const m = Math.floor(s / 60); return m < 1 ? 'just started' : m + ' min'; };
+    function draw() {
+      const now = Date.now() / 1000;
+      if (!st || !st.at || now - st.at > 720 || (st.state !== 'playing' && st.state !== 'lobby')) { el.hidden = true; return; }
+      el.hidden = false; el.classList.toggle('on', st.state === 'playing');
+      el.innerHTML = '<span class="gs-nd" aria-hidden="true"></span><span>' + (st.state === 'playing'
+        ? (st.opp ? 'Playing <b>' + esc(st.opp) + '</b> now' : 'Playing a game now') + ' · ' + mins(now - st.since)
+        : 'In the lobby, waiting for a challenge') + '</span>';
+    }
+    async function poll() {
+      if (document.hidden || Date.now() < waitUntil) return;
+      try {
+        const r = await fetch(URL_, { cache: 'no-cache', headers: { Accept: 'application/vnd.github.raw+json' } });
+        if (r.ok) st = await r.json(); else if (r.status === 403 || r.status === 429) waitUntil = Date.now() + 600000;
+      } catch (e) { /* offline or rate-limited: keep the last state, which ages out on its own */ }
+      draw();
+    }
+    poll(); setInterval(poll, 75000); setInterval(draw, 15000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
+  })();
+
   // section nav: smooth scroll without touching the URL (the hash carries the view), and the section in view lit up
   (function () {
     const nav = document.querySelector('.gs-nav'); if (!nav) return;

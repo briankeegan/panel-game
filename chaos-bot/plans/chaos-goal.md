@@ -1246,3 +1246,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 364 (16:19-16:27 ET): no reserve when quiet -- 8 colours 1/8 (5 early), off. run 365: chain designer off on a quiet board (it froze the board 83 decisions a 15:6 stage).
 - run 365 (16:28-16:36 ET): designer off when quiet -- 11/16 (starved), off. run 366: designer kept, no search hold on a quiet board.
 - run 366 (16:37-16:46 ET): no search hold when quiet -- 8/16, off. run 367: opening raises high with a break ready (2 matches a swap away).
+- run 367 (16:47-16:56 ET): opening raise high w/ break ready -- 12/16, off. run 368: run 363's bot on chaos mode + 7 colours.

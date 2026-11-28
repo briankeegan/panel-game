@@ -464,14 +464,7 @@ static int readBoard_(Read *R) {
   // (run 253: and with nobody across the opening raises to time attack's top too, not to the chaos ceiling, which keeps room for blocks
   // that cannot come there -- run 247 tried it on run 241's bot (the design never built then): rows a minute up, one stage fewer. Now the
   // design is searched and built (runs 251-252): Line Clear 15:6 at 28-29 rows a minute where about 32 are asked)
-  // (run 367: RAISE HIGH WITH A BREAK READY, IN THE OPENING TOO -- the owner: generally the best move is to raise high and have a break. In
-  // any game, nothing told of or queued and OPEN_READY matches or more a swap away, the opening raises to time attack's top; a block told
-  // of meanwhile stops it where the board lives through it (OPEN_TOP's cap below). Run 363 Line Clear's 15:6 stages raised 10-22 times
-  // and sent 25-27 rows a minute; run 340, its opening raised high, 27-37 times)
-  #define OPEN_READY 2
-  int openHigh = 0;
-  if (opening && !ruleNoEnemy && decQ.narr == 0 && decQ.b->ninc == 0) { int32_t rd = 0, rb = 0; readyOf(decQ.b, &rd, &rb); openHigh = rd >= OPEN_READY; }
-  if ((ruleNoEnemy || openHigh) && opening && !R->topped && taTo > to) to = taTo;
+  if (ruleNoEnemy && opening && !R->topped && taTo > to) to = taTo;
   raiseRefill = refill; raiseOpening = opening; raiseTo = to;
   int32_t rowsUp = to - (opening ? fullTop(decQ.b) : panelTop(decQ.b));
   if (chaosFuelRaise) { to = panelTop(decQ.b) + 1; rowsUp = 1; }   // (one row at a time: the next decision asks again)

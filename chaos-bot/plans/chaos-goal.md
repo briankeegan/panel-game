@@ -1225,3 +1225,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 347 (14:01-14:10 ET): flatness tall-pass change 4/8 -- off, rank.c from c968d25. run 348: DIG THE BACKLOG also checks diesAt (173 over 410 seen).
 - run 348 (14:11-14:19 ET): DIG diesAt check 4/8 -- off. 8 colours runs 346-348: 6,4,4. Now: every mode re-checked on run 346's bot (c968d25), then fixes aimed at faults seen across modes. run 349: 7 colours.
 - run 349 (14:20-14:28 ET): 7 colours 6/8 on run 346's bot. run 350: margin 4.
+- run 350 (14:29-14:37 ET): margin 4 6/8 on run 346's bot. run 351: 1HP.

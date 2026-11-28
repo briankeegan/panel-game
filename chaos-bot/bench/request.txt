@@ -1317,11 +1317,14 @@
 # run 349 -- run 346's bot (c968d25, one game everywhere) on 7 colours: every mode re-checked on the one game. 7 colours s23-24
 # run 349 -- (result, 14:20-14:28 ET) run 346's bot on 7 colours: survived 6/8. Lost chain s24 8236 (no line), insane s24 11734 (starved).
 # run 350 -- run 346's bot on margin 4. margin 4 s25-26
-chain_garbage 25 9 9 1 21600 10 margin=4
-combo_storm 25 9 9 1 21600 10 margin=4
-thicc_combo_storm 25 9 9 1 21600 10 margin=4
-insane_combo_storm 25 9 9 1 21600 10 margin=4
-chain_garbage 26 9 9 1 21600 10 margin=4
-combo_storm 26 9 9 1 21600 10 margin=4
-thicc_combo_storm 26 9 9 1 21600 10 margin=4
-insane_combo_storm 26 9 9 1 21600 10 margin=4
+# run 350 -- (result, 14:29-14:37 ET) run 346's bot on margin 4: survived 6/8. Lost chain s25 15770 (starved), chain s26 2038 (early,
+#   starved).
+# run 351 -- run 346's bot on 1 HP (mode=2). 1HP s29-30
+chain_garbage 29 9 9 1 21600 10 mode=2
+combo_storm 29 9 9 1 21600 10 mode=2
+thicc_combo_storm 29 9 9 1 21600 10 mode=2
+insane_combo_storm 29 9 9 1 21600 10 mode=2
+chain_garbage 30 9 9 1 21600 10 mode=2
+combo_storm 30 9 9 1 21600 10 mode=2
+thicc_combo_storm 30 9 9 1 21600 10 mode=2
+insane_combo_storm 30 9 9 1 21600 10 mode=2

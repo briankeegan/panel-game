@@ -1247,3 +1247,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 365 (16:28-16:36 ET): designer off when quiet -- 11/16 (starved), off. run 366: designer kept, no search hold on a quiet board.
 - run 366 (16:37-16:46 ET): no search hold when quiet -- 8/16, off. run 367: opening raises high with a break ready (2 matches a swap away).
 - run 367 (16:47-16:56 ET): opening raise high w/ break ready -- 12/16, off. run 368: run 363's bot on chaos mode + 7 colours.
+- run 368 (16:57-17:06 ET): run 363's bot -- chaos mode 7/8, 7 colours 5/8. run 369: the chain begun kept on a quiet board (GAMBITE why 3 most common).

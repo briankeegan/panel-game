@@ -1286,11 +1286,14 @@
 # run 340 -- (result, 13:03-13:07 ET) a quiet board attacks: Line Clear won 5/8 (0/8 without; 6/8 on the retired time-attack
 #   profile), 25-42 rows a minute. Lost 15:5 s35, 15:6 s35 and s36 on the clock. KEPT (b4b4e02).
 # run 341 -- run 340's bot on chaos mode (7/8 on run 338's): the quiet board's attack between waves. chaos mode s27-28
-chain_garbage 27 9 9 1 21600 10 chaosmode=1
-combo_storm 27 9 9 1 21600 10 chaosmode=1
-thicc_combo_storm 27 9 9 1 21600 10 chaosmode=1
-insane_combo_storm 27 9 9 1 21600 10 chaosmode=1
-chain_garbage 28 9 9 1 21600 10 chaosmode=1
-combo_storm 28 9 9 1 21600 10 chaosmode=1
-thicc_combo_storm 28 9 9 1 21600 10 chaosmode=1
-insane_combo_storm 28 9 9 1 21600 10 chaosmode=1
+# run 341 -- (result, 13:08-13:16 ET) chaos mode on run 340's bot survived 7/8 (gpm 18.75, was 17.48). Lost chain s28 at 5313 (early,
+#   opening spent: 22 panels when the first garbage came, starved). KEPT.
+# run 342 -- run 340's bot on 8 colours (6/8 on run 337's). 8 colours s21-22
+chain_garbage 21 9 9 1 21600 10 colors=8
+combo_storm 21 9 9 1 21600 10 colors=8
+thicc_combo_storm 21 9 9 1 21600 10 colors=8
+insane_combo_storm 21 9 9 1 21600 10 colors=8
+chain_garbage 22 9 9 1 21600 10 colors=8
+combo_storm 22 9 9 1 21600 10 colors=8
+thicc_combo_storm 22 9 9 1 21600 10 colors=8
+insane_combo_storm 22 9 9 1 21600 10 colors=8

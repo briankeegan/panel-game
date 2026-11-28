@@ -1388,19 +1388,21 @@
 # run 370 -- (result, 17:17-17:25 ET) run 363's bot: margin 4 survived 7/8 (combo s26 6942), 1 HP 6/8 (insane s29 19683 starved, chain
 #   s30 1293 early).
 # run 371 -- run 363's bot on no stop time (mode=3) and BALL (mode=4). NST s31-32 + BALL s33-34
-chain_garbage 31 9 9 1 21600 10 mode=3
-combo_storm 31 9 9 1 21600 10 mode=3
-thicc_combo_storm 31 9 9 1 21600 10 mode=3
-insane_combo_storm 31 9 9 1 21600 10 mode=3
-chain_garbage 32 9 9 1 21600 10 mode=3
-combo_storm 32 9 9 1 21600 10 mode=3
-thicc_combo_storm 32 9 9 1 21600 10 mode=3
-insane_combo_storm 32 9 9 1 21600 10 mode=3
-chain_garbage 33 9 9 1 21600 10 mode=4
-combo_storm 33 9 9 1 21600 10 mode=4
-thicc_combo_storm 33 9 9 1 21600 10 mode=4
-insane_combo_storm 33 9 9 1 21600 10 mode=4
-chain_garbage 34 9 9 1 21600 10 mode=4
-combo_storm 34 9 9 1 21600 10 mode=4
-thicc_combo_storm 34 9 9 1 21600 10 mode=4
-insane_combo_storm 34 9 9 1 21600 10 mode=4
+# run 371 -- (result, 17:26-17:38 ET) run 363's bot: no stop time survived 8/8, BALL 8/8 -- 16/16.
+# run 372 -- run 363's bot on queue limit (qlimit=1) and training_random. queue limit s37-38 + training_random s39-40
+chain_garbage 37 9 9 1 21600 10 qlimit=1
+combo_storm 37 9 9 1 21600 10 qlimit=1
+thicc_combo_storm 37 9 9 1 21600 10 qlimit=1
+insane_combo_storm 37 9 9 1 21600 10 qlimit=1
+chain_garbage 38 9 9 1 21600 10 qlimit=1
+combo_storm 38 9 9 1 21600 10 qlimit=1
+thicc_combo_storm 38 9 9 1 21600 10 qlimit=1
+insane_combo_storm 38 9 9 1 21600 10 qlimit=1
+training_random 39 8 8 1 21600 10
+training_random 39 9 9 1 21600 10
+training_random 39 10 10 1 21600 10
+training_random 39 11 11 1 21600 10
+training_random 40 8 8 1 21600 10
+training_random 40 9 9 1 21600 10
+training_random 40 10 10 1 21600 10
+training_random 40 11 11 1 21600 10

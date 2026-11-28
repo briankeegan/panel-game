@@ -1250,3 +1250,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 368 (16:57-17:06 ET): run 363's bot -- chaos mode 7/8, 7 colours 5/8. run 369: the chain begun kept on a quiet board (GAMBITE why 3 most common).
 - run 369 (17:07-17:16 ET): chain kept on quiet board -- 11/16, off. run 370: run 363's bot on margin 4 + 1HP (sweep).
 - run 370 (17:17-17:25 ET): run 363's bot -- margin 4 7/8, 1HP 6/8. run 371: NST + BALL.
+- run 371 (17:26-17:38 ET): run 363's bot -- NST 8/8, BALL 8/8. run 372: queue limit + training_random.

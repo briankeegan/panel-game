@@ -1401,6 +1401,10 @@
 # run 375 -- (result, 18:07-18:16 ET) the flatness floor off on a calm board: 8 colours 5/8, Line Clear 5/8 (all three losses starved)
 #   -- 10/16: OFF (back to 5d1e6d6).
 # run 376 -- the fuel raise (panels low: a row raised) in any game, not only one garbage has reached. 8 colours s21-22 + Line Clear 15:3-6
+# run 376 -- (result, 18:17-18:25 ET) the fuel raise in any game: 8 colours 5/8, Line Clear 5/8 -- 10/16. The fuel raise fired in one
+#   Line Clear stage only (3 times): near run 363's play, which scored 13/16 -- sixteen games swing about three on the same play.
+# run 377 -- the fuel raise in any game kept + the chain designer off on a quiet board (run 365: 15:6 at 29.7 and 31.9 a minute, starved
+#   elsewhere). 8 colours s21-22 + Line Clear 15:3-6 s35-36
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

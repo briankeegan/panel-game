@@ -1258,3 +1258,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   training_random 7/8, Challenge 7/8, Line Clear 6/8 (15:6 only), 1HP 6/8, 7 colours 5/8.
 - run 374 (17:56-18:06 ET): flatness floor off when quiet -- 9/16 (8c 3/8 early), off. run 375: off only when CALM (quiet + nothing for 1200 frames).
 - run 375 (18:07-18:16 ET): flatness off when calm -- 10/16 (LC losses starved), off. run 376: fuel raise in any game (was garbage games only).
+- run 376 (18:17-18:25 ET): fuel raise any game -- 10/16, fuel fired once (near 363's play: noise ~3/16). run 377: fuel raise + designer off on a quiet board.

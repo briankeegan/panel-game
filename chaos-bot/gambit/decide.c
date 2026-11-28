@@ -370,7 +370,9 @@ static int readBoard_(Read *R) {
   R->under = !theTables.underIgnore && F->known[FACT_US_CONTACT];
   // (run 358: quiet is nothing coming now -- no garbage on the board, queued or told of (run 357's twenty seconds without any: 8 colours 1/8
   // all the same, the quiet play hardly running; Line Clear would lose its first twenty seconds -- the owner: no trade-off, both)
-  taQuiet = decQ.narr == 0 && decQ.b->ninc == 0 && !garbOnBoard() && !R->under;
+  // (run 360: and past the opening -- OPENING_RAISE frames, or garbage first reaching the board: a training game is quiet until its first
+  // wave (~700 frames), and run 358's 8 colours lost two openings with the quiet play on (opening spent))
+  taQuiet = decQ.narr == 0 && decQ.b->ninc == 0 && !garbOnBoard() && !R->under && (decQ.b->clock >= OPENING_RAISE || F->known[FACT_US_CONTACT] || gambitHit);
   if (R->under) { for (int i = 0; i < R->guides.n; i++) R->guides.aim[i].brk = 1; R->end = 1; }
   decF.under = R->under;
   // (the owner: the reason is dying -- the rise tops the board out as surely as garbage lands on it, and the moves that keep it alive are
@@ -453,7 +455,8 @@ static int readBoard_(Read *R) {
   if (!ruleNoEnemy && taQuiet) taTo = imin(taTo, QUIET_TOP);
   // (run 358: RAISE HIGH WITH A BREAK READY -- the owner: generally the best move is to raise high and have a break. The quiet raise only
   // while QUIET_READY matches or more are a swap away on the board (judge.c readyOf): one breaks what lands, one after it)
-  #define QUIET_READY 2
+  // (run 360: one -- run 359 Line Clear at two: 23.2 rows a minute, 28.4 without the test)
+  #define QUIET_READY 1
   int32_t qReady = 0, qReadyBreak = 0; if (taQuiet && !ruleNoEnemy) readyOf(decQ.b, &qReady, &qReadyBreak);
   int taRaise = (ruleNoEnemy || (taQuiet && qReady >= QUIET_READY)) && !opening && !refill && !R->topped && !R->taDying && !taOn && panelTop(decQ.b) < taTo;
   if (taRaise) to = taTo;

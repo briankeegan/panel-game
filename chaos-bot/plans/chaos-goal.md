@@ -1239,3 +1239,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   OWNER (15:20-15:23 ET): "There is no trade-off. You're going to need it to work in both scenarios." / "generally the best move is to
   raise high and have a break". Run 358: quiet = nothing coming now; quiet raise to 10 only with >=2 matches a swap away. 8 colours, then
   Line Clear on the same bot.
+- runs 358/359 (15:29-15:42 ET): 8 colours 3/8, Line Clear 4/8 (23.2/min) with two breaks ready. run 360/361: no quiet play in the opening, one break ready; 8 colours then Line Clear. Next infra: 16-game runs (8 games can't tell 2 games from luck).

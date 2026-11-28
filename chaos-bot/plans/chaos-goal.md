@@ -1230,3 +1230,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   Line Clear logs (run 345): the stack tops out in 150-300 frames all game -- material is not short; the normal game clears combos of
   4-6 and holds. Run 352: a quiet board (no garbage on board/queued/told) builds chains -- the chain going extended, the chain designer,
   chain-first extension scores -- in every game; time attack's raise and guard-off play stay off.
+- run 352 (14:41-14:51 ET): quiet board builds chains -- Line Clear 4/8, 19.7 rows/min; kept 1ed1eef. run 353: quiet board aims at time attack's list (chain 8+).

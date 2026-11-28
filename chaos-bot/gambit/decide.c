@@ -319,6 +319,12 @@ static int readBoard_(Read *R) {
     }
     R->list = L;
   }
+  // (run 353: A QUIET BOARD AIMS AT LONG CHAINS -- no garbage on the board, queued or told of: time attack's list (a chain of 8 or more) in
+  // place of the stop-time list above, which is for a board under garbage. Run 352 Line Clear: the 7-colour stages' designs fired at 1-2.6
+  // links (3-5 at 6 colours), 15-19 rows a minute where 25-30 were asked)
+  { int quiet = decQ.narr == 0 && decQ.b->ninc == 0 && !garbOnBoard() && !F->known[FACT_US_CONTACT];
+    int ti = namedRule(0);
+    if (quiet && ti >= 0 && theTables.r[ti].list.n > 0) R->list = theTables.r[ti].list; }
   // (EIGHT AND UP -- the owner: 8x plus, 9s and 10s alike: in a list that asks combos and no chain, an entry of exactly eight asks eight
   // or more -- a two-column eight of 11 or 12 panels is the attack asked, never a combo outside the list taken out as a wasted three;
   // set 86 combo_storm 1, 261 of 277 eights taken out so)

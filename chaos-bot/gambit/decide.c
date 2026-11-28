@@ -221,7 +221,10 @@ static int readBoard_(Read *R) {
   if (ri < 0) return 0;
   const Rule *rule = &theTables.r[ri];
   R->rule = ri;
-  ruleNoEnemy = asksNoEnemy(rule);
+  // (run 343: garbage is always taken as coming -- the owner: assume garbage is being sent. The attacking rule a quiet board plays (run
+  // 340) keeps every rule that guards against garbage: nothing is played as though none can come. Run 342 8 colours 2/8 (6/8 before):
+  // the opening is quiet until the first garbage, and time attack's no-garbage play raised it high and spent it -- four early losses)
+  ruleNoEnemy = 0; (void)asksNoEnemy;
   // (A GAME WITH GARBAGE IN IT: garbage on the board once this game, or on its way -- a stack topped by its own rise is none. The floor,
   // the searches' and the rank's, and the floor's raise are the next break's material; with no garbage ever, endless, they hold the stack
   // seven rows high at forty-seven frames a row)

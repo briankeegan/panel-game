@@ -1289,6 +1289,11 @@
 # run 341 -- (result, 13:08-13:16 ET) chaos mode on run 340's bot survived 7/8 (gpm 18.75, was 17.48). Lost chain s28 at 5313 (early,
 #   opening spent: 22 panels when the first garbage came, starved). KEPT.
 # run 342 -- run 340's bot on 8 colours (6/8 on run 337's). 8 colours s21-22
+# run 342 -- (result, 13:17-13:25 ET) 8 colours on run 340's bot survived 2/8 (6/8 on run 337's). Lost chain s21 8533, combo s21
+#   16941, thicc s21 2637, insane s21 2506, chain s22 1497, insane s22 4751 -- four early: the quiet opening played time attack's
+#   no-garbage game (raised to its top, guards off).
+# run 343 -- garbage always taken as coming (the owner): the quiet board's attacking rule keeps every guard (ruleNoEnemy never set).
+#   8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

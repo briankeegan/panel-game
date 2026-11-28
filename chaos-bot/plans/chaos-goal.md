@@ -1214,3 +1214,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 339 (12:57-13:01 ET): Line Clear on the normal game 0/8 (11-13 rows/min, all timed out). run 340: a quiet board (no garbage on it, queued or told of) plays the chain builder's game, every game.
 - run 340 (13:03-13:07 ET): quiet board attacks -- Line Clear 5/8 (25-42 rows/min), kept b4b4e02. run 341: chaos mode on it.
 - run 341 (13:08-13:16 ET): chaos mode 7/8 on the quiet-attack bot (chain s28 5313, opening spent). run 342: 8 colours.
+- run 342 (13:17-13:25 ET): 8 colours 2/8 on the quiet-attack bot (4 early: time attack's no-garbage play in the opening). run 343: garbage always taken as coming -- ruleNoEnemy never set; quiet board still plays the attacking rule's aims with every guard on.

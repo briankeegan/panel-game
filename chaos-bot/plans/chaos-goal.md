@@ -1242,3 +1242,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - runs 358/359 (15:29-15:42 ET): 8 colours 3/8, Line Clear 4/8 (23.2/min) with two breaks ready. run 360/361: no quiet play in the opening, one break ready; 8 colours then Line Clear. Next infra: 16-game runs (8 games can't tell 2 games from luck).
 - runs 360/361 (15:44-15:56 ET): 8 colours 3/8, Line Clear 4/8 (23.5/min). run 362: first 16-game run, both modes on one bot; ready test off, no quiet play in the opening.
 - run 362 (15:57-16:07 ET): 16 games one bot -- 8 colours 6/8, Line Clear 5/8; kept 20bd8cd. run 363: no calm gap on a quiet board.
+- run 363 (16:09-16:18 ET): no calm gap when quiet -- 8 colours 7/8, Line Clear 6/8 (13/16); kept 5d1e6d6. run 364: no action reserve when quiet.

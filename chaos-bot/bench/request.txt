@@ -1359,6 +1359,9 @@
 # run 362 -- (result, 15:57-16:07 ET) 16 games on one bot: 8 colours survived 6/8 (chain s22 8493, insane s22 21444), Line Clear won
 #   5/8 (15:5 s35 won at 30.9 a minute; lost 15:5 s36 19.2, 15:6 s35 25.3, 15:6 s36 22.9). KEPT (20bd8cd).
 # run 363 -- no calm gap (the slack between swaps once the hold lives) on a quiet board, in any game. 8 colours s21-22 + Line Clear 15:3-6
+# run 363 -- (result, 16:09-16:18 ET) no calm gap on a quiet board: 8 colours survived 7/8 (combo s22 10293), Line Clear won 6/8 (lost
+#   15:6 s35 25.2 and s36 26.6 a minute) -- 13/16. KEPT (5d1e6d6).
+# run 364 -- no action reserve on a quiet board (garbage told of brings it back). 8 colours s21-22 + Line Clear 15:3-6 s35-36
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

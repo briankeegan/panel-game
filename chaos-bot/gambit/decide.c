@@ -2333,16 +2333,6 @@ static Played playOf(const Read *R, int n) {
     }
     clockDue = keepDue; clockShare = keepShare;
   }
-  // (run 369: THE CHAIN BEGUN KEPT ON A QUIET BOARD -- run 282's rule (the line in progress kept where it makes the chain at least as long
-  // and lives as long) for every decision on a quiet board, not only where the chain going was asked: run 363 Line Clear's 15:6 stages
-  // left 32-35 links foreseen and not made, most lines ended by a new answer in their place (GAMBITE why 3, not carried))
-  if (taQuiet && !ruleNoEnemy && P.line && taLog != 4 && !R->taDying) {
-    const Judge *NL = P.line;
-    for (int i = 0; i < n; i++) { const Judge *J = order[i];
-      if (!J->carried || J == NL || J->o.dead || J->o.j.made.chain <= imax(1, NL->o.j.made.chain)) continue;
-      if (!(J->o.lives || diesAt(J) >= diesAt(NL))) continue;
-      decWhy = __LINE__, P.line = J; break; }
-  }
   // (and the rank's own line that takes the falling chain on, near the wall, held -- the chain let end, its rows sent -- where the board
   // lives as long held)
   // (run 271: any line, not only one the judge counts as lengthening it -- run 270 15:6 s36's 2-chain fired at 7047 was taken to 6 by

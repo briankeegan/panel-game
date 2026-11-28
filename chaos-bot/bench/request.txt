@@ -1371,6 +1371,10 @@
 #   but starved) -- 11/16, worse than 13/16: OFF (decide.c from 5d1e6d6).
 # run 366 -- the designer kept, but on a quiet board the board plays on while a design is searched (no hold for the search). 8 colours
 #   s21-22 + Line Clear 15:3-6 s35-36
+# run 366 -- (result, 16:37-16:46 ET) no design-search hold on a quiet board: 8 colours 3/8, Line Clear 5/8 -- 8/16: OFF (decide.c
+#   from 5d1e6d6).
+# run 367 -- the opening raises to time attack's top with a break ready (two matches a swap away, nothing told of or queued), any game.
+#   8 colours s21-22 + Line Clear 15:3-6 s35-36
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

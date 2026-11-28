@@ -1245,3 +1245,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 363 (16:09-16:18 ET): no calm gap when quiet -- 8 colours 7/8, Line Clear 6/8 (13/16); kept 5d1e6d6. run 364: no action reserve when quiet.
 - run 364 (16:19-16:27 ET): no reserve when quiet -- 8 colours 1/8 (5 early), off. run 365: chain designer off on a quiet board (it froze the board 83 decisions a 15:6 stage).
 - run 365 (16:28-16:36 ET): designer off when quiet -- 11/16 (starved), off. run 366: designer kept, no search hold on a quiet board.
+- run 366 (16:37-16:46 ET): no search hold when quiet -- 8/16, off. run 367: opening raises high with a break ready (2 matches a swap away).

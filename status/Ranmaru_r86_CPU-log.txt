@@ -1,4 +1,4 @@
-run 46186690873, as of 2026-11-28T22:42:23Z
+run 46186690873, as of 2026-11-28T22:44:27Z
 opponent topped out: clock 4770 stopWatch 4582 stop 60 pre-stop 64 shake 48 health 1, top rows r12=gggggg r11=gggggg r10=000ggg
 opponent topped out: clock 4800 stopWatch 4612 stop 60 pre-stop 34 shake 18 health 1, top rows r12=gggggg r11=gggggg r10=000ggg
 opponent topped out: clock 4830 stopWatch 4642 stop 60 pre-stop 4 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=000ggg
@@ -150,7 +150,6 @@ memory after match: rss 7607756 kB, threads 9, lua 45085 kB
 game about to start: both players are ready
 set over: the room is closed, back in the lobby
 --- publish (the last 30 lines) ---
-live: {"state":"lobby","opp":null,"since":1795902328,"at":1795902930}
 live: {"state":"lobby","opp":null,"since":1795902328,"at":1795903232}
 live: {"state":"lobby","opp":null,"since":1795902328,"at":1795903534}
 live: {"state":"lobby","opp":null,"since":1795902328,"at":1795903836}
@@ -180,3 +179,4 @@ live: {"state":"lobby","opp":null,"since":1795905459,"at":1795905459}
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] asked for the Cloudflare Pages copy
 [publish] published (attempt 1)
+live: {"state":"lobby","opp":null,"since":1795905459,"at":1795905761}

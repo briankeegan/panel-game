@@ -324,7 +324,10 @@ static int readBoard_(Read *R) {
   // links (3-5 at 6 colours), 15-19 rows a minute where 25-30 were asked)
   { int quiet = taQuiet && decQ.narr == 0 && decQ.b->ninc == 0 && !garbOnBoard() && !F->known[FACT_US_CONTACT];   // (taQuiet: the last decision's, run 357)
     int ti = namedRule(0);
-    if (quiet && ti >= 0 && theTables.r[ti].list.n > 0) R->list = theTables.r[ti].list; }
+    // (run 380: a chain of 4 or more, not time attack's 8 -- run 379's 15:6 stages at 30-31.5 rows a minute, 18-41 links foreseen and not
+    // made a stage: a shorter chain made sooner, its rows sent, loses fewer when it breaks)
+    (void)ti;
+    if (quiet) { List L; memset(&L, 0, sizeof L); L.aim[0].chain.op = OP_GE; L.aim[0].chain.n = 4; L.aim[0].brk = -1; L.n = 1; R->list = L; } }
   // (EIGHT AND UP -- the owner: 8x plus, 9s and 10s alike: in a list that asks combos and no chain, an entry of exactly eight asks eight
   // or more -- a two-column eight of 11 or 12 panels is the attack asked, never a combo outside the list taken out as a wasted three;
   // set 86 combo_storm 1, 261 of 277 eights taken out so)

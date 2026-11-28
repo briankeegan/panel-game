@@ -1261,3 +1261,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 376 (18:17-18:25 ET): fuel raise any game -- 10/16, fuel fired once (near 363's play: noise ~3/16). run 377: fuel raise + designer off on a quiet board.
 - run 377 (18:27-18:36 ET): fuel raise + designer off when quiet -- 8/16 (8c 2/8), off. 15:6 has been won only by run 282's bot (31.1, 33.7/min), never since, even by the dedicated profile (330-331). run 378: no search workers anywhere.
 - run 378 (18:37-18:45 ET): no workers -- LC 15:6 31.2/30.3 (best on the one game), 8c 2/8; 8/16, off. run 379: one worker.
+- run 379 (18:46-18:54 ET): one worker -- 11/16 (15:6 31.5/30.0), off. run 380: quiet aims at chain >=4. Asked the owner: may the bot read the match's visible clock (end a chain before the time runs out)?

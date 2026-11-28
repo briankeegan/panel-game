@@ -1411,6 +1411,9 @@
 # run 378 -- (result, 18:37-18:45 ET) no search workers: Line Clear 6/8 (15:6 at 31.2 and 30.3, the most on the one game; every 15:5
 #   won), 8 colours 2/8 -- 8/16: OFF.
 # run 379 -- one search worker in every game. 8 colours s21-22 + Line Clear 15:3-6 s35-36
+# run 379 -- (result, 18:46-18:54 ET) one search worker: 8 colours 5/8, Line Clear 6/8 (15:6 at 31.5 and 30.0) -- 11/16: OFF (play.sh
+#   from 5d1e6d6).
+# run 380 -- a quiet board aims at a chain of 4 or more (was time attack's 8). 8 colours s21-22 + Line Clear 15:3-6 s35-36
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

@@ -1,13 +1,4 @@
-run 46186690873, as of 2026-11-28T22:52:43Z
-opponent topped out: clock 4770 stopWatch 4582 stop 60 pre-stop 64 shake 48 health 1, top rows r12=gggggg r11=gggggg r10=000ggg
-opponent topped out: clock 4800 stopWatch 4612 stop 60 pre-stop 34 shake 18 health 1, top rows r12=gggggg r11=gggggg r10=000ggg
-opponent topped out: clock 4830 stopWatch 4642 stop 60 pre-stop 4 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=000ggg
-opponent topped out: clock 4860 stopWatch 4672 stop 90 pre-stop 60 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=000500
-opponent topped out: clock 4890 stopWatch 4702 stop 90 pre-stop 30 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=000500
-opponent topped out: clock 4920 stopWatch 4732 stop 90 pre-stop 0 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=000500
-garbage landed: our stopWatch 4960 clock 5148, transits in flight before this frame {4960}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 5274 clock 5462, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 5550 stopWatch 5362 stop 30 pre-stop 91 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=0ggggg
+run 46186690873, as of 2026-11-28T22:54:47Z
 opponent topped out: clock 5580 stopWatch 5392 stop 30 pre-stop 61 shake 37 health 1, top rows r12=gggggg r11=gggggg r10=0ggggg
 opponent topped out: clock 5610 stopWatch 5422 stop 30 pre-stop 31 shake 7 health 1, top rows r12=gggggg r11=gggggg r10=0ggggg
 opponent topped out: clock 5640 stopWatch 5452 stop 30 pre-stop 1 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=0ggggg
@@ -149,9 +140,16 @@ match over — bot won (pace: worst 0.32 frames off schedule); waiting for a rem
 memory after match: rss 7607756 kB, threads 9, lua 45085 kB
 game about to start: both players are ready
 set over: the room is closed, back in the lobby
+game about to start: both players are ready
+match start: building the match (seed nil, stage nil, opponent ?)
+match start: the match is built
+match start: the match is started
+match start: gambit: creating the link
+match start: gambit: the link is created
+match start: gambit: the link is starting the match
+match start: gambit: the link has started the match
+both ready — match starting
 --- publish (the last 30 lines) ---
-live: {"state":"lobby","opp":null,"since":1795902328,"at":1795903534}
-live: {"state":"lobby","opp":null,"since":1795902328,"at":1795903836}
 live: {"state":"lobby","opp":null,"since":1795902328,"at":1795904138}
 live: {"state":"lobby","opp":null,"since":1795902328,"at":1795904440}
 live: {"state":"lobby","opp":null,"since":1795902328,"at":1795904742}
@@ -180,3 +178,5 @@ live: {"state":"lobby","opp":null,"since":1795905459,"at":1795905459}
 [publish] published (attempt 1)
 live: {"state":"lobby","opp":null,"since":1795905459,"at":1795905761}
 live: {"state":"lobby","opp":null,"since":1795905459,"at":1795906063}
+live: {"state":"lobby","opp":null,"since":1795905459,"at":1795906365}
+live: {"state":"playing","opp":"LAZGamer","since":1795906478,"at":1795906478}

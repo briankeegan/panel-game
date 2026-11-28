@@ -1,4 +1,4 @@
-run 46186690873, as of 2026-11-28T23:19:37Z
+run 46186690873, as of 2026-11-28T23:21:41Z
 garbage landed: our stopWatch 20006 clock 20194, transits in flight before this frame {}, opponent copy 2 frames behind, rollbacks so far 0
 opponent topped out: clock 20220 stopWatch 20032 stop 60 pre-stop 8 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=000321
 opponent topped out: clock 20250 stopWatch 20062 stop 40 pre-stop 99 shake 44 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
@@ -150,7 +150,6 @@ set over: the room is closed, back in the lobby
 game about to start: both players are ready
 set over: the room is closed, back in the lobby
 --- publish (the last 30 lines) ---
-live: {"state":"playing","opp":"LAZGamer","since":1795905093,"at":1795905393}
 live: {"state":"lobby","opp":null,"since":1795905459,"at":1795905459}
 [publish] 12 games finished so far; between two games of a set; the last publish 286 s ago
 [publish] publishing the games so far (12 finished)
@@ -180,3 +179,4 @@ live: {"state":"lobby","opp":null,"since":1795907173,"at":1795907173}
 [publish] published (attempt 1)
 live: {"state":"lobby","opp":null,"since":1795907173,"at":1795907475}
 live: {"state":"lobby","opp":null,"since":1795907173,"at":1795907777}
+live: {"state":"lobby","opp":null,"since":1795907173,"at":1795908079}

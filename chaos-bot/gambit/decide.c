@@ -426,9 +426,7 @@ static int readBoard_(Read *R) {
   // a row -- fresh panels from below -- when the whole stack, garbage and all, still leaves a break's time (levelBreak) of rise after
   // it, at this speed (caRiseFrames, read off the level); asked only when the game takes a raise (chaosRaisable, below))
   int chaosFuelRaise = 0; decFuelLow = 0;
-  // (run 376: in any game, not only one garbage has reached -- run 375 Line Clear's losses all starved (4-12 panels at the end): a game no
-  // garbage comes to never raised for fuel)
-  if (!opening && !R->topped) {
+  if (!opening && garbageGame && !R->topped) {
     // (run 38: "no garbage break and fewer than two threes" never passed on the boards that lose -- 3-5 threes scattered over
     // 7-16 panels; never raised in runs 37-38. Fuel under garbage is the panels under it, the next break's material: under two rows'
     // worth (2 x W) is low. With no garbage, fewer than two threes)
@@ -2281,9 +2279,7 @@ static Played playOf(const Read *R, int n) {
     }
     clockDue = keepDue; clockShare = keepShare;
   }
-  // (run 377: the chain designer only for time attack's rule, never on a quiet board -- run 365 had it so: Line Clear 15:6 at 29.7 and 31.9
-  // rows a minute, the most yet, but starved elsewhere; with the fuel raise in any game (run 376) the panels are brought in)
-  else if (ruleNoEnemy && !R->under && !R->topped && clockFrameOut && !clockFrameOut() && !cascadeLive(decQ.b) && !R->pop) {
+  else if ((ruleNoEnemy || taQuiet) && !R->under && !R->topped && clockFrameOut && !clockFrameOut() && !cascadeLive(decQ.b) && !R->pop) {
     double keepDue = clockDue, keepShare = clockShare; clockDue = 0; clockShare = 0;
     static CbGrid G; cbOfBoard(decQ.b, &G);
     if (taHave) { int sft = cbShiftOf(&G, &taD); if (sft < 0) { taReset(); taLog = -1; } else cbShiftUp(&taD, &G, sft); }

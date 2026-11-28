@@ -1405,6 +1405,9 @@
 #   Line Clear stage only (3 times): near run 363's play, which scored 13/16 -- sixteen games swing about three on the same play.
 # run 377 -- the fuel raise in any game kept + the chain designer off on a quiet board (run 365: 15:6 at 29.7 and 31.9 a minute, starved
 #   elsewhere). 8 colours s21-22 + Line Clear 15:3-6 s35-36
+# run 377 -- (result, 18:27-18:36 ET) fuel raise + designer off on a quiet board: 8 colours 2/8, Line Clear 6/8 (15:6 at 29.1, 27.5)
+#   -- 8/16: OFF (back to 5d1e6d6).
+# run 378 -- run 363's bot with no search workers in any game (run 282's bot, both 15:6 won, had none). 8 colours s21-22 + Line Clear
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

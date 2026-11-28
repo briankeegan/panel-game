@@ -33,7 +33,9 @@ export GC_GAMBIT_DIR="$gd" GC_GAMBIT_WORDS="$gd/gambit.words" GC_GAMBIT_LOG="$ou
 # time, so the workers are more search in it -- the owner's runner data: a slower model searches less and loses more)
 # (run 378: none, in every game -- run 282's bot, the only one that won both Line Clear 15:6 stages (31.1 and 33.7 a minute), had none;
 # run 331's note: with nobody across the two workers were all that differed from it. The runner's 4 cpus are 2 cores)
-export GC_GAMBIT_WORKERS="${GC_GAMBIT_WORKERS:-0}"
+# (run 379: one -- run 378 with none: Line Clear 15:6 at 31.2 and 30.3 a minute (the most on the one game), every 15:5 won, but 8 colours
+# 2/8; two (run 363): 8 colours 7/8, 15:6 at 25-27)
+export GC_GAMBIT_WORKERS="${GC_GAMBIT_WORKERS:-1}"
 # (run 338: the same workers in every game -- run 331 had none in a Challenge stage: a mode)
 export CHAOSBOT_SEED="$seed" CHAOSBOT_PATTERN="$pattern" CHAOSBOT_GLEVEL="$glevel" CHAOSBOT_GSPEED="$gspeed" CHAOSBOT_QUEUE="$queue"
 export CHAOSBOT_FRAMES="$frames" CHAOSBOT_OUT="$out/result.txt" CHAOSBOT_LEVEL="${CHAOSBOT_LEVEL:-9}"

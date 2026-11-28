@@ -1408,6 +1408,9 @@
 # run 377 -- (result, 18:27-18:36 ET) fuel raise + designer off on a quiet board: 8 colours 2/8, Line Clear 6/8 (15:6 at 29.1, 27.5)
 #   -- 8/16: OFF (back to 5d1e6d6).
 # run 378 -- run 363's bot with no search workers in any game (run 282's bot, both 15:6 won, had none). 8 colours s21-22 + Line Clear
+# run 378 -- (result, 18:37-18:45 ET) no search workers: Line Clear 6/8 (15:6 at 31.2 and 30.3, the most on the one game; every 15:5
+#   won), 8 colours 2/8 -- 8/16: OFF.
+# run 379 -- one search worker in every game. 8 colours s21-22 + Line Clear 15:3-6 s35-36
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

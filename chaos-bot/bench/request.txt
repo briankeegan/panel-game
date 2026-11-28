@@ -1283,11 +1283,14 @@
 #   rows a minute (15-30 asked).
 # run 340 -- a quiet board attacks: no garbage on the board, queued or told of -> the chain builder's game (rule 0), in every game.
 #   Line Clear 15:3-6 s35-36
-challenge 35 9 9 1 21600 10 challenge=15:3
-challenge 35 9 9 1 21600 10 challenge=15:4
-challenge 35 9 9 1 21600 10 challenge=15:5
-challenge 35 9 9 1 21600 10 challenge=15:6
-challenge 36 9 9 1 21600 10 challenge=15:3
-challenge 36 9 9 1 21600 10 challenge=15:4
-challenge 36 9 9 1 21600 10 challenge=15:5
-challenge 36 9 9 1 21600 10 challenge=15:6
+# run 340 -- (result, 13:03-13:07 ET) a quiet board attacks: Line Clear won 5/8 (0/8 without; 6/8 on the retired time-attack
+#   profile), 25-42 rows a minute. Lost 15:5 s35, 15:6 s35 and s36 on the clock. KEPT (b4b4e02).
+# run 341 -- run 340's bot on chaos mode (7/8 on run 338's): the quiet board's attack between waves. chaos mode s27-28
+chain_garbage 27 9 9 1 21600 10 chaosmode=1
+combo_storm 27 9 9 1 21600 10 chaosmode=1
+thicc_combo_storm 27 9 9 1 21600 10 chaosmode=1
+insane_combo_storm 27 9 9 1 21600 10 chaosmode=1
+chain_garbage 28 9 9 1 21600 10 chaosmode=1
+combo_storm 28 9 9 1 21600 10 chaosmode=1
+thicc_combo_storm 28 9 9 1 21600 10 chaosmode=1
+insane_combo_storm 28 9 9 1 21600 10 chaosmode=1

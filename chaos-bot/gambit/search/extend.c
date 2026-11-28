@@ -10,6 +10,9 @@ static int ruleNoEnemy;   // (time attack's rule in force: decide.c read)
 // extended, the chain designer, a longer chain first in the extension's scores) in every game, by the board alone; its raise and its
 // no-garbage play stay off, every guard on. Run 345 Line Clear 0/8 at 11.9 rows a minute without it; run 340's 5/8 had it. decide.c sets it)
 static int taQuiet;
+// (run 375: and CALM -- quiet with nothing come for CALM_FOR frames: the guards against garbage coming (the flatness floor) relaxed only
+// then; a training game's gaps between waves are short, a board nobody sends to stays calm)
+static int taCalm;
 #define CB_TOP 13   // the owner: a chain is taken to 13 -- the score table's last step -- and no further; the panels past it are the next chain's
 typedef struct {
   int32_t set, nseq, seq[MAXLINE];

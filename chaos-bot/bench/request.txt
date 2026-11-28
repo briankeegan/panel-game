@@ -1395,6 +1395,9 @@
 # run 373 -- run 363's bot on Challenge Impossible 11:5-8, the last of the sweep. Challenge s41-42
 # run 374 -- the flatness floor off on a quiet board (run 330: Line Clear 5/8 with it, 8/8 before it). Queued behind run 373. 8 colours
 #   s21-22 + Line Clear 15:3-6 s35-36
+# run 374 -- (result, 17:56-18:06 ET) the flatness floor off on a quiet board: 8 colours 3/8 (three early), Line Clear 6/8 -- 9/16: OFF
+#   (rank.c from 5d1e6d6).
+# run 375 -- the flatness floor off only on a CALM board (quiet, nothing come for 1200 frames). 8 colours s21-22 + Line Clear 15:3-6
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

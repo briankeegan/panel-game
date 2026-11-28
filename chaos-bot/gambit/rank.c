@@ -1200,9 +1200,9 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // (run 318: above six colours only -- added at 8 colours (run 310); margin 4, 6 colours, went 8/8 to 6/8 on the bot with it, 7/8 without)
   // (run 330: never with nobody across -- a tower is where garbage rests, and a Line Clear has none; run 329 Line Clear 15:5-6 (7 colours)
   // on this bot 5/8, run 282's before the floor 8/8)
-  // (run 374: and never on a quiet board -- no garbage on it, queued or told of (decide.c taQuiet): no block is coming to rest on a tower;
-  // run 330's note: Line Clear 15:5-6 5/8 with the floor, run 282's bot before it 8/8. Garbage told of brings it back)
-  if (!ruleNoEnemy && !taQuiet && !lx && !ly && x->o.j.pEven >= 0 && y->o.j.pEven >= 0) {
+  // (run 375: and never on a calm board -- quiet, nothing come for CALM_FOR frames (decide.c taCalm): run 374, off whenever quiet, 8 colours
+  // 3/8 (three early: the gaps between the first waves); run 330's note: Line Clear 15:5-6 5/8 with the floor, run 282's bot 8/8 before it)
+  if (!ruleNoEnemy && !taCalm && !lx && !ly && x->o.j.pEven >= 0 && y->o.j.pEven >= 0) {
     int tx = x->o.j.pEven, ty = y->o.j.pEven;
     int tall = imax(tx, ty) >= TOWER_HIGH && (decF.under || garbageComing());
     int differ = (tx >= TOWER_ROWS) != (ty >= TOWER_ROWS) || (tx >= TOWER_ROWS && ty >= TOWER_ROWS && iabs(tx - ty) >= (tall ? 1 : TOWER_STEP));

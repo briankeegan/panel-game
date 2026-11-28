@@ -1,4 +1,4 @@
-run 46186690873, as of 2026-11-28T21:48:39Z
+run 46186690873, as of 2026-11-28T21:50:42Z
 match start: gambit: the link has started the match
 both ready — match starting
 garbage landed: our stopWatch 432 clock 620, transits in flight before this frame {432}, opponent copy 2 frames behind, rollbacks so far 0
@@ -150,7 +150,6 @@ memory after match: rss 7371064 kB, threads 9, lua 43376 kB
 game about to start: both players are ready
 set over: the room is closed, back in the lobby
 --- publish (the last 30 lines) ---
-[publish] run 46186690873: 1 games added (r86, d47591d9, 1 new replays)
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] asked for the Cloudflare Pages copy
 [publish] published (attempt 1)
@@ -180,3 +179,4 @@ live: {"state":"lobby","opp":null,"since":1795902328,"at":1795902328}
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] asked for the Cloudflare Pages copy
 [publish] published (attempt 1)
+live: {"state":"lobby","opp":null,"since":1795902328,"at":1795902628}

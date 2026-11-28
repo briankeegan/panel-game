@@ -1356,6 +1356,9 @@
 # run 361 -- (result, 15:52-15:56 ET) the same bot on Line Clear: won 4/8, 23.5 rows a minute.
 # run 362 -- SIXTEEN GAMES, BOTH MODES ON ONE BOT (the owner: it has to work in both): the quiet raise's ready test off (QUIET_READY 0),
 #   no quiet play in the opening. 8 colours s21-22 + Line Clear 15:3-6 s35-36
+# run 362 -- (result, 15:57-16:07 ET) 16 games on one bot: 8 colours survived 6/8 (chain s22 8493, insane s22 21444), Line Clear won
+#   5/8 (15:5 s35 won at 30.9 a minute; lost 15:5 s36 19.2, 15:6 s35 25.3, 15:6 s36 22.9). KEPT (20bd8cd).
+# run 363 -- no calm gap (the slack between swaps once the hold lives) on a quiet board, in any game. 8 colours s21-22 + Line Clear 15:3-6
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

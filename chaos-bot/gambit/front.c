@@ -555,7 +555,10 @@ static int calmGap(const Board *next) {
   // (run 277: never with nobody across -- time attack's stage is won against the clock (a Line Clear: its rows sent in two minutes), so
   // a board that lives is no reason to wait: run 276's 7-colour Line Clears spent their time between chains on flattening, set-ups and
   // designs walked a swap at a time, each swap after the first waiting the profile's gap (20) and a jitter (to 16) once the hold lived)
-  if (ruleNoEnemy) return -1;
+  // (run 363: and on a quiet board in any game -- no garbage on it, queued or told of (decide.c taQuiet): the board's attack is what the
+  // time goes to; the reaction, swap gap and cursor of the hands profile are unchanged. Run 362 Line Clear's 7-colour stages 19-31 rows a
+  // minute where 25-30 are asked)
+  if (ruleNoEnemy || taQuiet) return -1;
   if (F.gap < 0 || !F.haveSwapEnd || !F.havePace || !F.lastHold || F.lastUrgent) return -1;
   if (next->chainCounter > 0 || cascadeLive(next)) return -1;
   int32_t stop = next->stopTime + next->preStopTime;

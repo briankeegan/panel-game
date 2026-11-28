@@ -1226,3 +1226,7 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 348 (14:11-14:19 ET): DIG diesAt check 4/8 -- off. 8 colours runs 346-348: 6,4,4. Now: every mode re-checked on run 346's bot (c968d25), then fixes aimed at faults seen across modes. run 349: 7 colours.
 - run 349 (14:20-14:28 ET): 7 colours 6/8 on run 346's bot. run 350: margin 4.
 - run 350 (14:29-14:37 ET): margin 4 6/8 on run 346's bot. run 351: 1HP.
+- OWNER (14:39 ET): "Focus on line clear because that one's doing the worst." Run 351 (1HP) cancelled.
+  Line Clear logs (run 345): the stack tops out in 150-300 frames all game -- material is not short; the normal game clears combos of
+  4-6 and holds. Run 352: a quiet board (no garbage on board/queued/told) builds chains -- the chain going extended, the chain designer,
+  chain-first extension scores -- in every game; time attack's raise and guard-off play stay off.

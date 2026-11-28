@@ -1390,19 +1390,14 @@
 # run 371 -- run 363's bot on no stop time (mode=3) and BALL (mode=4). NST s31-32 + BALL s33-34
 # run 371 -- (result, 17:26-17:38 ET) run 363's bot: no stop time survived 8/8, BALL 8/8 -- 16/16.
 # run 372 -- run 363's bot on queue limit (qlimit=1) and training_random. queue limit s37-38 + training_random s39-40
-chain_garbage 37 9 9 1 21600 10 qlimit=1
-combo_storm 37 9 9 1 21600 10 qlimit=1
-thicc_combo_storm 37 9 9 1 21600 10 qlimit=1
-insane_combo_storm 37 9 9 1 21600 10 qlimit=1
-chain_garbage 38 9 9 1 21600 10 qlimit=1
-combo_storm 38 9 9 1 21600 10 qlimit=1
-thicc_combo_storm 38 9 9 1 21600 10 qlimit=1
-insane_combo_storm 38 9 9 1 21600 10 qlimit=1
-training_random 39 8 8 1 21600 10
-training_random 39 9 9 1 21600 10
-training_random 39 10 10 1 21600 10
-training_random 39 11 11 1 21600 10
-training_random 40 8 8 1 21600 10
-training_random 40 9 9 1 21600 10
-training_random 40 10 10 1 21600 10
-training_random 40 11 11 1 21600 10
+# run 372 -- (result, 17:38-17:51 ET) run 363's bot: queue limit survived 7/8 (chain s37 6137 starved), training_random 7/8 (s40
+#   level 10 at 12265; was 5/8).
+# run 373 -- run 363's bot on Challenge Impossible 11:5-8, the last of the sweep. Challenge s41-42
+challenge 41 9 9 1 21600 10 challenge=11:5
+challenge 41 9 9 1 21600 10 challenge=11:6
+challenge 41 9 9 1 21600 10 challenge=11:7
+challenge 41 9 9 1 21600 10 challenge=11:8
+challenge 42 9 9 1 21600 10 challenge=11:5
+challenge 42 9 9 1 21600 10 challenge=11:6
+challenge 42 9 9 1 21600 10 challenge=11:7
+challenge 42 9 9 1 21600 10 challenge=11:8

@@ -2279,10 +2279,7 @@ static Played playOf(const Read *R, int n) {
     }
     clockDue = keepDue; clockShare = keepShare;
   }
-  // (run 365: the chain designer only for time attack's rule, never on a quiet board -- run 363 Line Clear's 15:6 stages held 81-93
-  // decisions, 83 of them with the hold the only line (the board left as it is while the design was searched or kept), for 5-6 designs of
-  // about 3 links; the chain going and the long-chain aims stay)
-  else if (ruleNoEnemy && !R->under && !R->topped && clockFrameOut && !clockFrameOut() && !cascadeLive(decQ.b) && !R->pop) {
+  else if ((ruleNoEnemy || taQuiet) && !R->under && !R->topped && clockFrameOut && !clockFrameOut() && !cascadeLive(decQ.b) && !R->pop) {
     double keepDue = clockDue, keepShare = clockShare; clockDue = 0; clockShare = 0;
     static CbGrid G; cbOfBoard(decQ.b, &G);
     if (taHave) { int sft = cbShiftOf(&G, &taD); if (sft < 0) { taReset(); taLog = -1; } else cbShiftUp(&taD, &G, sft); }
@@ -2308,7 +2305,9 @@ static Played playOf(const Read *R, int n) {
       if (taHave && (taLinks >= TA_LINKS || taMs >= TA_DESIGN_MS / 2 || panelTop(decQ.b) >= TA_TOP)) taOn = 1;
       // (and while it is searched, the board is left as it is -- a swap played meanwhile changes the rows the design is of -- unless it
       // is dying or raised: a raise only lifts the rows)
-      else if (taHave && !R->taDying && !R->up && taHoldNoSooner(P.line, n)) decWhy = __LINE__, P.line = 0;
+      // (run 366: but on a quiet board, time attack's rule not in force, the board plays on while the design is searched -- run 363 Line
+      // Clear's 15:6 stages held 81-93 decisions with the hold the only line; run 365, the designer off, starved instead: 11/16)
+      else if (taHave && ruleNoEnemy && !R->taDying && !R->up && taHoldNoSooner(P.line, n)) decWhy = __LINE__, P.line = 0;
     }
     // (both held to the engine's clock: the hold is put in the line's place only where it tops the board out no sooner -- an uneven stack
     // whose tall column a clear brings down is never held up while the rise takes it to the top)

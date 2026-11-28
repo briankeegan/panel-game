@@ -1243,3 +1243,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - runs 360/361 (15:44-15:56 ET): 8 colours 3/8, Line Clear 4/8 (23.5/min). run 362: first 16-game run, both modes on one bot; ready test off, no quiet play in the opening.
 - run 362 (15:57-16:07 ET): 16 games one bot -- 8 colours 6/8, Line Clear 5/8; kept 20bd8cd. run 363: no calm gap on a quiet board.
 - run 363 (16:09-16:18 ET): no calm gap when quiet -- 8 colours 7/8, Line Clear 6/8 (13/16); kept 5d1e6d6. run 364: no action reserve when quiet.
+- run 364 (16:19-16:27 ET): no reserve when quiet -- 8 colours 1/8 (5 early), off. run 365: chain designer off on a quiet board (it froze the board 83 decisions a 15:6 stage).

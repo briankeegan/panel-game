@@ -1362,6 +1362,11 @@
 # run 363 -- (result, 16:09-16:18 ET) no calm gap on a quiet board: 8 colours survived 7/8 (combo s22 10293), Line Clear won 6/8 (lost
 #   15:6 s35 25.2 and s36 26.6 a minute) -- 13/16. KEPT (5d1e6d6).
 # run 364 -- no action reserve on a quiet board (garbage told of brings it back). 8 colours s21-22 + Line Clear 15:3-6 s35-36
+# run 364 -- (result, 16:19-16:27 ET) no action reserve on a quiet board: 8 colours survived 1/8 (five lost by 4503 -- the gaps between
+#   the first waves are quiet, the actions spent, none left for the next block), Line Clear 6/8 -- worse: OFF (rank.c from 5d1e6d6). The
+#   owner's rule holds: keep a break in hand.
+# run 365 -- the chain designer never on a quiet board (time attack's rule only): run 363's 15:6 stages held 81-93 decisions, 83 with the
+#   hold the only line, for 5-6 designs of ~3 links. 8 colours s21-22 + Line Clear 15:3-6 s35-36
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

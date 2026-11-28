@@ -2279,7 +2279,10 @@ static Played playOf(const Read *R, int n) {
     }
     clockDue = keepDue; clockShare = keepShare;
   }
-  else if ((ruleNoEnemy || taQuiet) && !R->under && !R->topped && clockFrameOut && !clockFrameOut() && !cascadeLive(decQ.b) && !R->pop) {
+  // (run 365: the chain designer only for time attack's rule, never on a quiet board -- run 363 Line Clear's 15:6 stages held 81-93
+  // decisions, 83 of them with the hold the only line (the board left as it is while the design was searched or kept), for 5-6 designs of
+  // about 3 links; the chain going and the long-chain aims stay)
+  else if (ruleNoEnemy && !R->under && !R->topped && clockFrameOut && !clockFrameOut() && !cascadeLive(decQ.b) && !R->pop) {
     double keepDue = clockDue, keepShare = clockShare; clockDue = 0; clockShare = 0;
     static CbGrid G; cbOfBoard(decQ.b, &G);
     if (taHave) { int sft = cbShiftOf(&G, &taD); if (sft < 0) { taReset(); taLog = -1; } else cbShiftUp(&taD, &G, sft); }

@@ -1207,3 +1207,6 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   same everywhere; the wall is the game's time limit (GC_GAMBIT_TIME_LIMIT, the harness states the match's timeLimit). lineclear.words
   retired: no time limit + nobody across -> time attack, decided in decide.c. Line Clear requests no longer pass profile=lineclear.
   The aims list (2x/3x/4-combo) applies wherever garbage can come (!ruleNoEnemy). Every mode re-checked on this bot, starting chaos mode.
+- OWNER (12:52 ET): Line Clear plays the same game as everything else -- "I want it to be making that many line clears regardless ...
+  Isn't that the point of training?" Run 339 code: the time-attack switch (run 338) and the time-limit read removed; every game plays
+  the profile's mode with garbage taken as coming. Line Clear now measures the normal game's rows sent.

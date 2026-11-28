@@ -10,7 +10,6 @@ static int32_t decWhy;
 // (the order against itself, read in playOf with the state the order was made in: decInv 1 where the line played first is put after the
 // next by the order's own key (decInvKey, decInvRu), 2 where the keys leave the two alike; answer.c logs it as won=inv/won=tie)
 static int32_t decInv, decInvKey, decInvRu;
-static int32_t gameTimeLimit(void);
 static int32_t canRaiseNow, gambitHit, modeRule = -1, hostTopped, surviveAsked, chaosSmallFirst;
 #define OP_FALL_LOST AT_LEVEL(200)   // (frames to the board's loss inside which an extension short of the eight gives way: set 86 combo_storm 7, its extensions lost at 130-193 and a break at 442-465; combo_storm 3's at 205, kept, made its 8; the large slabs', lost at 299-471 a second chain is still made)
 #define OP_KEEP_PANELS 36   // (the panels the opener's chain leaves once landed, at least: six rows -- the owner: keep enough to break)
@@ -200,10 +199,10 @@ static int readBoard_(Read *R) {
   int oi = -1;
   for (int i = 0; i < theTables.n && oi < 0 && !openerOver && !openerPaused && modeRule < 0; i++) if (theTables.r[i].table == 2) oi = i;
   int pausedRule = openerPaused ? (thenRule >= 0 ? namedRule(thenRule) : nswitch ? namedRule(modeAt(0)) : -1) : -1;
-  // (run 338: A GAME AGAINST THE CLOCK WITH NOBODY ACROSS plays time attack (rule 0) -- won by rows sent before the time limit, no garbage
-  // coming; the same in every game, by what the game shows. Was a profile of its own named by the run (lineclear.words): a mode)
-  int32_t modeNow = gameTimeLimit() > 0 && !theOpp.has ? 0 : modeRule;
-  int ri = oi >= 0 ? oi : pausedRule >= 0 ? pausedRule : modeNow >= 0 ? namedRule(modeNow) : chooseRule(F);
+  // (run 339: ONE GAME EVERYWHERE -- the owner: it plays the same regardless, garbage always taken as coming; a Line Clear stage measures
+  // the rows that game sends, it is not played another way. lineclear.words (time attack) is retired, and so is the switch to it on a
+  // clock with nobody across (run 338))
+  int ri = oi >= 0 ? oi : pausedRule >= 0 ? pausedRule : modeRule >= 0 ? namedRule(modeRule) : chooseRule(F);
   // (THE MODE DEBOUNCED -- the owner: a board flickering at a line does not switch the mode back and forth: the enemy topped out calls
   // finish them at once; any other change of the mode the facts call is played once it has been called MODE_DEBOUNCE frames running)
   if (oi < 0 && modeRule < 0 && ri >= 0) {
@@ -1256,15 +1255,8 @@ typedef struct { const Judge *top, *line; int32_t name, nlive, ncands, urgent, w
 #define TA_WALL_FRAMES 150    // the frames before the game's time limit from which a falling chain is let end: a link or two, and the
                               // rows' way across -- a chain's slab leaves the telegraph once finalized and 91 frames past its first link,
                               // and lands 60 later (GarbageQueue.lua STAGING_DURATION, GARBAGE_DELAY_LAND_TIME; run 271: 150, was 120)
-// THE GAME'S TIME LIMIT (run 338: a fact of the game, as the match shows it -- Match.lua timeLimit, in frames; bench/play.sh passes it as
-// GC_GAMBIT_TIME_LIMIT, 0 or unset for a game with none. Was the Challenge launcher's flag, a mode: the owner -- no mode-specific rules)
-char *getenv(const char *);
-static int32_t gameTimeLimit(void) {
-  static int32_t lim = -1;
-  if (lim < 0) { const char *e = getenv("GC_GAMBIT_TIME_LIMIT"); lim = 0; for (; e && *e >= '0' && *e <= '9'; e++) lim = lim * 10 + (*e - '0'); }
-  return lim;
-}
-static int taWallNear(const Board *b) { int32_t lim = gameTimeLimit(); return lim > 0 && b->stopWatch >= lim - TA_WALL_FRAMES; }
+// (run 339: no time limit is read -- every game is played the same; the wall's rules below only ever applied to time attack, now retired)
+static int taWallNear(const Board *b) { (void)b; return 0; }
 static int taHoldNoSooner(const Judge *line, int n) {
   if (!line) return 1;
   for (int i = 0; i < n; i++) if (order[i]->k.play == PLAY_HOLD) return diesAt(order[i]) >= diesAt(line);

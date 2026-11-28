@@ -1,26 +1,4 @@
-run 46164022335, as of 2026-11-28T18:07:32Z
-garbage landed: our stopWatch 7737 clock 7925, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 7743 clock 7931, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 7950 stopWatch 7762 stop 62 pre-stop 12 shake 50 health 1, top rows r12=gggggg r11=000100 r10=004530
-garbage landed: our stopWatch 7935 clock 8123, transits in flight before this frame {7935}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 7984 clock 8172, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 8227 clock 8415, transits in flight before this frame {8227}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 9208 clock 9396, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 9403 clock 9591, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 9706 clock 9894, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 9961 clock 10149, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 10465 clock 10653, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 10552 clock 10740, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 10600 clock 10788, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 10974 clock 11162, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 10979 clock 11167, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 11158 clock 11346, transits in flight before this frame {11158}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 11692 clock 11880, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 11961 clock 12149, transits in flight before this frame {11961}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 12224 clock 12412, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 12738 clock 12926, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 12742 clock 12930, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 12960 clock 13148, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+run 46164022335, as of 2026-11-28T18:09:35Z
 garbage landed: our stopWatch 12964 clock 13152, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 13427 clock 13615, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 13431 clock 13619, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
@@ -149,6 +127,28 @@ match over — bot won (pace: worst 0.34 frames off schedule); waiting for a rem
 memory after match: rss 9025316 kB, threads 9, lua 43643 kB
 game about to start: both players are ready
 set over: the room is closed, back in the lobby
+game about to start: both players are ready
+match start: building the match (seed nil, stage nil, opponent ?)
+match start: the match is built
+match start: the match is started
+match start: gambit: creating the link
+match start: gambit: the link is created
+match start: gambit: the link is starting the match
+match start: gambit: the link has started the match
+both ready — match starting
+garbage landed: our stopWatch 216 clock 404, transits in flight before this frame {216}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 314 clock 502, transits in flight before this frame {314}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 648 clock 836, transits in flight before this frame {648}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1014 clock 1202, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1018 clock 1206, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1301 clock 1489, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1305 clock 1493, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+opponent topped out: clock 1830 stopWatch 1642 stop 39 pre-stop 49 shake 0 health 1, top rows r12=ggg000 r11=245234 r10=gggggg
+opponent topped out: clock 1860 stopWatch 1672 stop 39 pre-stop 19 shake 0 health 1, top rows r12=ggg000 r11=245234 r10=gggggg
+garbage landed: our stopWatch 1693 clock 1881, transits in flight before this frame {1693}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 2183 clock 2371, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 2188 clock 2376, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 2192 clock 2380, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
 --- publish (the last 30 lines) ---
 [publish] 16 games finished so far; between two games of a set; the last publish 181 s ago
 [publish] publishing the games so far (16 finished)

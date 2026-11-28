@@ -1333,11 +1333,14 @@
 # run 354 -- (result, 14:58-15:03 ET) a quiet board raises to 8 rows: Line Clear won 4/8, 25.5 rows a minute (20.1); 7-colour stages
 #   20-25 a minute (25-30 asked), raising 8-15 times. KEPT (cdbcadf).
 # run 355 -- the quiet raise to 10 rows (time attack's top). Line Clear 15:3-6
-challenge 35 9 9 1 21600 10 challenge=15:3
-challenge 35 9 9 1 21600 10 challenge=15:4
-challenge 35 9 9 1 21600 10 challenge=15:5
-challenge 35 9 9 1 21600 10 challenge=15:6
-challenge 36 9 9 1 21600 10 challenge=15:3
-challenge 36 9 9 1 21600 10 challenge=15:4
-challenge 36 9 9 1 21600 10 challenge=15:5
-challenge 36 9 9 1 21600 10 challenge=15:6
+# run 355 -- (result, 15:04-15:08 ET) quiet raise to 10: Line Clear won 5/8, 28.4 rows a minute (25.5); 15:5 s36 won; lost 15:5 s35
+#   (27.0), 15:6 s35 (24.4), 15:6 s36 (29.2). KEPT (cfa7567).
+# run 356 -- run 355's bot on 8 colours: the quiet board's chains and raise in the training games' gaps. 8 colours s21-22 (6/8 on 346's)
+chain_garbage 21 9 9 1 21600 10 colors=8
+combo_storm 21 9 9 1 21600 10 colors=8
+thicc_combo_storm 21 9 9 1 21600 10 colors=8
+insane_combo_storm 21 9 9 1 21600 10 colors=8
+chain_garbage 22 9 9 1 21600 10 colors=8
+combo_storm 22 9 9 1 21600 10 colors=8
+thicc_combo_storm 22 9 9 1 21600 10 colors=8
+insane_combo_storm 22 9 9 1 21600 10 colors=8

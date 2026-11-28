@@ -205,7 +205,10 @@ static int readBoard_(Read *R) {
   // (run 340: A QUIET BOARD ATTACKS -- no garbage on the board, none queued, none told of: the chain builder's game (rule 0, time attack),
   // in every game, by the board alone; anything coming and the profile's game is back at once. Run 339 Line Clear on the profile's game
   // alone: 0/8, 11-13 rows a minute where 15-30 were asked -- the owner: making that many line clears regardless)
-  int quietNow = decQ.narr == 0 && decQ.b->ninc == 0 && !garbOnBoard();
+  // (run 344: quiet until garbage first comes, this game -- run 343 8 colours 3/8 (6/8 before run 340): attacking in the gaps between
+  // waves lost five mid-game; a game garbage never comes to (a Line Clear stage) is quiet all game)
+  if (F->known[FACT_US_CONTACT] || decQ.narr > 0 || decQ.b->ninc > 0) garbageSeen = 1;
+  int quietNow = !garbageSeen && !garbOnBoard();
   int32_t modeNow = quietNow ? 0 : modeRule;
   int ri = oi >= 0 ? oi : pausedRule >= 0 ? pausedRule : modeNow >= 0 ? namedRule(modeNow) : chooseRule(F);
   // (THE MODE DEBOUNCED -- the owner: a board flickering at a line does not switch the mode back and forth: the enemy topped out calls

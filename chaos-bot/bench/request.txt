@@ -1294,6 +1294,9 @@
 #   no-garbage game (raised to its top, guards off).
 # run 343 -- garbage always taken as coming (the owner): the quiet board's attacking rule keeps every guard (ruleNoEnemy never set).
 #   8 colours s21-22
+# run 343 -- (result, 13:27-13:35 ET) garbage always taken as coming: 8 colours survived 3/8, none early now. Lost chain s21 6502,
+#   thicc s21 9111, insane s21 11218, thicc s22 20026, insane s22 16052 -- mid-game: the attack in the gaps between waves.
+# run 344 -- the quiet board's attack only until garbage first comes this game (a Line Clear stage: all game). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

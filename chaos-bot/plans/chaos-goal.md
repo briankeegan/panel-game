@@ -1252,3 +1252,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 370 (17:17-17:25 ET): run 363's bot -- margin 4 7/8, 1HP 6/8. run 371: NST + BALL.
 - run 371 (17:26-17:38 ET): run 363's bot -- NST 8/8, BALL 8/8. run 372: queue limit + training_random.
 - run 372 (17:38-17:51 ET): run 363's bot -- queue limit 7/8, training_random 7/8 (was 5/8). run 373: Challenge 11:5-8.
+- OWNER (17:53 ET): 'Line clear is only 6 of 8.' run 374 (queued): flatness floor off on a quiet board.

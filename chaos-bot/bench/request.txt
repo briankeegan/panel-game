@@ -1270,11 +1270,17 @@
 # run 336 -- the opening raise cap back on at 8 colours only. CANCELLED (12:33 ET): the owner -- every mode plays the same, by the board,
 #   never by the mode.
 # run 337 -- the opening raise cap in every game while garbage is told of, queued or on the board (no colour gate). 8 colours s21-22
-chain_garbage 21 9 9 1 21600 10 colors=8
-combo_storm 21 9 9 1 21600 10 colors=8
-thicc_combo_storm 21 9 9 1 21600 10 colors=8
-insane_combo_storm 21 9 9 1 21600 10 colors=8
-chain_garbage 22 9 9 1 21600 10 colors=8
-combo_storm 22 9 9 1 21600 10 colors=8
-thicc_combo_storm 22 9 9 1 21600 10 colors=8
-insane_combo_storm 22 9 9 1 21600 10 colors=8
+# run 337 -- (result, 12:34-12:47 ET) the opening cap by board state: 8 colours survived 6/8 (5/8 with it off). Lost thicc s21 at 18615
+#   (starved, backlog) and thicc s22 at 3134 (early, opening high). KEPT.
+# run 338 -- NO MODE-SPECIFIC RULES (the owner): every colour-count gate gone, every game on the one path the 7-8 colour games had; the
+#   Challenge flag's two uses gone (workers the same everywhere; the stage's wall read as the game's time limit, GC_GAMBIT_TIME_LIMIT);
+#   lineclear.words retired -- a game against the clock with nobody across plays time attack by itself. chaos mode s27-28 (6 colours,
+#   was 8/8)
+chain_garbage 27 9 9 1 21600 10 chaosmode=1
+combo_storm 27 9 9 1 21600 10 chaosmode=1
+thicc_combo_storm 27 9 9 1 21600 10 chaosmode=1
+insane_combo_storm 27 9 9 1 21600 10 chaosmode=1
+chain_garbage 28 9 9 1 21600 10 chaosmode=1
+combo_storm 28 9 9 1 21600 10 chaosmode=1
+thicc_combo_storm 28 9 9 1 21600 10 chaosmode=1
+insane_combo_storm 28 9 9 1 21600 10 chaosmode=1

@@ -1201,3 +1201,9 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   depending on what's on the board, but it has to be able to work regardless" -- the modes are tests; it will play on the real server.
   No gates by mode (colour count, CHAOSBOT_CHALLENGE); conditions only on what the board shows. Existing colour gates to be replaced one a run.
 - run 337: opening raise cap by board state (garbage told of/queued/on board), any colours. 8 colours s21-22.
+- run 337 (12:34-12:47 ET): opening cap by board state, 8 colours 6/8 (5/8 off) -- kept.
+- run 338: NO MODE-SPECIFIC RULES. All colour-count gates removed (every game on the 7-8 colour path; the board's colour count stays only
+  as a quantity in two formulas: propose.c colourExtra, outcome.c's break need). CHAOSBOT_CHALLENGE no longer read by the bot: workers the
+  same everywhere; the wall is the game's time limit (GC_GAMBIT_TIME_LIMIT, the harness states the match's timeLimit). lineclear.words
+  retired: no time limit + nobody across -> time attack, decided in decide.c. Line Clear requests no longer pass profile=lineclear.
+  The aims list (2x/3x/4-combo) applies wherever garbage can come (!ruleNoEnemy). Every mode re-checked on this bot, starting chaos mode.

@@ -650,7 +650,7 @@ static int underCredit(void) {
   if (decQ.b->clock < restClock) restSeen = 0;   // (a new game)
   restClock = decQ.b->clock;
   if (decF.under) restSeen = 1;
-  return decF.under || (decQ.b->colors > 6 && !restSeen && garbOnBoard());
+  return decF.under || (!restSeen && garbOnBoard());
 }
 static int32_t waitOf(void);
 static int cascadeLive(Board *b);   // (propose.c: the board still moving of its own)
@@ -788,7 +788,7 @@ static int lostAlike(const Judge *x, const Judge *y) {
   // (run 200: above six colours under garbage, alike only within a quarter of a break's time -- run 199 8 colours, the line put first
   // over one lost later, both breaking the same: combo s22 12984 a break lost at 241 over a convert at 297 (20 broken each), thicc s21
   // 7959 225 over an entry at 308 (12 each); the rules after alike kept the sooner loss, lost at 13227 and 8428)
-  if (decQ.b && decQ.b->colors > 6 && decF.under) return lo >= rankSave && (tlo >= 3 || hi - lo < rankSave / 4);
+  if (decQ.b && decF.under) return lo >= rankSave && (tlo >= 3 || hi - lo < rankSave / 4);
   return lo >= rankSave && (tlo == thi || tlo >= 3 || hi - lo < rankSave);   // (or lost less than a break's time apart: the later buys no break more)
 }
 // (LOST ALIKE AT THE FINISH: within one break's time of each other -- the finish's own keys trade the board's life for a combo or a
@@ -925,7 +925,7 @@ static void creditPair(const Judge *x, const Judge *y, int *lxo, int *lyo) {
   // lives or is lost a break's time later, is a line that is lost -- death is never an option)
   // (run 210: above six colours, nor beside a board lost a quarter of a break's time later -- as lostAlike there. Run 208 8 colours chain
   // s21 2664: a carry_wait lost at 232 kept by the horizon credit over a convert lost at 319 (1. lives before does not), lost at 3201)
-  #define OUT_Q(A, B) (decQ.b->colors > 6 && !(A)->o.dead && ((A)->o.lives || diesAt(A) - diesAt(B) >= rankSave / 4))
+  #define OUT_Q(A, B) (!(A)->o.dead && ((A)->o.lives || diesAt(A) - diesAt(B) >= rankSave / 4))
   if (lx && !x->o.lives && (outlives(y, x) || OUT_Q(y, x)) && !calmKept(x, y)) lx = 0;
   if (ly && !y->o.lives && (outlives(x, y) || OUT_Q(x, y)) && !calmKept(y, x)) ly = 0;
   // (nor, under garbage, the credit of a line that breaks nothing beside a break lost within a break's time of it: the break is the way
@@ -981,7 +981,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // lines that both break garbage, the one whose cells broken less panels cleared is a row (W) or more better first -- a broken cell
   // comes back as one panel, a cleared panel is gone. Run 139 8 colours thicc s7, 645-765: lines judged living cleared 12-15 panels to
   // break 6 cells, 27 -> 14 panels, then 8-11 under the next slab, lost at 911)
-  if (decQ.b->colors > 6 && decF.under && x->o.lives && y->o.lives && x->apBroke > 0 && y->apBroke > 0 && materialOn(decQ.b) < 5 * W) {
+  if (decF.under && x->o.lives && y->o.lives && x->apBroke > 0 && y->apBroke > 0 && materialOn(decQ.b) < 5 * W) {
     int32_t nx = x->apBroke - x->o.j.clearedPanels, ny = y->apBroke - y->o.j.clearedPanels;
     if (iabs(nx - ny) >= W) return (cmpKey = __LINE__, (nx > ny ? -1 : 1));
   }
@@ -1018,7 +1018,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // under half of that, unless the other is lost a break's time sooner. Run 115 8 colours combo s5, 3959-4382: 5x and 6x chains breaking
   // nothing emptied columns 1-3 from row 4 to 9 under garbage resting on the edge towers, lost at 4491)
   // (run 153 measured it off on the wider search: 4/8 against 5/8 -- back on)
-  if (decQ.b->colors > 6 && decF.under && !x->o.dead && !y->o.dead && imax(0, x->apBroke) == 0 && imax(0, y->apBroke) == 0 &&
+  if (decF.under && !x->o.dead && !y->o.dead && imax(0, x->apBroke) == 0 && imax(0, y->apBroke) == 0 &&
       x->o.j.gap >= 0 && y->o.j.gap >= 0) {
     // (run 135 added the open side a line digs beside a slab (sideDig): 5/8 against 6/8 -- removed)
     int32_t g0 = gapOf(decQ.b), dx = x->o.j.gap - g0, dy = y->o.j.gap - g0;
@@ -1179,11 +1179,11 @@ static int compareJudged(const Judge *x, const Judge *y) {
         // over 272; combo s22 16117-16448 202 over 257, 171 over 223)
         // (run 202: garbage resting or not, a quarter of a break's time -- as lostAlike and 1b there. Run 201 combo s22 2543 kept lost at
         // 220 over 264, lost at 2711; chain s22 15665 132 over 236 with 23 queued, lost at 16201)
-        !(decQ.b->colors > 6 && !c->o.lives && !o->o.lives && diesAt(o) - diesAt(c) >= rankSave / 4) &&
+        !(!c->o.lives && !o->o.lives && diesAt(o) - diesAt(c) >= rankSave / 4) &&
         // (run 216: nor where the other's own board, no promise counted either side, is lost a quarter break later -- run 214 8 colours
         // insane s22 7060-7100 (11 queued): a carry lost at 213, 195, 173 (promising 369, 351, 329) kept over entries lost at 304, 286, 225
         // (promising 349, 331, 347), lost at 7635)
-        !(decQ.b->colors > 6 && !c->o.lives && !o->o.lives && !o->o.dead &&
+        !(!c->o.lives && !o->o.lives && !o->o.dead &&
           lostAtOf(o->o.lostAt, o->hold) - lostAtOf(c->o.lostAt, c->hold) >= rankSave / 4))
       return (cmpKey = __LINE__, (x->carried ? -1 : 1));
   }
@@ -1200,7 +1200,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // (run 318: above six colours only -- added at 8 colours (run 310); margin 4, 6 colours, went 8/8 to 6/8 on the bot with it, 7/8 without)
   // (run 330: never with nobody across -- a tower is where garbage rests, and a Line Clear has none; run 329 Line Clear 15:5-6 (7 colours)
   // on this bot 5/8, run 282's before the floor 8/8)
-  if (decQ.b->colors > 6 && !ruleNoEnemy && !lx && !ly && x->o.j.pEven >= 0 && y->o.j.pEven >= 0) {
+  if (!ruleNoEnemy && !lx && !ly && x->o.j.pEven >= 0 && y->o.j.pEven >= 0) {
     int tx = x->o.j.pEven, ty = y->o.j.pEven;
     int tall = imax(tx, ty) >= TOWER_HIGH && (decF.under || garbageComing());
     int differ = (tx >= TOWER_ROWS) != (ty >= TOWER_ROWS) || (tx >= TOWER_ROWS && ty >= TOWER_ROWS && iabs(tx - ty) >= (tall ? 1 : TOWER_STEP));
@@ -1219,7 +1219,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // 409 behind them, lost at 1262)
   if (lx == ly && !decF.under && garbageComing() && (lx || lostAlike(x, y)) && x->readyNext != NOT_ASKED && y->readyNext != NOT_ASKED &&
       (x->readyNext == 1) != (y->readyNext == 1) &&
-      (lx || decQ.b->colors <= 6 || lostOf(x->readyNext == 1 ? x : y) >= lostOf(x->readyNext == 1 ? y : x)))   // (run 318: the run-313 test above six colours only)
+      (lx || lostOf(x->readyNext == 1 ? x : y) >= lostOf(x->readyNext == 1 ? y : x)))   // (run 318: the run-313 test above six colours only)
     return (cmpKey = __LINE__, (x->readyNext == 1 ? -1 : 1));
   // 1. NOTHING AMID THE GARBAGE (amidGarbage): under garbage, of two that do not live, a line that swaps among the slabs and breaks nothing
   // after one that does not -- unless it keeps the board a break's time (rankSave) longer
@@ -1324,7 +1324,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // full-width garbage on 41 panels, no break offered, levels spent them to 31 (5296-5566) and the next slab buried it, lost at 5395
   // (run 198: and never the one lost sooner -- 8 colours chain s21 1176-1231, the hold lost at 194 kept over a 2-chain lineup lost at
   // 257, five decisions in a row, 14 panels under seven rows of garbage, lost at 1601)
-  if (!lx && decQ.b->colors > 6 && decF.under && !breakOffered && lostAlike(x, y) && !(x->apBroke > 0) && !(y->apBroke > 0) &&
+  if (!lx && decF.under && !breakOffered && lostAlike(x, y) && !(x->apBroke > 0) && !(y->apBroke > 0) &&
       x->o.j.clearedPanels != y->o.j.clearedPanels &&
       lostOf(x->o.j.clearedPanels < y->o.j.clearedPanels ? x : y) >= lostOf(x->o.j.clearedPanels < y->o.j.clearedPanels ? y : x))
     return (cmpKey = __LINE__, (x->o.j.clearedPanels < y->o.j.clearedPanels ? -1 : 1));
@@ -1459,8 +1459,8 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // (run 148: above six colours with garbage on its way too, so long as none is on the board -- at 8 colours garbage is told nearly the
   // whole opening, so the rule never acted there. Run 147 combo s8 (and run 145): the opening's clears from 431 dug columns 1-5 to rows
   // 3-6 beside an eight-row tower in column 0; the first 6-wide slab perched on it at 707 out of every break's reach, lost at 812)
-  if ((lx || lostAlike(x, y)) && !decF.under && ((decQ.narr == 0 && decF.next == NOT_ASKED) || decQ.b->colors > 6) && decQ.b->chainCounter < 2 &&
-      x->o.j.even >= 0 && y->o.j.even >= 0 && iabs(x->o.j.even - y->o.j.even) >= FLAT_ROWS + (ruleNoEnemy && decQ.b->colors > 6))
+  if ((lx || lostAlike(x, y)) && !decF.under && decQ.b->chainCounter < 2 &&
+      x->o.j.even >= 0 && y->o.j.even >= 0 && iabs(x->o.j.even - y->o.j.even) >= FLAT_ROWS + ruleNoEnemy)
     return (cmpKey = __LINE__, (x->o.j.even - y->o.j.even));
   // (run 98: off -- 1'g alone L10 seeds 15-16 7/8, the gate's bot 7/8; with the other changes seeds 13-16 13-14/16, the gate's 14/16)
   // 1'g. (run 94, CHAOS) UNDER GARBAGE, NO CANYON UNDER IT: garbage on the board, of two that both live or are lost alike and break
@@ -1735,9 +1735,9 @@ static int compareJudged(const Judge *x, const Judge *y) {
     // (run 214: and above six colours, two counted living only by the credit (the horizon, the finish's safe board) are held to the same
     // quarter break -- run 213 chain s21 3085-3112 (9 queued): the hold lost at 175, 162, 148 put over entries lost at 267, 213, 240 by the
     // goal, both counted safe, lost at 3444)
-    int credOnly = decQ.b->colors > 6 && !x->o.lives && !y->o.lives && hi - lo >= rankSave / 4;
+    int credOnly = !x->o.lives && !y->o.lives && hi - lo >= rankSave / 4;
     if ((lx && !credOnly) || (!ruleNoEnemy && !(decQ.b->gameMode >= 3 && decF.under) && lo >= rankSave &&
-               hi - lo < (decQ.b->colors > 6 ? rankSave / 4 : rankSave))) {
+               hi - lo < rankSave / 4)) {
       int gx = goalKeyUnder(x), gy = goalKeyUnder(y);
       if (gx != gy) return (cmpKey = __LINE__, (gx - gy));
       // (and of two that make the first entry, or two set-ups toward it, the fewer presses: the owner, the goal first and the shortest
@@ -1827,7 +1827,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // (run 232, ABOVE SIX COLOURS, NO WAITING UNDER A BACKLOG: garbage on the board and more queued, of the line in progress pressed now and
   // the same line waited on, the one pressed now -- every frame waited is the next block's. Run 231 7 colours combo s24 6776-7008: the wait
   // put first six times by the next break's material (6), the board run from 395 frames to 196 without the break pressed, lost at 7340)
-  if (decQ.b->colors > 6 && decF.under && decQ.b->ninc > 0 && !x->hold && !y->hold && x->apBroke > 0 && y->apBroke > 0 &&
+  if (decF.under && decQ.b->ninc > 0 && !x->hold && !y->hold && x->apBroke > 0 && y->apBroke > 0 &&
       ((x->k.play == PLAY_CARRYWAIT && y->k.play == PLAY_CARRY) || (x->k.play == PLAY_CARRY && y->k.play == PLAY_CARRYWAIT)) &&
       lostAlike(x, y))
     return (cmpKey = __LINE__, (x->k.play == PLAY_CARRYWAIT ? 1 : -1));
@@ -1932,7 +1932,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // (run 180, CHAOS: above six colours under garbage, of two lines every key leaves equal, a move before the hold -- the hold goes nowhere
   // (1'g). Run 179 insane s8, 1599-1625: 54 panels under garbage, 160-134 frames of stop, the hold kept first over a walk toward a break
   // and a line-up lost no sooner, three decisions running; lost at 2275)
-  if (decQ.b->colors > 6 && decF.under && x->hold != y->hold) return (cmpKey = __LINE__, (x->hold ? 1 : -1));
+  if (decF.under && x->hold != y->hold) return (cmpKey = __LINE__, (x->hold ? 1 : -1));
   // 11. THE NEARER FIRST SWAP: of two lines every key leaves equal, the one whose first swap the cursor reaches in fewer actions
   // (core/nodes.h actionsFor, as the frame loop walks) -- the hold presses nothing, nearest of all
   { int nx = firstWalk(x), ny = firstWalk(y); if (nx != ny) return (cmpKey = __LINE__, (nx - ny)); }

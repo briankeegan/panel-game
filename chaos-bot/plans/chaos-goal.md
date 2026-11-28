@@ -1221,3 +1221,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   no-garbage play (raise to its top, the chain designer); with garbage taken as coming there is no extra attack, and without that
   assumption it costs survival (run 342). Run 346: quiet attack removed -- one survival game everywhere; Line Clear's rows/min is the
   measure of that game's attack (11-13/min; stages ask 15-30). Raising attack in the one game is open work.
+- run 346 (13:52-14:00 ET): one game everywhere, 8 colours 6/8 -- kept c968d25. run 347: flatness floor's tall pass can't pick a sooner loss when neither lives.

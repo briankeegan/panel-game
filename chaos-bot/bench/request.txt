@@ -1304,6 +1304,10 @@
 # run 345 -- (result, 13:46-13:50 ET) quiet attack after 1200 garbage-free frames, guards on: Line Clear won 0/8, 11.9 rows a minute
 #   (run 339 without it 11.7) -- with garbage taken as coming, the attacking rule sends no more.
 # run 346 -- the quiet attack out: one game everywhere (run 339's play, ruleNoEnemy never set). 8 colours s21-22 (6/8 on run 337's)
+# run 346 -- (result, 13:52-14:00 ET) one game everywhere: 8 colours survived 6/8. Lost chain s22 at 5985 and thicc s22 at 3663 (early).
+#   KEPT (c968d25).
+# run 347 -- the flatness floor's tall-stack pass never puts a sooner loss first when neither lives (chain s22 5710: level lost at 105
+#   over hold 142). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

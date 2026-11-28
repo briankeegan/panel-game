@@ -1231,3 +1231,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   4-6 and holds. Run 352: a quiet board (no garbage on board/queued/told) builds chains -- the chain going extended, the chain designer,
   chain-first extension scores -- in every game; time attack's raise and guard-off play stay off.
 - run 352 (14:41-14:51 ET): quiet board builds chains -- Line Clear 4/8, 19.7 rows/min; kept 1ed1eef. run 353: quiet board aims at time attack's list (chain 8+).
+- run 353 (14:52-14:57 ET): long-chain aims, Line Clear 4/8, 20.1 rows/min -- kept 7cfb85a. 7-colour stages raised 0-2 times (run 340: 27-37). run 354: quiet board raises to 8 rows past the opening.

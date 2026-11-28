@@ -1327,6 +1327,9 @@
 # run 352 -- (result, 14:41-14:51 ET) a quiet board builds chains: Line Clear won 4/8 (0/8 before), 19.7 rows a minute (11.9). Won
 #   every 15:3-4 (6 colours); lost every 15:5-6 (7 colours, 15-19 a minute; designs fired at 1-2.6 links). KEPT (1ed1eef).
 # run 353 -- a quiet board aims at long chains: time attack's list (a chain of 8 or more) in place of the stop-time list. Line Clear 15:3-6
+# run 353 -- (result, 14:52-14:57 ET) a quiet board aims at long chains: Line Clear won 4/8, 20.1 rows a minute (19.7). KEPT (7cfb85a).
+#   The 7-colour stages raised 0-2 times (run 340's 27-37) and made 10-17 chains (16-25).
+# run 354 -- a quiet board raises, past the opening, to 8 rows (QUIET_TOP; garbage told of stops a raise as ever). Line Clear 15:3-6
 challenge 35 9 9 1 21600 10 challenge=15:3
 challenge 35 9 9 1 21600 10 challenge=15:4
 challenge 35 9 9 1 21600 10 challenge=15:5

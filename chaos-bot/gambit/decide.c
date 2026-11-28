@@ -442,7 +442,12 @@ static int readBoard_(Read *R) {
   // (run 281: above six colours the top lowered only past TA_EVEN + 1 rows of unevenness -- seven colours flatten slowly, and runs 277-280's
   // 15:6 stood on ~30 panels: the chain going takes a falling chain on with the panels there are; run 258 took the lowering off whole)
   int32_t taTo = TA_TOP - imax(0, evenOf(decQ.b) - (TA_EVEN + 1));
-  int taRaise = ruleNoEnemy && !opening && !refill && !R->topped && !R->taDying && !taOn && panelTop(decQ.b) < taTo;
+  // (run 354: A QUIET BOARD RAISES -- no garbage on the board, queued or told of, past the opening: up to QUIET_TOP rows (time attack's
+  // TA_TOP less two: a block told of meanwhile stops the raise where the board lives through it, as any raise). Run 353 Line Clear's 7-colour
+  // stages raised 0-2 times and sent 16-21 rows a minute; run 340, raising 27-37 times, 25-28)
+  #define QUIET_TOP 8
+  if (!ruleNoEnemy && taQuiet) taTo = imin(taTo, QUIET_TOP);
+  int taRaise = (ruleNoEnemy || taQuiet) && !opening && !refill && !R->topped && !R->taDying && !taOn && panelTop(decQ.b) < taTo;
   if (taRaise) to = taTo;
   // (run 253: and with nobody across the opening raises to time attack's top too, not to the chaos ceiling, which keeps room for blocks
   // that cannot come there -- run 247 tried it on run 241's bot (the design never built then): rows a minute up, one stage fewer. Now the

@@ -1385,19 +1385,22 @@
 # run 369 -- (result, 17:07-17:16 ET) the chain begun kept on a quiet board: 8 colours 5/8, Line Clear 6/8 -- 11/16: OFF (decide.c from
 #   5d1e6d6).
 # run 370 -- run 363's bot (5d1e6d6) on margin 4 and 1 HP: every mode on the one bot. margin 4 s25-26 + 1HP s29-30
-chain_garbage 25 9 9 1 21600 10 margin=4
-combo_storm 25 9 9 1 21600 10 margin=4
-thicc_combo_storm 25 9 9 1 21600 10 margin=4
-insane_combo_storm 25 9 9 1 21600 10 margin=4
-chain_garbage 26 9 9 1 21600 10 margin=4
-combo_storm 26 9 9 1 21600 10 margin=4
-thicc_combo_storm 26 9 9 1 21600 10 margin=4
-insane_combo_storm 26 9 9 1 21600 10 margin=4
-chain_garbage 29 9 9 1 21600 10 mode=2
-combo_storm 29 9 9 1 21600 10 mode=2
-thicc_combo_storm 29 9 9 1 21600 10 mode=2
-insane_combo_storm 29 9 9 1 21600 10 mode=2
-chain_garbage 30 9 9 1 21600 10 mode=2
-combo_storm 30 9 9 1 21600 10 mode=2
-thicc_combo_storm 30 9 9 1 21600 10 mode=2
-insane_combo_storm 30 9 9 1 21600 10 mode=2
+# run 370 -- (result, 17:17-17:25 ET) run 363's bot: margin 4 survived 7/8 (combo s26 6942), 1 HP 6/8 (insane s29 19683 starved, chain
+#   s30 1293 early).
+# run 371 -- run 363's bot on no stop time (mode=3) and BALL (mode=4). NST s31-32 + BALL s33-34
+chain_garbage 31 9 9 1 21600 10 mode=3
+combo_storm 31 9 9 1 21600 10 mode=3
+thicc_combo_storm 31 9 9 1 21600 10 mode=3
+insane_combo_storm 31 9 9 1 21600 10 mode=3
+chain_garbage 32 9 9 1 21600 10 mode=3
+combo_storm 32 9 9 1 21600 10 mode=3
+thicc_combo_storm 32 9 9 1 21600 10 mode=3
+insane_combo_storm 32 9 9 1 21600 10 mode=3
+chain_garbage 33 9 9 1 21600 10 mode=4
+combo_storm 33 9 9 1 21600 10 mode=4
+thicc_combo_storm 33 9 9 1 21600 10 mode=4
+insane_combo_storm 33 9 9 1 21600 10 mode=4
+chain_garbage 34 9 9 1 21600 10 mode=4
+combo_storm 34 9 9 1 21600 10 mode=4
+thicc_combo_storm 34 9 9 1 21600 10 mode=4
+insane_combo_storm 34 9 9 1 21600 10 mode=4

@@ -1211,3 +1211,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   Isn't that the point of training?" Run 339 code: the time-attack switch (run 338) and the time-limit read removed; every game plays
   the profile's mode with garbage taken as coming. Line Clear now measures the normal game's rows sent.
 - run 338 (12:48-12:56 ET): no mode-specific rules, chaos mode 7/8 (thicc s28 17864) -- kept. run 339: Line Clear on the one game, no profile.
+- run 339 (12:57-13:01 ET): Line Clear on the normal game 0/8 (11-13 rows/min, all timed out). run 340: a quiet board (no garbage on it, queued or told of) plays the chain builder's game, every game.

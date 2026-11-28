@@ -202,7 +202,12 @@ static int readBoard_(Read *R) {
   // (run 339: ONE GAME EVERYWHERE -- the owner: it plays the same regardless, garbage always taken as coming; a Line Clear stage measures
   // the rows that game sends, it is not played another way. lineclear.words (time attack) is retired, and so is the switch to it on a
   // clock with nobody across (run 338))
-  int ri = oi >= 0 ? oi : pausedRule >= 0 ? pausedRule : modeRule >= 0 ? namedRule(modeRule) : chooseRule(F);
+  // (run 340: A QUIET BOARD ATTACKS -- no garbage on the board, none queued, none told of: the chain builder's game (rule 0, time attack),
+  // in every game, by the board alone; anything coming and the profile's game is back at once. Run 339 Line Clear on the profile's game
+  // alone: 0/8, 11-13 rows a minute where 15-30 were asked -- the owner: making that many line clears regardless)
+  int quietNow = decQ.narr == 0 && decQ.b->ninc == 0 && !garbOnBoard();
+  int32_t modeNow = quietNow ? 0 : modeRule;
+  int ri = oi >= 0 ? oi : pausedRule >= 0 ? pausedRule : modeNow >= 0 ? namedRule(modeNow) : chooseRule(F);
   // (THE MODE DEBOUNCED -- the owner: a board flickering at a line does not switch the mode back and forth: the enemy topped out calls
   // finish them at once; any other change of the mode the facts call is played once it has been called MODE_DEBOUNCE frames running)
   if (oi < 0 && modeRule < 0 && ri >= 0) {

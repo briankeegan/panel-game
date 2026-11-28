@@ -445,7 +445,9 @@ static int readBoard_(Read *R) {
   // (run 354: A QUIET BOARD RAISES -- no garbage on the board, queued or told of, past the opening: up to QUIET_TOP rows (time attack's
   // TA_TOP less two: a block told of meanwhile stops the raise where the board lives through it, as any raise). Run 353 Line Clear's 7-colour
   // stages raised 0-2 times and sent 16-21 rows a minute; run 340, raising 27-37 times, 25-28)
-  #define QUIET_TOP 8
+  // (run 355: 10, time attack's own top -- run 354 at 8: 25.5 rows a minute (20.1), the 7-colour stages raising 8-15 times and sending 20-25
+  // where 25-30 are asked)
+  #define QUIET_TOP 10
   if (!ruleNoEnemy && taQuiet) taTo = imin(taTo, QUIET_TOP);
   int taRaise = (ruleNoEnemy || taQuiet) && !opening && !refill && !R->topped && !R->taDying && !taOn && panelTop(decQ.b) < taTo;
   if (taRaise) to = taTo;

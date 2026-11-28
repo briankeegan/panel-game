@@ -1340,6 +1340,11 @@
 #   in the gaps between waves; three early. Not kept as is.
 # run 357 -- quiet only once nothing has come for 1200 frames (garbage on the board, queued or told of; the game's start counts). 8 colours
 #   s21-22
+# run 357 -- (result, 15:19-15:27 ET) quiet after 1200 garbage-free frames: 8 colours survived 1/8 -- the quiet play hardly ran (no
+#   raise, 1-2 chain-going extensions a game): near run 346's play (6/8), so 8 colours swings 1-6 on the same play. The owner: no trade-off,
+#   both must work; generally the best move is to raise high and have a break.
+# run 358 -- quiet is nothing coming now again; the quiet raise (to 10) only while two matches or more are a swap away (raise high with a
+#   break ready). 8 colours s21-22 (Line Clear queued next on the same bot)
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

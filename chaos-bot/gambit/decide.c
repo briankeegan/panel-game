@@ -368,15 +368,9 @@ static int readBoard_(Read *R) {
   // (garbage on the board: the search asks every entry to break it too; garbage on it or topped out, the deadline is a break's -- before
   // the board dies; the rule's `by` is an attack's)
   R->under = !theTables.underIgnore && F->known[FACT_US_CONTACT];
-  // (run 357: QUIET MEANS NOTHING HAS COME FOR QUIET_FOR FRAMES -- no garbage on the board, queued or told of since then (the game's start
-  // counting as garbage seen): run 356 8 colours 1/8 (6/8 without the quiet board's chains and raise) -- a training game's gaps between waves
-  // are short, and the wave after one lands on the raised, spent board. A board nobody has sent to for twenty seconds attacks)
-  #define QUIET_FOR 1200
-  { static int32_t lastSeen = 0, lastClk = -1;
-    if (decQ.b->clock < lastClk) lastSeen = 0;   // (a new game)
-    lastClk = decQ.b->clock;
-    if (decQ.narr > 0 || decQ.b->ninc > 0 || garbOnBoard() || R->under) lastSeen = decQ.b->clock;
-    taQuiet = decQ.b->clock - lastSeen >= QUIET_FOR; }
+  // (run 358: quiet is nothing coming now -- no garbage on the board, queued or told of (run 357's twenty seconds without any: 8 colours 1/8
+  // all the same, the quiet play hardly running; Line Clear would lose its first twenty seconds -- the owner: no trade-off, both)
+  taQuiet = decQ.narr == 0 && decQ.b->ninc == 0 && !garbOnBoard() && !R->under;
   if (R->under) { for (int i = 0; i < R->guides.n; i++) R->guides.aim[i].brk = 1; R->end = 1; }
   decF.under = R->under;
   // (the owner: the reason is dying -- the rise tops the board out as surely as garbage lands on it, and the moves that keep it alive are
@@ -457,7 +451,11 @@ static int readBoard_(Read *R) {
   // where 25-30 are asked)
   #define QUIET_TOP 10
   if (!ruleNoEnemy && taQuiet) taTo = imin(taTo, QUIET_TOP);
-  int taRaise = (ruleNoEnemy || taQuiet) && !opening && !refill && !R->topped && !R->taDying && !taOn && panelTop(decQ.b) < taTo;
+  // (run 358: RAISE HIGH WITH A BREAK READY -- the owner: generally the best move is to raise high and have a break. The quiet raise only
+  // while QUIET_READY matches or more are a swap away on the board (judge.c readyOf): one breaks what lands, one after it)
+  #define QUIET_READY 2
+  int32_t qReady = 0, qReadyBreak = 0; if (taQuiet && !ruleNoEnemy) readyOf(decQ.b, &qReady, &qReadyBreak);
+  int taRaise = (ruleNoEnemy || (taQuiet && qReady >= QUIET_READY)) && !opening && !refill && !R->topped && !R->taDying && !taOn && panelTop(decQ.b) < taTo;
   if (taRaise) to = taTo;
   // (run 253: and with nobody across the opening raises to time attack's top too, not to the chaos ceiling, which keeps room for blocks
   // that cannot come there -- run 247 tried it on run 241's bot (the design never built then): rows a minute up, one stage fewer. Now the

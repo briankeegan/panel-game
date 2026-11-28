@@ -1235,3 +1235,7 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 354 (14:58-15:03 ET): quiet raise to 8, Line Clear 4/8, 25.5 rows/min -- kept cdbcadf. run 355: quiet raise to 10.
 - run 355 (15:04-15:08 ET): quiet raise to 10, Line Clear 5/8, 28.4 rows/min -- kept cfa7567. run 356: 8 colours on it (survival check).
 - run 356 (15:09-15:17 ET): 8 colours 1/8 on run 355's bot (quiet attack in the gaps between waves). run 357: quiet = nothing come for 1200 frames.
+- run 357 (15:19-15:27 ET): 8 colours 1/8 with quiet after 1200 frames -- the quiet play barely ran; 8 colours swings 1-6 on near-same play.
+  OWNER (15:20-15:23 ET): "There is no trade-off. You're going to need it to work in both scenarios." / "generally the best move is to
+  raise high and have a break". Run 358: quiet = nothing coming now; quiet raise to 10 only with >=2 matches a swap away. 8 colours, then
+  Line Clear on the same bot.

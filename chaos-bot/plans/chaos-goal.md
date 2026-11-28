@@ -1223,3 +1223,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   measure of that game's attack (11-13/min; stages ask 15-30). Raising attack in the one game is open work.
 - run 346 (13:52-14:00 ET): one game everywhere, 8 colours 6/8 -- kept c968d25. run 347: flatness floor's tall pass can't pick a sooner loss when neither lives.
 - run 347 (14:01-14:10 ET): flatness tall-pass change 4/8 -- off, rank.c from c968d25. run 348: DIG THE BACKLOG also checks diesAt (173 over 410 seen).
+- run 348 (14:11-14:19 ET): DIG diesAt check 4/8 -- off. 8 colours runs 346-348: 6,4,4. Now: every mode re-checked on run 346's bot (c968d25), then fixes aimed at faults seen across modes. run 349: 7 colours.

@@ -1100,9 +1100,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
     int32_t bx = imax(0, x->apBroke) / W, by = imax(0, y->apBroke) / W;
     if (bx != by) {
       const Judge *dig = bx > by ? x : y, *other = dig == x ? y : x;
-      // (run 348: and its board not lost a break's time sooner either -- run 347 8 colours insane s21 at 6443 put a break lost at 173 over
-      // a line lost at 410, the game lost at 7115; run 346 thicc s22 at 3216, 231 over 279; run 332, 103 over 418)
-      if (lostOf(other) - lostOf(dig) < rankSave && diesAt(other) - diesAt(dig) < rankSave) return (cmpKey = __LINE__, (dig == x ? -1 : 1));
+      if (lostOf(other) - lostOf(dig) < rankSave) return (cmpKey = __LINE__, (dig == x ? -1 : 1));
     }
   }
   // (CHAOS, STOP TIME IS A MAX, NOT A SUM: a new award only replaces what is left (checkMatches.lua awardStopTime), so panels cleared

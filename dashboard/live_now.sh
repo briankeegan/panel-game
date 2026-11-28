@@ -36,8 +36,10 @@ while kill -0 "$parent" 2>/dev/null; do
   if [ -e "$RUNNER_TEMP/stop-after-the-game" ]; then echo "live: this bot is leaving; the next one reports"; exit 0; fi
   now=$(date +%s)
   [ $((now - shownAt)) -ge "$SHOWN_EVERY" ] && refreshShown
-  s=$(count "match starting"); o=$(count "match over —")
-  if [ "$s" -gt "$o" ]; then
+  # (in a game: the newest of "match against:" and "match over" is a "match against:" -- the offline pre-flight game before the bot
+  # joins the lobby has no opponent and never reads as one)
+  lastLine=$(grep -E "match against:|match over —" "$log" 2>/dev/null | tail -n 1)
+  if [ "${lastLine#*match against:}" != "$lastLine" ]; then
     state=playing
     name=$(grep "match against:" "$log" 2>/dev/null | tail -n 1 | sed 's/.*match against: *//; s/[[:space:]]*$//')
     if [ -n "$name" ] && grep -qxF -- "$name" "$shown"; then opp=$(printf '%s' "$name" | python3 -c 'import json,sys; print(json.dumps(sys.stdin.read()))'); else opp=null; fi

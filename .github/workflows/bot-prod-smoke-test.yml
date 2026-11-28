@@ -675,6 +675,10 @@ jobs:
             GH_TOKEN="$GH_TOKEN" nice -n 19 bash "$GITHUB_WORKSPACE/dashboard/live_loop.sh" "$$" > >(tee -a "$RUNNER_TEMP/publish.log") 2>&1 &
             livepid=$!
           fi
+          # what the bot is doing now (playing whom, or in the lobby), for the stats page's line under the green dot: dashboard/live_now.sh
+          if [ "$kind" = gambit ] && [ "${DASH_LIVE:-1}" = 1 ] && [ "${CHAOS:-}" != 1 ]; then
+            GH_TOKEN="$GH_TOKEN" nice -n 19 bash "$GITHUB_WORKSPACE/dashboard/live_now.sh" "$$" >> "$RUNNER_TEMP/publish.log" 2>&1 &
+          fi
           # THE BOT AND A WATCHER RUN KEEP EACH OTHER UP. A runner can be taken away (the log ends with "The runner has received a shutdown
           # signal"), and then nothing on that runner can start a replacement. So there is a second run, ranmaru-watch, that only watches:
           # when no bot run is left on the server it starts a deploy. This bot's half of the deal: if no watcher run exists, start one.

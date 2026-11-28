@@ -455,8 +455,9 @@ static int readBoard_(Read *R) {
   if (!ruleNoEnemy && taQuiet) taTo = imin(taTo, QUIET_TOP);
   // (run 358: RAISE HIGH WITH A BREAK READY -- the owner: generally the best move is to raise high and have a break. The quiet raise only
   // while QUIET_READY matches or more are a swap away on the board (judge.c readyOf): one breaks what lands, one after it)
-  // (run 360: one -- run 359 Line Clear at two: 23.2 rows a minute, 28.4 without the test)
-  #define QUIET_READY 1
+  // (run 362: off (0) -- runs 359 and 361 Line Clear with it at two and one: 23.2 and 23.5 rows a minute, 28.4 without it (run 355); 8 colours
+  // 3/8 both times with it)
+  #define QUIET_READY 0
   int32_t qReady = 0, qReadyBreak = 0; if (taQuiet && !ruleNoEnemy) readyOf(decQ.b, &qReady, &qReadyBreak);
   int taRaise = (ruleNoEnemy || (taQuiet && qReady >= QUIET_READY)) && !opening && !refill && !R->topped && !R->taDying && !taOn && panelTop(decQ.b) < taTo;
   if (taRaise) to = taTo;

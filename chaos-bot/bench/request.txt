@@ -1351,6 +1351,19 @@
 # run 360 -- no quiet play in the opening (600 frames or garbage first reaching the board); the quiet raise with one break ready. 8 colours
 #   s21-22 (Line Clear queued next on the same bot)
 # run 361 -- run 360's bot on Line Clear, queued behind it. Line Clear 15:3-6 s35-36
+# run 360 -- (result, 15:44-15:52 ET) no quiet play in the opening, one break ready: 8 colours survived 3/8 (thicc s22 lost at 1120, before
+#   any quiet play).
+# run 361 -- (result, 15:52-15:56 ET) the same bot on Line Clear: won 4/8, 23.5 rows a minute.
+# run 362 -- SIXTEEN GAMES, BOTH MODES ON ONE BOT (the owner: it has to work in both): the quiet raise's ready test off (QUIET_READY 0),
+#   no quiet play in the opening. 8 colours s21-22 + Line Clear 15:3-6 s35-36
+chain_garbage 21 9 9 1 21600 10 colors=8
+combo_storm 21 9 9 1 21600 10 colors=8
+thicc_combo_storm 21 9 9 1 21600 10 colors=8
+insane_combo_storm 21 9 9 1 21600 10 colors=8
+chain_garbage 22 9 9 1 21600 10 colors=8
+combo_storm 22 9 9 1 21600 10 colors=8
+thicc_combo_storm 22 9 9 1 21600 10 colors=8
+insane_combo_storm 22 9 9 1 21600 10 colors=8
 challenge 35 9 9 1 21600 10 challenge=15:3
 challenge 35 9 9 1 21600 10 challenge=15:4
 challenge 35 9 9 1 21600 10 challenge=15:5

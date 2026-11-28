@@ -1210,3 +1210,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - OWNER (12:52 ET): Line Clear plays the same game as everything else -- "I want it to be making that many line clears regardless ...
   Isn't that the point of training?" Run 339 code: the time-attack switch (run 338) and the time-limit read removed; every game plays
   the profile's mode with garbage taken as coming. Line Clear now measures the normal game's rows sent.
+- run 338 (12:48-12:56 ET): no mode-specific rules, chaos mode 7/8 (thicc s28 17864) -- kept. run 339: Line Clear on the one game, no profile.

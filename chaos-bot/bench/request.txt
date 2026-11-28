@@ -1276,11 +1276,14 @@
 #   Challenge flag's two uses gone (workers the same everywhere; the stage's wall read as the game's time limit, GC_GAMBIT_TIME_LIMIT);
 #   lineclear.words retired -- a game against the clock with nobody across plays time attack by itself. chaos mode s27-28 (6 colours,
 #   was 8/8)
-chain_garbage 27 9 9 1 21600 10 chaosmode=1
-combo_storm 27 9 9 1 21600 10 chaosmode=1
-thicc_combo_storm 27 9 9 1 21600 10 chaosmode=1
-insane_combo_storm 27 9 9 1 21600 10 chaosmode=1
-chain_garbage 28 9 9 1 21600 10 chaosmode=1
-combo_storm 28 9 9 1 21600 10 chaosmode=1
-thicc_combo_storm 28 9 9 1 21600 10 chaosmode=1
-insane_combo_storm 28 9 9 1 21600 10 chaosmode=1
+# run 338 -- (result, 12:48-12:56 ET) no mode-specific rules: chaos mode survived 7/8 (was 8/8). Lost thicc s28 at 17864. KEPT.
+# run 339 -- ONE GAME EVERYWHERE (the owner): no time attack, no time limit read -- Line Clear plays the normal game (chaos.words, no
+#   profile) and measures the rows it sends. Line Clear 15:3-6 s35-36
+challenge 35 9 9 1 21600 10 challenge=15:3
+challenge 35 9 9 1 21600 10 challenge=15:4
+challenge 35 9 9 1 21600 10 challenge=15:5
+challenge 35 9 9 1 21600 10 challenge=15:6
+challenge 36 9 9 1 21600 10 challenge=15:3
+challenge 36 9 9 1 21600 10 challenge=15:4
+challenge 36 9 9 1 21600 10 challenge=15:5
+challenge 36 9 9 1 21600 10 challenge=15:6

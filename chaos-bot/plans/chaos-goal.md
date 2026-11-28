@@ -1257,3 +1257,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   SWEEP OF RUN 363's BOT (5d1e6d6, one game everywhere): NST 8/8, BALL 8/8, 8 colours 7/8, chaos mode 7/8, margin 4 7/8, queue limit 7/8,
   training_random 7/8, Challenge 7/8, Line Clear 6/8 (15:6 only), 1HP 6/8, 7 colours 5/8.
 - run 374 (17:56-18:06 ET): flatness floor off when quiet -- 9/16 (8c 3/8 early), off. run 375: off only when CALM (quiet + nothing for 1200 frames).
+- run 375 (18:07-18:16 ET): flatness off when calm -- 10/16 (LC losses starved), off. run 376: fuel raise in any game (was garbage games only).

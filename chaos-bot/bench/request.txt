@@ -1398,6 +1398,9 @@
 # run 374 -- (result, 17:56-18:06 ET) the flatness floor off on a quiet board: 8 colours 3/8 (three early), Line Clear 6/8 -- 9/16: OFF
 #   (rank.c from 5d1e6d6).
 # run 375 -- the flatness floor off only on a CALM board (quiet, nothing come for 1200 frames). 8 colours s21-22 + Line Clear 15:3-6
+# run 375 -- (result, 18:07-18:16 ET) the flatness floor off on a calm board: 8 colours 5/8, Line Clear 5/8 (all three losses starved)
+#   -- 10/16: OFF (back to 5d1e6d6).
+# run 376 -- the fuel raise (panels low: a row raised) in any game, not only one garbage has reached. 8 colours s21-22 + Line Clear 15:3-6
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

@@ -373,12 +373,6 @@ static int readBoard_(Read *R) {
   // (run 360: and past the opening -- OPENING_RAISE frames, or garbage first reaching the board: a training game is quiet until its first
   // wave (~700 frames), and run 358's 8 colours lost two openings with the quiet play on (opening spent))
   taQuiet = decQ.narr == 0 && decQ.b->ninc == 0 && !garbOnBoard() && !R->under && (decQ.b->clock >= OPENING_RAISE || F->known[FACT_US_CONTACT] || gambitHit);
-  #define CALM_FOR 1200
-  { static int32_t lastSeen = 0, lastClk = -1;
-    if (decQ.b->clock < lastClk) lastSeen = 0;   // (a new game)
-    lastClk = decQ.b->clock;
-    if (decQ.narr > 0 || decQ.b->ninc > 0 || garbOnBoard() || R->under) lastSeen = decQ.b->clock;
-    taCalm = taQuiet && decQ.b->clock - lastSeen >= CALM_FOR; }
   if (R->under) { for (int i = 0; i < R->guides.n; i++) R->guides.aim[i].brk = 1; R->end = 1; }
   decF.under = R->under;
   // (the owner: the reason is dying -- the rise tops the board out as surely as garbage lands on it, and the moves that keep it alive are
@@ -432,7 +426,9 @@ static int readBoard_(Read *R) {
   // a row -- fresh panels from below -- when the whole stack, garbage and all, still leaves a break's time (levelBreak) of rise after
   // it, at this speed (caRiseFrames, read off the level); asked only when the game takes a raise (chaosRaisable, below))
   int chaosFuelRaise = 0; decFuelLow = 0;
-  if (!opening && garbageGame && !R->topped) {
+  // (run 376: in any game, not only one garbage has reached -- run 375 Line Clear's losses all starved (4-12 panels at the end): a game no
+  // garbage comes to never raised for fuel)
+  if (!opening && !R->topped) {
     // (run 38: "no garbage break and fewer than two threes" never passed on the boards that lose -- 3-5 threes scattered over
     // 7-16 panels; never raised in runs 37-38. Fuel under garbage is the panels under it, the next break's material: under two rows'
     // worth (2 x W) is low. With no garbage, fewer than two threes)

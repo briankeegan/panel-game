@@ -1336,6 +1336,10 @@
 # run 355 -- (result, 15:04-15:08 ET) quiet raise to 10: Line Clear won 5/8, 28.4 rows a minute (25.5); 15:5 s36 won; lost 15:5 s35
 #   (27.0), 15:6 s35 (24.4), 15:6 s36 (29.2). KEPT (cfa7567).
 # run 356 -- run 355's bot on 8 colours: the quiet board's chains and raise in the training games' gaps. 8 colours s21-22 (6/8 on 346's)
+# run 356 -- (result, 15:09-15:17 ET) run 355's bot on 8 colours: survived 1/8 (6/8 on run 346's) -- the quiet board's chains and raise
+#   in the gaps between waves; three early. Not kept as is.
+# run 357 -- quiet only once nothing has come for 1200 frames (garbage on the board, queued or told of; the game's start counts). 8 colours
+#   s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

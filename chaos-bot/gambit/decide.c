@@ -322,7 +322,7 @@ static int readBoard_(Read *R) {
   // (run 353: A QUIET BOARD AIMS AT LONG CHAINS -- no garbage on the board, queued or told of: time attack's list (a chain of 8 or more) in
   // place of the stop-time list above, which is for a board under garbage. Run 352 Line Clear: the 7-colour stages' designs fired at 1-2.6
   // links (3-5 at 6 colours), 15-19 rows a minute where 25-30 were asked)
-  { int quiet = decQ.narr == 0 && decQ.b->ninc == 0 && !garbOnBoard() && !F->known[FACT_US_CONTACT];
+  { int quiet = taQuiet && decQ.narr == 0 && decQ.b->ninc == 0 && !garbOnBoard() && !F->known[FACT_US_CONTACT];   // (taQuiet: the last decision's, run 357)
     int ti = namedRule(0);
     if (quiet && ti >= 0 && theTables.r[ti].list.n > 0) R->list = theTables.r[ti].list; }
   // (EIGHT AND UP -- the owner: 8x plus, 9s and 10s alike: in a list that asks combos and no chain, an entry of exactly eight asks eight
@@ -368,7 +368,15 @@ static int readBoard_(Read *R) {
   // (garbage on the board: the search asks every entry to break it too; garbage on it or topped out, the deadline is a break's -- before
   // the board dies; the rule's `by` is an attack's)
   R->under = !theTables.underIgnore && F->known[FACT_US_CONTACT];
-  taQuiet = decQ.narr == 0 && decQ.b->ninc == 0 && !garbOnBoard() && !R->under;
+  // (run 357: QUIET MEANS NOTHING HAS COME FOR QUIET_FOR FRAMES -- no garbage on the board, queued or told of since then (the game's start
+  // counting as garbage seen): run 356 8 colours 1/8 (6/8 without the quiet board's chains and raise) -- a training game's gaps between waves
+  // are short, and the wave after one lands on the raised, spent board. A board nobody has sent to for twenty seconds attacks)
+  #define QUIET_FOR 1200
+  { static int32_t lastSeen = 0, lastClk = -1;
+    if (decQ.b->clock < lastClk) lastSeen = 0;   // (a new game)
+    lastClk = decQ.b->clock;
+    if (decQ.narr > 0 || decQ.b->ninc > 0 || garbOnBoard() || R->under) lastSeen = decQ.b->clock;
+    taQuiet = decQ.b->clock - lastSeen >= QUIET_FOR; }
   if (R->under) { for (int i = 0; i < R->guides.n; i++) R->guides.aim[i].brk = 1; R->end = 1; }
   decF.under = R->under;
   // (the owner: the reason is dying -- the rise tops the board out as surely as garbage lands on it, and the moves that keep it alive are

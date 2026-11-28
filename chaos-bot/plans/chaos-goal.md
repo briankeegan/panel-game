@@ -1253,3 +1253,6 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 371 (17:26-17:38 ET): run 363's bot -- NST 8/8, BALL 8/8. run 372: queue limit + training_random.
 - run 372 (17:38-17:51 ET): run 363's bot -- queue limit 7/8, training_random 7/8 (was 5/8). run 373: Challenge 11:5-8.
 - OWNER (17:53 ET): 'Line clear is only 6 of 8.' run 374 (queued): flatness floor off on a quiet board.
+- run 373 (17:52-17:58 ET): Challenge 11:5-8 7/8 on run 363's bot (11:8 s41 lost at 3861).
+  SWEEP OF RUN 363's BOT (5d1e6d6, one game everywhere): NST 8/8, BALL 8/8, 8 colours 7/8, chaos mode 7/8, margin 4 7/8, queue limit 7/8,
+  training_random 7/8, Challenge 7/8, Line Clear 6/8 (15:6 only), 1HP 6/8, 7 colours 5/8.

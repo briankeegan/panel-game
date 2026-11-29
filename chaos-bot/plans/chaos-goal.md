@@ -1297,3 +1297,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 403 (23:03-23:19 ET): flatness floor off -- 8c 5/8, 7c 6/8, kept d6d22d8. run 404: Line Clear + 1HP on it.
 - run 404 (23:19-23:28 ET): flatness off -- LC 5/8, 1HP 6/8, worse: floor back on. run 405: queue-level from 10 waiting (was 15).
 - run 405 (23:29-23:38 ET): queue-level from 10 -- 7 colours 8/8, 8 colours 4/8 (late, backlog) -- kept 171c97c. run 406: from 6, 8c + 1HP.
+- run 406 (23:39-23:47 ET): queue-level from 6 -- 8 colours 6/8, 1HP 8/8 -- kept 91fa05a. run 407: 7 colours + Line Clear on it.

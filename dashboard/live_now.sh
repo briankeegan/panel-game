@@ -36,12 +36,13 @@ while kill -0 "$parent" 2>/dev/null; do
   if [ -e "$RUNNER_TEMP/stop-after-the-game" ]; then echo "live: this bot is leaving; the next one reports"; exit 0; fi
   now=$(date +%s)
   [ $((now - shownAt)) -ge "$SHOWN_EVERY" ] && refreshShown
-  # (in a game: the newest of "match against:" and "match over" is a "match against:" -- the offline pre-flight game before the bot
-  # joins the lobby has no opponent and never reads as one)
-  lastLine=$(grep -E "match against:|match over —" "$log" 2>/dev/null | tail -n 1)
-  if [ "${lastLine#*match against:}" != "$lastLine" ]; then
+  # (in a game: the newest of "match opponent:" -- which the bot says as a game starts, bot/BotClient.lua startMatch -- and "match
+  # over" is a "match opponent:". The offline pre-flight game has nobody in it and says none. "match against:" is no use here: the
+  # bot writes it when the game ENDS)
+  lastLine=$(grep -E "match opponent:|match over —" "$log" 2>/dev/null | tail -n 1)
+  if [ "${lastLine#*match opponent:}" != "$lastLine" ]; then
     state=playing
-    name=$(grep "match against:" "$log" 2>/dev/null | tail -n 1 | sed 's/.*match against: *//; s/[[:space:]]*$//')
+    name=$(printf '%s' "$lastLine" | sed 's/.*match opponent: *//; s/[[:space:]]*$//')
     if [ -n "$name" ] && grep -qxF -- "$name" "$shown"; then opp=$(printf '%s' "$name" | python3 -c 'import json,sys; print(json.dumps(sys.stdin.read()))'); else opp=null; fi
   else state=lobby; opp=null; fi
   key="$state $opp"

@@ -2312,6 +2312,16 @@ static Played playOf(const Read *R, int n) {
         if (!(J->o.lives || diesAt(J) >= diesAt(NL))) continue;
         decWhy = __LINE__, P.line = J; taLog = 4; break; }
     }
+    // (run 442: and where the extension found nothing longer -- the line in progress that makes a chain is played on over the rank's line
+    // making a shorter one (or the hold, where it lives), living as long: run 441's 15:6 stages foresaw 18-30 links a stage and made none of
+    // them, the lines dropped for others (not carried, 3) or held (2) -- 63-69 rows made where ~66 and the enemy's recovery are asked)
+    else if (taLog != 3) {
+      const Judge *NL = P.line; int32_t nc = NL ? NL->o.j.made.chain : 0;
+      for (int i = 0; i < n; i++) { const Judge *J = order[i];
+        if (!J->carried || J == NL || J->hold || J->o.dead || J->o.j.made.chain < 2 || J->o.j.made.chain <= nc) continue;
+        if (!(J->o.lives || (NL && diesAt(J) >= diesAt(NL)))) continue;
+        decWhy = __LINE__, P.line = J; taLog = 5; break; }
+    }
     clockDue = keepDue; clockShare = keepShare;
   }
   else if ((ruleNoEnemy || taQuiet) && !R->under && !R->topped && clockFrameOut && !clockFrameOut() && !cascadeLive(decQ.b) && !R->pop) {

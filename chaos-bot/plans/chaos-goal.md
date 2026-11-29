@@ -1338,3 +1338,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 438 (06:01-06:09 ET): let-drop on next piece -- 0/16, off. run 439: let-drop only where the hold dies no sooner. 8c + 7c.
 - run 439 (06:11-06:19 ET): queue hold no sooner -- 8c 2/8, 7c 3/8, off. run 440: offMode key off on a quiet board. LC + 7c.
 - run 440 (06:21-06:32 ET): mode key off when quiet -- LC 6/8 (15:6 26.6/23.4), 7c 4/8, off. run 441: quiet raise to 11. LC + 8c.
+- run 441 (06:34-06:42 ET): quiet raise 11 -- LC 6/8, 8c 5/8, KEPT 21f9cbe. run 442: chain-making carry kept when the extension finds nothing. LC + 7c.

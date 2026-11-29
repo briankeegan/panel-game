@@ -274,8 +274,13 @@ jobs:
 
       - name: Install luajit + luarocks
         run: |
-          sudo apt-get update
-          sudo apt-get install -y luajit luarocks liblua5.1-0-dev build-essential unzip libreadline-dev
+          # (the Ubuntu mirrors fail now and then -- 503s from archive and security.ubuntu.com, r92 on 2026-11-29: tried 5 times, a
+          # minute apart, before the step gives up; each try retries every package 3 times itself)
+          for i in 1 2 3 4 5; do
+            sudo apt-get update && sudo apt-get install -y -o Acquire::Retries=3 luajit luarocks liblua5.1-0-dev build-essential unzip libreadline-dev && break
+            [ "$i" = 5 ] && { echo "::error::apt could not install the packages after 5 tries"; exit 1; }
+            echo "apt failed (try $i of 5): again in 60 s"; sleep 60
+          done
 
       - name: Install lua rocks (luasocket, luafilesystem, luautf8)
         run: |
@@ -811,6 +816,7 @@ jobs:
         run: |
           set -eu
           n='${{ env.BOT_NAME }}'; n=${n%%,*}   # (a "BOT,OPPONENT" name: the account is the bot's)
+          [ -n "${BOT_HOST:-}" ] || { echo "the run ended before it picked a server: no id to save"; exit 0; }
           f="bot/identities/${n}_${BOT_HOST}.txt"
           [ -f "upstream/$f" ] || { echo "no id to save"; exit 0; }
           if [ -f "botsrc/$f" ] && cmp -s "upstream/$f" "botsrc/$f"; then echo "id already saved"; exit 0; fi
@@ -1159,7 +1165,7 @@ jobs:
           [ -n "$id" ] || { echo "::error::the new bot's run did not appear: the old bots are left alone"; exit 1; }
           # the old bots leave only once the NEW bot is confirmed up: its status says idle or starting, written in the last 5 minutes.
           # If that never happens, the old bots are left alone (the step fails; nothing is asked to leave).
-          key=$(printf '%s' "$NEWNAME" | tr -c 'A-Za-z0-9_-' '_'); up=""; waited=0
+          key=$(printf '%s' "$NEWNAME" | tr -c 'A-Za-z0-9_-' '_'); up=""; waited=0; setupRuns=0
           # (30 minutes of waiting for it to come up; the time it spends finding a fast runner does not count -- there is no limit on that)
           while [ "$waited" -lt 180 ]; do
             read -r e st < <(gh api "repos/$repo/contents/status/$key.txt?ref=bot-status" --jq .content 2>/dev/null | base64 -d 2>/dev/null | sed -n 's/^bot wrote: \([0-9][0-9]*\) \([a-z]*\).*/\1 \2/p') || true   # no status yet is not an error: the loop keeps waiting
@@ -1172,6 +1178,19 @@ jobs:
               if [ "${rs%% *}" = completed ]; then
                 gh api -X POST "repos/$repo/actions/runs/$id/rerun-failed-jobs" >/dev/null 2>&1 \
                   && echo "$NEWNAME got a slow runner (attempt ${rs##* }): re-run on another" >> "$GITHUB_STEP_SUMMARY" \
+                  || echo "::warning::could not re-run $NEWNAME's run $id"
+                sleep 20
+              fi
+            fi
+            # it FAILED before it played (its status still "setup": a mirror down, a download refused -- r92 on 2026-11-29): run it again,
+            # up to 3 times; a fault that repeats is a real one, and the old bots stay
+            if [ "${st:-}" = setup ] && [ "$setupRuns" -lt 3 ]; then
+              rs=$(gh api "repos/$repo/actions/runs/$id" --jq '"\(.status) \(.conclusion) \(.run_attempt)"' 2>/dev/null || true)
+              set -- $rs
+              if [ "${1:-}" = completed ] && [ "${2:-}" = failure ]; then
+                setupRuns=$((setupRuns + 1))
+                gh api -X POST "repos/$repo/actions/runs/$id/rerun-failed-jobs" >/dev/null 2>&1 \
+                  && echo "$NEWNAME failed in setup (attempt ${3:-?}): re-run $setupRuns of 3" >> "$GITHUB_STEP_SUMMARY" \
                   || echo "::warning::could not re-run $NEWNAME's run $id"
                 sleep 20
               fi

@@ -1,8 +1,54 @@
-run 46266997881, as of 2026-11-29T14:19:19Z
+run 46266997881, as of 2026-11-29T14:21:24Z
 
 === Bot 'Ranmaru_r95_CPU' (gambit, L10, cursor 4/12, unranked) is idle in the lobby on panelattack.com:49569 ===
     Open your client, CHALLENGE 'Ranmaru_r95_CPU' in the lobby, and play — it auto-accepts.
     Ctrl+C to stop.
+
+game about to start: both players are ready
+match opponent: javiLaptop
+match start: building the match (seed nil, stage nil, opponent ?)
+match start: the match is built
+match start: the match is started
+match start: gambit: creating the link
+match start: gambit: the link is created
+match start: gambit: the link is starting the match
+match start: gambit: the link has started the match
+both ready — match starting
+garbage landed: our stopWatch 504 clock 692, transits in flight before this frame {504}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 527 clock 715, transits in flight before this frame {}, opponent copy 2 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 534 clock 722, transits in flight before this frame {}, opponent copy 2 frames behind, rollbacks so far 0
+opponent topped out: clock 780 stopWatch 592 stop 0 pre-stop 0 shake 66 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+garbage landed: our stopWatch 616 clock 804, transits in flight before this frame {616}, opponent copy 2 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1114 clock 1302, transits in flight before this frame {1114}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1394 clock 1582, transits in flight before this frame {1394}, opponent copy 2 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1652 clock 1840, transits in flight before this frame {}, opponent copy 2 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1657 clock 1845, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+opponent topped out: clock 2220 stopWatch 2032 stop 0 pre-stop 16 shake 66 health 1, top rows r12=gggggg r11=gggggg r10=000060
+garbage landed: our stopWatch 2094 clock 2282, transits in flight before this frame {}, opponent copy 2 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 2101 clock 2289, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 2105 clock 2293, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+opponent topped out: clock 2430 stopWatch 2242 stop 22 pre-stop 0 shake 0 health 1, top rows r12=000ggg r11=gggggg r10=gggggg
+opponent topped out: clock 2460 stopWatch 2272 stop 60 pre-stop 45 shake 0 health 1, top rows r12=000ggg r11=gggggg r10=gggggg
+garbage landed: our stopWatch 2286 clock 2474, transits in flight before this frame {2286}, opponent copy 2 frames behind, rollbacks so far 0
+opponent topped out: clock 2490 stopWatch 2302 stop 60 pre-stop 15 shake 0 health 1, top rows r12=000ggg r11=gggggg r10=gggggg
+opponent topped out: clock 2490 stopWatch 2302 stop 60 pre-stop 15 shake 0 health 1, top rows r12=000ggg r11=gggggg r10=gggggg
+opponent topped out: clock 2520 stopWatch 2332 stop 45 pre-stop 0 shake 24 health 1, top rows r12=ggggg0 r11=000ggg r10=gggggg
+REPLAY {"settings":{"panelSource":{"shockEnabled":true,"seed":7151691,"sourceType":3},"metadata":{"gameModeName":"VS","ranked":false,"completed":false,"stacks":[{"name":"Ranmaru_r95_CPU","characterId":"pa_characters_dragon","publicId":12076,"level":10,"wins":0,"panelId":"panelhd_basic_mizunoketsuban
+engine rolled our stack back 0 times for late garbage this match
+match against: javiLaptop
+match against id: 10757
+match over — bot won (pace: worst 0.38 frames off schedule); waiting for a rematch
+memory after match: rss 3201292 kB, threads 9, lua 40315 kB
+game about to start: both players are ready
+match opponent: javiLaptop
+match start: building the match (seed nil, stage nil, opponent ?)
+match start: the match is built
+match start: the match is started
+match start: gambit: creating the link
+match start: gambit: the link is created
+match start: gambit: the link is starting the match
+match start: gambit: the link has started the match
+both ready — match starting
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1795958595,"at":1795958595}
 live: {"state":"lobby","opp":null,"since":1795958595,"at":1795958895}
@@ -16,3 +62,5 @@ live: {"state":"lobby","opp":null,"since":1795958595,"at":1795961005}
 live: {"state":"lobby","opp":null,"since":1795958595,"at":1795961305}
 live: {"state":"lobby","opp":null,"since":1795958595,"at":1795961607}
 live: {"state":"lobby","opp":null,"since":1795958595,"at":1795961907}
+live: {"state":"playing","opp":"javiLaptop","since":1795962037,"at":1795962037}
+live: {"state":"lobby","opp":null,"since":1795962081,"at":1795962081}

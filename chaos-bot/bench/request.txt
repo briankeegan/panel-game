@@ -1551,6 +1551,8 @@
 # run 422 -- the queue's level from two rows of panels (was three: 8 colours 3/8 twice since). 8 colours s21-22 + NST s31-32
 # run 422 -- (result, 02:37-02:49 ET) the queue's level from two rows of panels: 8 colours 1/8 (no line, backlogs), NST 7/8 -- OFF.
 # run 423 -- the queue's level only with a break ready at the stack's top (topReadyOf 2 rows >= 1) for what drops. 8 colours + NST
+# run 423 -- (result, 02:50-03:01 ET) the queue's level with a break ready at the top: 8 colours 6/8, NST 5/8 (8/8 with three rows of panels).
+# run 424 -- the queue's level with three rows of panels OR a break ready at the top. 8 colours + NST
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

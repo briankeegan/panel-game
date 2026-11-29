@@ -1,7 +1,25 @@
-run 46233494279, as of 2026-11-29T06:31:30Z
+run 46233494279, as of 2026-11-29T06:33:34Z
 
 === Bot 'Ranmaru_r90_CPU' (gambit, L10, cursor 4/12, unranked) is idle in the lobby on panelattack.com:49569 ===
     Open your client, CHALLENGE 'Ranmaru_r90_CPU' in the lobby, and play — it auto-accepts.
     Ctrl+C to stop.
---- publish (the last 30 lines) ---
 
+game about to start: both players are ready
+match opponent: Spyda1221
+match start: building the match (seed nil, stage nil, opponent ?)
+match start: the match is built
+match start: the match is started
+match start: gambit: creating the link
+match start: gambit: the link is created
+match start: gambit: the link is starting the match
+match start: gambit: the link has started the match
+both ready — match starting
+garbage landed: our stopWatch 459 clock 647, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 738 clock 926, transits in flight before this frame {738}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 745 clock 933, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 750 clock 938, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1126 clock 1314, transits in flight before this frame {1126}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1292 clock 1480, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+--- publish (the last 30 lines) ---
+live: {"state":"lobby","opp":null,"since":1795933888,"at":1795933888}
+live: {"state":"playing","opp":"Spyda1221","since":1795933986,"at":1795933986}

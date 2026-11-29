@@ -1454,19 +1454,23 @@
 #   5/8 (6/8 on run 363's).
 # run 392 -- run 386's bot (8d4ed8e, before the flatness floor's no-sooner-loss test) on the same: does run 387's change cost 7 colours.
 #   7 colours s23-24 + 1HP s29-30
-chain_garbage 23 9 9 1 21600 10 colors=7
-combo_storm 23 9 9 1 21600 10 colors=7
-thicc_combo_storm 23 9 9 1 21600 10 colors=7
-insane_combo_storm 23 9 9 1 21600 10 colors=7
-chain_garbage 24 9 9 1 21600 10 colors=7
-combo_storm 24 9 9 1 21600 10 colors=7
-thicc_combo_storm 24 9 9 1 21600 10 colors=7
-insane_combo_storm 24 9 9 1 21600 10 colors=7
-chain_garbage 29 9 9 1 21600 10 mode=2
-combo_storm 29 9 9 1 21600 10 mode=2
-thicc_combo_storm 29 9 9 1 21600 10 mode=2
-insane_combo_storm 29 9 9 1 21600 10 mode=2
-chain_garbage 30 9 9 1 21600 10 mode=2
-combo_storm 30 9 9 1 21600 10 mode=2
-thicc_combo_storm 30 9 9 1 21600 10 mode=2
-insane_combo_storm 30 9 9 1 21600 10 mode=2
+# run 392 -- (result, 21:01-21:09 ET) run 386's bot: 7 colours survived 5/8, 1 HP 7/8 -- 12/16 (run 387's 8/16): run 386's bot (8d4ed8e)
+#   is the base; run 387's floor test cost 7 colours and 1 HP.
+# run 393 -- the quiet raise only on a CALM board (nothing come for 1200 frames); the chain play on any quiet board. 8 colours s21-22 +
+#   Line Clear 15:3-6 s35-36
+chain_garbage 21 9 9 1 21600 10 colors=8
+combo_storm 21 9 9 1 21600 10 colors=8
+thicc_combo_storm 21 9 9 1 21600 10 colors=8
+insane_combo_storm 21 9 9 1 21600 10 colors=8
+chain_garbage 22 9 9 1 21600 10 colors=8
+combo_storm 22 9 9 1 21600 10 colors=8
+thicc_combo_storm 22 9 9 1 21600 10 colors=8
+insane_combo_storm 22 9 9 1 21600 10 colors=8
+challenge 35 9 9 1 21600 10 challenge=15:3
+challenge 35 9 9 1 21600 10 challenge=15:4
+challenge 35 9 9 1 21600 10 challenge=15:5
+challenge 35 9 9 1 21600 10 challenge=15:6
+challenge 36 9 9 1 21600 10 challenge=15:3
+challenge 36 9 9 1 21600 10 challenge=15:4
+challenge 36 9 9 1 21600 10 challenge=15:5
+challenge 36 9 9 1 21600 10 challenge=15:6

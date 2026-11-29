@@ -373,6 +373,12 @@ static int readBoard_(Read *R) {
   // (run 360: and past the opening -- OPENING_RAISE frames, or garbage first reaching the board: a training game is quiet until its first
   // wave (~700 frames), and run 358's 8 colours lost two openings with the quiet play on (opening spent))
   taQuiet = decQ.narr == 0 && decQ.b->ninc == 0 && !garbOnBoard() && !R->under && (decQ.b->clock >= OPENING_RAISE || F->known[FACT_US_CONTACT] || gambitHit);
+  #define CALM_FOR 1200
+  { static int32_t lastSeen = 0, lastClk = -1;
+    if (decQ.b->clock < lastClk) lastSeen = 0;   // (a new game)
+    lastClk = decQ.b->clock;
+    if (decQ.narr > 0 || decQ.b->ninc > 0 || garbOnBoard() || R->under) lastSeen = decQ.b->clock;
+    taCalm = taQuiet && decQ.b->clock - lastSeen >= CALM_FOR; }
   if (R->under) { for (int i = 0; i < R->guides.n; i++) R->guides.aim[i].brk = 1; R->end = 1; }
   decF.under = R->under;
   // (the owner: the reason is dying -- the rise tops the board out as surely as garbage lands on it, and the moves that keep it alive are
@@ -459,7 +465,10 @@ static int readBoard_(Read *R) {
   // 3/8 both times with it)
   #define QUIET_READY 0
   int32_t qReady = 0, qReadyBreak = 0; if (taQuiet && !ruleNoEnemy) readyOf(decQ.b, &qReady, &qReadyBreak);
-  int taRaise = (ruleNoEnemy || (taQuiet && qReady >= QUIET_READY)) && !opening && !refill && !R->topped && !R->taDying && !taOn && panelTop(decQ.b) < taTo;
+  // (run 393: the quiet raise only on a CALM board -- quiet, nothing come for CALM_FOR frames: a training game's gaps between waves are
+  // short, and the wave after the raise lands on it (8 colours on the quiet-raise bot: 6, 5, 2, 3 of 8 on the same play); a board nobody
+  // sends to raises from twenty seconds in. The chain play stays on any quiet board)
+  int taRaise = (ruleNoEnemy || (taCalm && qReady >= QUIET_READY)) && !opening && !refill && !R->topped && !R->taDying && !taOn && panelTop(decQ.b) < taTo;
   if (taRaise) to = taTo;
   // (run 253: and with nobody across the opening raises to time attack's top too, not to the chaos ceiling, which keeps room for blocks
   // that cannot come there -- run 247 tried it on run 241's bot (the design never built then): rows a minute up, one stage fewer. Now the

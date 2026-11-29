@@ -1546,6 +1546,9 @@
 #   before the first wave, as at 572 and 1566 before), Line Clear 6/8 (15:6 at 29.9, 24.5).
 # run 421 -- the opening's high raise only with three matches ready within the stack's top two rows (where the block lands). 8 colours +
 #   Line Clear
+# run 421 -- (result, 02:28-02:36 ET) the opening's high raise only with ready matches at the top: 8 colours 3/8 (none early; insane s22
+#   lived; the five losses 8702-18659, backlog and starved), Line Clear 5/8 -- KEPT (7b25471): the early losses' fault fixed.
+# run 422 -- the queue's level from two rows of panels (was three: 8 colours 3/8 twice since). 8 colours s21-22 + NST s31-32
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8
@@ -1554,11 +1557,11 @@ chain_garbage 22 9 9 1 21600 10 colors=8
 combo_storm 22 9 9 1 21600 10 colors=8
 thicc_combo_storm 22 9 9 1 21600 10 colors=8
 insane_combo_storm 22 9 9 1 21600 10 colors=8
-challenge 35 9 9 1 21600 10 challenge=15:3
-challenge 35 9 9 1 21600 10 challenge=15:4
-challenge 35 9 9 1 21600 10 challenge=15:5
-challenge 35 9 9 1 21600 10 challenge=15:6
-challenge 36 9 9 1 21600 10 challenge=15:3
-challenge 36 9 9 1 21600 10 challenge=15:4
-challenge 36 9 9 1 21600 10 challenge=15:5
-challenge 36 9 9 1 21600 10 challenge=15:6
+chain_garbage 31 9 9 1 21600 10 mode=3
+combo_storm 31 9 9 1 21600 10 mode=3
+thicc_combo_storm 31 9 9 1 21600 10 mode=3
+insane_combo_storm 31 9 9 1 21600 10 mode=3
+chain_garbage 32 9 9 1 21600 10 mode=3
+combo_storm 32 9 9 1 21600 10 mode=3
+thicc_combo_storm 32 9 9 1 21600 10 mode=3
+insane_combo_storm 32 9 9 1 21600 10 mode=3

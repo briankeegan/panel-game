@@ -1632,19 +1632,15 @@
 # run 453 -- run 452's bot on BALL and Challenge 11:5-8. BALL s33-34 + Challenge s41-42
 # run 453 -- (result, 09:00-09:10 ET) run 452's bot: BALL 7/8, Challenge 8/8. Below 7 now: 8 colours, Line Clear.
 # run 454 -- run 452's bot + a log-only code for a design held and not worked on (behaviour unchanged). Line Clear 15:3-6 s35-36 + 7 colours s23-24
-challenge 35 9 9 1 21600 10 challenge=15:3
-challenge 35 9 9 1 21600 10 challenge=15:4
-challenge 35 9 9 1 21600 10 challenge=15:5
-challenge 35 9 9 1 21600 10 challenge=15:6
-challenge 36 9 9 1 21600 10 challenge=15:3
-challenge 36 9 9 1 21600 10 challenge=15:4
-challenge 36 9 9 1 21600 10 challenge=15:5
-challenge 36 9 9 1 21600 10 challenge=15:6
-chain_garbage 23 9 9 1 21600 10 colors=7
-combo_storm 23 9 9 1 21600 10 colors=7
-thicc_combo_storm 23 9 9 1 21600 10 colors=7
-insane_combo_storm 23 9 9 1 21600 10 colors=7
-chain_garbage 24 9 9 1 21600 10 colors=7
-combo_storm 24 9 9 1 21600 10 colors=7
-thicc_combo_storm 24 9 9 1 21600 10 colors=7
-insane_combo_storm 24 9 9 1 21600 10 colors=7
+# run 454 -- (result, 09:13-09:23 ET) run 452's bot: Line Clear 5/8 (15:5 s36, 15:6 x2), 7 colours 4/8. The idle design's codes: -44 (not quiet)
+#   only in the opening, -41 (the chain going found nothing) 19-46 a stage -- no idle bug.
+# OWNER (09:15 ET): one mode at a time -- one mode a run, 8 games, until it is at 7/8. 8 colours first (2/8 on run 452's bot), then Line Clear.
+# run 455 -- 8 colours only: the flatness floor's tall-tower case not over a line lost a break's time later (run 452's 8 colours losses). 8 colours s21-22
+chain_garbage 21 9 9 1 21600 10 colors=8
+combo_storm 21 9 9 1 21600 10 colors=8
+thicc_combo_storm 21 9 9 1 21600 10 colors=8
+insane_combo_storm 21 9 9 1 21600 10 colors=8
+chain_garbage 22 9 9 1 21600 10 colors=8
+combo_storm 22 9 9 1 21600 10 colors=8
+thicc_combo_storm 22 9 9 1 21600 10 colors=8
+insane_combo_storm 22 9 9 1 21600 10 colors=8

@@ -1355,3 +1355,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 455 (09:25-09:33 ET): tower guard -- 8c 3/8 (2/8 before), KEPT d827505. run 456: 8c only, survival's last word (latest-lost option over one a break sooner).
 - run 456 (09:35-09:43 ET): survival last word 1 break -- 8c 2/8 (losses later), off. run 457: at 2 breaks. 8c only.
 - run 457 (09:45-09:52 ET): survival last word 2 breaks -- 8c 3/8, KEPT 44f7e85. run 458: 8c only, dig within half a break.
+- run 458 (09:54-10:02 ET): dig half a break -- 8c 3/8, KEPT 12167c3. run 459: 8c only, tower tallOk half a break.

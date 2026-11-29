@@ -1521,6 +1521,9 @@
 #   game's input allowance is unbounded (allow0=1048576), the reserve rules never bite. A 15:6 stage's own chain falls 29% of its frames;
 #   holds are ~8% -- the time goes to set-ups between chains.
 # run 413 -- run 408's bot + the opening raised high no higher than 8 rows (412's insane s22 topped out at 572). 8 colours + Line Clear
+# run 413 -- (result, 01:03-01:11 ET) the opening high raise capped at 8: 8 colours 2/8 (seed 21 lost at 1862 and 1906), Line Clear 6/8
+#   (15:6 s36 at 31.8, lost) -- OFF (back to 253bbcc): the high opening's panels are the first breaks'.
+# run 414 -- the chain going searched ten swaps deep (TA_EXT_DEPTH 10, was 8). Line Clear 15:3-6 s35-36 + 8 colours s21-22
 challenge 35 9 9 1 21600 10 challenge=15:3
 challenge 35 9 9 1 21600 10 challenge=15:4
 challenge 35 9 9 1 21600 10 challenge=15:5

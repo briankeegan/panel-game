@@ -1308,3 +1308,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   (allow0=1048576) -- reserve rules inert. 15:6 stage: own chain falling 29% of frames; holds ~8%; most time is set-ups between chains.
   Panels (run 411) and actions are not the limit; chain time is. Needs a better continuous chain (extension found ~53%).
 - run 413: opening high raise capped at 8 rows (412 insane s22 topped out at 572). 8 colours + Line Clear.
+- run 413 (01:03-01:11 ET): opening cap 8 -- 8c 2/8, LC 6/8 (15:6 s36 31.8 lost), off. run 414: chain going depth 10.

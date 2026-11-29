@@ -57,7 +57,8 @@ static int32_t opLineOn;
                            // taken on while it falls
 #define TA_MAXSW 10        // the swaps a design may take
 #define TA_EXT_WIDTH 80    // the chain going's search: the lines a level keeps, and its swaps deep (the chain puzzles: 80 and 9 went
-#define TA_EXT_DEPTH 8     // furthest on the huge tower, 12 links where 40 and 6 reached 8 to 11)
+// (run 414: 10, was 8 -- a 15:6 stage's own chain falls 29% of its frames, the chain going found a longer chain on ~53% of its asks)
+#define TA_EXT_DEPTH 10     // furthest on the huge tower, 12 links where 40 and 6 reached 8 to 11)
 #define TA_TOP 10          // the stack's top at which a design is built whatever it holds, and the raise's -- a chain is taken to 13 only
                            // with the panels for it: the chain going finds its next link 46% of the time at 8 links, 25% at 10
 #define TA_MARGIN 30       // the frames to spare when the trigger goes down
@@ -476,11 +477,7 @@ static int readBoard_(Read *R) {
   #define OPEN_READY 3
   int openHigh = 0;
   if (opening && !ruleNoEnemy && decQ.narr == 0 && decQ.b->ninc == 0) { int32_t rd = 0, rb = 0; readyOf(decQ.b, &rd, &rb); openHigh = rd >= OPEN_READY; }
-  // (run 413: the opening raised high no higher than OPEN_HIGH rows -- run 412 8 colours insane s22: the opening raised to time attack's top
-  // (10) topped itself out at 572, before the first block landed)
-  #define OPEN_HIGH 8
-  if (ruleNoEnemy && opening && !R->topped && taTo > to) to = taTo;
-  else if (openHigh && opening && !R->topped && imin(taTo, OPEN_HIGH) > to) to = imin(taTo, OPEN_HIGH);
+  if ((ruleNoEnemy || openHigh) && opening && !R->topped && taTo > to) to = taTo;
   raiseRefill = refill; raiseOpening = opening; raiseTo = to;
   int32_t rowsUp = to - (opening ? fullTop(decQ.b) : panelTop(decQ.b));
   if (chaosFuelRaise) { to = panelTop(decQ.b) + 1; rowsUp = 1; }   // (one row at a time: the next decision asks again)

@@ -1573,14 +1573,9 @@
 # run 429 -- (result, 04:04-04:12 ET) no horizon credit for a non-breaking line spending the board: chaos mode 7/8 (6/8 before; thicc
 #   s27 4668), 7 colours 6/8 (insane s23 11482, combo s24 9085) -- KEPT (ac4e4d7), the unasked panel count (-1) guarded now.
 # run 430 -- run 429's bot (the -1 guard). 7 colours s23-24 + Line Clear 15:3-6 s35-36
-chain_garbage 23 9 9 1 21600 10 colors=7
-combo_storm 23 9 9 1 21600 10 colors=7
-thicc_combo_storm 23 9 9 1 21600 10 colors=7
-insane_combo_storm 23 9 9 1 21600 10 colors=7
-chain_garbage 24 9 9 1 21600 10 colors=7
-combo_storm 24 9 9 1 21600 10 colors=7
-thicc_combo_storm 24 9 9 1 21600 10 colors=7
-insane_combo_storm 24 9 9 1 21600 10 colors=7
+# run 430 -- (result, 04:14-04:23 ET) run 429's bot (+ guard): 7 colours 6/8 (insane s23 3284, insane s24 13113), Line Clear 6/8 (15:6 s36
+#   at 32.8 a minute, lost).
+# run 431 -- the opening quiet too (the quiet chain play in the opening; its high raise keeps its two tests). Line Clear + 8 colours
 challenge 35 9 9 1 21600 10 challenge=15:3
 challenge 35 9 9 1 21600 10 challenge=15:4
 challenge 35 9 9 1 21600 10 challenge=15:5
@@ -1589,3 +1584,11 @@ challenge 36 9 9 1 21600 10 challenge=15:3
 challenge 36 9 9 1 21600 10 challenge=15:4
 challenge 36 9 9 1 21600 10 challenge=15:5
 challenge 36 9 9 1 21600 10 challenge=15:6
+chain_garbage 21 9 9 1 21600 10 colors=8
+combo_storm 21 9 9 1 21600 10 colors=8
+thicc_combo_storm 21 9 9 1 21600 10 colors=8
+insane_combo_storm 21 9 9 1 21600 10 colors=8
+chain_garbage 22 9 9 1 21600 10 colors=8
+combo_storm 22 9 9 1 21600 10 colors=8
+thicc_combo_storm 22 9 9 1 21600 10 colors=8
+insane_combo_storm 22 9 9 1 21600 10 colors=8

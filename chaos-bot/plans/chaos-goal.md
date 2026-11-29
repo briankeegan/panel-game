@@ -1327,3 +1327,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 427 (03:37-03:46 ET): wall on stopwatch -- 1HP 8/8, LC 6/8 (15:6 28.1/27.5) -- kept 585e2cd. run 428: NST + chaos mode.
 - run 428 (03:47-04:03 ET): run 427's bot -- NST 7/8, chaos mode 6/8 (chain s28 starved on horizon-credit clears). run 429: no horizon credit under garbage for a non-breaking line leaving < 3 rows of panels beside a break. chaos + 7c.
 - run 429 (04:04-04:12 ET): no horizon credit for board-spending lines -- chaos 7/8, 7c 6/8 -- kept ac4e4d7 (+ -1 guard). run 430: 7c + LC.
+- run 430 (04:14-04:23 ET): 7c 6/8, LC 6/8 (15:6 s36 32.8 lost: a race, >32.8 needed). run 431: the opening quiet too (quiet chain play from the start).

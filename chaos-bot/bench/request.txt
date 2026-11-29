@@ -1553,6 +1553,10 @@
 # run 423 -- the queue's level only with a break ready at the stack's top (topReadyOf 2 rows >= 1) for what drops. 8 colours + NST
 # run 423 -- (result, 02:50-03:01 ET) the queue's level with a break ready at the top: 8 colours 6/8, NST 5/8 (8/8 with three rows of panels).
 # run 424 -- the queue's level with three rows of panels OR a break ready at the top. 8 colours + NST
+# run 424 -- (result, 03:02-03:14 ET) the queue's level with three rows OR a top break: 8 colours 2/8 (two early, before the queue matters),
+#   NST 7/8 -- OFF (back to run 421's three rows, 7b25471).
+# run 425 -- the opening's high raise also only while the board's own rise leaves it 900 frames (combo s22: raised to 48 panels, the rise
+#   killing it by 539, panels spent for stop before any garbage). 8 colours s21-22 + 7 colours s23-24
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8
@@ -1561,11 +1565,11 @@ chain_garbage 22 9 9 1 21600 10 colors=8
 combo_storm 22 9 9 1 21600 10 colors=8
 thicc_combo_storm 22 9 9 1 21600 10 colors=8
 insane_combo_storm 22 9 9 1 21600 10 colors=8
-chain_garbage 31 9 9 1 21600 10 mode=3
-combo_storm 31 9 9 1 21600 10 mode=3
-thicc_combo_storm 31 9 9 1 21600 10 mode=3
-insane_combo_storm 31 9 9 1 21600 10 mode=3
-chain_garbage 32 9 9 1 21600 10 mode=3
-combo_storm 32 9 9 1 21600 10 mode=3
-thicc_combo_storm 32 9 9 1 21600 10 mode=3
-insane_combo_storm 32 9 9 1 21600 10 mode=3
+chain_garbage 23 9 9 1 21600 10 colors=7
+combo_storm 23 9 9 1 21600 10 colors=7
+thicc_combo_storm 23 9 9 1 21600 10 colors=7
+insane_combo_storm 23 9 9 1 21600 10 colors=7
+chain_garbage 24 9 9 1 21600 10 colors=7
+combo_storm 24 9 9 1 21600 10 colors=7
+thicc_combo_storm 24 9 9 1 21600 10 colors=7
+insane_combo_storm 24 9 9 1 21600 10 colors=7

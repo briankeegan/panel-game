@@ -478,7 +478,11 @@ static int readBoard_(Read *R) {
   // (run 421: the ready matches counted within OPEN_TOP_ROWS of the stack's top -- the break must be where the block lands: run 420 8 colours
   // insane s22 raised 36 to 60 panels before the first wave with matches a swap away low in the stack, lost at 988 (and at 572 and 1566 before))
   #define OPEN_TOP_ROWS 2
-  if (opening && !ruleNoEnemy && decQ.narr == 0 && decQ.b->ninc == 0) openHigh = topReadyOf(decQ.b, OPEN_TOP_ROWS) >= OPEN_READY;
+  // (run 425: and only while the board's own rise leaves it OPEN_SAFE frames -- run 424 8 colours combo s22: raised to 48 panels, the rise
+  // alone then losing it by 539, so 9-12 panels at a time were cleared for stop before any garbage, 31 left when the first block came, lost at 946)
+  #define OPEN_SAFE 900
+  if (opening && !ruleNoEnemy && decQ.narr == 0 && decQ.b->ninc == 0)
+    openHigh = topReadyOf(decQ.b, OPEN_TOP_ROWS) >= OPEN_READY && (!F->known[FACT_US_DIES] || F->v[FACT_US_DIES] <= 0 || F->v[FACT_US_DIES] >= OPEN_SAFE);
   if ((ruleNoEnemy || openHigh) && opening && !R->topped && taTo > to) to = taTo;
   raiseRefill = refill; raiseOpening = opening; raiseTo = to;
   int32_t rowsUp = to - (opening ? fullTop(decQ.b) : panelTop(decQ.b));
@@ -2402,7 +2406,7 @@ static Played playOf(const Read *R, int n) {
   // 14-20 panels on the board, the breaks three cells each, lost at 19013; what drops and is broken is the panels the board was short of)
   // (run 418: and only with three rows' worth of panels to break what drops with -- runs 410-416 on it: the starving modes (NST, chaos mode,
   // training_random) lost starved, the garbage let down onto a board with nothing to break it)
-  int queueNear = decQ.b->marginTime == 1 && decQ.b->ninc >= CHAOS_QUEUE_LIMIT - 42 && (panelsOn(decQ.b) >= 3 * W || topReadyOf(decQ.b, 2) >= 1);   /* (run 424: either -- three rows of panels to take it (NST 8/8, 8 colours 3/8) or a break ready at the top (8 colours 6/8, NST 5/8)) */   /* (run 423: with a break ready at the top for what drops -- was three rows of panels (NST 8/8, chaos 7/8, 8 colours 3/8 twice); two rows: 8 colours 1/8) */   // (run 408: from eight -- at six (runs 406-407) 8 colours 6/8, 1 HP 8/8, 7 colours 2/8; at ten (run 405) 7 colours 8/8, 8 colours 4/8) (run 406: from six waiting -- run 405 from ten: 7 colours 8/8, 8 colours 4/8 all late with 13-19 waiting; run 405: from ten, was fifteen -- run 403 7 colours insane s24, 16-23 waiting, lost at 20107)
+  int queueNear = decQ.b->marginTime == 1 && decQ.b->ninc >= CHAOS_QUEUE_LIMIT - 42 && panelsOn(decQ.b) >= 3 * W;   // (run 408: from eight -- at six (runs 406-407) 8 colours 6/8, 1 HP 8/8, 7 colours 2/8; at ten (run 405) 7 colours 8/8, 8 colours 4/8) (run 406: from six waiting -- run 405 from ten: 7 colours 8/8, 8 colours 4/8 all late with 13-19 waiting; run 405: from ten, was fifteen -- run 403 7 colours insane s24, 16-23 waiting, lost at 20107)
   if (P.line && (!R->under || queueNear) && !R->up && decQ.b->ninc > 0 && P.line->apBroke <= 0) {
     int32_t waiting = 0;
     for (int i = 0; i < decQ.b->ninc; i++) waiting += decQ.b->inc[i].height > 0 ? decQ.b->inc[i].height : 1;

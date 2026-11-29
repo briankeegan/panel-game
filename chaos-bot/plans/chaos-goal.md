@@ -1321,3 +1321,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 421 (02:28-02:36 ET): opening high raise needs ready matches at the top -- 8c 3/8 (no early losses), LC 5/8 -- kept 7b25471. run 422: queue level from 2 rows of panels, 8c + NST.
 - run 422 (02:37-02:49 ET): queue level at 2 rows -- 8c 1/8, NST 7/8, off. run 423: queue level needs a break ready at the top.
 - run 423 (02:50-03:01 ET): queue level needs top break -- 8c 6/8, NST 5/8. run 424: 3 rows of panels OR top break.
+- run 424 (03:02-03:14 ET): queue level 3 rows OR top break -- 8c 2/8, NST 7/8, off (back to 7b25471). run 425: opening high raise only while the rise leaves 900 frames.

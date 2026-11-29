@@ -1274,3 +1274,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 387 (20:12-20:20 ET): flatness never sooner under garbage -- 12/16 (8c 6/8 none early, LC 6/8), kept dcf82e2. run 388: one worker.
 - run 388 (20:21-20:29 ET): one worker -- 8/16 (8c 2/8 opening-high), off. run 389: designer full search time.
 - run 389 (20:30-20:39 ET): designer full search -- 8/16 (15:6 30.1, 31.1), off. run 390: TA_LINKS 8.
+- run 390 (20:40-20:49 ET): TA_LINKS 8 -- 9/16, off. Line Clear stage = a health race (chaos Health.lua: chain damage capped 12, enemy recovers); 15:6 needs ~31+/min sustained. run 391: run 387's bot on 7 colours + 1HP.

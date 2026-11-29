@@ -52,8 +52,7 @@ static int32_t chaosRaiseTo(const Board *b) {
 static int32_t refillAsked, refillReady, refillAlive;   // (the floor's raise: the rows asked, ready, alive -- the log's)
 static int32_t raiseWait; static Board *raiseWaitBoard;   // (the floor's raise put off to the frame the stack takes one, and that board)
 static int32_t opLineOn;
-// (run 390: 8, was 13 -- run 389's full search fired one design a 15:6 stage; a design of 8 links built at once, the board held less)
-#define TA_LINKS 8        // a design this long is built at once
+#define TA_LINKS 13        // a design this long is built at once
 #define TA_DESIGN_MS 600   // the time searched on a design before it is built, at most -- a short start fired soon; the chain is
                            // taken on while it falls
 #define TA_MAXSW 10        // the swaps a design may take

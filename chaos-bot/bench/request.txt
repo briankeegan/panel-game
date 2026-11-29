@@ -1524,19 +1524,23 @@
 # run 413 -- (result, 01:03-01:11 ET) the opening high raise capped at 8: 8 colours 2/8 (seed 21 lost at 1862 and 1906), Line Clear 6/8
 #   (15:6 s36 at 31.8, lost) -- OFF (back to 253bbcc): the high opening's panels are the first breaks'.
 # run 414 -- the chain going searched ten swaps deep (TA_EXT_DEPTH 10, was 8). Line Clear 15:3-6 s35-36 + 8 colours s21-22
-challenge 35 9 9 1 21600 10 challenge=15:3
-challenge 35 9 9 1 21600 10 challenge=15:4
-challenge 35 9 9 1 21600 10 challenge=15:5
-challenge 35 9 9 1 21600 10 challenge=15:6
-challenge 36 9 9 1 21600 10 challenge=15:3
-challenge 36 9 9 1 21600 10 challenge=15:4
-challenge 36 9 9 1 21600 10 challenge=15:5
-challenge 36 9 9 1 21600 10 challenge=15:6
-chain_garbage 21 9 9 1 21600 10 colors=8
-combo_storm 21 9 9 1 21600 10 colors=8
-thicc_combo_storm 21 9 9 1 21600 10 colors=8
-insane_combo_storm 21 9 9 1 21600 10 colors=8
-chain_garbage 22 9 9 1 21600 10 colors=8
-combo_storm 22 9 9 1 21600 10 colors=8
-thicc_combo_storm 22 9 9 1 21600 10 colors=8
-insane_combo_storm 22 9 9 1 21600 10 colors=8
+# run 414 -- (result, 01:13-01:24 ET) the chain going ten deep: Line Clear 5/8 (15:6 at 25.6, 21.4; found 58-63% of asks, fewer rows),
+#   8 colours 3/8 -- OFF (back to 253bbcc).
+# run 415 -- run 408's bot (253bbcc) on margin 4 and training_random (not measured since the queue's level). margin 4 s25-26 +
+#   training_random s39-40
+chain_garbage 25 9 9 1 21600 10 margin=4
+combo_storm 25 9 9 1 21600 10 margin=4
+thicc_combo_storm 25 9 9 1 21600 10 margin=4
+insane_combo_storm 25 9 9 1 21600 10 margin=4
+chain_garbage 26 9 9 1 21600 10 margin=4
+combo_storm 26 9 9 1 21600 10 margin=4
+thicc_combo_storm 26 9 9 1 21600 10 margin=4
+insane_combo_storm 26 9 9 1 21600 10 margin=4
+training_random 39 8 8 1 21600 10
+training_random 39 9 9 1 21600 10
+training_random 39 10 10 1 21600 10
+training_random 39 11 11 1 21600 10
+training_random 40 8 8 1 21600 10
+training_random 40 9 9 1 21600 10
+training_random 40 10 10 1 21600 10
+training_random 40 11 11 1 21600 10

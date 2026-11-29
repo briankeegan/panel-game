@@ -57,8 +57,7 @@ static int32_t opLineOn;
                            // taken on while it falls
 #define TA_MAXSW 10        // the swaps a design may take
 #define TA_EXT_WIDTH 80    // the chain going's search: the lines a level keeps, and its swaps deep (the chain puzzles: 80 and 9 went
-// (run 414: 10, was 8 -- a 15:6 stage's own chain falls 29% of its frames, the chain going found a longer chain on ~53% of its asks)
-#define TA_EXT_DEPTH 10     // furthest on the huge tower, 12 links where 40 and 6 reached 8 to 11)
+#define TA_EXT_DEPTH 8     // furthest on the huge tower, 12 links where 40 and 6 reached 8 to 11)
 #define TA_TOP 10          // the stack's top at which a design is built whatever it holds, and the raise's -- a chain is taken to 13 only
                            // with the panels for it: the chain going finds its next link 46% of the time at 8 links, 25% at 10
 #define TA_MARGIN 30       // the frames to spare when the trigger goes down

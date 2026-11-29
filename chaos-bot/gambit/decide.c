@@ -482,9 +482,7 @@ static int readBoard_(Read *R) {
   #define OPEN_TOP_ROWS 2
   // (run 425: and only while the board's own rise leaves it OPEN_SAFE frames -- run 424 8 colours combo s22: raised to 48 panels, the rise
   // alone then losing it by 539, so 9-12 panels at a time were cleared for stop before any garbage, 31 left when the first block came, lost at 946)
-  // (run 446: 1200, was 900 -- runs 434-443 lost 1-4 games a run before frame 4000 at 7-8 colours, the opening raised to 40-44 panels
-  // by frame 500 and the first blocks landing on it: run 443 8 colours insane s22 44 at 507, lost at 4183)
-  #define OPEN_SAFE 1200
+  #define OPEN_SAFE 900
   if (opening && !ruleNoEnemy && decQ.narr == 0 && decQ.b->ninc == 0)
     openHigh = topReadyOf(decQ.b, OPEN_TOP_ROWS) >= OPEN_READY && (!F->known[FACT_US_DIES] || F->v[FACT_US_DIES] <= 0 || F->v[FACT_US_DIES] >= OPEN_SAFE);
   if ((ruleNoEnemy || openHigh) && opening && !R->topped && taTo > to) to = taTo;

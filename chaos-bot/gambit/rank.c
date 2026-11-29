@@ -1211,7 +1211,11 @@ static int compareJudged(const Judge *x, const Judge *y) {
     int differ = (tx >= TOWER_ROWS) != (ty >= TOWER_ROWS) || (tx >= TOWER_ROWS && ty >= TOWER_ROWS && iabs(tx - ty) >= (tall ? 1 : TOWER_STEP));
     if (differ) {
       const Judge *f = tx < ty ? x : y, *t = tx < ty ? y : x;
-      if (!f->o.dead && diesAt(f) >= rankSave && diesAt(f) < 1e299 && (tall || lostAlike(f, t) || lostOf(f) >= lostOf(t)) &&
+      // (run 447: the tall tower's flatter first no longer "lost sooner or not" -- not where it is lost a break's time (rankSave) sooner:
+      // run 446 7 colours chain s24, 21000-21065, holds lost at 154, 141, 128 put over lines lost at 356, 385, 335, lost at 21569; k1216 among
+      // the sooner-dying picks of runs 436-446)
+      int tallOk = tall && !t->o.dead && diesAt(t) < 1e299 ? diesAt(t) - diesAt(f) < rankSave : tall;
+      if (!f->o.dead && diesAt(f) >= rankSave && diesAt(f) < 1e299 && (tallOk || lostAlike(f, t) || lostOf(f) >= lostOf(t)) &&
           (imax(0, f->apBroke) >= imax(0, t->apBroke) || !(t->apBroke > 0)) && (f->hold || lineWalk(f) <= WALK_EARN))
         return (cmpKey = __LINE__, (f == x ? -1 : 1));
     }

@@ -1343,3 +1343,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 443 (06:57-07:07 ET): hold-only fuel raise never taken (chaos blocks manual raise when active) -- 7c 7/8, 8c 3/8; removed. run 444: aad00cf on training_random + Challenge.
 - run 444 (07:09-07:17 ET): aad00cf -- training_random 7/8, Challenge 6/8. run 445: let-drop near the queue limit on the next piece. training_random + 8c.
 - run 445 (07:20-07:28 ET): queue door -- tr 6/8, 8c 4/8, off. run 446: OPEN_SAFE 1200 (was 900). 8c + 7c.
+- run 446 (07:30-07:44 ET): OPEN_SAFE 1200 -- 8c 5/8, 7c 5/8, off. run 447: tall-tower flatness no sooner by a break. 7c + 8c.

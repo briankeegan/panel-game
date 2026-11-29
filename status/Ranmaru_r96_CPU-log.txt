@@ -1,7 +1,56 @@
-run 46289339567, as of 2026-11-29T17:29:30Z
+run 46289339567, as of 2026-11-29T17:31:34Z
 
 === Bot 'Ranmaru_r96_CPU' (gambit, L10, cursor 4/12, unranked) is idle in the lobby on panelattack.com:49569 ===
     Open your client, CHALLENGE 'Ranmaru_r96_CPU' in the lobby, and play — it auto-accepts.
     Ctrl+C to stop.
+
+game about to start: both players are ready
+match opponent: bramp
+match start: building the match (seed nil, stage nil, opponent ?)
+match start: the match is built
+match start: the match is started
+match start: gambit: creating the link
+match start: gambit: the link is created
+match start: gambit: the link is starting the match
+match start: gambit: the link has started the match
+both ready — match starting
+garbage landed: our stopWatch 650 clock 838, transits in flight before this frame {}, opponent copy 0 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 656 clock 844, transits in flight before this frame {}, opponent copy 0 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1390 clock 1578, transits in flight before this frame {}, opponent copy 0 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1396 clock 1584, transits in flight before this frame {}, opponent copy 0 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1537 clock 1725, transits in flight before this frame {1537}, opponent copy 0 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1977 clock 2165, transits in flight before this frame {}, opponent copy 0 frames behind, rollbacks so far 0
+REPLAY {"inputs":[["A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","
+engine rolled our stack back 0 times for late garbage this match
+match against: bramp
+match against id: 8522
+match over — bot won (pace: worst 0.29 frames off schedule); waiting for a rematch
+memory after match: rss 4789936 kB, threads 9, lua 40161 kB
+game about to start: both players are ready
+match opponent: bramp
+match start: building the match (seed nil, stage nil, opponent ?)
+match start: the match is built
+match start: the match is started
+match start: gambit: creating the link
+match start: gambit: the link is created
+match start: gambit: the link is starting the match
+match start: gambit: the link has started the match
+both ready — match starting
+garbage landed: our stopWatch 416 clock 604, transits in flight before this frame {416}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 685 clock 873, transits in flight before this frame {713}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 695 clock 883, transits in flight before this frame {713}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 713 clock 901, transits in flight before this frame {713}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1092 clock 1280, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 2120 clock 2308, transits in flight before this frame {2120}, opponent copy 0 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 2163 clock 2351, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1795973244,"at":1795973244}
+live: {"state":"playing","opp":"bramp","since":1795973408,"at":1795973408}
+live: {"state":"lobby","opp":null,"since":1795973446,"at":1795973446}
+live: {"state":"playing","opp":"bramp","since":1795973451,"at":1795973451}
+[publish] 1 games finished so far; between two games of a set; the last publish 210 s ago
+[publish] publishing the games so far (1 finished)
+[publish] run 46289339567: 1 games added (r96, d4bbb21a, 1 new replays)
+[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 1)

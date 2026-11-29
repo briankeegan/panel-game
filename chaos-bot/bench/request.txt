@@ -1507,19 +1507,23 @@
 # run 408 -- (result, 00:00-00:16 ET) the level for the queue from eight waiting: 7 colours survived 7/8 (insane s23 4950), 8 colours
 #   6/8 (chain s22 6303, combo s22 8198, both opening-high) -- KEPT (253bbcc).
 # run 409 -- run 408's bot on Line Clear and 1 HP. Line Clear 15:3-6 s35-36 + 1HP s29-30
-challenge 35 9 9 1 21600 10 challenge=15:3
-challenge 35 9 9 1 21600 10 challenge=15:4
-challenge 35 9 9 1 21600 10 challenge=15:5
-challenge 35 9 9 1 21600 10 challenge=15:6
-challenge 36 9 9 1 21600 10 challenge=15:3
-challenge 36 9 9 1 21600 10 challenge=15:4
-challenge 36 9 9 1 21600 10 challenge=15:5
-challenge 36 9 9 1 21600 10 challenge=15:6
-chain_garbage 29 9 9 1 21600 10 mode=2
-combo_storm 29 9 9 1 21600 10 mode=2
-thicc_combo_storm 29 9 9 1 21600 10 mode=2
-insane_combo_storm 29 9 9 1 21600 10 mode=2
-chain_garbage 30 9 9 1 21600 10 mode=2
-combo_storm 30 9 9 1 21600 10 mode=2
-thicc_combo_storm 30 9 9 1 21600 10 mode=2
-insane_combo_storm 30 9 9 1 21600 10 mode=2
+# run 409 -- (result, 00:17-00:27 ET) run 408's bot: Line Clear 5/8 (15:5 s35 topped out; 15:6 at 29.5, 26.2), 1 HP 7/8 (thicc s29 4593,
+#   starved).
+# run 410 -- run 408's bot on chaos mode and queue limit (the queue's level applies with the margin off). chaos mode s27-28 + queue limit
+#   s37-38
+chain_garbage 27 9 9 1 21600 10 chaosmode=1
+combo_storm 27 9 9 1 21600 10 chaosmode=1
+thicc_combo_storm 27 9 9 1 21600 10 chaosmode=1
+insane_combo_storm 27 9 9 1 21600 10 chaosmode=1
+chain_garbage 28 9 9 1 21600 10 chaosmode=1
+combo_storm 28 9 9 1 21600 10 chaosmode=1
+thicc_combo_storm 28 9 9 1 21600 10 chaosmode=1
+insane_combo_storm 28 9 9 1 21600 10 chaosmode=1
+chain_garbage 37 9 9 1 21600 10 qlimit=1
+combo_storm 37 9 9 1 21600 10 qlimit=1
+thicc_combo_storm 37 9 9 1 21600 10 qlimit=1
+insane_combo_storm 37 9 9 1 21600 10 qlimit=1
+chain_garbage 38 9 9 1 21600 10 qlimit=1
+combo_storm 38 9 9 1 21600 10 qlimit=1
+thicc_combo_storm 38 9 9 1 21600 10 qlimit=1
+insane_combo_storm 38 9 9 1 21600 10 qlimit=1

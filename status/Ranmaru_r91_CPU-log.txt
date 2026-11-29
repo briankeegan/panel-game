@@ -1,4 +1,4 @@
-run 46239699260, as of 2026-11-29T09:49:22Z
+run 46239699260, as of 2026-11-29T09:51:25Z
 opponent topped out: clock 2010 stopWatch 1822 stop 57 pre-stop 256 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
 opponent topped out: clock 2040 stopWatch 1852 stop 57 pre-stop 226 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
 opponent topped out: clock 2070 stopWatch 1882 stop 57 pre-stop 196 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
@@ -150,7 +150,6 @@ memory after match: rss 9390592 kB, threads 9, lua 43159 kB
 game about to start: both players are ready
 set over: the room is closed, back in the lobby
 --- publish (the last 30 lines) ---
-[publish] published (attempt 1)
 live: {"state":"lobby","opp":null,"since":1795940924,"at":1795940924}
 [publish] 20 games finished so far; the set is over; the last publish 60 s ago
 [publish] publishing the games so far (20 finished)
@@ -180,3 +179,4 @@ live: {"state":"lobby","opp":null,"since":1795944305,"at":1795944607}
 live: {"state":"lobby","opp":null,"since":1795944305,"at":1795944909}
 live: {"state":"lobby","opp":null,"since":1795944305,"at":1795945211}
 live: {"state":"lobby","opp":null,"since":1795944305,"at":1795945513}
+live: {"state":"lobby","opp":null,"since":1795944305,"at":1795945815}

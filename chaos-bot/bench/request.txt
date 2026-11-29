@@ -1582,14 +1582,8 @@
 # run 433 -- the fuel raise under garbage below three rows' worth of material (was two). 7 colours s23-24 + chaos mode s27-28
 # run 433 -- (result, 04:55-05:04 ET) fuel raise below three rows of material: chaos mode 8/8, 7 colours 5/8 (no starved losses: no-line with 19-36 panels) -- KEPT for chaos.
 # run 434 -- DIG THE BACKLOG only when the dig lives a break's time. 7 colours s23-24 + 8 colours s21-22
-chain_garbage 23 9 9 1 21600 10 colors=7
-combo_storm 23 9 9 1 21600 10 colors=7
-thicc_combo_storm 23 9 9 1 21600 10 colors=7
-insane_combo_storm 23 9 9 1 21600 10 colors=7
-chain_garbage 24 9 9 1 21600 10 colors=7
-combo_storm 24 9 9 1 21600 10 colors=7
-thicc_combo_storm 24 9 9 1 21600 10 colors=7
-insane_combo_storm 24 9 9 1 21600 10 colors=7
+# run 434 -- (result, 05:06-05:16 ET) dig only when the dig lives a break: 7 colours 5/8, 8 colours 2/8 -- OFF.
+# run 435 -- run 433's bot (565ffc2, fuel raise below three rows) on 8 colours and Line Clear (neither measured with it). 8 colours s21-22 + Line Clear 15:3-6 s35-36
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8
@@ -1598,3 +1592,11 @@ chain_garbage 22 9 9 1 21600 10 colors=8
 combo_storm 22 9 9 1 21600 10 colors=8
 thicc_combo_storm 22 9 9 1 21600 10 colors=8
 insane_combo_storm 22 9 9 1 21600 10 colors=8
+challenge 35 9 9 1 21600 10 challenge=15:3
+challenge 35 9 9 1 21600 10 challenge=15:4
+challenge 35 9 9 1 21600 10 challenge=15:5
+challenge 35 9 9 1 21600 10 challenge=15:6
+challenge 36 9 9 1 21600 10 challenge=15:3
+challenge 36 9 9 1 21600 10 challenge=15:4
+challenge 36 9 9 1 21600 10 challenge=15:5
+challenge 36 9 9 1 21600 10 challenge=15:6

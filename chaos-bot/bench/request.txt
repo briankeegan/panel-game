@@ -1417,6 +1417,10 @@
 # run 380 -- (result, 18:56-19:04 ET) a quiet board aims at chains of 4+: 8 colours 3/8, Line Clear 6/8 (15:6 at 26.6, 20.8) -- 9/16:
 #   OFF (back to 5d1e6d6).
 # run 381 -- the chain going's search wider (TA_EXT_WIDTH 120, was 80; it found a longer chain on 53% of asks). 8 colours + Line Clear
+# run 381 -- (result, 19:06-19:15 ET) the chain going's search 120 wide: 8 colours 6/8, Line Clear 6/8 (15:6 at 27.4, 29.2) -- 12/16:
+#   OFF. The owner: no reruns; the worst case matters.
+# run 382 -- run 363's bot + the game's clock read again (the owner: they all use the clock): within 150 frames of a match's time limit
+#   the chain going is no longer extended and the chain is let end, its rows sent. 8 colours s21-22 + Line Clear 15:3-6 s35-36
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

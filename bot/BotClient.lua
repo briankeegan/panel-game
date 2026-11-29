@@ -387,6 +387,14 @@ end
 -- client runs -- with our stack local and the opponent's fed by relayed inputs.
 function BotClient:startMatch()
   local Match = require("common.engine.Match")
+  -- WHO THIS GAME IS AGAINST, said as it starts (the "match against" line comes only when it ends): the stats page's "playing now"
+  -- line reads it (dashboard/live_now.sh). Only a game with someone in the room says it -- the offline pre-flight game has nobody.
+  do
+    local others = {}
+    for _, p in pairs(self.players or {}) do if p.name and p.name ~= self.name then others[#others + 1] = tostring(p.name) end end
+    table.sort(others)
+    if #others > 0 then print("match opponent: " .. table.concat(others, ", ")) end
+  end
   print(string.format("match start: building the match (seed %s, stage %s, opponent %s)",
     tostring(self.matchStart.replay and self.matchStart.replay.settings and self.matchStart.replay.settings.panelSource and self.matchStart.replay.settings.panelSource.seed),
     tostring(self.matchStart.replay and self.matchStart.replay.settings and self.matchStart.replay.settings.metadata and self.matchStart.replay.settings.metadata.stageId),

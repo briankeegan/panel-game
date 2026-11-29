@@ -1302,3 +1302,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 408 (00:00-00:16 ET): queue-level from 8 -- 7 colours 7/8, 8 colours 6/8 -- kept 253bbcc. run 409: LC + 1HP on it.
 - run 409 (00:17-00:27 ET): run 408's bot -- LC 5/8, 1HP 7/8. run 410: chaos mode + queue limit.
 - OWNER (00:29 ET): Line Clear 15:6 never wins -- why did you move on? Back on Line Clear. run 410 let finish. Material math: 31 rows/min needs ~110 panels/min (~18 rows); the bot raises 10-22 times a stage and starves; the raise top drops with unevenness and the fuel raise needs garbage. run 411: fuel raise in every game, no-garbage fuel = panels < 3 rows.
+- run 410 (00:28-00:40 ET): run 408's bot -- chaos mode 6/8 (chain s27 3964 starved, thicc s28 18802), queue limit 8/8.

@@ -1312,3 +1312,6 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 414 (01:13-01:24 ET): chain going depth 10 -- LC 5/8, 8c 3/8, off. Line Clear limit: chain falling 29% of a 15:6 stage; panels, inputs, extension depth not it. run 415: base on margin 4 + training_random.
 - run 415 (01:26-01:35 ET): run 408's bot -- margin 4 8/8, training_random 6/8. run 416: NST + BALL.
 - run 416 (01:36-01:51 ET): run 408's bot -- NST 6/8, BALL 7/8 (8/8 each on 363's), all starved. run 417: Challenge.
+- run 417 (01:52-01:57 ET): Challenge 7/8. SWEEP OF RUN 408's BOT (253bbcc): queue limit 8, margin 4 8, 7 colours 7, 1HP 7, BALL 7,
+  Challenge 7; 8 colours 6, chaos mode 6, training_random 6, NST 6; Line Clear 5-6 (15:6 never). The 6/8 modes lose starved.
+- run 418: queue level only with >= 3 rows of panels. NST + chaos mode.

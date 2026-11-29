@@ -1,4 +1,4 @@
-run 46239699260, as of 2026-11-29T09:12:15Z
+run 46239699260, as of 2026-11-29T09:14:18Z
 opponent topped out: clock 690 stopWatch 502 stop 0 pre-stop 0 shake 38 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 720 stopWatch 532 stop 0 pre-stop 30 shake 8 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 750 stopWatch 562 stop 0 pre-stop 0 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
@@ -150,7 +150,6 @@ set over: the room is closed, back in the lobby
 game about to start: both players are ready
 set over: the room is closed, back in the lobby
 --- publish (the last 30 lines) ---
-[publish] 18 games finished so far; between two games of a set; the last publish 60 s ago
 [publish] publishing the games so far (18 finished)
 live: {"state":"playing","opp":"Spyda1221","since":1795940792,"at":1795940792}
 [publish] run 46239699260: 1 games added (r91, 9444f8cb, 1 new replays)
@@ -180,3 +179,4 @@ live: {"state":"lobby","opp":null,"since":1795940924,"at":1795942434}
 live: {"state":"lobby","opp":null,"since":1795940924,"at":1795942736}
 live: {"state":"lobby","opp":null,"since":1795940924,"at":1795943038}
 live: {"state":"lobby","opp":null,"since":1795940924,"at":1795943340}
+live: {"state":"lobby","opp":null,"since":1795940924,"at":1795943642}

@@ -1,4 +1,4 @@
-run 46233494279, as of 2026-11-29T07:29:11Z
+run 46233494279, as of 2026-11-29T07:31:15Z
 garbage landed: our stopWatch 11758 clock 11946, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 11772 clock 11960, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 11776 clock 11964, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
@@ -150,7 +150,6 @@ memory after match: rss 6772308 kB, threads 9, lua 43203 kB
 game about to start: both players are ready
 set over: the room is closed, back in the lobby
 --- publish (the last 30 lines) ---
-live: {"state":"lobby","opp":null,"since":1795934591,"at":1795935195}
 live: {"state":"lobby","opp":null,"since":1795934591,"at":1795935501}
 live: {"state":"lobby","opp":null,"since":1795934591,"at":1795935803}
 live: {"state":"lobby","opp":null,"since":1795934591,"at":1795936105}
@@ -180,3 +179,4 @@ live: {"state":"lobby","opp":null,"since":1795937109,"at":1795937109}
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] asked for the Cloudflare Pages copy
 [publish] published (attempt 1)
+live: {"state":"lobby","opp":null,"since":1795937109,"at":1795937411}

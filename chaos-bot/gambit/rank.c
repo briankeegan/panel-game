@@ -1105,7 +1105,9 @@ static int compareJudged(const Judge *x, const Judge *y) {
     int32_t bx = imax(0, x->apBroke) / W, by = imax(0, y->apBroke) / W;
     if (bx != by) {
       const Judge *dig = bx > by ? x : y, *other = dig == x ? y : x;
-      if (lostOf(other) - lostOf(dig) < rankSave) return (cmpKey = __LINE__, (dig == x ? -1 : 1));
+      // (run 434: and only when the dig itself lives a break's time -- run 433 7 colours thicc s23 dug on lines lost 142 frames out
+      // over ones lost at 245, five decisions running into the top-out at 9445)
+      if (lostOf(other) - lostOf(dig) < rankSave && lostOf(dig) >= rankSave) return (cmpKey = __LINE__, (dig == x ? -1 : 1));
     }
   }
   // (CHAOS, STOP TIME IS A MAX, NOT A SUM: a new award only replaces what is left (checkMatches.lua awardStopTime), so panels cleared

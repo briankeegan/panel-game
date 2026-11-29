@@ -1580,6 +1580,8 @@
 # run 432 -- no horizon credit under garbage for a non-breaking line leaving under four rows of panels (was three). 7 colours + chaos mode
 # run 432 -- (result, 04:38-04:52 ET) horizon credit off from four rows: 7 colours 5/8, chaos mode 6/8 (both 7/8 or 6/8 before), all starved -- OFF.
 # run 433 -- the fuel raise under garbage below three rows' worth of material (was two). 7 colours s23-24 + chaos mode s27-28
+# run 433 -- (result, 04:55-05:04 ET) fuel raise below three rows of material: chaos mode 8/8, 7 colours 5/8 (no starved losses: no-line with 19-36 panels) -- KEPT for chaos.
+# run 434 -- DIG THE BACKLOG only when the dig lives a break's time. 7 colours s23-24 + 8 colours s21-22
 chain_garbage 23 9 9 1 21600 10 colors=7
 combo_storm 23 9 9 1 21600 10 colors=7
 thicc_combo_storm 23 9 9 1 21600 10 colors=7
@@ -1588,11 +1590,11 @@ chain_garbage 24 9 9 1 21600 10 colors=7
 combo_storm 24 9 9 1 21600 10 colors=7
 thicc_combo_storm 24 9 9 1 21600 10 colors=7
 insane_combo_storm 24 9 9 1 21600 10 colors=7
-chain_garbage 27 9 9 1 21600 10 chaosmode=1
-combo_storm 27 9 9 1 21600 10 chaosmode=1
-thicc_combo_storm 27 9 9 1 21600 10 chaosmode=1
-insane_combo_storm 27 9 9 1 21600 10 chaosmode=1
-chain_garbage 28 9 9 1 21600 10 chaosmode=1
-combo_storm 28 9 9 1 21600 10 chaosmode=1
-thicc_combo_storm 28 9 9 1 21600 10 chaosmode=1
-insane_combo_storm 28 9 9 1 21600 10 chaosmode=1
+chain_garbage 21 9 9 1 21600 10 colors=8
+combo_storm 21 9 9 1 21600 10 colors=8
+thicc_combo_storm 21 9 9 1 21600 10 colors=8
+insane_combo_storm 21 9 9 1 21600 10 colors=8
+chain_garbage 22 9 9 1 21600 10 colors=8
+combo_storm 22 9 9 1 21600 10 colors=8
+thicc_combo_storm 22 9 9 1 21600 10 colors=8
+insane_combo_storm 22 9 9 1 21600 10 colors=8

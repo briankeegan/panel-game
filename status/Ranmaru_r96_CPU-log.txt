@@ -1,14 +1,4 @@
-run 46289339567, as of 2026-11-29T19:33:26Z
-garbage landed: our stopWatch 7094 clock 7282, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 7290 stopWatch 7102 stop 60 pre-stop 26 shake 0 health 1, top rows r12=000ggg r11=gggggg r10=gggggg
-opponent topped out: clock 7290 stopWatch 7102 stop 60 pre-stop 26 shake 0 health 1, top rows r12=000ggg r11=gggggg r10=gggggg
-opponent topped out: clock 7440 stopWatch 7252 stop 10 pre-stop 0 shake 0 health 1, top rows r12=0ggggg r11=ggggg0 r10=gggggg
-opponent topped out: clock 7440 stopWatch 7252 stop 10 pre-stop 0 shake 0 health 1, top rows r12=0ggggg r11=ggggg0 r10=gggggg
-opponent topped out: clock 7470 stopWatch 7282 stop 60 pre-stop 300 shake 0 health 1, top rows r12=0ggggg r11=ggggg0 r10=gggggg
-opponent topped out: clock 7470 stopWatch 7282 stop 60 pre-stop 300 shake 0 health 1, top rows r12=0ggggg r11=ggggg0 r10=gggggg
-opponent topped out: clock 7500 stopWatch 7312 stop 60 pre-stop 270 shake 0 health 1, top rows r12=0ggggg r11=ggggg0 r10=gggggg
-opponent topped out: clock 7530 stopWatch 7342 stop 60 pre-stop 240 shake 0 health 1, top rows r12=0ggggg r11=ggggg0 r10=gggggg
-opponent topped out: clock 7560 stopWatch 7372 stop 60 pre-stop 210 shake 0 health 1, top rows r12=0ggggg r11=ggggg0 r10=gggggg
+run 46289339567, as of 2026-11-29T19:35:30Z
 opponent topped out: clock 7560 stopWatch 7372 stop 60 pre-stop 210 shake 0 health 1, top rows r12=0ggggg r11=ggggg0 r10=gggggg
 garbage landed: our stopWatch 7425 clock 7613, transits in flight before this frame {}, opponent copy 0 frames behind, rollbacks so far 0
 opponent topped out: clock 7620 stopWatch 7432 stop 60 pre-stop 150 shake 0 health 1, top rows r12=0ggggg r11=ggggg0 r10=gggggg
@@ -149,6 +139,16 @@ match over — bot won (pace: worst 3.68 frames off schedule); waiting for a rem
 memory after match: rss 8654640 kB, threads 9, lua 43434 kB
 game about to start: both players are ready
 set over: the room is closed, back in the lobby
+game about to start: both players are ready
+match opponent: some_noob
+match start: building the match (seed nil, stage nil, opponent ?)
+match start: the match is built
+match start: the match is started
+match start: gambit: creating the link
+match start: gambit: the link is created
+match start: gambit: the link is starting the match
+match start: gambit: the link has started the match
+both ready — match starting
 --- publish (the last 30 lines) ---
 live: {"state":"playing","opp":"Azyyy","since":1795977718,"at":1795977718}
 live: {"state":"lobby","opp":null,"since":1795977823,"at":1795977823}

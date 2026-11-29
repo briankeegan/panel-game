@@ -1278,3 +1278,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 391 (20:51-21:00 ET): run 387's bot -- 7 colours 3/8, 1HP 5/8 (363's: 5/8, 6/8). run 392: run 386's bot on the same (isolate 387's change).
 - run 392 (21:01-21:09 ET): run 386's bot -- 7c 5/8, 1HP 7/8 (12/16 vs 387's 8/16): base is 386 (8d4ed8e). run 393: quiet raise only when calm (1200 frames).
 - run 393 (21:11-21:19 ET): quiet raise only when calm -- 8/16 (8c 3/8, LC 5/8 opening-spent), off; base run 386's bot (8d4ed8e). Workflow to 32 games: each change judged on every seed twice (16 a mode) -- the worst case seen, not a rerun of old code.
+- run 394: 32 games (8c x2 + LC x2), OPEN_READY 3 on run 386's bot.

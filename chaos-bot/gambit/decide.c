@@ -468,7 +468,9 @@ static int readBoard_(Read *R) {
   // a break. Any game, nothing told of or queued and OPEN_READY matches or more a swap away: the opening raises to time attack's top; a
   // block told of meanwhile stops it where the board lives through it (OPEN_TOP's cap below). Run 367: 8 colours 6/8 (this bot's own
   // level on the same play, runs 363/382/383/385: 7, 5, 2, 3), Line Clear 6/8, the 6-colour stages faster)
-  #define OPEN_READY 2
+  // (run 394: three, was two -- runs 386-393 on the opening raised high: 8 colours lost to the opening raised high (opening-high) in most
+  // runs, Line Clear to the opening spent; a surer break in hand before the opening goes high)
+  #define OPEN_READY 3
   int openHigh = 0;
   if (opening && !ruleNoEnemy && decQ.narr == 0 && decQ.b->ninc == 0) { int32_t rd = 0, rb = 0; readyOf(decQ.b, &rd, &rb); openHigh = rd >= OPEN_READY; }
   if ((ruleNoEnemy || openHigh) && opening && !R->topped && taTo > to) to = taTo;

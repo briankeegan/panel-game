@@ -1458,6 +1458,9 @@
 #   is the base; run 387's floor test cost 7 colours and 1 HP.
 # run 393 -- the quiet raise only on a CALM board (nothing come for 1200 frames); the chain play on any quiet board. 8 colours s21-22 +
 #   Line Clear 15:3-6 s35-36
+# run 393 -- (result, 21:11-21:19 ET) the quiet raise only when calm: 8 colours 3/8, Line Clear 5/8 -- 8/16: OFF. Base: run 386's bot.
+# run 394 -- THIRTY-TWO GAMES, EACH SEED TWICE (the worst case seen; not a rerun of earlier code): the opening raised high only with three
+#   matches a swap away (OPEN_READY 3, was 2). 8 colours s21-22 x2 + Line Clear 15:3-6 s35-36 x2
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8
@@ -1466,6 +1469,22 @@ chain_garbage 22 9 9 1 21600 10 colors=8
 combo_storm 22 9 9 1 21600 10 colors=8
 thicc_combo_storm 22 9 9 1 21600 10 colors=8
 insane_combo_storm 22 9 9 1 21600 10 colors=8
+chain_garbage 21 9 9 1 21600 10 colors=8
+combo_storm 21 9 9 1 21600 10 colors=8
+thicc_combo_storm 21 9 9 1 21600 10 colors=8
+insane_combo_storm 21 9 9 1 21600 10 colors=8
+chain_garbage 22 9 9 1 21600 10 colors=8
+combo_storm 22 9 9 1 21600 10 colors=8
+thicc_combo_storm 22 9 9 1 21600 10 colors=8
+insane_combo_storm 22 9 9 1 21600 10 colors=8
+challenge 35 9 9 1 21600 10 challenge=15:3
+challenge 35 9 9 1 21600 10 challenge=15:4
+challenge 35 9 9 1 21600 10 challenge=15:5
+challenge 35 9 9 1 21600 10 challenge=15:6
+challenge 36 9 9 1 21600 10 challenge=15:3
+challenge 36 9 9 1 21600 10 challenge=15:4
+challenge 36 9 9 1 21600 10 challenge=15:5
+challenge 36 9 9 1 21600 10 challenge=15:6
 challenge 35 9 9 1 21600 10 challenge=15:3
 challenge 35 9 9 1 21600 10 challenge=15:4
 challenge 35 9 9 1 21600 10 challenge=15:5

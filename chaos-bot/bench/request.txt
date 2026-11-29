@@ -1560,6 +1560,9 @@
 # run 425 -- (result, 03:15-03:26 ET) the opening's high raise only while the rise leaves 900 frames: 8 colours survived 7/8 (thicc s22
 #   3374), 7 colours 7/8 (thicc s23 6631) -- KEPT (78f8d0c).
 # run 426 -- run 425's bot on Line Clear and training_random. Line Clear 15:3-6 s35-36 + training_random s39-40
+# run 426 -- (result, 03:27-03:35 ET) run 425's bot: training_random survived 8/8, Line Clear 6/8 (15:6 s35 at 31.7, s36 28.5 topped out).
+#   The wall read max(stopwatch, board clock); the board clock runs ~180 ahead -- the chain going stopped ~330 frames before the end.
+# run 427 -- the wall on the stopwatch alone. Line Clear 15:3-6 s35-36 + 1HP s29-30
 challenge 35 9 9 1 21600 10 challenge=15:3
 challenge 35 9 9 1 21600 10 challenge=15:4
 challenge 35 9 9 1 21600 10 challenge=15:5
@@ -1568,11 +1571,11 @@ challenge 36 9 9 1 21600 10 challenge=15:3
 challenge 36 9 9 1 21600 10 challenge=15:4
 challenge 36 9 9 1 21600 10 challenge=15:5
 challenge 36 9 9 1 21600 10 challenge=15:6
-training_random 39 8 8 1 21600 10
-training_random 39 9 9 1 21600 10
-training_random 39 10 10 1 21600 10
-training_random 39 11 11 1 21600 10
-training_random 40 8 8 1 21600 10
-training_random 40 9 9 1 21600 10
-training_random 40 10 10 1 21600 10
-training_random 40 11 11 1 21600 10
+chain_garbage 29 9 9 1 21600 10 mode=2
+combo_storm 29 9 9 1 21600 10 mode=2
+thicc_combo_storm 29 9 9 1 21600 10 mode=2
+insane_combo_storm 29 9 9 1 21600 10 mode=2
+chain_garbage 30 9 9 1 21600 10 mode=2
+combo_storm 30 9 9 1 21600 10 mode=2
+thicc_combo_storm 30 9 9 1 21600 10 mode=2
+insane_combo_storm 30 9 9 1 21600 10 mode=2

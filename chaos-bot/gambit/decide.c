@@ -1315,7 +1315,10 @@ static int32_t gameTimeLimit(void) {
 }
 // (run 383: read on the game's frame count, the one its decisions are logged on and its stage ends on (7243-7252 there) -- run 382 15:6 s35
 // extended its chain at 7143 and 7169 (to 9 links at the end, 56.5 rows of 60): the stopwatch read had not reached the wall)
-static int taWallNear(const Board *b) { int32_t lim = gameTimeLimit(); return lim > 0 && imax(b->stopWatch, b->clock) >= lim - TA_WALL_FRAMES; }
+// (run 427: on the stage's own clock, the stopwatch -- the board's clock runs ~180 frames ahead of it (the countdown), so the max of the two
+// stopped the chain going ~330 frames before the stage's end: run 426 15:6 s35 held, levelled and raised from 6929 (board clock) to the end,
+// 31.7 rows a minute, about 32 asked. The stage ends at 7243-7252 on the stopwatch (result.txt frames))
+static int taWallNear(const Board *b) { int32_t lim = gameTimeLimit(); return lim > 0 && b->stopWatch >= lim - TA_WALL_FRAMES; }
 static int taHoldNoSooner(const Judge *line, int n) {
   if (!line) return 1;
   for (int i = 0; i < n; i++) if (order[i]->k.play == PLAY_HOLD) return diesAt(order[i]) >= diesAt(line);

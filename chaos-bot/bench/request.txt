@@ -1469,6 +1469,9 @@
 # run 395 -- (result, 21:32-21:46 ET) one search worker: 8 colours 7/16 (seven opening-high), Line Clear 11/16 (15:6 at 26-29) -- 18/32:
 #   OFF. The opening needs the two workers' search.
 # run 396 -- run 394's bot (631ae20) on 7 colours and 1 HP, 32 games (each seed twice). 7 colours s23-24 x2 + 1HP s29-30 x2
+# run 396 -- (result, 21:47-22:03 ET) run 394's bot: 1 HP survived 14/16 (7/8 each copy), 7 colours 11/16 (four of five on seed 24, starved
+#   or no line under a backlog).
+# run 397 -- the fuel raise from three rows' worth of material under garbage (was two). 7 colours s23-24 x2 + 8 colours s21-22 x2
 chain_garbage 23 9 9 1 21600 10 colors=7
 combo_storm 23 9 9 1 21600 10 colors=7
 thicc_combo_storm 23 9 9 1 21600 10 colors=7
@@ -1485,19 +1488,19 @@ chain_garbage 24 9 9 1 21600 10 colors=7
 combo_storm 24 9 9 1 21600 10 colors=7
 thicc_combo_storm 24 9 9 1 21600 10 colors=7
 insane_combo_storm 24 9 9 1 21600 10 colors=7
-chain_garbage 29 9 9 1 21600 10 mode=2
-combo_storm 29 9 9 1 21600 10 mode=2
-thicc_combo_storm 29 9 9 1 21600 10 mode=2
-insane_combo_storm 29 9 9 1 21600 10 mode=2
-chain_garbage 30 9 9 1 21600 10 mode=2
-combo_storm 30 9 9 1 21600 10 mode=2
-thicc_combo_storm 30 9 9 1 21600 10 mode=2
-insane_combo_storm 30 9 9 1 21600 10 mode=2
-chain_garbage 29 9 9 1 21600 10 mode=2
-combo_storm 29 9 9 1 21600 10 mode=2
-thicc_combo_storm 29 9 9 1 21600 10 mode=2
-insane_combo_storm 29 9 9 1 21600 10 mode=2
-chain_garbage 30 9 9 1 21600 10 mode=2
-combo_storm 30 9 9 1 21600 10 mode=2
-thicc_combo_storm 30 9 9 1 21600 10 mode=2
-insane_combo_storm 30 9 9 1 21600 10 mode=2
+chain_garbage 21 9 9 1 21600 10 colors=8
+combo_storm 21 9 9 1 21600 10 colors=8
+thicc_combo_storm 21 9 9 1 21600 10 colors=8
+insane_combo_storm 21 9 9 1 21600 10 colors=8
+chain_garbage 22 9 9 1 21600 10 colors=8
+combo_storm 22 9 9 1 21600 10 colors=8
+thicc_combo_storm 22 9 9 1 21600 10 colors=8
+insane_combo_storm 22 9 9 1 21600 10 colors=8
+chain_garbage 21 9 9 1 21600 10 colors=8
+combo_storm 21 9 9 1 21600 10 colors=8
+thicc_combo_storm 21 9 9 1 21600 10 colors=8
+insane_combo_storm 21 9 9 1 21600 10 colors=8
+chain_garbage 22 9 9 1 21600 10 colors=8
+combo_storm 22 9 9 1 21600 10 colors=8
+thicc_combo_storm 22 9 9 1 21600 10 colors=8
+insane_combo_storm 22 9 9 1 21600 10 colors=8

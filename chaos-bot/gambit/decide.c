@@ -430,7 +430,9 @@ static int readBoard_(Read *R) {
     // (run 38: "no garbage break and fewer than two threes" never passed on the boards that lose -- 3-5 threes scattered over
     // 7-16 panels; never raised in runs 37-38. Fuel under garbage is the panels under it, the next break's material: under two rows'
     // worth (2 x W) is low. With no garbage, fewer than two threes)
-    int fuelLow = garbageOn(decQ.b) ? materialOn(decQ.b) < 2 * W : groupsOn(decQ.b) < 2;
+    // (run 397: three rows' worth, was two -- runs 394-396 at 7 and 8 colours died starved under a backlog: 14 panels, 15 queued, the hold
+    // the only line, just over the two-row line the raise asked)
+    int fuelLow = garbageOn(decQ.b) ? materialOn(decQ.b) < 3 * W : groupsOn(decQ.b) < 2;
     int32_t rowFrames = 16 * caRiseFrames(decQ.b->speed), roomRows = decQ.b->height - fullTop(decQ.b) - 1;
     decFuelLow = fuelLow ? (rowFrames > 0 && roomRows * rowFrames >= levelBreak ? 2 : 1) : 0;   // (logged: fuel=1 low, 2 low with room)
     if (fuelLow && rowFrames > 0 && roomRows * rowFrames >= levelBreak) { refill = 1; chaosFuelRaise = 1; }

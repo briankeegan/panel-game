@@ -37,6 +37,7 @@ static int32_t raiseOpening, raiseTo, raiseRows;
 // faster level, or the speed's climb through a game, lowers it by itself. Never below CHAOS_RAISE_MIN rows (a board needs rows to
 // break with) nor above the height less CHAOS_BLOCK_ROWS.
 #define CHAOS_BLOCK_ROWS 3
+static int holdOnlyLast; static int32_t holdOnlyAt;   // (the last decision's only option was the hold, and its clock: run 443)
 static int32_t decFuelLow;   // (the fuel raise's test this decision, logged as fuel=: 0 not low, 1 low, 2 low with room)
 #define CHAOS_QUEUE_WAIT 10    // (pieces waiting from which a stopped board is left quiet for the queue: run 79)
 #define CHAOS_QUEUE_LIMIT 50   // (pieces waiting: the loss at this many, chaos Stack queue limit)
@@ -437,6 +438,10 @@ static int readBoard_(Read *R) {
     int32_t rowFrames = 16 * caRiseFrames(decQ.b->speed), roomRows = decQ.b->height - fullTop(decQ.b) - 1;
     decFuelLow = fuelLow ? (rowFrames > 0 && roomRows * rowFrames >= levelBreak ? 2 : 1) : 0;   // (logged: fuel=1 low, 2 low with room)
     if (fuelLow && rowFrames > 0 && roomRows * rowFrames >= levelBreak) { refill = 1; chaosFuelRaise = 1; }
+    // (run 443: AND WITH NOTHING BUT THE HOLD -- the last decision offered no line at all (the hold its only option): a row raised is fresh
+    // panels to make one of, where the stack keeps two breaks' time of rise after it. Runs 432-442's commonest loss: five or more such
+    // decisions in the last 1200 frames (no-line), 15-49 panels on the board, garbage queued)
+    if (holdOnlyLast && decQ.b->clock - holdOnlyAt < 60 && rowFrames > 0 && roomRows * rowFrames >= 2 * levelBreak) { refill = 1; chaosFuelRaise = 1; decFuelLow = 3; }
   }
   // (and FINISH THEM'S RAISE: the eights it fires need rows to sort -- three to five tall in two columns side by side -- so a stack
   // under LOW_ROWS is raised to FINISH_ROWS in a game garbage has not reached too; set 86 endless, a stack of four rows cleared by 4s
@@ -2445,6 +2450,7 @@ static Played playOf(const Read *R, int n) {
   P.name = P.line ? P.line->k.play : R->up ? -2 : PLAY_HOLD;   // -2: the raise
   for (int i = 0; i < n; i++) if (order[i]->o.lives) P.nlive++;
   P.ncands = n; orderN = n;
+  holdOnlyLast = n == 1 && order[0]->hold; holdOnlyAt = decQ.b->clock;   // (run 443: the fuel raise's "nothing but the hold")
   // (the opener's trigger handed on now -- its line's last swap, or a plan or trigger it begins with nothing before: the chain it fires is
   // held to from here, its first clear and fall too)
   if (P.line && P.line->k.nseq == 1 && R->rule >= 0 && theTables.r[R->rule].table == 2 && ((opLineOn && P.line->carried) || chainUp >= 2)) opFiredAt = decQ.b->clock;

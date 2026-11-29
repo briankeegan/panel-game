@@ -1601,14 +1601,16 @@
 # run 441 -- the quiet raise to 11 rows (was 10). Line Clear 15:3-6 s35-36 + 8 colours s21-22 (quiet spells there: the survival check)
 # run 441 -- (result, 06:34-06:42 ET) quiet raise to 11: Line Clear 6/8 (15:6 27.7, 22.6; 15:3-4 31-37), 8 colours 5/8 (as run 437) -- KEPT 21f9cbe.
 # run 442 -- the chain-making line in progress kept where the chain going's extension found nothing. Line Clear 15:3-6 s35-36 + 7 colours s23-24
-challenge 35 9 9 1 21600 10 challenge=15:3
-challenge 35 9 9 1 21600 10 challenge=15:4
-challenge 35 9 9 1 21600 10 challenge=15:5
-challenge 35 9 9 1 21600 10 challenge=15:6
-challenge 36 9 9 1 21600 10 challenge=15:3
-challenge 36 9 9 1 21600 10 challenge=15:4
-challenge 36 9 9 1 21600 10 challenge=15:5
-challenge 36 9 9 1 21600 10 challenge=15:6
+# run 442 -- (result, 06:44-06:54 ET) chain-making carry kept: Line Clear 6/8 (15:6 26.2, 25.2), 7 colours 6/8 -- KEPT aad00cf (fired ~once a stage).
+# run 443 -- the fuel raise also when the last decision's only option was the hold (two breaks' time of room). 8 colours s21-22 + 7 colours s23-24
+chain_garbage 21 9 9 1 21600 10 colors=8
+combo_storm 21 9 9 1 21600 10 colors=8
+thicc_combo_storm 21 9 9 1 21600 10 colors=8
+insane_combo_storm 21 9 9 1 21600 10 colors=8
+chain_garbage 22 9 9 1 21600 10 colors=8
+combo_storm 22 9 9 1 21600 10 colors=8
+thicc_combo_storm 22 9 9 1 21600 10 colors=8
+insane_combo_storm 22 9 9 1 21600 10 colors=8
 chain_garbage 23 9 9 1 21600 10 colors=7
 combo_storm 23 9 9 1 21600 10 colors=7
 thicc_combo_storm 23 9 9 1 21600 10 colors=7

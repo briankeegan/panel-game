@@ -1589,6 +1589,9 @@
 # run 436 -- (result, 05:31-05:43 ET) margin unscaled by colours: 7 colours 6/8, 8 colours 2/8 (five early) -- OFF. 8 colours 2/8, 4/8, 2/8 on
 #   the three bots with run 433's fuel raise.
 # run 437 -- run 430's bot (69e9320, no 3-row fuel raise) on 8 colours and queue limit (neither measured on it). 8 colours s21-22 + queue limit s37-38
+# run 437 -- (result, 05:44-05:58 ET) run 430's bot: 8 colours 5/8 (all late: 13381-21049, backlogs), queue limit 8/8. The fuel raise
+#   at three rows (433) cost 8 colours its early games -- stays off.
+# run 438 -- the board left alone for the queue when the NEXT piece fits under the ceiling (was the whole queue's rows). 8 colours + 7 colours
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8
@@ -1597,11 +1600,11 @@ chain_garbage 22 9 9 1 21600 10 colors=8
 combo_storm 22 9 9 1 21600 10 colors=8
 thicc_combo_storm 22 9 9 1 21600 10 colors=8
 insane_combo_storm 22 9 9 1 21600 10 colors=8
-chain_garbage 37 9 9 1 21600 10 qlimit=1
-combo_storm 37 9 9 1 21600 10 qlimit=1
-thicc_combo_storm 37 9 9 1 21600 10 qlimit=1
-insane_combo_storm 37 9 9 1 21600 10 qlimit=1
-chain_garbage 38 9 9 1 21600 10 qlimit=1
-combo_storm 38 9 9 1 21600 10 qlimit=1
-thicc_combo_storm 38 9 9 1 21600 10 qlimit=1
-insane_combo_storm 38 9 9 1 21600 10 qlimit=1
+chain_garbage 23 9 9 1 21600 10 colors=7
+combo_storm 23 9 9 1 21600 10 colors=7
+thicc_combo_storm 23 9 9 1 21600 10 colors=7
+insane_combo_storm 23 9 9 1 21600 10 colors=7
+chain_garbage 24 9 9 1 21600 10 colors=7
+combo_storm 24 9 9 1 21600 10 colors=7
+thicc_combo_storm 24 9 9 1 21600 10 colors=7
+insane_combo_storm 24 9 9 1 21600 10 colors=7

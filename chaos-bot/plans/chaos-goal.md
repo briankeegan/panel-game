@@ -1334,3 +1334,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 434 (05:06-05:16 ET): dig guard -- 7c 5/8, 8c 2/8, off. run 435: run 433's bot (565ffc2) on 8c + Line Clear.
 - run 435 (05:18-05:28 ET): 433's bot -- 8c 4/8, LC 5/8. run 436: cycle margin unscaled by colours. 7c + 8c.
 - run 436 (05:31-05:43 ET): margin unscaled -- 7c 6/8, 8c 2/8, off. run 437: run 430's bot (69e9320) on 8c + queue limit (fuel raise suspected for 8c).
+- run 437 (05:44-05:58 ET): run 430's bot -- 8c 5/8 (late), qlimit 8/8; fuel 3W off. run 438: let-drop when the next piece fits (was whole queue). 8c + 7c.

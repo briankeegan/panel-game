@@ -1566,14 +1566,10 @@
 # run 427 -- (result, 03:37-03:46 ET) the wall on the stopwatch alone: 1 HP survived 8/8, Line Clear 6/8 (15:6 at 28.1, 27.5; the chain
 #   going now runs to the stage's end) -- KEPT (585e2cd).
 # run 428 -- run 427's bot on no stop time and chaos mode. NST s31-32 + chaos mode s27-28
-chain_garbage 31 9 9 1 21600 10 mode=3
-combo_storm 31 9 9 1 21600 10 mode=3
-thicc_combo_storm 31 9 9 1 21600 10 mode=3
-insane_combo_storm 31 9 9 1 21600 10 mode=3
-chain_garbage 32 9 9 1 21600 10 mode=3
-combo_storm 32 9 9 1 21600 10 mode=3
-thicc_combo_storm 32 9 9 1 21600 10 mode=3
-insane_combo_storm 32 9 9 1 21600 10 mode=3
+# run 428 -- (result, 03:47-04:03 ET) run 427's bot: NST 7/8 (thicc s32 4742), chaos mode 6/8 (chain s28 1581 starved: lines kept on the
+#   horizon's credit clearing 9-13 panels breaking nothing, 48 to 12; thicc s28 20141).
+# run 429 -- no horizon credit under garbage for a line that breaks nothing and leaves under three rows of panels, beside a break. chaos
+#   mode s27-28 + 7 colours s23-24
 chain_garbage 27 9 9 1 21600 10 chaosmode=1
 combo_storm 27 9 9 1 21600 10 chaosmode=1
 thicc_combo_storm 27 9 9 1 21600 10 chaosmode=1
@@ -1582,3 +1578,11 @@ chain_garbage 28 9 9 1 21600 10 chaosmode=1
 combo_storm 28 9 9 1 21600 10 chaosmode=1
 thicc_combo_storm 28 9 9 1 21600 10 chaosmode=1
 insane_combo_storm 28 9 9 1 21600 10 chaosmode=1
+chain_garbage 23 9 9 1 21600 10 colors=7
+combo_storm 23 9 9 1 21600 10 colors=7
+thicc_combo_storm 23 9 9 1 21600 10 colors=7
+insane_combo_storm 23 9 9 1 21600 10 colors=7
+chain_garbage 24 9 9 1 21600 10 colors=7
+combo_storm 24 9 9 1 21600 10 colors=7
+thicc_combo_storm 24 9 9 1 21600 10 colors=7
+insane_combo_storm 24 9 9 1 21600 10 colors=7

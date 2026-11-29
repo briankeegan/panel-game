@@ -230,7 +230,13 @@ static int readBoard_(Read *R) {
   // (run 399: THE MATERIAL FLOOR IN EVERY GAME FROM THE START -- was only once garbage had come: before the first block, and in a game none
   // comes to, nothing kept the panels the next break or chain is made of. Run 398 8 colours thicc s22: a 12-panel clear before the first
   // garbage (50 panels to 34), the board thin when the waves came, lost at 1477; Line Clear's losses starved)
-  R->keep = rule->keep.on ? rule->keep : theTables.keep; R->keepOn = R->keep.on;
+  R->keep = rule->keep.on ? rule->keep : theTables.keep;
+  // (run 402: A MATERIAL FLOOR OF MAT_FLOOR PANELS where the profile asks none -- the profile's floors are all off (chaos.words: keep 0 in
+  // every rule and the tables), so run 399's floor from the start changed nothing. The 7- and 8-colour losses starve: 12-14 panels with
+  // 11-15 queued and the hold the only line. Below it the board is refilled and the line that keeps it is ranked first (outcome floorKept))
+  #define MAT_FLOOR (4 * W)
+  if (!R->keep.on) { memset(&R->keep, 0, sizeof R->keep); R->keep.on = 1; R->keep.t[KEEP_MATERIAL].op = OP_GE; R->keep.t[KEEP_MATERIAL].n = MAT_FLOOR; }
+  R->keepOn = R->keep.on;
   floorKeep = R->keep; floorKeepOn = R->keepOn; floorOf = decisionFloor;
   R->list = rule->list; R->end = rule->end;
   // (run 97, CHAOS, THE COMBO SIZE BY THE PANELS: a four buys about 23 frames of freeze and stop a panel, an eight about 15 (40 x

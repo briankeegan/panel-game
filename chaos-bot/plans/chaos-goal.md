@@ -1290,3 +1290,6 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 399: material floor in every game from the start (was garbage games only). 8 colours + Line Clear, 8 each.
 - run 399 (22:29-22:41 ET): floor from start -- LC 6/8 (15:6 31.3/30.4), 8c 4/8 (late losses) -- kept 37a5436. run 400: refill raise in every game.
 - run 400 (22:42-22:50 ET): refill every game -- LC 4/8, off. run 401: run 399's bot + the clock wall (7250, frame count).
+- CORRECTION: chaos.words has the material floor off in every rule (keep 0) -- run 399's change was a no-op; 399 = 394's play (15:6 24-26
+  on 394, 30-31 on 399: same play swinging). Run 401 never ran (the wall was already in since run 385).
+- run 402: a real material floor, 24 panels (4 rows), in every game where the profile asks none. 8 colours + 7 colours.

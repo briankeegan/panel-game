@@ -1482,6 +1482,11 @@
 # run 399 -- (result, 22:29-22:41 ET) the material floor from the start: Line Clear 6/8 (15:6 at 31.3 and 30.4, was 24-26), 8 colours
 #   4/8 (losses at 8628-21005, past the floor change's first ~700 frames: faults of their own) -- KEPT (37a5436).
 # run 400 -- the refill raise (below the floor, or under LOW_ROWS) in every game, not only one garbage has reached. 8 colours + Line Clear
+# run 401 -- not run: the wall was in already (run 385's bot, kept since); the push only took run 400 out.
+# CORRECTION: the profile's material floor is off everywhere (chaos.words keep 0), so run 399's floor from the start changed nothing --
+#   run 399 played as run 394; its 15:6 at 31.3/30.4 (24-26 on run 394) is the same play swinging, not the floor.
+# run 402 -- a material floor of 24 panels (4 rows) in every game where the profile asks none: below it refilled, lines keeping it first.
+#   8 colours s21-22 + 7 colours s23-24
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8
@@ -1490,11 +1495,11 @@ chain_garbage 22 9 9 1 21600 10 colors=8
 combo_storm 22 9 9 1 21600 10 colors=8
 thicc_combo_storm 22 9 9 1 21600 10 colors=8
 insane_combo_storm 22 9 9 1 21600 10 colors=8
-challenge 35 9 9 1 21600 10 challenge=15:3
-challenge 35 9 9 1 21600 10 challenge=15:4
-challenge 35 9 9 1 21600 10 challenge=15:5
-challenge 35 9 9 1 21600 10 challenge=15:6
-challenge 36 9 9 1 21600 10 challenge=15:3
-challenge 36 9 9 1 21600 10 challenge=15:4
-challenge 36 9 9 1 21600 10 challenge=15:5
-challenge 36 9 9 1 21600 10 challenge=15:6
+chain_garbage 23 9 9 1 21600 10 colors=7
+combo_storm 23 9 9 1 21600 10 colors=7
+thicc_combo_storm 23 9 9 1 21600 10 colors=7
+insane_combo_storm 23 9 9 1 21600 10 colors=7
+chain_garbage 24 9 9 1 21600 10 colors=7
+combo_storm 24 9 9 1 21600 10 colors=7
+thicc_combo_storm 24 9 9 1 21600 10 colors=7
+insane_combo_storm 24 9 9 1 21600 10 colors=7

@@ -1268,3 +1268,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   run 382: run 363's bot + the clock wall (GC_GAMBIT_TIME_LIMIT from the harness; wallHold on a quiet board too).
 - run 382 (19:16-19:25 ET): clock rule -- 10/16; the wall never fired (stopwatch short); 15:6 s35 sent 56.5 of 60 rows. run 383: wall on the frame count.
 - run 383 (19:27-19:40 ET): wall on frame count -- 7/16, off. 8 colours on identical play: 7/8, 5/8, 2/8 (runs 363/382/383) -- its worst case is the fault. run 384: flatness floor never a sooner loss.
+- run 384 (19:41-19:52 ET): flatness never sooner -- 8/16 (8c 4/8 none early, LC 4/8), off. run 385: wall on frame count at 7250.

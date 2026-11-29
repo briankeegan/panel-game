@@ -1206,11 +1206,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
     int differ = (tx >= TOWER_ROWS) != (ty >= TOWER_ROWS) || (tx >= TOWER_ROWS && ty >= TOWER_ROWS && iabs(tx - ty) >= (tall ? 1 : TOWER_STEP));
     if (differ) {
       const Judge *f = tx < ty ? x : y, *t = tx < ty ? y : x;
-      // (run 384: and never a sooner loss -- the flatter line put first only where it lives or is lost no sooner than the other, by the engine
-      // (diesAt): the owner, you can't choose to die. Runs 382-383 8 colours: the floor put a sooner loss first in four of seven losses --
-      // chain s21 a level lost at 104 over 219, combo s22 a hold at 105 over 159, thicc s22 a set-up at 136 over 207)
       if (!f->o.dead && diesAt(f) >= rankSave && diesAt(f) < 1e299 && (tall || lostAlike(f, t) || lostOf(f) >= lostOf(t)) &&
-          (f->o.lives || diesAt(f) >= diesAt(t)) &&
           (imax(0, f->apBroke) >= imax(0, t->apBroke) || !(t->apBroke > 0)) && (f->hold || lineWalk(f) <= WALK_EARN))
         return (cmpKey = __LINE__, (f == x ? -1 : 1));
     }

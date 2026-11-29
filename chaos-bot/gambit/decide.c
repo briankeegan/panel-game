@@ -1285,18 +1285,7 @@ typedef struct { const Judge *top, *line; int32_t name, nlive, ncands, urgent, w
                               // rows' way across -- a chain's slab leaves the telegraph once finalized and 91 frames past its first link,
                               // and lands 60 later (GarbageQueue.lua STAGING_DURATION, GARBAGE_DELAY_LAND_TIME; run 271: 150, was 120)
 // (run 339: no time limit is read -- every game is played the same; the wall's rules below only ever applied to time attack, now retired)
-// (run 382: THE GAME'S CLOCK read again -- the owner: they all use the clock. A match with a time limit (Match.lua timeLimit, in frames:
-// bench/play.sh passes it as GC_GAMBIT_TIME_LIMIT; unset or 0 for a game with none) sends a chain's rows only when the chain ends, so
-// within TA_WALL_FRAMES of the limit the chain going is no longer extended and the chain is let end)
-char *getenv(const char *);
-static int32_t gameTimeLimit(void) {
-  static int32_t lim = -1;
-  if (lim < 0) { const char *e = getenv("GC_GAMBIT_TIME_LIMIT"); lim = 0; for (; e && *e >= '0' && *e <= '9'; e++) lim = lim * 10 + (*e - '0'); }
-  return lim;
-}
-// (run 383: read on the game's frame count, the one its decisions are logged on and its stage ends on (7243-7252 there) -- run 382 15:6 s35
-// extended its chain at 7143 and 7169 (to 9 links at the end, 56.5 rows of 60): the stopwatch read had not reached the wall)
-static int taWallNear(const Board *b) { int32_t lim = gameTimeLimit(); return lim > 0 && imax(b->stopWatch, b->clock) >= lim - TA_WALL_FRAMES; }
+static int taWallNear(const Board *b) { (void)b; return 0; }
 static int taHoldNoSooner(const Judge *line, int n) {
   if (!line) return 1;
   for (int i = 0; i < n; i++) if (order[i]->k.play == PLAY_HOLD) return diesAt(order[i]) >= diesAt(line);
@@ -2348,7 +2337,7 @@ static Played playOf(const Read *R, int n) {
   // lives as long held)
   // (run 271: any line, not only one the judge counts as lengthening it -- run 270 15:6 s36's 2-chain fired at 7047 was taken to 6 by
   // 7224 through lines carried on and set-ups; and no line put in the hold's place on the way to the action, below)
-  int wallHold = (ruleNoEnemy || taQuiet) && taWallNear(decQ.b) && decQ.b->chainCounter > 0 && !R->taDying;
+  int wallHold = ruleNoEnemy && taWallNear(decQ.b) && decQ.b->chainCounter > 0 && !R->taDying;
   if (wallHold && P.line && taHoldNoSooner(P.line, n)) decWhy = __LINE__, P.line = 0;
   // (AND NO WAITING WHERE THERE IS A WAY TO THE ACTION: where the move is the hold or a line in progress waiting for the board, the best
   // line on the way to the action (enRoute) is played instead -- lost no sooner than the hold, the next break's reserve kept)

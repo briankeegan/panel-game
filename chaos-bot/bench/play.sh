@@ -32,9 +32,6 @@ export GC_GAMBIT_DIR="$gd" GC_GAMBIT_WORDS="$gd/gambit.words" GC_GAMBIT_LOG="$ou
 # hostWorkers), and no run set it: the runners have 4 cpus, the game's thread and Gambit's take two. Each decision gets the same wall-clock
 # time, so the workers are more search in it -- the owner's runner data: a slower model searches less and loses more)
 export GC_GAMBIT_WORKERS="${GC_GAMBIT_WORKERS:-2}"
-# THE MATCH'S TIME LIMIT in frames, as the game has it (Match.lua timeLimit: 120 s in a Challenge stage), for the bot to read as the
-# game's clock (decide.c gameTimeLimit, run 382); none in a game without one
-[ -n "${CHAOSBOT_CHALLENGE:-}" ] && export GC_GAMBIT_TIME_LIMIT=7200
 # (run 338: the same workers in every game -- run 331 had none in a Challenge stage: a mode)
 export CHAOSBOT_SEED="$seed" CHAOSBOT_PATTERN="$pattern" CHAOSBOT_GLEVEL="$glevel" CHAOSBOT_GSPEED="$gspeed" CHAOSBOT_QUEUE="$queue"
 export CHAOSBOT_FRAMES="$frames" CHAOSBOT_OUT="$out/result.txt" CHAOSBOT_LEVEL="${CHAOSBOT_LEVEL:-9}"

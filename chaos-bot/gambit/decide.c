@@ -2449,13 +2449,16 @@ static Played playOf(const Read *R, int n) {
   // than the latest-lost option: that one is played. Runs 452-455's 8 colours losses: picks lost 50-200 frames sooner put first by rules
   // each with its own reason (the tower, the plan kept, the backlog dug, the window spent) -- k1220 hold at 164 over 228, k1108 carry at
   // 149 over 359, k1415 ready at 148 over 333, k1322 carry at 51 over 151)
+  // (run 457: two breaks' time, was one -- run 456 at one: 8 colours 2/8 (3/8 before), its losses later (6906-20995, two within 800 of
+  // the end) but fewer survived; only the flagrant sooner loss turned)
+  #define SURV_LAST 2
   if (decF.under && !R->up && !P.wait && n > 1) {
     const Judge *best = 0, *cur = 0; int anyLives = 0;
     for (int i = 0; i < n; i++) { const Judge *J = order[i]; if (J->o.lives) anyLives = 1;
       if (J->o.dead || J->wait) continue;
       if (!best || diesAt(J) > diesAt(best)) best = J;
       if (P.line ? J == P.line : J->hold) cur = J; }
-    if (!anyLives && best && cur && best != cur && diesAt(best) < 1e299 && diesAt(cur) >= 0 && diesAt(best) - diesAt(cur) >= rankSave) {
+    if (!anyLives && best && cur && best != cur && diesAt(best) < 1e299 && diesAt(cur) >= 0 && diesAt(best) - diesAt(cur) >= SURV_LAST * rankSave) {
       decWhy = __LINE__, P.line = best->hold ? 0 : best; P.top = best; P.deferred = 0; survLast++; }
   }
   P.name = P.line ? P.line->k.play : R->up ? -2 : PLAY_HOLD;   // -2: the raise

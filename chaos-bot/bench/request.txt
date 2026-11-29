@@ -1466,35 +1466,38 @@
 # run 394 -- (result, 21:23-21:31 ET) the opening raised high only with three matches ready, 32 games: 8 colours survived 12/16 (6/8 each
 #   copy), Line Clear won 12/16 (every 15:3-5 won, 12 of 12; every 15:6 lost at 23.9-25.9 a minute) -- 24/32: KEPT (631ae20).
 # run 395 -- one search worker on it (15:6 at 30-31.5 with one; the opening raised high cost 8 colours then). 8 colours x2 + Line Clear x2
-chain_garbage 21 9 9 1 21600 10 colors=8
-combo_storm 21 9 9 1 21600 10 colors=8
-thicc_combo_storm 21 9 9 1 21600 10 colors=8
-insane_combo_storm 21 9 9 1 21600 10 colors=8
-chain_garbage 22 9 9 1 21600 10 colors=8
-combo_storm 22 9 9 1 21600 10 colors=8
-thicc_combo_storm 22 9 9 1 21600 10 colors=8
-insane_combo_storm 22 9 9 1 21600 10 colors=8
-chain_garbage 21 9 9 1 21600 10 colors=8
-combo_storm 21 9 9 1 21600 10 colors=8
-thicc_combo_storm 21 9 9 1 21600 10 colors=8
-insane_combo_storm 21 9 9 1 21600 10 colors=8
-chain_garbage 22 9 9 1 21600 10 colors=8
-combo_storm 22 9 9 1 21600 10 colors=8
-thicc_combo_storm 22 9 9 1 21600 10 colors=8
-insane_combo_storm 22 9 9 1 21600 10 colors=8
-challenge 35 9 9 1 21600 10 challenge=15:3
-challenge 35 9 9 1 21600 10 challenge=15:4
-challenge 35 9 9 1 21600 10 challenge=15:5
-challenge 35 9 9 1 21600 10 challenge=15:6
-challenge 36 9 9 1 21600 10 challenge=15:3
-challenge 36 9 9 1 21600 10 challenge=15:4
-challenge 36 9 9 1 21600 10 challenge=15:5
-challenge 36 9 9 1 21600 10 challenge=15:6
-challenge 35 9 9 1 21600 10 challenge=15:3
-challenge 35 9 9 1 21600 10 challenge=15:4
-challenge 35 9 9 1 21600 10 challenge=15:5
-challenge 35 9 9 1 21600 10 challenge=15:6
-challenge 36 9 9 1 21600 10 challenge=15:3
-challenge 36 9 9 1 21600 10 challenge=15:4
-challenge 36 9 9 1 21600 10 challenge=15:5
-challenge 36 9 9 1 21600 10 challenge=15:6
+# run 395 -- (result, 21:32-21:46 ET) one search worker: 8 colours 7/16 (seven opening-high), Line Clear 11/16 (15:6 at 26-29) -- 18/32:
+#   OFF. The opening needs the two workers' search.
+# run 396 -- run 394's bot (631ae20) on 7 colours and 1 HP, 32 games (each seed twice). 7 colours s23-24 x2 + 1HP s29-30 x2
+chain_garbage 23 9 9 1 21600 10 colors=7
+combo_storm 23 9 9 1 21600 10 colors=7
+thicc_combo_storm 23 9 9 1 21600 10 colors=7
+insane_combo_storm 23 9 9 1 21600 10 colors=7
+chain_garbage 24 9 9 1 21600 10 colors=7
+combo_storm 24 9 9 1 21600 10 colors=7
+thicc_combo_storm 24 9 9 1 21600 10 colors=7
+insane_combo_storm 24 9 9 1 21600 10 colors=7
+chain_garbage 23 9 9 1 21600 10 colors=7
+combo_storm 23 9 9 1 21600 10 colors=7
+thicc_combo_storm 23 9 9 1 21600 10 colors=7
+insane_combo_storm 23 9 9 1 21600 10 colors=7
+chain_garbage 24 9 9 1 21600 10 colors=7
+combo_storm 24 9 9 1 21600 10 colors=7
+thicc_combo_storm 24 9 9 1 21600 10 colors=7
+insane_combo_storm 24 9 9 1 21600 10 colors=7
+chain_garbage 29 9 9 1 21600 10 mode=2
+combo_storm 29 9 9 1 21600 10 mode=2
+thicc_combo_storm 29 9 9 1 21600 10 mode=2
+insane_combo_storm 29 9 9 1 21600 10 mode=2
+chain_garbage 30 9 9 1 21600 10 mode=2
+combo_storm 30 9 9 1 21600 10 mode=2
+thicc_combo_storm 30 9 9 1 21600 10 mode=2
+insane_combo_storm 30 9 9 1 21600 10 mode=2
+chain_garbage 29 9 9 1 21600 10 mode=2
+combo_storm 29 9 9 1 21600 10 mode=2
+thicc_combo_storm 29 9 9 1 21600 10 mode=2
+insane_combo_storm 29 9 9 1 21600 10 mode=2
+chain_garbage 30 9 9 1 21600 10 mode=2
+combo_storm 30 9 9 1 21600 10 mode=2
+thicc_combo_storm 30 9 9 1 21600 10 mode=2
+insane_combo_storm 30 9 9 1 21600 10 mode=2

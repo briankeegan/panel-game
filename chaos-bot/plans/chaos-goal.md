@@ -1281,3 +1281,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 394: 32 games (8c x2 + LC x2), OPEN_READY 3 on run 386's bot.
 - run 394 failed to start (workflow 797 KB > 512 KB limit); workflow cut to 338 KB (bench/ci-setup.sh, bench/ci-play.sh). Re-pushed.
 - run 394 (21:23-21:31 ET, 32 games): OPEN_READY 3 -- 8c 12/16, LC 12/16 (15:3-5 12/12, 15:6 0/4) -- 24/32, kept 631ae20. run 395: one worker on it.
+- run 395 (21:32-21:46 ET): one worker -- 18/32 (8c 7/16 opening-high), off. run 396: run 394's bot on 7 colours + 1HP, 32 games.

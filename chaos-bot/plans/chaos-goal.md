@@ -1280,3 +1280,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 393 (21:11-21:19 ET): quiet raise only when calm -- 8/16 (8c 3/8, LC 5/8 opening-spent), off; base run 386's bot (8d4ed8e). Workflow to 32 games: each change judged on every seed twice (16 a mode) -- the worst case seen, not a rerun of old code.
 - run 394: 32 games (8c x2 + LC x2), OPEN_READY 3 on run 386's bot.
 - run 394 failed to start (workflow 797 KB > 512 KB limit); workflow cut to 338 KB (bench/ci-setup.sh, bench/ci-play.sh). Re-pushed.
+- run 394 (21:23-21:31 ET, 32 games): OPEN_READY 3 -- 8c 12/16, LC 12/16 (15:3-5 12/12, 15:6 0/4) -- 24/32, kept 631ae20. run 395: one worker on it.

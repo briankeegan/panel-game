@@ -1463,6 +1463,9 @@
 #   matches a swap away (OPEN_READY 3, was 2). 8 colours s21-22 x2 + Line Clear 15:3-6 s35-36 x2
 # run 394 -- (failed to start, 21:21 ET: the workflow file at 797 KB, over GitHub's 512 KB; now 338 KB -- the setup and play steps in
 #   bench/ci-setup.sh and bench/ci-play.sh, the repeated comments and job names cut). Pushed again, the same games and code.
+# run 394 -- (result, 21:23-21:31 ET) the opening raised high only with three matches ready, 32 games: 8 colours survived 12/16 (6/8 each
+#   copy), Line Clear won 12/16 (every 15:3-5 won, 12 of 12; every 15:6 lost at 23.9-25.9 a minute) -- 24/32: KEPT (631ae20).
+# run 395 -- one search worker on it (15:6 at 30-31.5 with one; the opening raised high cost 8 colours then). 8 colours x2 + Line Clear x2
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

@@ -31,7 +31,9 @@ export GC_GAMBIT_DIR="$gd" GC_GAMBIT_WORDS="$gd/gambit.words" GC_GAMBIT_LOG="$ou
 # (run 295: TWO SEARCH WORKERS -- Gambit's searches run on its own thread alone unless GC_GAMBIT_WORKERS names workers (host.c
 # hostWorkers), and no run set it: the runners have 4 cpus, the game's thread and Gambit's take two. Each decision gets the same wall-clock
 # time, so the workers are more search in it -- the owner's runner data: a slower model searches less and loses more)
-export GC_GAMBIT_WORKERS="${GC_GAMBIT_WORKERS:-2}"
+# (run 395: one, on the safer opening (OPEN_READY 3) -- run 379 with one: Line Clear 15:6 at 31.5 and 30.0 a minute (25-27 with two); run
+# 388 with one: 8 colours lost four to openings raised high (with OPEN_READY 2))
+export GC_GAMBIT_WORKERS="${GC_GAMBIT_WORKERS:-1}"
 # THE MATCH'S TIME LIMIT in frames, as the game has it (Match.lua timeLimit: 120 s in a Challenge stage), for the bot to read as the
 # game's clock (decide.c gameTimeLimit, run 382); none in a game without one
 # (run 385: 7250 -- the stage ends at frame 7243-7252 on the frame count the bot reads (run 383's results), not 7200)

@@ -1622,19 +1622,23 @@
 # run 449 -- run 448's bot (7143ec7) on chaos mode and no stop time (the floor where panels starve). chaos mode s27-28 + NST s31-32
 # run 449 -- (result, 08:11-08:21 ET) run 448's bot: chaos mode 5/8, no stop time 4/8 (starved x4) -- the floor OFF (it starves those modes).
 # run 450 -- run 442's bot (aad00cf) on chaos mode and no stop time (neither measured since runs 429/418). chaos mode s27-28 + NST s31-32
-chain_garbage 27 9 9 1 21600 10 chaosmode=1
-combo_storm 27 9 9 1 21600 10 chaosmode=1
-thicc_combo_storm 27 9 9 1 21600 10 chaosmode=1
-insane_combo_storm 27 9 9 1 21600 10 chaosmode=1
-chain_garbage 28 9 9 1 21600 10 chaosmode=1
-combo_storm 28 9 9 1 21600 10 chaosmode=1
-thicc_combo_storm 28 9 9 1 21600 10 chaosmode=1
-insane_combo_storm 28 9 9 1 21600 10 chaosmode=1
-chain_garbage 31 9 9 1 21600 10 mode=3
-combo_storm 31 9 9 1 21600 10 mode=3
-thicc_combo_storm 31 9 9 1 21600 10 mode=3
-insane_combo_storm 31 9 9 1 21600 10 mode=3
-chain_garbage 32 9 9 1 21600 10 mode=3
-combo_storm 32 9 9 1 21600 10 mode=3
-thicc_combo_storm 32 9 9 1 21600 10 mode=3
-insane_combo_storm 32 9 9 1 21600 10 mode=3
+# run 450 -- (result, 08:23-08:34 ET) run 442's bot: chaos mode 7/8, no stop time 7/8.
+#   Run 442's bot (aad00cf) so far: 7 colours 7/8 (443), queue limit 8/8 (437, its base), training_random 7/8, chaos 7/8, NST 7/8,
+#   Line Clear 6/8, Challenge 6/8, 8 colours 3-5/8. Not yet: margin 4, 1HP, BALL.
+# run 451 -- run 442's bot on margin 4 and 1HP. margin 4 s25-26 + 1HP s29-30
+chain_garbage 25 9 9 1 21600 10 margin=4
+combo_storm 25 9 9 1 21600 10 margin=4
+thicc_combo_storm 25 9 9 1 21600 10 margin=4
+insane_combo_storm 25 9 9 1 21600 10 margin=4
+chain_garbage 26 9 9 1 21600 10 margin=4
+combo_storm 26 9 9 1 21600 10 margin=4
+thicc_combo_storm 26 9 9 1 21600 10 margin=4
+insane_combo_storm 26 9 9 1 21600 10 margin=4
+chain_garbage 29 9 9 1 21600 10 mode=2
+combo_storm 29 9 9 1 21600 10 mode=2
+thicc_combo_storm 29 9 9 1 21600 10 mode=2
+insane_combo_storm 29 9 9 1 21600 10 mode=2
+chain_garbage 30 9 9 1 21600 10 mode=2
+combo_storm 30 9 9 1 21600 10 mode=2
+thicc_combo_storm 30 9 9 1 21600 10 mode=2
+insane_combo_storm 30 9 9 1 21600 10 mode=2

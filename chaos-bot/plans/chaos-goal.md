@@ -1347,3 +1347,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 447 (07:46-07:57 ET): tall tower guard -- 7c 4/8, 8c 5/8, off. run 448: material floor under garbage at 3 rows (profile has none: floor rules inert). 8c + 7c.
 - run 448 (07:59-08:09 ET): floor at 3 rows -- 8c 4/8, 7c 6/8, no early losses; KEPT 7143ec7 provisionally. run 449: it on chaos mode + NST.
 - run 449 (08:11-08:21 ET): 448's floor -- chaos 5/8, NST 4/8 (starved), floor off. run 450: aad00cf on chaos + NST.
+- run 450 (08:23-08:34 ET): aad00cf -- chaos 7/8, NST 7/8. run 451: aad00cf on margin 4 + 1HP.

@@ -1295,3 +1295,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 402: a real material floor, 24 panels (4 rows), in every game where the profile asks none. 8 colours + 7 colours.
 - run 402 (22:54-23:02 ET): material floor 24 -- 8c 5/8, 7c 5/8, off. run 403: flatness floor off entirely.
 - run 403 (23:03-23:19 ET): flatness floor off -- 8c 5/8, 7c 6/8, kept d6d22d8. run 404: Line Clear + 1HP on it.
+- run 404 (23:19-23:28 ET): flatness off -- LC 5/8, 1HP 6/8, worse: floor back on. run 405: queue-level from 10 waiting (was 15).

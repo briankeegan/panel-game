@@ -1442,6 +1442,9 @@
 # run 387 -- (result, 20:12-20:20 ET) the flatness floor never a sooner loss under garbage: 8 colours 6/8 (none early, no sooner pick of
 #   the floor's), Line Clear 6/8 (15:6 at 22.1, 27.9) -- 12/16: KEPT (dcf82e2).
 # run 388 -- one search worker (was two). 8 colours s21-22 + Line Clear 15:3-6 s35-36
+# run 388 -- (result, 20:21-20:29 ET) one search worker: 8 colours 2/8 (four opening-high, two early), Line Clear 6/8 (15:6 at 26.3, 24.8)
+#   -- 8/16: OFF (play.sh from dcf82e2).
+# run 389 -- the chain designer searches its full time before building (TA_DESIGN_MS, was half). 8 colours + Line Clear 15:3-6
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

@@ -429,11 +429,13 @@ static int readBoard_(Read *R) {
   // a row -- fresh panels from below -- when the whole stack, garbage and all, still leaves a break's time (levelBreak) of rise after
   // it, at this speed (caRiseFrames, read off the level); asked only when the game takes a raise (chaosRaisable, below))
   int chaosFuelRaise = 0; decFuelLow = 0;
-  if (!opening && garbageGame && !R->topped) {
+  // (run 411: in every game -- Line Clear's 15:6 losses starve (10-13 panels at the end), and a game no garbage comes to never raised for
+  // fuel; with no garbage on the board, fuel is low under three rows' worth of panels (was: fewer than two threes))
+  if (!opening && !R->topped) {
     // (run 38: "no garbage break and fewer than two threes" never passed on the boards that lose -- 3-5 threes scattered over
     // 7-16 panels; never raised in runs 37-38. Fuel under garbage is the panels under it, the next break's material: under two rows'
     // worth (2 x W) is low. With no garbage, fewer than two threes)
-    int fuelLow = garbageOn(decQ.b) ? materialOn(decQ.b) < 2 * W : groupsOn(decQ.b) < 2;
+    int fuelLow = garbageOn(decQ.b) ? materialOn(decQ.b) < 2 * W : panelsOn(decQ.b) < 3 * W;
     int32_t rowFrames = 16 * caRiseFrames(decQ.b->speed), roomRows = decQ.b->height - fullTop(decQ.b) - 1;
     decFuelLow = fuelLow ? (rowFrames > 0 && roomRows * rowFrames >= levelBreak ? 2 : 1) : 0;   // (logged: fuel=1 low, 2 low with room)
     if (fuelLow && rowFrames > 0 && roomRows * rowFrames >= levelBreak) { refill = 1; chaosFuelRaise = 1; }

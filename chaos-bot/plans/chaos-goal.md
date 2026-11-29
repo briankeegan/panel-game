@@ -1299,3 +1299,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 405 (23:29-23:38 ET): queue-level from 10 -- 7 colours 8/8, 8 colours 4/8 (late, backlog) -- kept 171c97c. run 406: from 6, 8c + 1HP.
 - run 406 (23:39-23:47 ET): queue-level from 6 -- 8 colours 6/8, 1HP 8/8 -- kept 91fa05a. run 407: 7 colours + Line Clear on it.
 - run 407 (23:48-23:59 ET): level from 6 -- 7 colours 2/8 (8/8 at 10), LC 6/8. run 408: level from 8, 7c + 8c.
+- run 408 (00:00-00:16 ET): queue-level from 8 -- 7 colours 7/8, 8 colours 6/8 -- kept 253bbcc. run 409: LC + 1HP on it.

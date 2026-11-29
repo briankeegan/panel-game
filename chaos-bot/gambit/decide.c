@@ -56,7 +56,8 @@ static int32_t opLineOn;
 #define TA_LINKS 13        // a design this long is built at once
 // (run 462: 300, was 600 -- built after half: 150 ms, two decisions. Run 441-454's 7-colour stages fired 2-6 designs of 1-3 links a stage,
 // each searched ~300 ms of decisions first; the rows come from the chains taken on as they fall, so the falls begin sooner)
-#define TA_DESIGN_MS 300   // the time searched on a design before it is built, at most -- a short start fired soon; the chain is
+// (run 463: 150 -- run 462 at 300: Line Clear 6/8 (5/8), every stage faster: 15:5 31-32 rows a minute (22-29), 15:6 26.3 and 31.8)
+#define TA_DESIGN_MS 150   // the time searched on a design before it is built, at most -- a short start fired soon; the chain is
                            // taken on while it falls
 #define TA_MAXSW 10        // the swaps a design may take
 #define TA_EXT_WIDTH 80    // the chain going's search: the lines a level keeps, and its swaps deep (the chain puzzles: 80 and 9 went

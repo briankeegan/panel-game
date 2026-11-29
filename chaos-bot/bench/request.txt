@@ -1651,6 +1651,8 @@
 # run 461 -- (result, 10:23-10:31 ET) the fallback after the hold not half a break sooner: 8 colours 7/8 (insane s21 19325) -- KEPT f798e9f.
 #   8 COLOURS AT 7/8. Next mode: Line Clear (5/8 on run 452's bot; the 455-461 changes act only under garbage).
 # run 462 -- Line Clear only: the design built after 150 ms of search (TA_DESIGN_MS 300, was 600). Line Clear 15:3-6 s35-36
+# run 462 -- (result, 10:33-10:36 ET) the design built after 150 ms: Line Clear 6/8 (5/8), 32.3 rows a minute (15:5 31-32, 15:6 26.3/31.8) -- KEPT 564036e.
+# run 463 -- Line Clear only: TA_DESIGN_MS 150 (built after 75 ms). Line Clear 15:3-6 s35-36
 challenge 35 9 9 1 21600 10 challenge=15:3
 challenge 35 9 9 1 21600 10 challenge=15:4
 challenge 35 9 9 1 21600 10 challenge=15:5

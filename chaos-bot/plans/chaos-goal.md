@@ -1293,3 +1293,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - CORRECTION: chaos.words has the material floor off in every rule (keep 0) -- run 399's change was a no-op; 399 = 394's play (15:6 24-26
   on 394, 30-31 on 399: same play swinging). Run 401 never ran (the wall was already in since run 385).
 - run 402: a real material floor, 24 panels (4 rows), in every game where the profile asks none. 8 colours + 7 colours.
+- run 402 (22:54-23:02 ET): material floor 24 -- 8c 5/8, 7c 5/8, off. run 403: flatness floor off entirely.

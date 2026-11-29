@@ -1354,3 +1354,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 454 (09:13-09:23 ET): 07ea4c8 -- LC 5/8, 7c 4/8. OWNER: one mode per run. run 455: 8c only, tall-tower guard (k1216) on 07ea4c8.
 - run 455 (09:25-09:33 ET): tower guard -- 8c 3/8 (2/8 before), KEPT d827505. run 456: 8c only, survival's last word (latest-lost option over one a break sooner).
 - run 456 (09:35-09:43 ET): survival last word 1 break -- 8c 2/8 (losses later), off. run 457: at 2 breaks. 8c only.
+- run 457 (09:45-09:52 ET): survival last word 2 breaks -- 8c 3/8, KEPT 44f7e85. run 458: 8c only, dig within half a break.

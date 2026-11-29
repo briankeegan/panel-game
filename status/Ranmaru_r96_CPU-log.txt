@@ -1,31 +1,4 @@
-run 46289339567, as of 2026-11-29T18:17:02Z
-match against id: 8522
-match over — bot won (pace: worst 0.39 frames off schedule); waiting for a rematch
-memory after match: rss 7654896 kB, threads 9, lua 42828 kB
-game about to start: both players are ready
-set over: the room is closed, back in the lobby
-game about to start: both players are ready
-match opponent: H4ZAR6_
-match start: building the match (seed nil, stage nil, opponent ?)
-match start: the match is built
-match start: the match is started
-match start: gambit: creating the link
-match start: gambit: the link is created
-match start: gambit: the link is starting the match
-match start: gambit: the link has started the match
-both ready — match starting
-garbage landed: our stopWatch 1394 clock 1582, transits in flight before this frame {1394}, opponent copy 3 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 1726 clock 1914, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 2294 clock 2482, transits in flight before this frame {2294,2347}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 2357 clock 2545, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 2580 stopWatch 2392 stop 85 pre-stop 26 shake 56 health 41, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 2610 stopWatch 2422 stop 85 pre-stop 54 shake 26 health 41, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 2640 stopWatch 2452 stop 85 pre-stop 24 shake 0 health 41, top rows r12=gggggg r11=gggggg r10=gggggg
-garbage landed: our stopWatch 2615 clock 2803, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 2952 clock 3140, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 2959 clock 3147, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 3240 stopWatch 3052 stop 0 pre-stop 0 shake 56 health 41, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 3270 stopWatch 3082 stop 0 pre-stop 0 shake 49 health 41, top rows r12=gggggg r11=gggggg r10=gggggg
+run 46289339567, as of 2026-11-29T18:19:06Z
 opponent topped out: clock 3300 stopWatch 3112 stop 0 pre-stop 0 shake 19 health 41, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 3330 stopWatch 3142 stop 0 pre-stop 0 shake 0 health 33, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 3360 stopWatch 3172 stop 0 pre-stop 0 shake 0 health 9, top rows r12=gggggg r11=gggggg r10=gggggg
@@ -149,22 +122,34 @@ match against id: 12162
 match over — bot won (pace: worst 0.24 frames off schedule); waiting for a rematch
 memory after match: rss 8038204 kB, threads 9, lua 43180 kB
 game about to start: both players are ready
+match opponent: H4ZAR6_
+match start: building the match (seed nil, stage nil, opponent ?)
+match start: the match is built
+match start: the match is started
+match start: gambit: creating the link
+match start: gambit: the link is created
+match start: gambit: the link is starting the match
+match start: gambit: the link has started the match
+both ready — match starting
+garbage landed: our stopWatch 454 clock 642, transits in flight before this frame {}, opponent copy 0 frames behind, rollbacks so far 0
+opponent topped out: clock 1020 stopWatch 832 stop 0 pre-stop 0 shake 20 health 41, top rows r12=ggg000 r11=gggggg r10=gggggg
+opponent topped out: clock 1050 stopWatch 862 stop 0 pre-stop 0 shake 0 health 30, top rows r12=ggg000 r11=gggggg r10=gggggg
+garbage landed: our stopWatch 1291 clock 1479, transits in flight before this frame {1291}, opponent copy 0 frames behind, rollbacks so far 0
+opponent topped out: clock 1800 stopWatch 1612 stop 44 pre-stop 0 shake 34 health 41, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 1830 stopWatch 1642 stop 14 pre-stop 0 shake 4 health 41, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 1860 stopWatch 1672 stop 0 pre-stop 0 shake 0 health 24, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 1860 stopWatch 1672 stop 0 pre-stop 0 shake 0 health 24, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 1890 stopWatch 1702 stop 0 pre-stop 0 shake 0 health 6, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 1890 stopWatch 1702 stop 0 pre-stop 0 shake 0 health 6, top rows r12=gggggg r11=gggggg r10=gggggg
+REPLAY {"inputs":[["A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","
+engine rolled our stack back 0 times for late garbage this match
+match against: H4ZAR6_
+match against id: 12162
+match over — bot won (pace: worst 0.23 frames off schedule); waiting for a rematch
+memory after match: rss 8039996 kB, threads 9, lua 42754 kB
+game about to start: both players are ready
+set over: the room is closed, back in the lobby
 --- publish (the last 30 lines) ---
-live: {"state":"lobby","opp":null,"since":1795973772,"at":1795973772}
-live: {"state":"playing","opp":"bramp","since":1795973776,"at":1795973776}
-[publish] 5 games finished so far; between two games of a set; the last publish 60 s ago
-[publish] publishing the games so far (5 finished)
-[publish] run 46289339567: 1 games added (r96, d4bbb21a, 1 new replays)
-[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
-[publish] asked for the Cloudflare Pages copy
-[publish] published (attempt 1)
-live: {"state":"lobby","opp":null,"since":1795973826,"at":1795973826}
-[publish] 6 games finished so far; the set is over; the last publish 60 s ago
-[publish] publishing the games so far (6 finished)
-[publish] run 46289339567: 1 games added (r96, d4bbb21a, 1 new replays)
-[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
-[publish] asked for the Cloudflare Pages copy
-[publish] published (attempt 1)
 live: {"state":"playing","opp":null,"since":1795976014,"at":1795976014}
 live: {"state":"lobby","opp":null,"since":1795976073,"at":1795976073}
 [publish] 7 games finished so far; the set is over; the last publish 2222 s ago
@@ -176,6 +161,21 @@ live: {"state":"lobby","opp":null,"since":1795976073,"at":1795976073}
 live: {"state":"playing","opp":null,"since":1795976119,"at":1795976119}
 [publish] 8 games finished so far; between two games of a set; the last publish 60 s ago
 [publish] publishing the games so far (8 finished)
+[publish] run 46289339567: 1 games added (r96, d4bbb21a, 1 new replays)
+[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 1)
+live: {"state":"lobby","opp":null,"since":1795976223,"at":1795976223}
+live: {"state":"playing","opp":null,"since":1795976227,"at":1795976227}
+[publish] 9 games finished so far; between two games of a set; the last publish 75 s ago
+[publish] publishing the games so far (9 finished)
+[publish] run 46289339567: 1 games added (r96, d4bbb21a, 1 new replays)
+[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 1)
+live: {"state":"lobby","opp":null,"since":1795976259,"at":1795976259}
+[publish] 10 games finished so far; the set is over; the last publish 61 s ago
+[publish] publishing the games so far (10 finished)
 [publish] run 46289339567: 1 games added (r96, d4bbb21a, 1 new replays)
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] asked for the Cloudflare Pages copy

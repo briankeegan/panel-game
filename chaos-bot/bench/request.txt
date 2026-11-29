@@ -1539,19 +1539,22 @@
 # run 418 -- (result, 01:58-02:07 ET) the queue's level only with three rows of panels: no stop time survived 8/8 (6/8 before), chaos
 #   mode 7/8 (6/8; chain s28 at 17436) -- KEPT (7ecd0ca).
 # run 419 -- run 418's bot on 7 colours (the queue's level made it 7/8) and training_random. 7 colours s23-24 + training_random s39-40
-chain_garbage 23 9 9 1 21600 10 colors=7
-combo_storm 23 9 9 1 21600 10 colors=7
-thicc_combo_storm 23 9 9 1 21600 10 colors=7
-insane_combo_storm 23 9 9 1 21600 10 colors=7
-chain_garbage 24 9 9 1 21600 10 colors=7
-combo_storm 24 9 9 1 21600 10 colors=7
-thicc_combo_storm 24 9 9 1 21600 10 colors=7
-insane_combo_storm 24 9 9 1 21600 10 colors=7
-training_random 39 8 8 1 21600 10
-training_random 39 9 9 1 21600 10
-training_random 39 10 10 1 21600 10
-training_random 39 11 11 1 21600 10
-training_random 40 8 8 1 21600 10
-training_random 40 9 9 1 21600 10
-training_random 40 10 10 1 21600 10
-training_random 40 11 11 1 21600 10
+# run 419 -- (result, 02:07-02:16 ET) run 418's bot: 7 colours 6/8 (combo s23 2138, insane s23 1571: early, under garbage with no break
+#   offered, clears breaking nothing carried on the horizon's credit, 55 panels to 31), training_random 6/8 (s39 3350, s40 17337, starved).
+# run 420 -- run 418's bot on 8 colours and Line Clear. 8 colours s21-22 + Line Clear 15:3-6 s35-36
+chain_garbage 21 9 9 1 21600 10 colors=8
+combo_storm 21 9 9 1 21600 10 colors=8
+thicc_combo_storm 21 9 9 1 21600 10 colors=8
+insane_combo_storm 21 9 9 1 21600 10 colors=8
+chain_garbage 22 9 9 1 21600 10 colors=8
+combo_storm 22 9 9 1 21600 10 colors=8
+thicc_combo_storm 22 9 9 1 21600 10 colors=8
+insane_combo_storm 22 9 9 1 21600 10 colors=8
+challenge 35 9 9 1 21600 10 challenge=15:3
+challenge 35 9 9 1 21600 10 challenge=15:4
+challenge 35 9 9 1 21600 10 challenge=15:5
+challenge 35 9 9 1 21600 10 challenge=15:6
+challenge 36 9 9 1 21600 10 challenge=15:3
+challenge 36 9 9 1 21600 10 challenge=15:4
+challenge 36 9 9 1 21600 10 challenge=15:5
+challenge 36 9 9 1 21600 10 challenge=15:6

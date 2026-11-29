@@ -1592,6 +1592,9 @@
 # run 437 -- (result, 05:44-05:58 ET) run 430's bot: 8 colours 5/8 (all late: 13381-21049, backlogs), queue limit 8/8. The fuel raise
 #   at three rows (433) cost 8 colours its early games -- stays off.
 # run 438 -- the board left alone for the queue when the NEXT piece fits under the ceiling (was the whole queue's rows). 8 colours + 7 colours
+# run 438 -- (result, 06:01-06:09 ET) the board left alone for the next piece alone: 0/16 -- OFF. The holds it put in place died sooner.
+#   Note: the three-row fuel raise (433) raised in no game logged (raise decisions ~0 in runs 433-436): 8 colours' 2-5/8 there was not it.
+# run 439 -- the board left alone for the queue only where the hold dies no sooner than the line it replaces. 8 colours + 7 colours
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

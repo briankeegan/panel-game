@@ -1326,3 +1326,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 426 (03:27-03:35 ET): run 425's bot -- training_random 8/8, LC 6/8 (15:6 31.7). The wall (max of clocks) stopped the chain going ~330 frames early. run 427: wall on the stopwatch alone. LC + 1HP.
 - run 427 (03:37-03:46 ET): wall on stopwatch -- 1HP 8/8, LC 6/8 (15:6 28.1/27.5) -- kept 585e2cd. run 428: NST + chaos mode.
 - run 428 (03:47-04:03 ET): run 427's bot -- NST 7/8, chaos mode 6/8 (chain s28 starved on horizon-credit clears). run 429: no horizon credit under garbage for a non-breaking line leaving < 3 rows of panels beside a break. chaos + 7c.
+- run 429 (04:04-04:12 ET): no horizon credit for board-spending lines -- chaos 7/8, 7c 6/8 -- kept ac4e4d7 (+ -1 guard). run 430: 7c + LC.

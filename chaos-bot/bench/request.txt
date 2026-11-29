@@ -1646,6 +1646,8 @@
 # run 459 -- 8 colours only: the tall tower's flatter first within half a break's time (was a whole one). 8 colours s21-22
 # run 459 -- (result, 10:03-10:11 ET) the tall tower within half a break: 8 colours 6/8 (combo s21 at 21233, insane s21 15338) -- KEPT df17229.
 # run 460 -- 8 colours only: lost alike under garbage past three breaks only within a whole break (was any distance). 8 colours s21-22
+# run 460 -- (result, 10:13-10:21 ET) lost alike past three breaks within one: 8 colours 5/8 -- OFF.
+# run 461 -- 8 colours only: the fallback after the line firing none (1'') not where that one is lost half a break sooner. 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

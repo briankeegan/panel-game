@@ -788,9 +788,7 @@ static int lostAlike(const Judge *x, const Judge *y) {
   // (run 200: above six colours under garbage, alike only within a quarter of a break's time -- run 199 8 colours, the line put first
   // over one lost later, both breaking the same: combo s22 12984 a break lost at 241 over a convert at 297 (20 broken each), thicc s21
   // 7959 225 over an entry at 308 (12 each); the rules after alike kept the sooner loss, lost at 13227 and 8428)
-  // (run 460: and past three breaks' time only within a whole one, not at any distance -- run 459 8 colours insane s21 14986-15031: holds
-  // lost at 210 and 165 put over lines lost at 316 and 259 as alike (1''), lost at 15338)
-  if (decQ.b && decF.under) return lo >= rankSave && ((tlo >= 3 && hi - lo < rankSave) || hi - lo < rankSave / 4);
+  if (decQ.b && decF.under) return lo >= rankSave && (tlo >= 3 || hi - lo < rankSave / 4);
   return lo >= rankSave && (tlo == thi || tlo >= 3 || hi - lo < rankSave);   // (or lost less than a break's time apart: the later buys no break more)
 }
 // (LOST ALIKE AT THE FINISH: within one break's time of each other -- the finish's own keys trade the board's life for a combo or a
@@ -1657,7 +1655,9 @@ static int compareJudged(const Judge *x, const Judge *y) {
     // (of two that break nothing: a fallback after a line that fires none -- the mode's list before the walk; then the fewer actions)
     if (!bx) {
       int fx = fallbackOf(x), fy = fallbackOf(y);
-      if (fx != fy) return (cmpKey = __LINE__, (fx ? 1 : -1));
+      // (run 461: and not where the one firing none is lost half a break's time (rankSave) sooner -- run 459 8 colours insane s21
+      // 14986-15031, holds lost at 210 and 165 put over fallbacks lost at 316 and 259 (alike past three breaks), lost at 15338)
+      if (fx != fy && !(diesAt(fx ? x : y) - diesAt(fx ? y : x) >= rankSave / 2 && !(fx ? x : y)->o.dead)) return (cmpKey = __LINE__, (fx ? 1 : -1));
       // (and a swap toward an eight, lost no sooner and the reserve kept, before the wait -- set up between moves: rank.c nearerEight)
       int ex = nearerEight(x, y), ey = nearerEight(y, x);
       if (ex != ey) return (cmpKey = __LINE__, (ex ? -1 : 1));

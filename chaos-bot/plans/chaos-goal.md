@@ -1357,3 +1357,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 457 (09:45-09:52 ET): survival last word 2 breaks -- 8c 3/8, KEPT 44f7e85. run 458: 8c only, dig within half a break.
 - run 458 (09:54-10:02 ET): dig half a break -- 8c 3/8, KEPT 12167c3. run 459: 8c only, tower tallOk half a break.
 - run 459 (10:03-10:11 ET): tower half a break -- 8c 6/8, KEPT df17229. run 460: 8c only, lostAlike under garbage past 3 breaks only within one break.
+- run 460 (10:13-10:21 ET): lostAlike tighter -- 8c 5/8, off. run 461: 8c only, fallback-vs-hold guard (half a break).

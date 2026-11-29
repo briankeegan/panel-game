@@ -1275,3 +1275,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 388 (20:21-20:29 ET): one worker -- 8/16 (8c 2/8 opening-high), off. run 389: designer full search time.
 - run 389 (20:30-20:39 ET): designer full search -- 8/16 (15:6 30.1, 31.1), off. run 390: TA_LINKS 8.
 - run 390 (20:40-20:49 ET): TA_LINKS 8 -- 9/16, off. Line Clear stage = a health race (chaos Health.lua: chain damage capped 12, enemy recovers); 15:6 needs ~31+/min sustained. run 391: run 387's bot on 7 colours + 1HP.
+- run 391 (20:51-21:00 ET): run 387's bot -- 7 colours 3/8, 1HP 5/8 (363's: 5/8, 6/8). run 392: run 386's bot on the same (isolate 387's change).

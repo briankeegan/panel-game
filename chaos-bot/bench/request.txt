@@ -1450,6 +1450,10 @@
 # run 390 -- a design of 8 links built at once (TA_LINKS 8, was 13). 8 colours s21-22 + Line Clear 15:3-6 s35-36
 # run 390 -- (result, 20:40-20:49 ET) designs of 8 links built at once: 8 colours 3/8, Line Clear 6/8 (15:6 at 29.3, 23.0) -- 9/16: OFF.
 # run 391 -- run 387's bot (dcf82e2) on 7 colours and 1 HP, the other modes under 7/8. 7 colours s23-24 + 1HP s29-30
+# run 391 -- (result, 20:51-21:00 ET) run 387's bot: 7 colours survived 3/8 (5/8 on run 363's; four of five losses no line, late), 1 HP
+#   5/8 (6/8 on run 363's).
+# run 392 -- run 386's bot (8d4ed8e, before the flatness floor's no-sooner-loss test) on the same: does run 387's change cost 7 colours.
+#   7 colours s23-24 + 1HP s29-30
 chain_garbage 23 9 9 1 21600 10 colors=7
 combo_storm 23 9 9 1 21600 10 colors=7
 thicc_combo_storm 23 9 9 1 21600 10 colors=7

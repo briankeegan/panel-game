@@ -1479,6 +1479,9 @@
 #   three kept). The owner: the goal is clear -- 8 games a mode; noise means fix (every loss a fault).
 # run 399 -- run 394's bot + the material floor in every game from the start (was only after garbage first came). 8 colours s21-22 +
 #   Line Clear 15:3-6 s35-36
+# run 399 -- (result, 22:29-22:41 ET) the material floor from the start: Line Clear 6/8 (15:6 at 31.3 and 30.4, was 24-26), 8 colours
+#   4/8 (losses at 8628-21005, past the floor change's first ~700 frames: faults of their own) -- KEPT (37a5436).
+# run 400 -- the refill raise (below the floor, or under LOW_ROWS) in every game, not only one garbage has reached. 8 colours + Line Clear
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

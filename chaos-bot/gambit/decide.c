@@ -423,7 +423,9 @@ static int readBoard_(Read *R) {
   // (and A LOW STACK: under LOW_ROWS rows of panels, not topped, it is raised all the same -- the owner's rule: below six rows, raise high;
   // in a game garbage has reached or is on its way to -- the owner: the opener raise changed only where it kills, and with no garbage
   // ever it does: endless at level 11, 15 of 28 raising, 25 of 28 not)
-  int refill = !opening && garbageGame && (R->belowFloor || panelTop(decQ.b) < LOW_ROWS) && !R->topped;
+  // (run 400: in every game, not only one garbage has reached -- run 399 put the material floor on from the start: Line Clear's 15:6 at 31.3
+  // and 30.4 a minute (24-26 without); the refill brings the floor's panels back in a game no garbage comes to as in any other)
+  int refill = !opening && (R->belowFloor || panelTop(decQ.b) < LOW_ROWS) && !R->topped;
   // (CHAOS, THE FUEL RAISE: the bot never raised in any game, and its losses ran out of panels -- insane s5 at 2124, 5 colours at
   // 2755, panels 5-8 with nothing to break with. Garbage in play, no break on it to build and fewer than two threes of panels: raise
   // a row -- fresh panels from below -- when the whole stack, garbage and all, still leaves a break's time (levelBreak) of rise after

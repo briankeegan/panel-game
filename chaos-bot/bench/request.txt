@@ -1461,6 +1461,8 @@
 # run 393 -- (result, 21:11-21:19 ET) the quiet raise only when calm: 8 colours 3/8, Line Clear 5/8 -- 8/16: OFF. Base: run 386's bot.
 # run 394 -- THIRTY-TWO GAMES, EACH SEED TWICE (the worst case seen; not a rerun of earlier code): the opening raised high only with three
 #   matches a swap away (OPEN_READY 3, was 2). 8 colours s21-22 x2 + Line Clear 15:3-6 s35-36 x2
+# run 394 -- (failed to start, 21:21 ET: the workflow file at 797 KB, over GitHub's 512 KB; now 338 KB -- the setup and play steps in
+#   bench/ci-setup.sh and bench/ci-play.sh, the repeated comments and job names cut). Pushed again, the same games and code.
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

@@ -147,17 +147,21 @@ date = a.started[:10]
 # --- Gambit's decision log, split into games, for the decisions and plans of each loss
 gl = [c for c in glob.glob(os.path.join(a.dir, "gambit-*.log")) if "build" not in c and "save-id" not in c]
 gg, prev, gx = [], None, []      # gx: for each block of decisions, its swaps (GAMBITM), given-up lines (GAMBITE) and the frame loop's notes
+# A NEW GAME's decisions start again near frame 192 (the countdown): the clock falling far back (500 frames), or falling back to the
+# start (under 300) from more than 40 frames on. Within a game the clock steps back at most a few frames. (The 500-frame rule alone
+# merged a game shorter than ~8 s with the next one -- r3056, 370 frames, took r3057's decisions and r3057 had none.)
+def newGame(c, prev): return prev is None or c < prev - 500 or (c < 300 and prev - c > 40)
 if gl:
     pend = dict(sw=[], gu=[], fl=[])
     for l in open(gl[0], errors="ignore"):
         m = re.match(r"GAMBITD (\d+) ([a-z ]+?) play=", l)
         if m:
             c = int(m.group(1))
-            if prev is None or c < prev - 500:
+            if newGame(c, prev):
                 gg.append([]); gx.append(dict(sw=[], gu=[], fl=[]))
                 if len(gx) > 1:      # the first lines of the new game were read before its first decision: they came after the last block's end
                     for k_ in ("sw", "gu", "fl"):
-                        early = [e for e in gx[-2][k_] if e[0] <= c and e[0] < prev - 500]
+                        early = [e for e in gx[-2][k_] if e[0] <= c and (e[0] < prev - 500 or (e[0] < 300 and prev - e[0] > 40))]
                         gx[-2][k_] = [e for e in gx[-2][k_] if e not in early]; gx[-1][k_] += early
                 else:
                     for k_ in pend: gx[-1][k_] += pend[k_]

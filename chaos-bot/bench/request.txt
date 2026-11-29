@@ -1436,6 +1436,9 @@
 #   is right (the owner: they all use the clock) and touches no untimed game. 8 colours on run 363's training play, four runs: 7, 5, 2, 3
 #   of 8 -- the 13/16 base was a high draw; this bot's 8 colours is about 4/8, its worst case 2/8.
 # run 386 -- + the opening raised high with a break ready (run 367's, 8 colours 6/8 then). 8 colours s21-22 + Line Clear 15:3-6 s35-36
+# run 386 -- (result, 20:03-20:11 ET) the opening raised high with a break ready: 8 colours 5/8, Line Clear 6/8 -- 11/16 (base 9/16):
+#   KEPT (8d4ed8e). Lost chain s21 7604, insane s21 7672, combo s22 1167; 15:6 at 26.5, 24.2.
+# run 387 -- the flatness floor never a sooner loss with garbage on the board or coming (a quiet board as it was). 8 colours + Line Clear
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

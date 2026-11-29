@@ -1270,3 +1270,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 383 (19:27-19:40 ET): wall on frame count -- 7/16, off. 8 colours on identical play: 7/8, 5/8, 2/8 (runs 363/382/383) -- its worst case is the fault. run 384: flatness floor never a sooner loss.
 - run 384 (19:41-19:52 ET): flatness never sooner -- 8/16 (8c 4/8 none early, LC 4/8), off. run 385: wall on frame count at 7250.
 - run 385 (19:53-20:01 ET): wall at 7250 -- 8c 3/8, LC 6/8; kept as base (13d9e92). 8 colours on identical training play: 7,5,2,3 -> ~4/8, worst 2/8; 363's 13/16 was a high draw. run 386: + opening raise high with a break ready (run 367).
+- run 386 (20:03-20:11 ET): opening raise high w/ break ready -- 11/16 (8c 5/8, LC 6/8), kept 8d4ed8e. Pooled 8c losses (363/382/383/385): no-line 11 of 20; flatness floor 8 of ~25 sooner picks. run 387: flatness never sooner when garbage present.

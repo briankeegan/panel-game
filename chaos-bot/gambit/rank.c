@@ -1206,7 +1206,12 @@ static int compareJudged(const Judge *x, const Judge *y) {
     int differ = (tx >= TOWER_ROWS) != (ty >= TOWER_ROWS) || (tx >= TOWER_ROWS && ty >= TOWER_ROWS && iabs(tx - ty) >= (tall ? 1 : TOWER_STEP));
     if (differ) {
       const Judge *f = tx < ty ? x : y, *t = tx < ty ? y : x;
+      // (run 387: and, with garbage on the board or on its way, never a sooner loss -- the flatter line first only where it lives or is lost
+      // no sooner than the other, by the engine (diesAt): the owner, you can't choose to die. Runs 363/382/383/385 8 colours, the same play:
+      // 8 of the ~25 sooner-dying picks in the losses were this rule's (hold 5, level 3). Run 384 had it in every game: none early, but Line
+      // Clear's quiet board slowed; a quiet board keeps the rule as it was)
       if (!f->o.dead && diesAt(f) >= rankSave && diesAt(f) < 1e299 && (tall || lostAlike(f, t) || lostOf(f) >= lostOf(t)) &&
+          (taQuiet || f->o.lives || diesAt(f) >= diesAt(t)) &&
           (imax(0, f->apBroke) >= imax(0, t->apBroke) || !(t->apBroke > 0)) && (f->hold || lineWalk(f) <= WALK_EARN))
         return (cmpKey = __LINE__, (f == x ? -1 : 1));
     }

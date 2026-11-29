@@ -376,12 +376,6 @@ static int readBoard_(Read *R) {
   // (run 360: and past the opening -- OPENING_RAISE frames, or garbage first reaching the board: a training game is quiet until its first
   // wave (~700 frames), and run 358's 8 colours lost two openings with the quiet play on (opening spent))
   taQuiet = decQ.narr == 0 && decQ.b->ninc == 0 && !garbOnBoard() && !R->under && (decQ.b->clock >= OPENING_RAISE || F->known[FACT_US_CONTACT] || gambitHit);
-  #define CALM_FOR 1200
-  { static int32_t lastSeen = 0, lastClk = -1;
-    if (decQ.b->clock < lastClk) lastSeen = 0;   // (a new game)
-    lastClk = decQ.b->clock;
-    if (decQ.narr > 0 || decQ.b->ninc > 0 || garbOnBoard() || R->under) lastSeen = decQ.b->clock;
-    taCalm = taQuiet && decQ.b->clock - lastSeen >= CALM_FOR; }
   if (R->under) { for (int i = 0; i < R->guides.n; i++) R->guides.aim[i].brk = 1; R->end = 1; }
   decF.under = R->under;
   // (the owner: the reason is dying -- the rise tops the board out as surely as garbage lands on it, and the moves that keep it alive are
@@ -482,7 +476,11 @@ static int readBoard_(Read *R) {
   #define OPEN_READY 3
   int openHigh = 0;
   if (opening && !ruleNoEnemy && decQ.narr == 0 && decQ.b->ninc == 0) { int32_t rd = 0, rb = 0; readyOf(decQ.b, &rd, &rb); openHigh = rd >= OPEN_READY; }
-  if ((ruleNoEnemy || openHigh) && opening && !R->topped && taTo > to) to = taTo;
+  // (run 413: the opening raised high no higher than OPEN_HIGH rows -- run 412 8 colours insane s22: the opening raised to time attack's top
+  // (10) topped itself out at 572, before the first block landed)
+  #define OPEN_HIGH 8
+  if (ruleNoEnemy && opening && !R->topped && taTo > to) to = taTo;
+  else if (openHigh && opening && !R->topped && imin(taTo, OPEN_HIGH) > to) to = imin(taTo, OPEN_HIGH);
   raiseRefill = refill; raiseOpening = opening; raiseTo = to;
   int32_t rowsUp = to - (opening ? fullTop(decQ.b) : panelTop(decQ.b));
   if (chaosFuelRaise) { to = panelTop(decQ.b) + 1; rowsUp = 1; }   // (one row at a time: the next decision asks again)

@@ -1517,6 +1517,10 @@
 # run 411 -- (result, 00:39-00:51 ET) the fuel raise in every game: Line Clear 4/8, 8 colours 3/8 -- OFF. The 7-colour stages raised 22-40
 #   times (10-22 before) and sent fewer rows (22-27): the panels are not what 15:6 is short of.
 # run 412 -- run 408's bot + no action reserve on a calm board (nothing come for 1200 frames). Line Clear 15:3-6 s35-36 + 8 colours s21-22
+# run 412 -- (result, 00:52-01:01 ET) no action reserve when calm: Line Clear 6/8 (15:6 at 27.9, 27.9), 8 colours 4/8 -- OFF: the chaos
+#   game's input allowance is unbounded (allow0=1048576), the reserve rules never bite. A 15:6 stage's own chain falls 29% of its frames;
+#   holds are ~8% -- the time goes to set-ups between chains.
+# run 413 -- run 408's bot + the opening raised high no higher than 8 rows (412's insane s22 topped out at 572). 8 colours + Line Clear
 challenge 35 9 9 1 21600 10 challenge=15:3
 challenge 35 9 9 1 21600 10 challenge=15:4
 challenge 35 9 9 1 21600 10 challenge=15:5

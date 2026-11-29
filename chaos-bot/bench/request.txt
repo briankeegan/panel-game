@@ -1584,6 +1584,16 @@
 # run 434 -- DIG THE BACKLOG only when the dig lives a break's time. 7 colours s23-24 + 8 colours s21-22
 # run 434 -- (result, 05:06-05:16 ET) dig only when the dig lives a break: 7 colours 5/8, 8 colours 2/8 -- OFF.
 # run 435 -- run 433's bot (565ffc2, fuel raise below three rows) on 8 colours and Line Clear (neither measured with it). 8 colours s21-22 + Line Clear 15:3-6 s35-36
+# run 435 -- (result, 05:18-05:28 ET) run 433's bot: 8 colours 4/8 (no-line, backlogs 18-32), Line Clear 5/8 (15:5 s35, 15:6 x2; LC plays as run 430's bot).
+# run 436 -- the cycle's margin at six colours' break time for every count (was scaled up at 7-8). 7 colours s23-24 + 8 colours s21-22
+chain_garbage 23 9 9 1 21600 10 colors=7
+combo_storm 23 9 9 1 21600 10 colors=7
+thicc_combo_storm 23 9 9 1 21600 10 colors=7
+insane_combo_storm 23 9 9 1 21600 10 colors=7
+chain_garbage 24 9 9 1 21600 10 colors=7
+combo_storm 24 9 9 1 21600 10 colors=7
+thicc_combo_storm 24 9 9 1 21600 10 colors=7
+insane_combo_storm 24 9 9 1 21600 10 colors=7
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8
@@ -1592,11 +1602,3 @@ chain_garbage 22 9 9 1 21600 10 colors=8
 combo_storm 22 9 9 1 21600 10 colors=8
 thicc_combo_storm 22 9 9 1 21600 10 colors=8
 insane_combo_storm 22 9 9 1 21600 10 colors=8
-challenge 35 9 9 1 21600 10 challenge=15:3
-challenge 35 9 9 1 21600 10 challenge=15:4
-challenge 35 9 9 1 21600 10 challenge=15:5
-challenge 35 9 9 1 21600 10 challenge=15:6
-challenge 36 9 9 1 21600 10 challenge=15:3
-challenge 36 9 9 1 21600 10 challenge=15:4
-challenge 36 9 9 1 21600 10 challenge=15:5
-challenge 36 9 9 1 21600 10 challenge=15:6

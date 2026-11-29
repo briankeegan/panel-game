@@ -238,7 +238,10 @@ static Outcome outcomeOf(const int32_t *seq, int n, int settled, int waitAt, int
         // (never shorter than at six: four and five colours already lived 6:00, so their margin stays. Run 67, linear: 8 colours 3/8,
         // losses later (16.4k frames on average, 12.1k); run 68, by the square: 1/8, two losses inside 45 s -- too long a margin holds
         // the bot from every line. Linear it is)
-        int32_t colours = eb->colors > 6 ? eb->colors : 6, need = levelBreak * colours / 6;
+        // (run 436: the six-colour margin at every count -- runs 432-435, 7 and 8 colours judged 90%+ of decisions lost, games won and
+        // lost alike, so the verdict told the lines nothing; their losses held 19-57 panels with no break. Runs 67/68 measured this on
+        // run 66's bot)
+        int32_t need = levelBreak;
         int cycle = fuel && margin >= (clears ? need : 2 * need);
         if (cycle) o.lives = breaks || !coming ? 1 : (ready == 1 || ready == NOT_ASKED);
       }

@@ -1315,3 +1315,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 417 (01:52-01:57 ET): Challenge 7/8. SWEEP OF RUN 408's BOT (253bbcc): queue limit 8, margin 4 8, 7 colours 7, 1HP 7, BALL 7,
   Challenge 7; 8 colours 6, chaos mode 6, training_random 6, NST 6; Line Clear 5-6 (15:6 never). The 6/8 modes lose starved.
 - run 418: queue level only with >= 3 rows of panels. NST + chaos mode.
+- run 418 (01:58-02:07 ET): queue level needs 3 rows of panels -- NST 8/8, chaos mode 7/8 -- kept 7ecd0ca. run 419: 7 colours + training_random.

@@ -227,7 +227,10 @@ static int readBoard_(Read *R) {
   // seven rows high at forty-seven frames a row)
   if (F->known[FACT_US_CONTACT] || decQ.narr > 0 || decQ.b->ninc > 0) garbageSeen = 1;
   int garbageGame = garbageSeen;
-  R->keep = rule->keep.on ? rule->keep : theTables.keep; R->keepOn = R->keep.on && garbageGame;
+  // (run 399: THE MATERIAL FLOOR IN EVERY GAME FROM THE START -- was only once garbage had come: before the first block, and in a game none
+  // comes to, nothing kept the panels the next break or chain is made of. Run 398 8 colours thicc s22: a 12-panel clear before the first
+  // garbage (50 panels to 34), the board thin when the waves came, lost at 1477; Line Clear's losses starved)
+  R->keep = rule->keep.on ? rule->keep : theTables.keep; R->keepOn = R->keep.on;
   floorKeep = R->keep; floorKeepOn = R->keepOn; floorOf = decisionFloor;
   R->list = rule->list; R->end = rule->end;
   // (run 97, CHAOS, THE COMBO SIZE BY THE PANELS: a four buys about 23 frames of freeze and stop a panel, an eight about 15 (40 x
@@ -360,7 +363,7 @@ static int readBoard_(Read *R) {
   // spends the panels the board digs out with; one already begun is the line in progress, never dropped for the frame: rank.c judgeCand)
   if (oi >= 0 && ri == oi && decF.next != NOT_ASKED && decF.next > 0 && (R->by == NOT_ASKED || decF.next < R->by)) R->by = decF.next;
   // (below the material floor a step that clears and breaks nothing is out, as the judge drops it)
-  R->belowFloor = garbageGame && R->keepOn && R->keep.t[KEEP_MATERIAL].op && !test(F->v[FACT_US_MATERIAL], R->keep.t[KEEP_MATERIAL]);
+  R->belowFloor = R->keepOn && R->keep.t[KEEP_MATERIAL].op && !test(F->v[FACT_US_MATERIAL], R->keep.t[KEEP_MATERIAL]);
   theList = R->list; listOn = 1; decF.belowFloor = R->belowFloor;
   // (an eight is set up ahead wherever some mode asks one -- outcome.c twinAfter, rank.c 7d)
   twinWanted = 0;
@@ -470,8 +473,7 @@ static int readBoard_(Read *R) {
   // level on the same play, runs 363/382/383/385: 7, 5, 2, 3), Line Clear 6/8, the 6-colour stages faster)
   // (run 394: three, was two -- runs 386-393 on the opening raised high: 8 colours lost to the opening raised high (opening-high) in most
   // runs, Line Clear to the opening spent; a surer break in hand before the opening goes high)
-  // (run 398: four -- run 397's 8 colours lost five of eight to the opening raised high, at three)
-  #define OPEN_READY 4
+  #define OPEN_READY 3
   int openHigh = 0;
   if (opening && !ruleNoEnemy && decQ.narr == 0 && decQ.b->ninc == 0) { int32_t rd = 0, rb = 0; readyOf(decQ.b, &rd, &rb); openHigh = rd >= OPEN_READY; }
   if ((ruleNoEnemy || openHigh) && opening && !R->topped && taTo > to) to = taTo;

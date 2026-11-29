@@ -1475,22 +1475,10 @@
 # run 397 -- (result, 22:05-22:13 ET) the fuel raise from three rows: 7 colours 11/16 (as before), 8 colours 8/16 (12/16 before; five
 #   opening-high) -- 19/32: OFF (decide.c from 631ae20).
 # run 398 -- the opening raised high only with four matches ready (OPEN_READY 4, was 3). 7 colours x2 + 8 colours x2
-chain_garbage 23 9 9 1 21600 10 colors=7
-combo_storm 23 9 9 1 21600 10 colors=7
-thicc_combo_storm 23 9 9 1 21600 10 colors=7
-insane_combo_storm 23 9 9 1 21600 10 colors=7
-chain_garbage 24 9 9 1 21600 10 colors=7
-combo_storm 24 9 9 1 21600 10 colors=7
-thicc_combo_storm 24 9 9 1 21600 10 colors=7
-insane_combo_storm 24 9 9 1 21600 10 colors=7
-chain_garbage 23 9 9 1 21600 10 colors=7
-combo_storm 23 9 9 1 21600 10 colors=7
-thicc_combo_storm 23 9 9 1 21600 10 colors=7
-insane_combo_storm 23 9 9 1 21600 10 colors=7
-chain_garbage 24 9 9 1 21600 10 colors=7
-combo_storm 24 9 9 1 21600 10 colors=7
-thicc_combo_storm 24 9 9 1 21600 10 colors=7
-insane_combo_storm 24 9 9 1 21600 10 colors=7
+# run 398 -- (result, 22:15-22:27 ET) the opening raised high with four ready: 7 colours 7/8 and 7/8, 8 colours 3/8 and 5/8: OFF (run 394's
+#   three kept). The owner: the goal is clear -- 8 games a mode; noise means fix (every loss a fault).
+# run 399 -- run 394's bot + the material floor in every game from the start (was only after garbage first came). 8 colours s21-22 +
+#   Line Clear 15:3-6 s35-36
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8
@@ -1499,11 +1487,11 @@ chain_garbage 22 9 9 1 21600 10 colors=8
 combo_storm 22 9 9 1 21600 10 colors=8
 thicc_combo_storm 22 9 9 1 21600 10 colors=8
 insane_combo_storm 22 9 9 1 21600 10 colors=8
-chain_garbage 21 9 9 1 21600 10 colors=8
-combo_storm 21 9 9 1 21600 10 colors=8
-thicc_combo_storm 21 9 9 1 21600 10 colors=8
-insane_combo_storm 21 9 9 1 21600 10 colors=8
-chain_garbage 22 9 9 1 21600 10 colors=8
-combo_storm 22 9 9 1 21600 10 colors=8
-thicc_combo_storm 22 9 9 1 21600 10 colors=8
-insane_combo_storm 22 9 9 1 21600 10 colors=8
+challenge 35 9 9 1 21600 10 challenge=15:3
+challenge 35 9 9 1 21600 10 challenge=15:4
+challenge 35 9 9 1 21600 10 challenge=15:5
+challenge 35 9 9 1 21600 10 challenge=15:6
+challenge 36 9 9 1 21600 10 challenge=15:3
+challenge 36 9 9 1 21600 10 challenge=15:4
+challenge 36 9 9 1 21600 10 challenge=15:5
+challenge 36 9 9 1 21600 10 challenge=15:6

@@ -1319,3 +1319,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 419 (02:07-02:16 ET): run 418's bot -- 7 colours 6/8 (early: no break offered, clears breaking nothing on horizon credit), training_random 6/8 (starved). run 420: 8c + LC.
 - run 420 (02:17-02:26 ET): run 418's bot -- 8c 3/8 (seed 22 all; insane s22 opening raised to 60 panels, lost 988), LC 6/8. run 421: opening high raise needs 3 ready matches in the top 2 rows.
 - run 421 (02:28-02:36 ET): opening high raise needs ready matches at the top -- 8c 3/8 (no early losses), LC 5/8 -- kept 7b25471. run 422: queue level from 2 rows of panels, 8c + NST.
+- run 422 (02:37-02:49 ET): queue level at 2 rows -- 8c 1/8, NST 7/8, off. run 423: queue level needs a break ready at the top.

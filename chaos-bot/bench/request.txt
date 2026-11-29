@@ -1439,6 +1439,9 @@
 # run 386 -- (result, 20:03-20:11 ET) the opening raised high with a break ready: 8 colours 5/8, Line Clear 6/8 -- 11/16 (base 9/16):
 #   KEPT (8d4ed8e). Lost chain s21 7604, insane s21 7672, combo s22 1167; 15:6 at 26.5, 24.2.
 # run 387 -- the flatness floor never a sooner loss with garbage on the board or coming (a quiet board as it was). 8 colours + Line Clear
+# run 387 -- (result, 20:12-20:20 ET) the flatness floor never a sooner loss under garbage: 8 colours 6/8 (none early, no sooner pick of
+#   the floor's), Line Clear 6/8 (15:6 at 22.1, 27.9) -- 12/16: KEPT (dcf82e2).
+# run 388 -- one search worker (was two). 8 colours s21-22 + Line Clear 15:3-6 s35-36
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

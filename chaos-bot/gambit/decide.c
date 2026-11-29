@@ -39,7 +39,6 @@ static int32_t raiseOpening, raiseTo, raiseRows;
 #define CHAOS_BLOCK_ROWS 3
 static int32_t decFuelLow;   // (the fuel raise's test this decision, logged as fuel=: 0 not low, 1 low, 2 low with room)
 #define CHAOS_QUEUE_WAIT 10    // (pieces waiting from which a stopped board is left quiet for the queue: run 79)
-#define QUEUE_DOOR 10   // (run 445: the queue's last pieces, where only the next one must fit to be let down)
 #define CHAOS_QUEUE_LIMIT 50   // (pieces waiting: the loss at this many, chaos Stack queue limit)
 static int32_t chaosLetDrop;   // (decisions the board was left alone so waiting garbage could drop: the log's letDrop)
 static int32_t chaosWaiting = -1;   // (the rows waiting at the last such test, -1 none: the log's q)
@@ -483,7 +482,9 @@ static int readBoard_(Read *R) {
   #define OPEN_TOP_ROWS 2
   // (run 425: and only while the board's own rise leaves it OPEN_SAFE frames -- run 424 8 colours combo s22: raised to 48 panels, the rise
   // alone then losing it by 539, so 9-12 panels at a time were cleared for stop before any garbage, 31 left when the first block came, lost at 946)
-  #define OPEN_SAFE 900
+  // (run 446: 1200, was 900 -- runs 434-443 lost 1-4 games a run before frame 4000 at 7-8 colours, the opening raised to 40-44 panels
+  // by frame 500 and the first blocks landing on it: run 443 8 colours insane s22 44 at 507, lost at 4183)
+  #define OPEN_SAFE 1200
   if (opening && !ruleNoEnemy && decQ.narr == 0 && decQ.b->ninc == 0)
     openHigh = topReadyOf(decQ.b, OPEN_TOP_ROWS) >= OPEN_READY && (!F->known[FACT_US_DIES] || F->v[FACT_US_DIES] <= 0 || F->v[FACT_US_DIES] >= OPEN_SAFE);
   if ((ruleNoEnemy || openHigh) && opening && !R->topped && taTo > to) to = taTo;
@@ -2435,12 +2436,7 @@ static Played playOf(const Read *R, int n) {
     // (run 167 at 6647, the top at row 10), a 6-wide slab landed on row 12 perched on one panel, and the waves after buried it at 7886)
     // (runs 170-171 tried it, 3/8 and 0/8 (from the start, then once garbage first landed): back to the ceiling)
     int32_t room = 1;
-    // (run 445: AT THE QUEUE'S DOOR, the next piece -- within QUEUE_DOOR of fifty waiting (the loss itself, CHAOS_QUEUE_LIMIT) the whole
-    // queue never fits and is held back to the loss: there only the next piece must fit. Run 444 training_random s39 level 11: 47-51
-    // waiting over its last 1200 frames with 28-42 panels on the board, lost to the queue at 17916; run 438 let the next piece drop at
-    // any length: 0/16)
-    int32_t next = decQ.b->inc[0].height > 0 ? decQ.b->inc[0].height : 1;
-    if (panelTop(decQ.b) + waiting <= h - room || (decQ.b->ninc >= CHAOS_QUEUE_LIMIT - QUEUE_DOOR && panelTop(decQ.b) + next <= h - room)) { decWhy = __LINE__, P.line = 0; P.deferred = 0; chaosLetDrop++; }
+    if (panelTop(decQ.b) + waiting <= h - room) { decWhy = __LINE__, P.line = 0; P.deferred = 0; chaosLetDrop++; }
   }
   // (runs 75-76 tried draining the queue under garbage -- the hold over lines breaking nothing from 25 waiting, then over any line from 40:
   // level 8 6/8 then 5/8, the queue still reaching fifty (CHAOS_QUEUE_LIMIT) with full health -- a hold does not quiet a board whose

@@ -1610,14 +1610,8 @@
 # run 444 -- (result, 07:09-07:17 ET) run 442's bot: training_random 7/8 (s39 L11 queue at 50, 17916), Challenge 6/8 (11:6 s42 topped
 #   out of health at 853; 11:8 s42 11912).
 # run 445 -- within ten of the queue's fifty, the board left alone where the next piece fits. training_random s39-40 + 8 colours s21-22
-training_random 39 8 8 1 21600 10
-training_random 39 9 9 1 21600 10
-training_random 39 10 10 1 21600 10
-training_random 39 11 11 1 21600 10
-training_random 40 8 8 1 21600 10
-training_random 40 9 9 1 21600 10
-training_random 40 10 10 1 21600 10
-training_random 40 11 11 1 21600 10
+# run 445 -- (result, 07:20-07:28 ET) the next piece at the queue's door: training_random 6/8 (s40 still at 50: the top row full), 8 colours 4/8 -- OFF.
+# run 446 -- the opening's high raise only with 1200 frames of the board's own rise (was 900). 8 colours s21-22 + 7 colours s23-24
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8
@@ -1626,3 +1620,11 @@ chain_garbage 22 9 9 1 21600 10 colors=8
 combo_storm 22 9 9 1 21600 10 colors=8
 thicc_combo_storm 22 9 9 1 21600 10 colors=8
 insane_combo_storm 22 9 9 1 21600 10 colors=8
+chain_garbage 23 9 9 1 21600 10 colors=7
+combo_storm 23 9 9 1 21600 10 colors=7
+thicc_combo_storm 23 9 9 1 21600 10 colors=7
+insane_combo_storm 23 9 9 1 21600 10 colors=7
+chain_garbage 24 9 9 1 21600 10 colors=7
+combo_storm 24 9 9 1 21600 10 colors=7
+thicc_combo_storm 24 9 9 1 21600 10 colors=7
+insane_combo_storm 24 9 9 1 21600 10 colors=7

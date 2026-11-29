@@ -1342,3 +1342,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 442 (06:44-06:54 ET): chain carry kept -- LC 6/8, 7c 6/8, KEPT aad00cf. run 443: fuel raise when the last decision was hold-only. 8c + 7c.
 - run 443 (06:57-07:07 ET): hold-only fuel raise never taken (chaos blocks manual raise when active) -- 7c 7/8, 8c 3/8; removed. run 444: aad00cf on training_random + Challenge.
 - run 444 (07:09-07:17 ET): aad00cf -- training_random 7/8, Challenge 6/8. run 445: let-drop near the queue limit on the next piece. training_random + 8c.
+- run 445 (07:20-07:28 ET): queue door -- tr 6/8, 8c 4/8, off. run 446: OPEN_SAFE 1200 (was 900). 8c + 7c.

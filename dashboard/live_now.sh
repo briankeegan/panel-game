@@ -49,7 +49,8 @@ while kill -0 "$parent" 2>/dev/null; do
   if [ "$key" != "$last" ]; then since=$now; fi
   if [ "$key" != "$last" ] || [ $((now - wroteAt)) -ge "$REFRESH" ]; then
     body=$(printf '{"state":"%s","opp":%s,"since":%s,"at":%s}' "$state" "$opp" "$since" "$now")
-    if put "$body"; then last=$key; wroteAt=$now; echo "live: $body"; fi
+    # (only a change is printed: the 5-minute refreshes would push the [publish] lines out of the heartbeat's last-30-lines window)
+    if put "$body"; then [ "$key" != "$last" ] && echo "live: $body"; last=$key; wroteAt=$now; fi
   fi
   sleep "$POLL"
 done

@@ -430,9 +430,7 @@ static int readBoard_(Read *R) {
     // (run 38: "no garbage break and fewer than two threes" never passed on the boards that lose -- 3-5 threes scattered over
     // 7-16 panels; never raised in runs 37-38. Fuel under garbage is the panels under it, the next break's material: under two rows'
     // worth (2 x W) is low. With no garbage, fewer than two threes)
-    // (run 397: three rows' worth, was two -- runs 394-396 at 7 and 8 colours died starved under a backlog: 14 panels, 15 queued, the hold
-    // the only line, just over the two-row line the raise asked)
-    int fuelLow = garbageOn(decQ.b) ? materialOn(decQ.b) < 3 * W : groupsOn(decQ.b) < 2;
+    int fuelLow = garbageOn(decQ.b) ? materialOn(decQ.b) < 2 * W : groupsOn(decQ.b) < 2;
     int32_t rowFrames = 16 * caRiseFrames(decQ.b->speed), roomRows = decQ.b->height - fullTop(decQ.b) - 1;
     decFuelLow = fuelLow ? (rowFrames > 0 && roomRows * rowFrames >= levelBreak ? 2 : 1) : 0;   // (logged: fuel=1 low, 2 low with room)
     if (fuelLow && rowFrames > 0 && roomRows * rowFrames >= levelBreak) { refill = 1; chaosFuelRaise = 1; }
@@ -472,7 +470,8 @@ static int readBoard_(Read *R) {
   // level on the same play, runs 363/382/383/385: 7, 5, 2, 3), Line Clear 6/8, the 6-colour stages faster)
   // (run 394: three, was two -- runs 386-393 on the opening raised high: 8 colours lost to the opening raised high (opening-high) in most
   // runs, Line Clear to the opening spent; a surer break in hand before the opening goes high)
-  #define OPEN_READY 3
+  // (run 398: four -- run 397's 8 colours lost five of eight to the opening raised high, at three)
+  #define OPEN_READY 4
   int openHigh = 0;
   if (opening && !ruleNoEnemy && decQ.narr == 0 && decQ.b->ninc == 0) { int32_t rd = 0, rb = 0; readyOf(decQ.b, &rd, &rb); openHigh = rd >= OPEN_READY; }
   if ((ruleNoEnemy || openHigh) && opening && !R->topped && taTo > to) to = taTo;

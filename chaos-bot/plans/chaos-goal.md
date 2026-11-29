@@ -1283,3 +1283,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 394 (21:23-21:31 ET, 32 games): OPEN_READY 3 -- 8c 12/16, LC 12/16 (15:3-5 12/12, 15:6 0/4) -- 24/32, kept 631ae20. run 395: one worker on it.
 - run 395 (21:32-21:46 ET): one worker -- 18/32 (8c 7/16 opening-high), off. run 396: run 394's bot on 7 colours + 1HP, 32 games.
 - run 396 (21:47-22:03 ET, 32 games): run 394's bot -- 1HP 14/16, 7 colours 11/16 (starved under backlog). run 397: fuel raise at 3 rows' material (was 2), 7c + 8c.
+- run 397 (22:05-22:13 ET): fuel raise 3 rows -- 19/32 (8c 8/16, 5 opening-high), off. run 398: OPEN_READY 4, 7c + 8c.

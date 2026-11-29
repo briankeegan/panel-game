@@ -1472,6 +1472,9 @@
 # run 396 -- (result, 21:47-22:03 ET) run 394's bot: 1 HP survived 14/16 (7/8 each copy), 7 colours 11/16 (four of five on seed 24, starved
 #   or no line under a backlog).
 # run 397 -- the fuel raise from three rows' worth of material under garbage (was two). 7 colours s23-24 x2 + 8 colours s21-22 x2
+# run 397 -- (result, 22:05-22:13 ET) the fuel raise from three rows: 7 colours 11/16 (as before), 8 colours 8/16 (12/16 before; five
+#   opening-high) -- 19/32: OFF (decide.c from 631ae20).
+# run 398 -- the opening raised high only with four matches ready (OPEN_READY 4, was 3). 7 colours x2 + 8 colours x2
 chain_garbage 23 9 9 1 21600 10 colors=7
 combo_storm 23 9 9 1 21600 10 colors=7
 thicc_combo_storm 23 9 9 1 21600 10 colors=7

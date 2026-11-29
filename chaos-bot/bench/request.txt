@@ -1626,6 +1626,8 @@
 #   Run 442's bot (aad00cf) so far: 7 colours 7/8 (443), queue limit 8/8 (437, its base), training_random 7/8, chaos 7/8, NST 7/8,
 #   Line Clear 6/8, Challenge 6/8, 8 colours 3-5/8. Not yet: margin 4, 1HP, BALL.
 # run 451 -- run 442's bot on margin 4 and 1HP. margin 4 s25-26 + 1HP s29-30
+# run 451 -- (result, 08:36-08:47 ET) run 442's bot: margin 4 4/8 (8/8 on run 408's bot), 1HP 8/8.
+# run 452 -- the quiet raise back to 10 (run 441's 11 off), run 442's chain carry kept. margin 4 s25-26 + 8 colours s21-22
 chain_garbage 25 9 9 1 21600 10 margin=4
 combo_storm 25 9 9 1 21600 10 margin=4
 thicc_combo_storm 25 9 9 1 21600 10 margin=4
@@ -1634,11 +1636,11 @@ chain_garbage 26 9 9 1 21600 10 margin=4
 combo_storm 26 9 9 1 21600 10 margin=4
 thicc_combo_storm 26 9 9 1 21600 10 margin=4
 insane_combo_storm 26 9 9 1 21600 10 margin=4
-chain_garbage 29 9 9 1 21600 10 mode=2
-combo_storm 29 9 9 1 21600 10 mode=2
-thicc_combo_storm 29 9 9 1 21600 10 mode=2
-insane_combo_storm 29 9 9 1 21600 10 mode=2
-chain_garbage 30 9 9 1 21600 10 mode=2
-combo_storm 30 9 9 1 21600 10 mode=2
-thicc_combo_storm 30 9 9 1 21600 10 mode=2
-insane_combo_storm 30 9 9 1 21600 10 mode=2
+chain_garbage 21 9 9 1 21600 10 colors=8
+combo_storm 21 9 9 1 21600 10 colors=8
+thicc_combo_storm 21 9 9 1 21600 10 colors=8
+insane_combo_storm 21 9 9 1 21600 10 colors=8
+chain_garbage 22 9 9 1 21600 10 colors=8
+combo_storm 22 9 9 1 21600 10 colors=8
+thicc_combo_storm 22 9 9 1 21600 10 colors=8
+insane_combo_storm 22 9 9 1 21600 10 colors=8

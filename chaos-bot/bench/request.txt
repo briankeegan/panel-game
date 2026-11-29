@@ -1528,19 +1528,22 @@
 #   8 colours 3/8 -- OFF (back to 253bbcc).
 # run 415 -- run 408's bot (253bbcc) on margin 4 and training_random (not measured since the queue's level). margin 4 s25-26 +
 #   training_random s39-40
-chain_garbage 25 9 9 1 21600 10 margin=4
-combo_storm 25 9 9 1 21600 10 margin=4
-thicc_combo_storm 25 9 9 1 21600 10 margin=4
-insane_combo_storm 25 9 9 1 21600 10 margin=4
-chain_garbage 26 9 9 1 21600 10 margin=4
-combo_storm 26 9 9 1 21600 10 margin=4
-thicc_combo_storm 26 9 9 1 21600 10 margin=4
-insane_combo_storm 26 9 9 1 21600 10 margin=4
-training_random 39 8 8 1 21600 10
-training_random 39 9 9 1 21600 10
-training_random 39 10 10 1 21600 10
-training_random 39 11 11 1 21600 10
-training_random 40 8 8 1 21600 10
-training_random 40 9 9 1 21600 10
-training_random 40 10 10 1 21600 10
-training_random 40 11 11 1 21600 10
+# run 415 -- (result, 01:26-01:35 ET) run 408's bot: margin 4 survived 8/8, training_random 6/8 (s40 level 10 at 3854 opening spent,
+#   level 11 at 11197 backlog).
+# run 416 -- run 408's bot on no stop time and BALL. NST s31-32 + BALL s33-34
+chain_garbage 31 9 9 1 21600 10 mode=3
+combo_storm 31 9 9 1 21600 10 mode=3
+thicc_combo_storm 31 9 9 1 21600 10 mode=3
+insane_combo_storm 31 9 9 1 21600 10 mode=3
+chain_garbage 32 9 9 1 21600 10 mode=3
+combo_storm 32 9 9 1 21600 10 mode=3
+thicc_combo_storm 32 9 9 1 21600 10 mode=3
+insane_combo_storm 32 9 9 1 21600 10 mode=3
+chain_garbage 33 9 9 1 21600 10 mode=4
+combo_storm 33 9 9 1 21600 10 mode=4
+thicc_combo_storm 33 9 9 1 21600 10 mode=4
+insane_combo_storm 33 9 9 1 21600 10 mode=4
+chain_garbage 34 9 9 1 21600 10 mode=4
+combo_storm 34 9 9 1 21600 10 mode=4
+thicc_combo_storm 34 9 9 1 21600 10 mode=4
+insane_combo_storm 34 9 9 1 21600 10 mode=4

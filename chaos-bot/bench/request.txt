@@ -1514,6 +1514,9 @@
 # run 410 -- (let finish) the owner, 00:29 ET: Line Clear 15:6 never wins and 8 colours is 6/8 -- why move on? Back on them; think better.
 # run 411 -- the fuel raise in every game; with no garbage on the board, fuel low under three rows' worth of panels (15:6 losses starve).
 #   Line Clear 15:3-6 s35-36 + 8 colours s21-22
+# run 411 -- (result, 00:39-00:51 ET) the fuel raise in every game: Line Clear 4/8, 8 colours 3/8 -- OFF. The 7-colour stages raised 22-40
+#   times (10-22 before) and sent fewer rows (22-27): the panels are not what 15:6 is short of.
+# run 412 -- run 408's bot + no action reserve on a calm board (nothing come for 1200 frames). Line Clear 15:3-6 s35-36 + 8 colours s21-22
 challenge 35 9 9 1 21600 10 challenge=15:3
 challenge 35 9 9 1 21600 10 challenge=15:4
 challenge 35 9 9 1 21600 10 challenge=15:5

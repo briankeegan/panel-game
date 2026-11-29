@@ -1303,3 +1303,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 409 (00:17-00:27 ET): run 408's bot -- LC 5/8, 1HP 7/8. run 410: chaos mode + queue limit.
 - OWNER (00:29 ET): Line Clear 15:6 never wins -- why did you move on? Back on Line Clear. run 410 let finish. Material math: 31 rows/min needs ~110 panels/min (~18 rows); the bot raises 10-22 times a stage and starves; the raise top drops with unevenness and the fuel raise needs garbage. run 411: fuel raise in every game, no-garbage fuel = panels < 3 rows.
 - run 410 (00:28-00:40 ET): run 408's bot -- chaos mode 6/8 (chain s27 3964 starved, thicc s28 18802), queue limit 8/8.
+- run 411 (00:39-00:51 ET): fuel raise every game -- LC 4/8, 8c 3/8, off; raises 22-40 a stage but fewer rows: panels are not the limit. run 412: no action reserve when calm (1200 frames).

@@ -678,8 +678,11 @@ static int reserveLeft(const Judge *J) { int w = lineWalk(J); return J->apBroke 
 // frames: what a line that breaks nothing spends is the next breaks', and one break's walk left is a board one block from having none
 // (factory 6, run 4574: a walk and three levels lost on the hold's own frame spent 13 of 45, two breaks the rest, dead at 828). The hold's
 // walk to the next work keeps the same, front.c AIM_RESERVE)
+// (run 412: no action reserve on a CALM board -- nothing come for CALM_FOR frames (decide.c taCalm): the reserve is the next break's, and on
+// a board nobody sends to it is the chains' -- 76 actions a window, three breaks' walks kept out of it (45-75) left Line Clear a handful; run 411
+// raised 22-40 times a 7-colour stage and sent fewer rows (22-27). Run 364 had it off whenever quiet: 8 colours 1/8, the gaps between waves)
 static int reserveNeed(const Judge *J) { return J->apBroke > 0 ? 2 * BREAK_WALK : 3 * BREAK_WALK; }
-static int reserveShort(const Judge *J) { return pressAllowance < 0 || ruleNoEnemy || digPaid(J) ? 0 : imax(0, reserveNeed(J) - reserveLeft(J)); }
+static int reserveShort(const Judge *J) { return pressAllowance < 0 || ruleNoEnemy || taCalm || digPaid(J) ? 0 : imax(0, reserveNeed(J) - reserveLeft(J)); }
 // (with no break offered under garbage, a line that digs toward one -- or lets a perched block down onto the stack, the way to the break
 // the perch holds off -- may spend the reserve only where the hold loses the board within a
 // break's time and the window keeps half a break's walk at the next landing, or the window holds a break's walk again by the time the
@@ -691,7 +694,7 @@ static int digsForBreak(const Judge *J) { int p = J->k.play; return p == PLAY_TO
 static int digPaid(const Judge *J) { int w = lineWalk(J); return decF.under && !breakOffered && digsForBreak(J) && allowAtNeed(w) >= w &&
                                      (allowAtLanding(w) >= BREAK_WALK || (rankHold && !rankHold->o.dead && !rankHold->o.lives && diesAt(rankHold) < rankSave &&
                                                                           allowAtLanding(w) >= BREAK_WALK / 2)); }
-static int spendsReserve(const Judge *J) { return pressAllowance >= 0 && !ruleNoEnemy && !digPaid(J) && reserveLeft(J) < reserveNeed(J); }
+static int spendsReserve(const Judge *J) { return pressAllowance >= 0 && !ruleNoEnemy && !taCalm && !digPaid(J) && reserveLeft(J) < reserveNeed(J); }
 // (A FLATTEN BETWEEN MOVES -- the owner: it had time to set things up while it waited and did nothing; flatter, it would not have to move
 // so far to get things done: a set-up of any kind -- a level, a zip, a lineup -- that walks no more than WALK_EARN actions, wastes no
 // three and leaves the input allowance FLAT_KEEP at the next landing: the next break's walk and half another kept, what is over it
@@ -726,7 +729,7 @@ static int32_t waitOf(void) {
 // (A LINE THE WINDOW LEAVES NO BREAK: the actions it leaves hold a break's walk again only after its board is lost -- the window's
 // oldest presses leave it too late, core/nodes.h allowWait -- so no break can be pressed against the loss it buys)
 static int windowDead(const Judge *J) {
-  if (pressAllowance < 0 || nWinAges < 0 || ruleNoEnemy || J->hold || J->o.lives) return 0;
+  if (pressAllowance < 0 || nWinAges < 0 || ruleNoEnemy || taCalm || J->hold || J->o.lives) return 0;
   int32_t w = allowWait(0, lineWalk(J), BREAK_WALK);
   return w < 0 || w > diesAt(J);
 }
@@ -734,7 +737,7 @@ static int windowDead(const Judge *J) {
 // would with none spent -- core/nodes.h allowWait. A window near its end makes every action dear: the owner, efficiency is key. 0 where
 // the window is not said)
 static double nextBreakDelay(int walk) {
-  if (pressAllowance < 0 || nWinAges < 0 || ruleNoEnemy || walk <= 0) return 0;
+  if (pressAllowance < 0 || nWinAges < 0 || ruleNoEnemy || taCalm || walk <= 0) return 0;
   int32_t d0 = allowWait(0, 0, BREAK_WALK), d1 = allowWait(0, walk, BREAK_WALK);
   if (d0 < 0) d0 = winLen;
   if (d1 < 0) d1 = winLen;

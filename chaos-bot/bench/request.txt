@@ -1542,6 +1542,10 @@
 # run 419 -- (result, 02:07-02:16 ET) run 418's bot: 7 colours 6/8 (combo s23 2138, insane s23 1571: early, under garbage with no break
 #   offered, clears breaking nothing carried on the horizon's credit, 55 panels to 31), training_random 6/8 (s39 3350, s40 17337, starved).
 # run 420 -- run 418's bot on 8 colours and Line Clear. 8 colours s21-22 + Line Clear 15:3-6 s35-36
+# run 420 -- (result, 02:17-02:26 ET) run 418's bot: 8 colours 3/8 (all of seed 22; insane s22 at 988 -- the opening raised 36 to 60 panels
+#   before the first wave, as at 572 and 1566 before), Line Clear 6/8 (15:6 at 29.9, 24.5).
+# run 421 -- the opening's high raise only with three matches ready within the stack's top two rows (where the block lands). 8 colours +
+#   Line Clear
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

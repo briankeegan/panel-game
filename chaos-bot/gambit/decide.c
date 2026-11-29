@@ -475,7 +475,10 @@ static int readBoard_(Read *R) {
   // runs, Line Clear to the opening spent; a surer break in hand before the opening goes high)
   #define OPEN_READY 3
   int openHigh = 0;
-  if (opening && !ruleNoEnemy && decQ.narr == 0 && decQ.b->ninc == 0) { int32_t rd = 0, rb = 0; readyOf(decQ.b, &rd, &rb); openHigh = rd >= OPEN_READY; }
+  // (run 421: the ready matches counted within OPEN_TOP_ROWS of the stack's top -- the break must be where the block lands: run 420 8 colours
+  // insane s22 raised 36 to 60 panels before the first wave with matches a swap away low in the stack, lost at 988 (and at 572 and 1566 before))
+  #define OPEN_TOP_ROWS 2
+  if (opening && !ruleNoEnemy && decQ.narr == 0 && decQ.b->ninc == 0) openHigh = topReadyOf(decQ.b, OPEN_TOP_ROWS) >= OPEN_READY;
   if ((ruleNoEnemy || openHigh) && opening && !R->topped && taTo > to) to = taTo;
   raiseRefill = refill; raiseOpening = opening; raiseTo = to;
   int32_t rowsUp = to - (opening ? fullTop(decQ.b) : panelTop(decQ.b));

@@ -2397,7 +2397,7 @@ static Played playOf(const Read *R, int n) {
   // at once. Run 142 lowered the ranking rule (the top row kept empty) instead: 2/8)
   // (run 234: above six colours from fifteen waiting -- run 232 7 colours thicc s24 17000-19013: 26-32 waiting for a thousand frames with
   // 14-20 panels on the board, the breaks three cells each, lost at 19013; what drops and is broken is the panels the board was short of)
-  int queueNear = decQ.b->marginTime == 1 && decQ.b->ninc >= CHAOS_QUEUE_LIMIT - 40;   // (run 405: from ten waiting, was fifteen -- run 403 7 colours insane s24, 16-23 waiting the last 900 frames, the board kept busy, lost at 20107)
+  int queueNear = decQ.b->marginTime == 1 && decQ.b->ninc >= CHAOS_QUEUE_LIMIT - 44;   // (run 406: from six waiting -- run 405 from ten: 7 colours 8/8, 8 colours 4/8 all late with 13-19 waiting; run 405: from ten, was fifteen -- run 403 7 colours insane s24, 16-23 waiting, lost at 20107)
   if (P.line && (!R->under || queueNear) && !R->up && decQ.b->ninc > 0 && P.line->apBroke <= 0) {
     int32_t waiting = 0;
     for (int i = 0; i < decQ.b->ninc; i++) waiting += decQ.b->inc[i].height > 0 ? decQ.b->inc[i].height : 1;

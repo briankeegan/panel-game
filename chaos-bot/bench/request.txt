@@ -1496,6 +1496,9 @@
 # run 404 -- (result, 23:19-23:28 ET) run 403's bot (the flatness floor off): Line Clear 5/8 (15:5 s36 lost too), 1 HP 6/8 -- worse
 #   there: the floor back ON (rank.c from 37a5436).
 # run 405 -- the level for the queue's sake from ten waiting (was fifteen). 8 colours s21-22 + 7 colours s23-24
+# run 405 -- (result, 23:29-23:38 ET) the level for the queue from ten waiting: 7 colours survived 8/8, 8 colours 4/8 (all lost late,
+#   16303-17173, 13-19 waiting) -- KEPT (171c97c).
+# run 406 -- the level for the queue from six waiting. 8 colours s21-22 + 1HP s29-30
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8
@@ -1504,11 +1507,11 @@ chain_garbage 22 9 9 1 21600 10 colors=8
 combo_storm 22 9 9 1 21600 10 colors=8
 thicc_combo_storm 22 9 9 1 21600 10 colors=8
 insane_combo_storm 22 9 9 1 21600 10 colors=8
-chain_garbage 23 9 9 1 21600 10 colors=7
-combo_storm 23 9 9 1 21600 10 colors=7
-thicc_combo_storm 23 9 9 1 21600 10 colors=7
-insane_combo_storm 23 9 9 1 21600 10 colors=7
-chain_garbage 24 9 9 1 21600 10 colors=7
-combo_storm 24 9 9 1 21600 10 colors=7
-thicc_combo_storm 24 9 9 1 21600 10 colors=7
-insane_combo_storm 24 9 9 1 21600 10 colors=7
+chain_garbage 29 9 9 1 21600 10 mode=2
+combo_storm 29 9 9 1 21600 10 mode=2
+thicc_combo_storm 29 9 9 1 21600 10 mode=2
+insane_combo_storm 29 9 9 1 21600 10 mode=2
+chain_garbage 30 9 9 1 21600 10 mode=2
+combo_storm 30 9 9 1 21600 10 mode=2
+thicc_combo_storm 30 9 9 1 21600 10 mode=2
+insane_combo_storm 30 9 9 1 21600 10 mode=2

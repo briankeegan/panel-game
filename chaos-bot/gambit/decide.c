@@ -364,6 +364,10 @@ static int readBoard_(Read *R) {
   if (oi >= 0 && ri == oi && decF.next != NOT_ASKED && decF.next > 0 && (R->by == NOT_ASKED || decF.next < R->by)) R->by = decF.next;
   // (below the material floor a step that clears and breaks nothing is out, as the judge drops it)
   R->belowFloor = R->keepOn && R->keep.t[KEEP_MATERIAL].op && !test(F->v[FACT_US_MATERIAL], R->keep.t[KEEP_MATERIAL]);
+  // (run 448: AND UNDER GARBAGE WITH NO FLOOR SET, three rows' worth of material -- the profile sets no floor in any rule, so every rule
+  // that keeps the next break's panels (rank.c spends, the material kept, the break's material) never acted: runs 432-447's losses spent
+  // 130-335 panels on clears breaking nothing in their last 3600 frames, and five a run ended with no line left (no-line))
+  if (!R->keepOn && garbageOn(decQ.b) && F->known[FACT_US_MATERIAL] && F->v[FACT_US_MATERIAL] < 3 * W) R->belowFloor = 1;
   theList = R->list; listOn = 1; decF.belowFloor = R->belowFloor;
   // (an eight is set up ahead wherever some mode asks one -- outcome.c twinAfter, rank.c 7d)
   twinWanted = 0;

@@ -1614,14 +1614,9 @@
 # run 446 -- the opening's high raise only with 1200 frames of the board's own rise (was 900). 8 colours s21-22 + 7 colours s23-24
 # run 446 -- (result, 07:30-07:44 ET) OPEN_SAFE 1200: 8 colours 5/8 (two early still), 7 colours 5/8 (none early: 17755-21569, backlogs) -- OFF.
 # run 447 -- the flatness floor's tall-tower case no longer over a line lost a break's time later. 7 colours s23-24 + 8 colours s21-22
-chain_garbage 23 9 9 1 21600 10 colors=7
-combo_storm 23 9 9 1 21600 10 colors=7
-thicc_combo_storm 23 9 9 1 21600 10 colors=7
-insane_combo_storm 23 9 9 1 21600 10 colors=7
-chain_garbage 24 9 9 1 21600 10 colors=7
-combo_storm 24 9 9 1 21600 10 colors=7
-thicc_combo_storm 24 9 9 1 21600 10 colors=7
-insane_combo_storm 24 9 9 1 21600 10 colors=7
+# run 447 -- (result, 07:46-07:57 ET) the tall tower's flatter not a break sooner: 7 colours 4/8, 8 colours 5/8 -- OFF.
+# run 448 -- the material floor under garbage at three rows' worth of material where the profile sets none (it sets none anywhere: every
+#   floor rule was inert). 8 colours s21-22 + 7 colours s23-24
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8
@@ -1630,3 +1625,11 @@ chain_garbage 22 9 9 1 21600 10 colors=8
 combo_storm 22 9 9 1 21600 10 colors=8
 thicc_combo_storm 22 9 9 1 21600 10 colors=8
 insane_combo_storm 22 9 9 1 21600 10 colors=8
+chain_garbage 23 9 9 1 21600 10 colors=7
+combo_storm 23 9 9 1 21600 10 colors=7
+thicc_combo_storm 23 9 9 1 21600 10 colors=7
+insane_combo_storm 23 9 9 1 21600 10 colors=7
+chain_garbage 24 9 9 1 21600 10 colors=7
+combo_storm 24 9 9 1 21600 10 colors=7
+thicc_combo_storm 24 9 9 1 21600 10 colors=7
+insane_combo_storm 24 9 9 1 21600 10 colors=7

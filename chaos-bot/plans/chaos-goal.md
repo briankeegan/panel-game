@@ -1344,3 +1344,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 444 (07:09-07:17 ET): aad00cf -- training_random 7/8, Challenge 6/8. run 445: let-drop near the queue limit on the next piece. training_random + 8c.
 - run 445 (07:20-07:28 ET): queue door -- tr 6/8, 8c 4/8, off. run 446: OPEN_SAFE 1200 (was 900). 8c + 7c.
 - run 446 (07:30-07:44 ET): OPEN_SAFE 1200 -- 8c 5/8, 7c 5/8, off. run 447: tall-tower flatness no sooner by a break. 7c + 8c.
+- run 447 (07:46-07:57 ET): tall tower guard -- 7c 4/8, 8c 5/8, off. run 448: material floor under garbage at 3 rows (profile has none: floor rules inert). 8c + 7c.

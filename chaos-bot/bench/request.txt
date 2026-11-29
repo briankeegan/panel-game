@@ -1648,11 +1648,14 @@
 # run 460 -- 8 colours only: lost alike under garbage past three breaks only within a whole break (was any distance). 8 colours s21-22
 # run 460 -- (result, 10:13-10:21 ET) lost alike past three breaks within one: 8 colours 5/8 -- OFF.
 # run 461 -- 8 colours only: the fallback after the line firing none (1'') not where that one is lost half a break sooner. 8 colours s21-22
-chain_garbage 21 9 9 1 21600 10 colors=8
-combo_storm 21 9 9 1 21600 10 colors=8
-thicc_combo_storm 21 9 9 1 21600 10 colors=8
-insane_combo_storm 21 9 9 1 21600 10 colors=8
-chain_garbage 22 9 9 1 21600 10 colors=8
-combo_storm 22 9 9 1 21600 10 colors=8
-thicc_combo_storm 22 9 9 1 21600 10 colors=8
-insane_combo_storm 22 9 9 1 21600 10 colors=8
+# run 461 -- (result, 10:23-10:31 ET) the fallback after the hold not half a break sooner: 8 colours 7/8 (insane s21 19325) -- KEPT f798e9f.
+#   8 COLOURS AT 7/8. Next mode: Line Clear (5/8 on run 452's bot; the 455-461 changes act only under garbage).
+# run 462 -- Line Clear only: the design built after 150 ms of search (TA_DESIGN_MS 300, was 600). Line Clear 15:3-6 s35-36
+challenge 35 9 9 1 21600 10 challenge=15:3
+challenge 35 9 9 1 21600 10 challenge=15:4
+challenge 35 9 9 1 21600 10 challenge=15:5
+challenge 35 9 9 1 21600 10 challenge=15:6
+challenge 36 9 9 1 21600 10 challenge=15:3
+challenge 36 9 9 1 21600 10 challenge=15:4
+challenge 36 9 9 1 21600 10 challenge=15:5
+challenge 36 9 9 1 21600 10 challenge=15:6

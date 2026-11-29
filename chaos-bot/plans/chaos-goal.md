@@ -1358,3 +1358,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 458 (09:54-10:02 ET): dig half a break -- 8c 3/8, KEPT 12167c3. run 459: 8c only, tower tallOk half a break.
 - run 459 (10:03-10:11 ET): tower half a break -- 8c 6/8, KEPT df17229. run 460: 8c only, lostAlike under garbage past 3 breaks only within one break.
 - run 460 (10:13-10:21 ET): lostAlike tighter -- 8c 5/8, off. run 461: 8c only, fallback-vs-hold guard (half a break).
+- run 461 (10:23-10:31 ET): fallback guard -- 8c 7/8, KEPT f798e9f. 8 COLOURS AT 7. run 462: Line Clear only, TA_DESIGN_MS 300.

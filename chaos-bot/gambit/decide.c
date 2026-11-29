@@ -375,9 +375,7 @@ static int readBoard_(Read *R) {
   // all the same, the quiet play hardly running; Line Clear would lose its first twenty seconds -- the owner: no trade-off, both)
   // (run 360: and past the opening -- OPENING_RAISE frames, or garbage first reaching the board: a training game is quiet until its first
   // wave (~700 frames), and run 358's 8 colours lost two openings with the quiet play on (opening spent))
-  // (run 431: the opening quiet too -- run 360 took it out (8 colours' openings spent); the opening's high raise now asks a break at the top and
-  // the rise's 900 frames (runs 421, 425). Line Clear's first 600 frames are 8% of the stage: 15:6 at 32.8 a minute lost)
-  taQuiet = decQ.narr == 0 && decQ.b->ninc == 0 && !garbOnBoard() && !R->under;
+  taQuiet = decQ.narr == 0 && decQ.b->ninc == 0 && !garbOnBoard() && !R->under && (decQ.b->clock >= OPENING_RAISE || F->known[FACT_US_CONTACT] || gambitHit);
   if (R->under) { for (int i = 0; i < R->guides.n; i++) R->guides.aim[i].brk = 1; R->end = 1; }
   decF.under = R->under;
   // (the owner: the reason is dying -- the rise tops the board out as surely as garbage lands on it, and the moves that keep it alive are

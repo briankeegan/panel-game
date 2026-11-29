@@ -1576,19 +1576,21 @@
 # run 430 -- (result, 04:14-04:23 ET) run 429's bot (+ guard): 7 colours 6/8 (insane s23 3284, insane s24 13113), Line Clear 6/8 (15:6 s36
 #   at 32.8 a minute, lost).
 # run 431 -- the opening quiet too (the quiet chain play in the opening; its high raise keeps its two tests). Line Clear + 8 colours
-challenge 35 9 9 1 21600 10 challenge=15:3
-challenge 35 9 9 1 21600 10 challenge=15:4
-challenge 35 9 9 1 21600 10 challenge=15:5
-challenge 35 9 9 1 21600 10 challenge=15:6
-challenge 36 9 9 1 21600 10 challenge=15:3
-challenge 36 9 9 1 21600 10 challenge=15:4
-challenge 36 9 9 1 21600 10 challenge=15:5
-challenge 36 9 9 1 21600 10 challenge=15:6
-chain_garbage 21 9 9 1 21600 10 colors=8
-combo_storm 21 9 9 1 21600 10 colors=8
-thicc_combo_storm 21 9 9 1 21600 10 colors=8
-insane_combo_storm 21 9 9 1 21600 10 colors=8
-chain_garbage 22 9 9 1 21600 10 colors=8
-combo_storm 22 9 9 1 21600 10 colors=8
-thicc_combo_storm 22 9 9 1 21600 10 colors=8
-insane_combo_storm 22 9 9 1 21600 10 colors=8
+# run 431 -- (result, 04:24-04:36 ET) the opening quiet too: Line Clear 5/8 (15:6 at 24.9, 24.5), 8 colours 5/8 (two early) -- OFF.
+# run 432 -- no horizon credit under garbage for a non-breaking line leaving under four rows of panels (was three). 7 colours + chaos mode
+chain_garbage 23 9 9 1 21600 10 colors=7
+combo_storm 23 9 9 1 21600 10 colors=7
+thicc_combo_storm 23 9 9 1 21600 10 colors=7
+insane_combo_storm 23 9 9 1 21600 10 colors=7
+chain_garbage 24 9 9 1 21600 10 colors=7
+combo_storm 24 9 9 1 21600 10 colors=7
+thicc_combo_storm 24 9 9 1 21600 10 colors=7
+insane_combo_storm 24 9 9 1 21600 10 colors=7
+chain_garbage 27 9 9 1 21600 10 chaosmode=1
+combo_storm 27 9 9 1 21600 10 chaosmode=1
+thicc_combo_storm 27 9 9 1 21600 10 chaosmode=1
+insane_combo_storm 27 9 9 1 21600 10 chaosmode=1
+chain_garbage 28 9 9 1 21600 10 chaosmode=1
+combo_storm 28 9 9 1 21600 10 chaosmode=1
+thicc_combo_storm 28 9 9 1 21600 10 chaosmode=1
+insane_combo_storm 28 9 9 1 21600 10 chaosmode=1

@@ -1636,6 +1636,8 @@
 #   only in the opening, -41 (the chain going found nothing) 19-46 a stage -- no idle bug.
 # OWNER (09:15 ET): one mode at a time -- one mode a run, 8 games, until it is at 7/8. 8 colours first (2/8 on run 452's bot), then Line Clear.
 # run 455 -- 8 colours only: the flatness floor's tall-tower case not over a line lost a break's time later (run 452's 8 colours losses). 8 colours s21-22
+# run 455 -- (result, 09:25-09:33 ET) the tall tower's flatter not a break sooner: 8 colours 3/8 (2/8 before) -- KEPT d827505.
+# run 456 -- 8 colours only: survival's last word -- under garbage, all lost, the latest-lost option played over one a break's time sooner. 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

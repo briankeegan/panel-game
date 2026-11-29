@@ -37,6 +37,7 @@ static int32_t raiseOpening, raiseTo, raiseRows;
 // faster level, or the speed's climb through a game, lowers it by itself. Never below CHAOS_RAISE_MIN rows (a board needs rows to
 // break with) nor above the height less CHAOS_BLOCK_ROWS.
 #define CHAOS_BLOCK_ROWS 3
+static int32_t survLast;   // (run 456: survival's last word, the decisions it turned)
 static int32_t decFuelLow;   // (the fuel raise's test this decision, logged as fuel=: 0 not low, 1 low, 2 low with room)
 #define CHAOS_QUEUE_WAIT 10    // (pieces waiting from which a stopped board is left quiet for the queue: run 79)
 #define CHAOS_QUEUE_LIMIT 50   // (pieces waiting: the loss at this many, chaos Stack queue limit)
@@ -2444,6 +2445,19 @@ static Played playOf(const Read *R, int n) {
   // (runs 78-79 left the board quiet for the queue -- a living hold, then the hold while stopped: level 7 2/8 both times. A quiet board
   // drops nothing with anything in the top row (Stack:shouldDropGarbage: panels_in_top_row first): run 79 combo s1 held 150 frames at
   // stop 258-114 with 25 waiting and none dropped. Reverted; run 80 digs instead (rank.c))
+  // (run 456: SURVIVAL'S LAST WORD -- under garbage, every option lost, the move played no less than a break's time (rankSave) sooner lost
+  // than the latest-lost option: that one is played. Runs 452-455's 8 colours losses: picks lost 50-200 frames sooner put first by rules
+  // each with its own reason (the tower, the plan kept, the backlog dug, the window spent) -- k1220 hold at 164 over 228, k1108 carry at
+  // 149 over 359, k1415 ready at 148 over 333, k1322 carry at 51 over 151)
+  if (decF.under && !R->up && !P.wait && n > 1) {
+    const Judge *best = 0, *cur = 0; int anyLives = 0;
+    for (int i = 0; i < n; i++) { const Judge *J = order[i]; if (J->o.lives) anyLives = 1;
+      if (J->o.dead || J->wait) continue;
+      if (!best || diesAt(J) > diesAt(best)) best = J;
+      if (P.line ? J == P.line : J->hold) cur = J; }
+    if (!anyLives && best && cur && best != cur && diesAt(best) < 1e299 && diesAt(cur) >= 0 && diesAt(best) - diesAt(cur) >= rankSave) {
+      decWhy = __LINE__, P.line = best->hold ? 0 : best; P.top = best; P.deferred = 0; survLast++; }
+  }
   P.name = P.line ? P.line->k.play : R->up ? -2 : PLAY_HOLD;   // -2: the raise
   for (int i = 0; i < n; i++) if (order[i]->o.lives) P.nlive++;
   P.ncands = n; orderN = n;

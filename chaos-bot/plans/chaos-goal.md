@@ -1352,3 +1352,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 452 (08:49-08:59 ET): quiet raise 10 -- margin 4 7/8, 8c 2/8; KEPT 07ea4c8. run 453: it on BALL + Challenge.
 - run 453 (09:00-09:10 ET): 07ea4c8 -- BALL 7/8, Challenge 8/8. run 454: + log-only design-idle codes; LC + 7c.
 - run 454 (09:13-09:23 ET): 07ea4c8 -- LC 5/8, 7c 4/8. OWNER: one mode per run. run 455: 8c only, tall-tower guard (k1216) on 07ea4c8.
+- run 455 (09:25-09:33 ET): tower guard -- 8c 3/8 (2/8 before), KEPT d827505. run 456: 8c only, survival's last word (latest-lost option over one a break sooner).

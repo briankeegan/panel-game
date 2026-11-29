@@ -1414,6 +1414,9 @@
 # run 379 -- (result, 18:46-18:54 ET) one search worker: 8 colours 5/8, Line Clear 6/8 (15:6 at 31.5 and 30.0) -- 11/16: OFF (play.sh
 #   from 5d1e6d6).
 # run 380 -- a quiet board aims at a chain of 4 or more (was time attack's 8). 8 colours s21-22 + Line Clear 15:3-6 s35-36
+# run 380 -- (result, 18:56-19:04 ET) a quiet board aims at chains of 4+: 8 colours 3/8, Line Clear 6/8 (15:6 at 26.6, 20.8) -- 9/16:
+#   OFF (back to 5d1e6d6).
+# run 381 -- the chain going's search wider (TA_EXT_WIDTH 120, was 80; it found a longer chain on 53% of asks). 8 colours + Line Clear
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

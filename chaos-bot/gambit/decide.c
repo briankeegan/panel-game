@@ -56,7 +56,8 @@ static int32_t opLineOn;
 #define TA_DESIGN_MS 600   // the time searched on a design before it is built, at most -- a short start fired soon; the chain is
                            // taken on while it falls
 #define TA_MAXSW 10        // the swaps a design may take
-#define TA_EXT_WIDTH 80    // the chain going's search: the lines a level keeps, and its swaps deep (the chain puzzles: 80 and 9 went
+// (run 381: 120, was 80 -- run 363 Line Clear 15:6: the chain going found a longer chain on 53% of its asks, 15:6 at 25-27 rows a minute)
+#define TA_EXT_WIDTH 120    // the chain going's search: the lines a level keeps, and its swaps deep (the chain puzzles: 80 and 9 went
 #define TA_EXT_DEPTH 8     // furthest on the huge tower, 12 links where 40 and 6 reached 8 to 11)
 #define TA_TOP 10          // the stack's top at which a design is built whatever it holds, and the raise's -- a chain is taken to 13 only
                            // with the panels for it: the chain going finds its next link 46% of the time at 8 links, 25% at 10
@@ -324,10 +325,7 @@ static int readBoard_(Read *R) {
   // links (3-5 at 6 colours), 15-19 rows a minute where 25-30 were asked)
   { int quiet = taQuiet && decQ.narr == 0 && decQ.b->ninc == 0 && !garbOnBoard() && !F->known[FACT_US_CONTACT];   // (taQuiet: the last decision's, run 357)
     int ti = namedRule(0);
-    // (run 380: a chain of 4 or more, not time attack's 8 -- run 379's 15:6 stages at 30-31.5 rows a minute, 18-41 links foreseen and not
-    // made a stage: a shorter chain made sooner, its rows sent, loses fewer when it breaks)
-    (void)ti;
-    if (quiet) { List L; memset(&L, 0, sizeof L); L.aim[0].chain.op = OP_GE; L.aim[0].chain.n = 4; L.aim[0].brk = -1; L.n = 1; R->list = L; } }
+    if (quiet && ti >= 0 && theTables.r[ti].list.n > 0) R->list = theTables.r[ti].list; }
   // (EIGHT AND UP -- the owner: 8x plus, 9s and 10s alike: in a list that asks combos and no chain, an entry of exactly eight asks eight
   // or more -- a two-column eight of 11 or 12 panels is the attack asked, never a combo outside the list taken out as a wasted three;
   // set 86 combo_storm 1, 261 of 277 eights taken out so)

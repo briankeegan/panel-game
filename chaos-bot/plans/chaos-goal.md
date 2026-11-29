@@ -1336,3 +1336,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 436 (05:31-05:43 ET): margin unscaled -- 7c 6/8, 8c 2/8, off. run 437: run 430's bot (69e9320) on 8c + queue limit (fuel raise suspected for 8c).
 - run 437 (05:44-05:58 ET): run 430's bot -- 8c 5/8 (late), qlimit 8/8; fuel 3W off. run 438: let-drop when the next piece fits (was whole queue). 8c + 7c.
 - run 438 (06:01-06:09 ET): let-drop on next piece -- 0/16, off. run 439: let-drop only where the hold dies no sooner. 8c + 7c.
+- run 439 (06:11-06:19 ET): queue hold no sooner -- 8c 2/8, 7c 3/8, off. run 440: offMode key off on a quiet board. LC + 7c.

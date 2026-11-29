@@ -1620,6 +1620,8 @@
 # run 448 -- (result, 07:59-08:09 ET) the floor under garbage at three rows: 8 colours 4/8, 7 colours 6/8 (10/16, as runs 443 and 446),
 #   and no early loss in 16 games (runs 434-447: 1-6 a run) -- KEPT 7143ec7 provisionally; checked on the starving modes next.
 # run 449 -- run 448's bot (7143ec7) on chaos mode and no stop time (the floor where panels starve). chaos mode s27-28 + NST s31-32
+# run 449 -- (result, 08:11-08:21 ET) run 448's bot: chaos mode 5/8, no stop time 4/8 (starved x4) -- the floor OFF (it starves those modes).
+# run 450 -- run 442's bot (aad00cf) on chaos mode and no stop time (neither measured since runs 429/418). chaos mode s27-28 + NST s31-32
 chain_garbage 27 9 9 1 21600 10 chaosmode=1
 combo_storm 27 9 9 1 21600 10 chaosmode=1
 thicc_combo_storm 27 9 9 1 21600 10 chaosmode=1

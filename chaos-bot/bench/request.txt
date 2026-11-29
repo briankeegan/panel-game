@@ -1502,6 +1502,8 @@
 # run 406 -- (result, 23:39-23:47 ET) the level for the queue from six waiting: 8 colours survived 6/8 (thicc s22 10362, insane s22 21389
 #   with 25-29 waiting), 1 HP 8/8 -- KEPT (91fa05a).
 # run 407 -- run 406's bot on 7 colours and Line Clear. 7 colours s23-24 + Line Clear 15:3-6 s35-36
+# run 407 -- (result, 23:48-23:59 ET) run 406's bot (level from six): 7 colours 2/8 (8/8 from ten), Line Clear 6/8 (15:6 at 25.6, 30.1).
+# run 408 -- the level for the queue from eight waiting. 7 colours s23-24 + 8 colours s21-22
 chain_garbage 23 9 9 1 21600 10 colors=7
 combo_storm 23 9 9 1 21600 10 colors=7
 thicc_combo_storm 23 9 9 1 21600 10 colors=7
@@ -1510,11 +1512,11 @@ chain_garbage 24 9 9 1 21600 10 colors=7
 combo_storm 24 9 9 1 21600 10 colors=7
 thicc_combo_storm 24 9 9 1 21600 10 colors=7
 insane_combo_storm 24 9 9 1 21600 10 colors=7
-challenge 35 9 9 1 21600 10 challenge=15:3
-challenge 35 9 9 1 21600 10 challenge=15:4
-challenge 35 9 9 1 21600 10 challenge=15:5
-challenge 35 9 9 1 21600 10 challenge=15:6
-challenge 36 9 9 1 21600 10 challenge=15:3
-challenge 36 9 9 1 21600 10 challenge=15:4
-challenge 36 9 9 1 21600 10 challenge=15:5
-challenge 36 9 9 1 21600 10 challenge=15:6
+chain_garbage 21 9 9 1 21600 10 colors=8
+combo_storm 21 9 9 1 21600 10 colors=8
+thicc_combo_storm 21 9 9 1 21600 10 colors=8
+insane_combo_storm 21 9 9 1 21600 10 colors=8
+chain_garbage 22 9 9 1 21600 10 colors=8
+combo_storm 22 9 9 1 21600 10 colors=8
+thicc_combo_storm 22 9 9 1 21600 10 colors=8
+insane_combo_storm 22 9 9 1 21600 10 colors=8

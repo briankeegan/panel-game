@@ -1628,19 +1628,21 @@
 # run 451 -- run 442's bot on margin 4 and 1HP. margin 4 s25-26 + 1HP s29-30
 # run 451 -- (result, 08:36-08:47 ET) run 442's bot: margin 4 4/8 (8/8 on run 408's bot), 1HP 8/8.
 # run 452 -- the quiet raise back to 10 (run 441's 11 off), run 442's chain carry kept. margin 4 s25-26 + 8 colours s21-22
-chain_garbage 25 9 9 1 21600 10 margin=4
-combo_storm 25 9 9 1 21600 10 margin=4
-thicc_combo_storm 25 9 9 1 21600 10 margin=4
-insane_combo_storm 25 9 9 1 21600 10 margin=4
-chain_garbage 26 9 9 1 21600 10 margin=4
-combo_storm 26 9 9 1 21600 10 margin=4
-thicc_combo_storm 26 9 9 1 21600 10 margin=4
-insane_combo_storm 26 9 9 1 21600 10 margin=4
-chain_garbage 21 9 9 1 21600 10 colors=8
-combo_storm 21 9 9 1 21600 10 colors=8
-thicc_combo_storm 21 9 9 1 21600 10 colors=8
-insane_combo_storm 21 9 9 1 21600 10 colors=8
-chain_garbage 22 9 9 1 21600 10 colors=8
-combo_storm 22 9 9 1 21600 10 colors=8
-thicc_combo_storm 22 9 9 1 21600 10 colors=8
-insane_combo_storm 22 9 9 1 21600 10 colors=8
+# run 452 -- (result, 08:49-08:59 ET) quiet raise back to 10: margin 4 7/8 (4/8 with 11), 8 colours 2/8 (no-line x6) -- KEPT 07ea4c8 for margin 4.
+# run 453 -- run 452's bot on BALL and Challenge 11:5-8. BALL s33-34 + Challenge s41-42
+chain_garbage 33 9 9 1 21600 10 mode=4
+combo_storm 33 9 9 1 21600 10 mode=4
+thicc_combo_storm 33 9 9 1 21600 10 mode=4
+insane_combo_storm 33 9 9 1 21600 10 mode=4
+chain_garbage 34 9 9 1 21600 10 mode=4
+combo_storm 34 9 9 1 21600 10 mode=4
+thicc_combo_storm 34 9 9 1 21600 10 mode=4
+insane_combo_storm 34 9 9 1 21600 10 mode=4
+challenge 41 9 9 1 21600 10 challenge=11:5
+challenge 41 9 9 1 21600 10 challenge=11:6
+challenge 41 9 9 1 21600 10 challenge=11:7
+challenge 41 9 9 1 21600 10 challenge=11:8
+challenge 42 9 9 1 21600 10 challenge=11:5
+challenge 42 9 9 1 21600 10 challenge=11:6
+challenge 42 9 9 1 21600 10 challenge=11:7
+challenge 42 9 9 1 21600 10 challenge=11:8

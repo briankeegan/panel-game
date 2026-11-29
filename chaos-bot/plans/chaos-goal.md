@@ -1349,3 +1349,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 449 (08:11-08:21 ET): 448's floor -- chaos 5/8, NST 4/8 (starved), floor off. run 450: aad00cf on chaos + NST.
 - run 450 (08:23-08:34 ET): aad00cf -- chaos 7/8, NST 7/8. run 451: aad00cf on margin 4 + 1HP.
 - run 451 (08:36-08:47 ET): aad00cf -- margin 4 4/8 (was 8/8), 1HP 8/8. run 452: quiet raise back to 10 (442 kept). margin 4 + 8c.
+- run 452 (08:49-08:59 ET): quiet raise 10 -- margin 4 7/8, 8c 2/8; KEPT 07ea4c8. run 453: it on BALL + Challenge.

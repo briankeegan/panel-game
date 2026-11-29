@@ -1603,19 +1603,23 @@
 # run 442 -- the chain-making line in progress kept where the chain going's extension found nothing. Line Clear 15:3-6 s35-36 + 7 colours s23-24
 # run 442 -- (result, 06:44-06:54 ET) chain-making carry kept: Line Clear 6/8 (15:6 26.2, 25.2), 7 colours 6/8 -- KEPT aad00cf (fired ~once a stage).
 # run 443 -- the fuel raise also when the last decision's only option was the hold (two breaks' time of room). 8 colours s21-22 + 7 colours s23-24
-chain_garbage 21 9 9 1 21600 10 colors=8
-combo_storm 21 9 9 1 21600 10 colors=8
-thicc_combo_storm 21 9 9 1 21600 10 colors=8
-insane_combo_storm 21 9 9 1 21600 10 colors=8
-chain_garbage 22 9 9 1 21600 10 colors=8
-combo_storm 22 9 9 1 21600 10 colors=8
-thicc_combo_storm 22 9 9 1 21600 10 colors=8
-insane_combo_storm 22 9 9 1 21600 10 colors=8
-chain_garbage 23 9 9 1 21600 10 colors=7
-combo_storm 23 9 9 1 21600 10 colors=7
-thicc_combo_storm 23 9 9 1 21600 10 colors=7
-insane_combo_storm 23 9 9 1 21600 10 colors=7
-chain_garbage 24 9 9 1 21600 10 colors=7
-combo_storm 24 9 9 1 21600 10 colors=7
-thicc_combo_storm 24 9 9 1 21600 10 colors=7
-insane_combo_storm 24 9 9 1 21600 10 colors=7
+# run 443 -- (result, 06:57-07:07 ET) the hold-only fuel raise: 7 colours 7/8 (insane s24 7552), 8 colours 3/8 -- asked 4 times, never taken:
+#   chaos takes a manual raise only with nothing active and no prevent_manual_raise, which under garbage is almost never. Removed as inert
+#   (no raise rule under garbage can act). 7 colours 7/8 stands for run 442's bot (the change never acted).
+# run 444 -- run 442's bot (aad00cf) on training_random and Challenge (last measured runs 415/417). training_random s39-40 + Challenge 11:5-8 s41-42
+training_random 39 8 8 1 21600 10
+training_random 39 9 9 1 21600 10
+training_random 39 10 10 1 21600 10
+training_random 39 11 11 1 21600 10
+training_random 40 8 8 1 21600 10
+training_random 40 9 9 1 21600 10
+training_random 40 10 10 1 21600 10
+training_random 40 11 11 1 21600 10
+challenge 41 9 9 1 21600 10 challenge=11:5
+challenge 41 9 9 1 21600 10 challenge=11:6
+challenge 41 9 9 1 21600 10 challenge=11:7
+challenge 41 9 9 1 21600 10 challenge=11:8
+challenge 42 9 9 1 21600 10 challenge=11:5
+challenge 42 9 9 1 21600 10 challenge=11:6
+challenge 42 9 9 1 21600 10 challenge=11:7
+challenge 42 9 9 1 21600 10 challenge=11:8

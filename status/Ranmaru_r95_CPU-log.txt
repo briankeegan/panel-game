@@ -1,4 +1,4 @@
-run 46266997881, as of 2026-11-29T15:21:34Z
+run 46266997881, as of 2026-11-29T15:23:38Z
 match start: the match is started
 match start: gambit: creating the link
 match start: gambit: the link is created
@@ -150,7 +150,6 @@ memory after match: rss 5562836 kB, threads 9, lua 44152 kB
 game about to start: both players are ready
 set over: the room is closed, back in the lobby
 --- publish (the last 30 lines) ---
-[publish] published (attempt 1)
 live: {"state":"lobby","opp":null,"since":1795962876,"at":1795962876}
 live: {"state":"playing","opp":"javiLaptop","since":1795962881,"at":1795962881}
 [publish] 4 games finished so far; between two games of a set; the last publish 60 s ago
@@ -180,3 +179,4 @@ live: {"state":"lobby","opp":null,"since":1795963103,"at":1795964609}
 live: {"state":"lobby","opp":null,"since":1795963103,"at":1795964911}
 live: {"state":"lobby","opp":null,"since":1795963103,"at":1795965213}
 live: {"state":"lobby","opp":null,"since":1795963103,"at":1795965513}
+live: {"state":"lobby","opp":null,"since":1795963103,"at":1795965815}

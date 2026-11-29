@@ -1273,3 +1273,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 386 (20:03-20:11 ET): opening raise high w/ break ready -- 11/16 (8c 5/8, LC 6/8), kept 8d4ed8e. Pooled 8c losses (363/382/383/385): no-line 11 of 20; flatness floor 8 of ~25 sooner picks. run 387: flatness never sooner when garbage present.
 - run 387 (20:12-20:20 ET): flatness never sooner under garbage -- 12/16 (8c 6/8 none early, LC 6/8), kept dcf82e2. run 388: one worker.
 - run 388 (20:21-20:29 ET): one worker -- 8/16 (8c 2/8 opening-high), off. run 389: designer full search time.
+- run 389 (20:30-20:39 ET): designer full search -- 8/16 (15:6 30.1, 31.1), off. run 390: TA_LINKS 8.

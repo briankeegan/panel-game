@@ -1445,6 +1445,9 @@
 # run 388 -- (result, 20:21-20:29 ET) one search worker: 8 colours 2/8 (four opening-high, two early), Line Clear 6/8 (15:6 at 26.3, 24.8)
 #   -- 8/16: OFF (play.sh from dcf82e2).
 # run 389 -- the chain designer searches its full time before building (TA_DESIGN_MS, was half). 8 colours + Line Clear 15:3-6
+# run 389 -- (result, 20:30-20:39 ET) the designer's full search: 8 colours 3/8, Line Clear 5/8 (15:6 at 30.1 topped out, 31.1; one design
+#   fired a stage) -- 8/16: OFF (back to dcf82e2).
+# run 390 -- a design of 8 links built at once (TA_LINKS 8, was 13). 8 colours s21-22 + Line Clear 15:3-6 s35-36
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

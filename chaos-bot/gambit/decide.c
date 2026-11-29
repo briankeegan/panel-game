@@ -52,7 +52,8 @@ static int32_t chaosRaiseTo(const Board *b) {
 static int32_t refillAsked, refillReady, refillAlive;   // (the floor's raise: the rows asked, ready, alive -- the log's)
 static int32_t raiseWait; static Board *raiseWaitBoard;   // (the floor's raise put off to the frame the stack takes one, and that board)
 static int32_t opLineOn;
-#define TA_LINKS 13        // a design this long is built at once
+// (run 390: 8, was 13 -- run 389's full search fired one design a 15:6 stage; a design of 8 links built at once, the board held less)
+#define TA_LINKS 8        // a design this long is built at once
 #define TA_DESIGN_MS 600   // the time searched on a design before it is built, at most -- a short start fired soon; the chain is
                            // taken on while it falls
 #define TA_MAXSW 10        // the swaps a design may take
@@ -2320,7 +2321,7 @@ static Played playOf(const Read *R, int n) {
       if (tr && v > 0 && (!taHave || v >= taVal)) { taD = D; taTr = tr; taLinks = links; taSwaps = sw; taVal = v; taHave = 1; }
       // (run 252: above six colours built after half the search -- searched from 4 full rows now (run 251), the design was let go 18 times in
       // run 251 Line Clear 15:6 s35 (the board no longer held it) and never built, 67 decisions searching; 15:5 s36 built it 11 times and won)
-      if (taHave && (taLinks >= TA_LINKS || taMs >= TA_DESIGN_MS ||   /* (run 389: the full search, was half -- run 387's 15:6 designs about 3 links) */ panelTop(decQ.b) >= TA_TOP)) taOn = 1;
+      if (taHave && (taLinks >= TA_LINKS || taMs >= TA_DESIGN_MS / 2 || panelTop(decQ.b) >= TA_TOP)) taOn = 1;
       // (and while it is searched, the board is left as it is -- a swap played meanwhile changes the rows the design is of -- unless it
       // is dying or raised: a raise only lifts the rows)
       else if (taHave && !R->taDying && !R->up && taHoldNoSooner(P.line, n)) decWhy = __LINE__, P.line = 0;

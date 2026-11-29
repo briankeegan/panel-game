@@ -1586,14 +1586,9 @@
 # run 435 -- run 433's bot (565ffc2, fuel raise below three rows) on 8 colours and Line Clear (neither measured with it). 8 colours s21-22 + Line Clear 15:3-6 s35-36
 # run 435 -- (result, 05:18-05:28 ET) run 433's bot: 8 colours 4/8 (no-line, backlogs 18-32), Line Clear 5/8 (15:5 s35, 15:6 x2; LC plays as run 430's bot).
 # run 436 -- the cycle's margin at six colours' break time for every count (was scaled up at 7-8). 7 colours s23-24 + 8 colours s21-22
-chain_garbage 23 9 9 1 21600 10 colors=7
-combo_storm 23 9 9 1 21600 10 colors=7
-thicc_combo_storm 23 9 9 1 21600 10 colors=7
-insane_combo_storm 23 9 9 1 21600 10 colors=7
-chain_garbage 24 9 9 1 21600 10 colors=7
-combo_storm 24 9 9 1 21600 10 colors=7
-thicc_combo_storm 24 9 9 1 21600 10 colors=7
-insane_combo_storm 24 9 9 1 21600 10 colors=7
+# run 436 -- (result, 05:31-05:43 ET) margin unscaled by colours: 7 colours 6/8, 8 colours 2/8 (five early) -- OFF. 8 colours 2/8, 4/8, 2/8 on
+#   the three bots with run 433's fuel raise.
+# run 437 -- run 430's bot (69e9320, no 3-row fuel raise) on 8 colours and queue limit (neither measured on it). 8 colours s21-22 + queue limit s37-38
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8
@@ -1602,3 +1597,11 @@ chain_garbage 22 9 9 1 21600 10 colors=8
 combo_storm 22 9 9 1 21600 10 colors=8
 thicc_combo_storm 22 9 9 1 21600 10 colors=8
 insane_combo_storm 22 9 9 1 21600 10 colors=8
+chain_garbage 37 9 9 1 21600 10 qlimit=1
+combo_storm 37 9 9 1 21600 10 qlimit=1
+thicc_combo_storm 37 9 9 1 21600 10 qlimit=1
+insane_combo_storm 37 9 9 1 21600 10 qlimit=1
+chain_garbage 38 9 9 1 21600 10 qlimit=1
+combo_storm 38 9 9 1 21600 10 qlimit=1
+thicc_combo_storm 38 9 9 1 21600 10 qlimit=1
+insane_combo_storm 38 9 9 1 21600 10 qlimit=1

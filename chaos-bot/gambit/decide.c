@@ -2380,6 +2380,10 @@ static Played playOf(const Read *R, int n) {
     }
     clockDue = keepDue; clockShare = keepShare;
   }
+  // (run 454, THE LOG ONLY: a design held and neither search run this decision, and why -- -40 the decision's clock out, -41 a cascade
+  // falling with no chain counted, -42 garbage popping, -43 under garbage or topped, -44 not quiet. Run 441-442's 15:6 stages logged 0
+  // (held, nothing done) in 40-160 decisions a stage)
+  if (taLog == 0 && taHave) taLog = !(ruleNoEnemy || taQuiet) ? -44 : (R->under || R->topped) ? -43 : (clockFrameOut && clockFrameOut()) ? -40 : R->pop ? -42 : cascadeLive(decQ.b) ? -41 : 0;
   // (and the rank's own line that takes the falling chain on, near the wall, held -- the chain let end, its rows sent -- where the board
   // lives as long held)
   // (run 271: any line, not only one the judge counts as lengthening it -- run 270 15:6 s36's 2-chain fired at 7047 was taken to 6 by

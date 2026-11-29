@@ -1630,19 +1630,21 @@
 # run 452 -- the quiet raise back to 10 (run 441's 11 off), run 442's chain carry kept. margin 4 s25-26 + 8 colours s21-22
 # run 452 -- (result, 08:49-08:59 ET) quiet raise back to 10: margin 4 7/8 (4/8 with 11), 8 colours 2/8 (no-line x6) -- KEPT 07ea4c8 for margin 4.
 # run 453 -- run 452's bot on BALL and Challenge 11:5-8. BALL s33-34 + Challenge s41-42
-chain_garbage 33 9 9 1 21600 10 mode=4
-combo_storm 33 9 9 1 21600 10 mode=4
-thicc_combo_storm 33 9 9 1 21600 10 mode=4
-insane_combo_storm 33 9 9 1 21600 10 mode=4
-chain_garbage 34 9 9 1 21600 10 mode=4
-combo_storm 34 9 9 1 21600 10 mode=4
-thicc_combo_storm 34 9 9 1 21600 10 mode=4
-insane_combo_storm 34 9 9 1 21600 10 mode=4
-challenge 41 9 9 1 21600 10 challenge=11:5
-challenge 41 9 9 1 21600 10 challenge=11:6
-challenge 41 9 9 1 21600 10 challenge=11:7
-challenge 41 9 9 1 21600 10 challenge=11:8
-challenge 42 9 9 1 21600 10 challenge=11:5
-challenge 42 9 9 1 21600 10 challenge=11:6
-challenge 42 9 9 1 21600 10 challenge=11:7
-challenge 42 9 9 1 21600 10 challenge=11:8
+# run 453 -- (result, 09:00-09:10 ET) run 452's bot: BALL 7/8, Challenge 8/8. Below 7 now: 8 colours, Line Clear.
+# run 454 -- run 452's bot + a log-only code for a design held and not worked on (behaviour unchanged). Line Clear 15:3-6 s35-36 + 7 colours s23-24
+challenge 35 9 9 1 21600 10 challenge=15:3
+challenge 35 9 9 1 21600 10 challenge=15:4
+challenge 35 9 9 1 21600 10 challenge=15:5
+challenge 35 9 9 1 21600 10 challenge=15:6
+challenge 36 9 9 1 21600 10 challenge=15:3
+challenge 36 9 9 1 21600 10 challenge=15:4
+challenge 36 9 9 1 21600 10 challenge=15:5
+challenge 36 9 9 1 21600 10 challenge=15:6
+chain_garbage 23 9 9 1 21600 10 colors=7
+combo_storm 23 9 9 1 21600 10 colors=7
+thicc_combo_storm 23 9 9 1 21600 10 colors=7
+insane_combo_storm 23 9 9 1 21600 10 colors=7
+chain_garbage 24 9 9 1 21600 10 colors=7
+combo_storm 24 9 9 1 21600 10 colors=7
+thicc_combo_storm 24 9 9 1 21600 10 colors=7
+insane_combo_storm 24 9 9 1 21600 10 colors=7

@@ -1324,3 +1324,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 424 (03:02-03:14 ET): queue level 3 rows OR top break -- 8c 2/8, NST 7/8, off (back to 7b25471). run 425: opening high raise only while the rise leaves 900 frames.
 - run 425 (03:15-03:26 ET): opening high raise needs 900 frames of rise -- 8 colours 7/8, 7 colours 7/8 -- kept 78f8d0c. run 426: LC + training_random.
 - run 426 (03:27-03:35 ET): run 425's bot -- training_random 8/8, LC 6/8 (15:6 31.7). The wall (max of clocks) stopped the chain going ~330 frames early. run 427: wall on the stopwatch alone. LC + 1HP.
+- run 427 (03:37-03:46 ET): wall on stopwatch -- 1HP 8/8, LC 6/8 (15:6 28.1/27.5) -- kept 585e2cd. run 428: NST + chaos mode.

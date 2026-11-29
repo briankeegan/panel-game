@@ -1421,6 +1421,9 @@
 #   OFF. The owner: no reruns; the worst case matters.
 # run 382 -- run 363's bot + the game's clock read again (the owner: they all use the clock): within 150 frames of a match's time limit
 #   the chain going is no longer extended and the chain is let end, its rows sent. 8 colours s21-22 + Line Clear 15:3-6 s35-36
+# run 382 -- (result, 19:16-19:25 ET) the clock read again: 8 colours 5/8, Line Clear 5/8 -- 10/16. The wall never fired: 15:6 s35
+#   extended its chain at 7143 and 7169, 56.5 rows sent of 60 (result.txt sentRows); the stopwatch read was short of the wall.
+# run 383 -- the wall read on the game's frame count (max of stopwatch and clock). 8 colours s21-22 + Line Clear 15:3-6 s35-36
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

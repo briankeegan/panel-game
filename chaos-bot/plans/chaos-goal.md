@@ -1266,3 +1266,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 381 (19:06-19:15 ET): chain-going width 120 -- 12/16, off.
   OWNER (19:13 ET): "they all use the clock" (reading the match clock is fine); "No reruns.. must be fixed. Worst case scenario matters."
   run 382: run 363's bot + the clock wall (GC_GAMBIT_TIME_LIMIT from the harness; wallHold on a quiet board too).
+- run 382 (19:16-19:25 ET): clock rule -- 10/16; the wall never fired (stopwatch short); 15:6 s35 sent 56.5 of 60 rows. run 383: wall on the frame count.

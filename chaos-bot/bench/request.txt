@@ -1432,6 +1432,10 @@
 #   15:5 lost at 23.1, 21.5) -- 8/16: OFF.
 # run 385 -- run 363's bot + the wall on the frame count at the stage's real end (GC_GAMBIT_TIME_LIMIT 7250: the chain going let end
 #   from 7100). 8 colours s21-22 + Line Clear 15:3-6 s35-36
+# run 385 -- (result, 19:53-20:01 ET) the wall at 7250: 8 colours 3/8, Line Clear 6/8 (15:6 at 25.9, 22.4) -- KEPT as the base: the wall
+#   is right (the owner: they all use the clock) and touches no untimed game. 8 colours on run 363's training play, four runs: 7, 5, 2, 3
+#   of 8 -- the 13/16 base was a high draw; this bot's 8 colours is about 4/8, its worst case 2/8.
+# run 386 -- + the opening raised high with a break ready (run 367's, 8 colours 6/8 then). 8 colours s21-22 + Line Clear 15:3-6 s35-36
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

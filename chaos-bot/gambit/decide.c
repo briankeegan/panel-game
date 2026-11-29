@@ -454,8 +454,10 @@ static int readBoard_(Read *R) {
   // stages raised 0-2 times and sent 16-21 rows a minute; run 340, raising 27-37 times, 25-28)
   // (run 355: 10, time attack's own top -- run 354 at 8: 25.5 rows a minute (20.1), the 7-colour stages raising 8-15 times and sending 20-25
   // where 25-30 are asked)
-  #define QUIET_TOP 10
-  if (!ruleNoEnemy && taQuiet) taTo = imin(taTo, QUIET_TOP);
+  // (run 441: 11, a row over time attack's top, the unevenness lowering it as time attack's -- runs 354-355: 8 rows sent 25.5 a minute,
+  // 10 sent 28.4; Line Clear 15:6 still 23-27 where ~33 is asked (runs 435, 440))
+  #define QUIET_TOP 11
+  if (!ruleNoEnemy && taQuiet) taTo = QUIET_TOP - imax(0, evenOf(decQ.b) - (TA_EVEN + 1));
   // (run 358: RAISE HIGH WITH A BREAK READY -- the owner: generally the best move is to raise high and have a break. The quiet raise only
   // while QUIET_READY matches or more are a swap away on the board (judge.c readyOf): one breaks what lands, one after it)
   // (run 362: off (0) -- runs 359 and 361 Line Clear with it at two and one: 23.2 and 23.5 rows a minute, 28.4 without it (run 355); 8 colours

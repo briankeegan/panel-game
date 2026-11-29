@@ -1597,6 +1597,8 @@
 # run 439 -- the board left alone for the queue only where the hold dies no sooner than the line it replaces. 8 colours + 7 colours
 # run 439 -- (result, 06:11-06:19 ET) the queue's hold only where it dies no sooner: 8 colours 2/8, 7 colours 3/8 -- OFF (the hold as it was).
 # run 440 -- THE MODE AMONG LINES THAT LIVE not on a quiet board (any chain's rows count). Line Clear 15:3-6 s35-36 + 7 colours s23-24
+# run 440 -- (result, 06:21-06:32 ET) the mode key off when quiet: Line Clear 6/8 (15:6 at 26.6, 23.4 rows/min), 7 colours 4/8 -- OFF.
+# run 441 -- the quiet raise to 11 rows (was 10). Line Clear 15:3-6 s35-36 + 8 colours s21-22 (quiet spells there: the survival check)
 challenge 35 9 9 1 21600 10 challenge=15:3
 challenge 35 9 9 1 21600 10 challenge=15:4
 challenge 35 9 9 1 21600 10 challenge=15:5
@@ -1605,11 +1607,11 @@ challenge 36 9 9 1 21600 10 challenge=15:3
 challenge 36 9 9 1 21600 10 challenge=15:4
 challenge 36 9 9 1 21600 10 challenge=15:5
 challenge 36 9 9 1 21600 10 challenge=15:6
-chain_garbage 23 9 9 1 21600 10 colors=7
-combo_storm 23 9 9 1 21600 10 colors=7
-thicc_combo_storm 23 9 9 1 21600 10 colors=7
-insane_combo_storm 23 9 9 1 21600 10 colors=7
-chain_garbage 24 9 9 1 21600 10 colors=7
-combo_storm 24 9 9 1 21600 10 colors=7
-thicc_combo_storm 24 9 9 1 21600 10 colors=7
-insane_combo_storm 24 9 9 1 21600 10 colors=7
+chain_garbage 21 9 9 1 21600 10 colors=8
+combo_storm 21 9 9 1 21600 10 colors=8
+thicc_combo_storm 21 9 9 1 21600 10 colors=8
+insane_combo_storm 21 9 9 1 21600 10 colors=8
+chain_garbage 22 9 9 1 21600 10 colors=8
+combo_storm 22 9 9 1 21600 10 colors=8
+thicc_combo_storm 22 9 9 1 21600 10 colors=8
+insane_combo_storm 22 9 9 1 21600 10 colors=8

@@ -1285,9 +1285,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // 1. THE MODE, AMONG LINES THAT LIVE (the owner: just don't die; the mode is respected, garbage on the board or not): a line off the
   // mode after one that keeps to it and lives -- where the one keeping to it does not live, the later loss decides. Under garbage, only
   // one that breaks as much of it
-  // (run 440: not on a quiet board -- nothing on it, queued or told of, past the opening: every chain's rows count there (N-1, a combo
-  // w x h / 6), and run 435's Line Clear 15:6 held 50-70 frames at a time between chains, the zips making a 2-chain put after the hold)
-  if (!taQuiet && offMode(x) != offMode(y)) {
+  if (offMode(x) != offMode(y)) {
     const Judge *f = offMode(x) ? x : y, *o = f == x ? y : x;
     // (garbage on its way counts as garbage on the board: set 86 combo_storm 2, 14200, the hold lost at 245 put before a line breaking the
     // garbage 81 frames off and lost at 409 -- the board lost at 14666 with no break)

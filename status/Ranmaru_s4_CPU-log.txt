@@ -1,17 +1,4 @@
-run 46521029562, as of 2026-11-30T22:54:18Z
-opponent topped out: clock 810 stopWatch 622 stop 92 pre-stop 42 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 810 stopWatch 622 stop 92 pre-stop 42 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 840 stopWatch 652 stop 92 pre-stop 12 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 870 stopWatch 682 stop 94 pre-stop 49 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 900 stopWatch 712 stop 94 pre-stop 19 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 960 stopWatch 772 stop 98 pre-stop 31 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 990 stopWatch 802 stop 98 pre-stop 1 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 1020 stopWatch 832 stop 69 pre-stop 0 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 1050 stopWatch 862 stop 39 pre-stop 0 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 1080 stopWatch 892 stop 9 pre-stop 0 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-garbage landed: our stopWatch 894 clock 1082, transits in flight before this frame {894}, opponent copy 1 frames behind, rollbacks so far 0
-REPLAY {"inputs":[["A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","
-engine rolled our stack back 0 times for late garbage this match
+run 46521029562, as of 2026-11-30T22:56:22Z
 match against: CptnRedstone
 match against id: 4928
 match over — bot won (pace: worst 0.13 frames off schedule); waiting for a rematch
@@ -149,12 +136,20 @@ garbage landed: our stopWatch 16448 clock 16636, transits in flight before this 
 garbage landed: our stopWatch 17195 clock 17383, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 17210 clock 17398, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 17214 clock 17402, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+opponent topped out: clock 17460 stopWatch 17272 stop 70 pre-stop 36 shake 76 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 17490 stopWatch 17302 stop 70 pre-stop 6 shake 46 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 17520 stopWatch 17332 stop 46 pre-stop 0 shake 16 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 17550 stopWatch 17362 stop 16 pre-stop 0 shake 54 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 17580 stopWatch 17392 stop 0 pre-stop 0 shake 24 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+REPLAY {"inputs":[["A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","
+engine rolled our stack back 0 times for late garbage this match
+match against: CptnRedstone
+match against id: 4928
+match over — bot won (pace: worst 0.26 frames off schedule); waiting for a rematch
+memory after match: rss 6662688 kB, threads 9, lua 44914 kB
+game about to start: both players are ready
+set over: the room is closed, back in the lobby
 --- publish (the last 30 lines) ---
-live: {"state":"lobby","opp":null,"since":1796075651,"at":1796075651}
-live: {"state":"playing","opp":"CptnRedstone","since":1796078629,"at":1796078629}
-live: {"state":"lobby","opp":null,"since":1796078793,"at":1796078793}
-live: {"state":"playing","opp":"CptnRedstone","since":1796078797,"at":1796078797}
-[publish] 1 games finished so far; between two games of a set; the last publish 3153 s ago
 [publish] publishing the games so far (1 finished)
 [publish] run 46521029562: 1 games added (s4, d4bbb21a, 1 new replays)
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
@@ -176,5 +171,12 @@ live: {"state":"playing","opp":"CptnRedstone","since":1796078972,"at":1796078972
 [publish] publishing the games so far (4 finished)
 [publish] run 46521029562: 2 games added (s4, d4bbb21a, 2 new replays)
 [publish] privacy: 2 games checked, 2 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 1)
+live: {"state":"lobby","opp":null,"since":1796079264,"at":1796079264}
+[publish] 5 games finished so far; the set is over; the last publish 270 s ago
+[publish] publishing the games so far (5 finished)
+[publish] run 46521029562: 1 games added (s4, d4bbb21a, 1 new replays)
+[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] asked for the Cloudflare Pages copy
 [publish] published (attempt 1)

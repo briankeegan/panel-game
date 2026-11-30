@@ -1,54 +1,4 @@
-run 46360451043, as of 2026-11-30T07:39:23Z
-garbage landed: our stopWatch 1605 clock 1793, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 2213 clock 2401, transits in flight before this frame {2213}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 2347 clock 2535, transits in flight before this frame {2347}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 2352 clock 2540, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 2580 stopWatch 2392 stop 30 pre-stop 50 shake 52 health 1, top rows r12=gggggg r11=0gggg0 r10=gggggg
-opponent topped out: clock 2610 stopWatch 2422 stop 30 pre-stop 20 shake 22 health 1, top rows r12=gggggg r11=0gggg0 r10=gggggg
-opponent topped out: clock 2640 stopWatch 2452 stop 90 pre-stop 57 shake 0 health 1, top rows r12=gggggg r11=0gggg0 r10=gggggg
-opponent topped out: clock 2670 stopWatch 2482 stop 90 pre-stop 27 shake 0 health 1, top rows r12=gggggg r11=0gggg0 r10=gggggg
-opponent topped out: clock 2700 stopWatch 2512 stop 87 pre-stop 0 shake 0 health 1, top rows r12=gggggg r11=0gggg0 r10=gggggg
-opponent topped out: clock 2730 stopWatch 2542 stop 57 pre-stop 0 shake 59 health 1, top rows r12=gggggg r11=gggggg r10=0gggg0
-opponent topped out: clock 2760 stopWatch 2572 stop 31 pre-stop 55 shake 29 health 1, top rows r12=gggggg r11=gggggg r10=0gggg0
-garbage landed: our stopWatch 2600 clock 2788, transits in flight before this frame {2600}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 2790 stopWatch 2602 stop 31 pre-stop 25 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=0gggg0
-opponent topped out: clock 2820 stopWatch 2632 stop 26 pre-stop 0 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=0gggg0
-opponent topped out: clock 2880 stopWatch 2692 stop 60 pre-stop 52 shake 58 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 2910 stopWatch 2722 stop 60 pre-stop 22 shake 28 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 2940 stopWatch 2752 stop 52 pre-stop 0 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 2970 stopWatch 2782 stop 22 pre-stop 0 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-REPLAY {"inputs":[["A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","
-engine rolled our stack back 0 times for late garbage this match
-match against: Corporate
-match against id: 6775
-match over — bot won (pace: worst 0.27 frames off schedule); waiting for a rematch
-memory after match: rss 9010236 kB, threads 9, lua 42254 kB
-game about to start: both players are ready
-set over: the room is closed, back in the lobby
-game about to start: both players are ready
-match opponent: Corporate
-match start: building the match (seed nil, stage nil, opponent ?)
-match start: the match is built
-match start: the match is started
-match start: gambit: creating the link
-match start: gambit: the link is created
-match start: gambit: the link is starting the match
-match start: gambit: the link has started the match
-both ready — match starting
-garbage landed: our stopWatch 610 clock 798, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 616 clock 804, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 990 stopWatch 802 stop 32 pre-stop 51 shake 17 health 1, top rows r12=gggggg r11=gggggg r10=600000
-opponent topped out: clock 1020 stopWatch 832 stop 32 pre-stop 57 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=600000
-garbage landed: our stopWatch 843 clock 1031, transits in flight before this frame {843}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 1050 stopWatch 862 stop 32 pre-stop 27 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=600000
-opponent topped out: clock 1080 stopWatch 892 stop 29 pre-stop 0 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=600000
-garbage landed: our stopWatch 1212 clock 1400, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 1218 clock 1406, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 1472 clock 1660, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 1685 clock 1873, transits in flight before this frame {1685}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 1705 clock 1893, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 1990 clock 2178, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 2436 clock 2624, transits in flight before this frame {2436}, opponent copy 1 frames behind, rollbacks so far 0
+run 46360451043, as of 2026-11-30T07:41:28Z
 garbage landed: our stopWatch 2466 clock 2654, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 2993 clock 3181, transits in flight before this frame {3051}, opponent copy 1 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 3051 clock 3239, transits in flight before this frame {3051}, opponent copy 1 frames behind, rollbacks so far 0
@@ -149,13 +99,57 @@ match start: gambit: the link is created
 match start: gambit: the link is starting the match
 match start: gambit: the link has started the match
 both ready — match starting
+garbage landed: our stopWatch 457 clock 645, transits in flight before this frame {}, opponent copy 0 frames behind, rollbacks so far 0
+opponent topped out: clock 750 stopWatch 562 stop 60 pre-stop 39 shake 49 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 780 stopWatch 592 stop 60 pre-stop 9 shake 19 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+garbage landed: our stopWatch 646 clock 834, transits in flight before this frame {646}, opponent copy 0 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 816 clock 1004, transits in flight before this frame {}, opponent copy 0 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 820 clock 1008, transits in flight before this frame {}, opponent copy 0 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1226 clock 1414, transits in flight before this frame {}, opponent copy 0 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1406 clock 1594, transits in flight before this frame {1406}, opponent copy 0 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1650 clock 1838, transits in flight before this frame {1650}, opponent copy 0 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1896 clock 2084, transits in flight before this frame {}, opponent copy 0 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 2047 clock 2235, transits in flight before this frame {2047}, opponent copy 0 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 2329 clock 2517, transits in flight before this frame {2369}, opponent copy 0 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 2336 clock 2524, transits in flight before this frame {2369}, opponent copy 0 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 2369 clock 2557, transits in flight before this frame {2369}, opponent copy 0 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 2588 clock 2776, transits in flight before this frame {}, opponent copy 0 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 2593 clock 2781, transits in flight before this frame {}, opponent copy 0 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 2673 clock 2861, transits in flight before this frame {2673}, opponent copy 0 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 3267 clock 3455, transits in flight before this frame {3297}, opponent copy 0 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 3274 clock 3462, transits in flight before this frame {3297}, opponent copy 0 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 3280 clock 3468, transits in flight before this frame {3297}, opponent copy 0 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 3307 clock 3495, transits in flight before this frame {}, opponent copy 0 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 3702 clock 3890, transits in flight before this frame {3702}, opponent copy 0 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 4012 clock 4200, transits in flight before this frame {4012}, opponent copy 0 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 4616 clock 4804, transits in flight before this frame {}, opponent copy 0 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 4620 clock 4808, transits in flight before this frame {}, opponent copy 0 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 5045 clock 5233, transits in flight before this frame {}, opponent copy 0 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 5050 clock 5238, transits in flight before this frame {}, opponent copy 0 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 5776 clock 5964, transits in flight before this frame {}, opponent copy 0 frames behind, rollbacks so far 0
+opponent topped out: clock 6030 stopWatch 5842 stop 0 pre-stop 119 shake 45 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 6060 stopWatch 5872 stop 0 pre-stop 89 shake 15 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 6090 stopWatch 5902 stop 0 pre-stop 59 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 6120 stopWatch 5932 stop 0 pre-stop 29 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 6150 stopWatch 5962 stop 0 pre-stop 0 shake 0 health 1, top rows r12=gggggg r11=121642 r10=245354
+opponent topped out: clock 6180 stopWatch 5992 stop 92 pre-stop 35 shake 41 health 1, top rows r12=gggggg r11=gggggg r10=121642
+opponent topped out: clock 6210 stopWatch 6022 stop 92 pre-stop 179 shake 11 health 1, top rows r12=gggggg r11=gggggg r10=121462
+opponent topped out: clock 6240 stopWatch 6052 stop 94 pre-stop 149 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=121462
+opponent topped out: clock 6270 stopWatch 6082 stop 94 pre-stop 119 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=121062
+opponent topped out: clock 6300 stopWatch 6112 stop 98 pre-stop 89 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=121062
+opponent topped out: clock 6330 stopWatch 6142 stop 98 pre-stop 59 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=121062
+opponent topped out: clock 6360 stopWatch 6172 stop 98 pre-stop 29 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=121062
+opponent topped out: clock 6390 stopWatch 6202 stop 97 pre-stop 0 shake 0 health 1, top rows r12=gggggg r11=324621 r10=121062
+garbage landed: our stopWatch 6253 clock 6441, transits in flight before this frame {6253}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 6634 clock 6822, transits in flight before this frame {}, opponent copy 0 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 6637 clock 6825, transits in flight before this frame {}, opponent copy 0 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 7383 clock 7571, transits in flight before this frame {}, opponent copy 0 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 7623 clock 7811, transits in flight before this frame {}, opponent copy 0 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 7627 clock 7815, transits in flight before this frame {}, opponent copy 0 frames behind, rollbacks so far 0
+opponent topped out: clock 7920 stopWatch 7732 stop 9 pre-stop 58 shake 48 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 7950 stopWatch 7762 stop 9 pre-stop 28 shake 18 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 7980 stopWatch 7792 stop 7 pre-stop 0 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 --- publish (the last 30 lines) ---
-[publish] run 46360451043: 1 games added (r99, d4bbb21a, 1 new replays)
-[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
-[publish] asked for the Cloudflare Pages copy
-[publish] published (attempt 1)
-live: {"state":"lobby","opp":null,"since":1796024115,"at":1796024115}
-live: {"state":"playing","opp":"Corporate","since":1796024120,"at":1796024120}
 [publish] 28 games finished so far; the set is over; the last publish 60 s ago
 [publish] publishing the games so far (28 finished)
 [publish] run 46360451043: 1 games added (r99, d4bbb21a, 1 new replays)
@@ -180,3 +174,9 @@ live: {"state":"playing","opp":"Corporate","since":1796024281,"at":1796024281}
 [publish] published (attempt 1)
 live: {"state":"lobby","opp":null,"since":1796024353,"at":1796024353}
 live: {"state":"playing","opp":"Corporate","since":1796024357,"at":1796024357}
+[publish] 31 games finished so far; the set is over; the last publish 60 s ago
+[publish] publishing the games so far (31 finished)
+[publish] run 46360451043: 1 games added (r99, d4bbb21a, 1 new replays)
+[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 1)

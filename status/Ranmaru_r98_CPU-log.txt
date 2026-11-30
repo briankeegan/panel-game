@@ -1,5 +1,4 @@
-run 46335206025, as of 2026-11-30T02:50:17Z
-opponent topped out: clock 2190 stopWatch 2002 stop 84 pre-stop 19 shake 41 health 1, top rows r12=gggggg r11=gggggg r10=000245
+run 46335206025, as of 2026-11-30T02:52:21Z
 opponent topped out: clock 2550 stopWatch 2362 stop 70 pre-stop 8 shake 53 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 2580 stopWatch 2392 stop 94 pre-stop 44 shake 60 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 2610 stopWatch 2422 stop 94 pre-stop 14 shake 30 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
@@ -149,14 +148,8 @@ match against id: 4802
 match over — bot won (pace: worst 0.35 frames off schedule); waiting for a rematch
 memory after match: rss 8027304 kB, threads 9, lua 44220 kB
 game about to start: both players are ready
+set over: the room is closed, back in the lobby
 --- publish (the last 30 lines) ---
-[publish] 8 games finished so far; between two games of a set; the last publish 180 s ago
-[publish] publishing the games so far (8 finished)
-[publish] run 46335206025: 1 games added (r98, d4bbb21a, 1 new replays)
-[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
-[publish] asked for the Cloudflare Pages copy
-[publish] published (attempt 1)
-live: {"state":"lobby","opp":null,"since":1796006359,"at":1796006359}
 live: {"state":"playing","opp":"Myuu","since":1796006363,"at":1796006363}
 [publish] 9 games finished so far; between two games of a set; the last publish 316 s ago
 [publish] publishing the games so far (9 finished)
@@ -176,6 +169,13 @@ live: {"state":"lobby","opp":null,"since":1796006806,"at":1796006806}
 [publish] 11 games finished so far; between two games of a set; the last publish 75 s ago
 live: {"state":"playing","opp":"Myuu","since":1796006810,"at":1796006810}
 [publish] publishing the games so far (11 finished)
+[publish] run 46335206025: 1 games added (r98, d4bbb21a, 1 new replays)
+[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 1)
+live: {"state":"lobby","opp":null,"since":1796007019,"at":1796007019}
+[publish] 12 games finished so far; the set is over; the last publish 210 s ago
+[publish] publishing the games so far (12 finished)
 [publish] run 46335206025: 1 games added (r98, d4bbb21a, 1 new replays)
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] asked for the Cloudflare Pages copy

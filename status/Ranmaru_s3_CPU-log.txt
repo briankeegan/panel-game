@@ -1,7 +1,42 @@
-run 46477120966, as of 2026-11-30T19:26:27Z
+run 46477120966, as of 2026-11-30T19:28:32Z
 
 === Bot 'Ranmaru_s3_CPU' (gambit, L10, cursor 4/12, unranked) is idle in the lobby on panelattack.com:49569 ===
     Open your client, CHALLENGE 'Ranmaru_s3_CPU' in the lobby, and play — it auto-accepts.
     Ctrl+C to stop.
+
+game about to start: both players are ready
+match opponent: eeeeyuke
+match start: building the match (seed nil, stage nil, opponent ?)
+match start: the match is built
+match start: the match is started
+match start: gambit: creating the link
+match start: gambit: the link is created
+match start: gambit: the link is starting the match
+match start: gambit: the link has started the match
+both ready — match starting
+garbage landed: our stopWatch 412 clock 600, transits in flight before this frame {412}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 435 clock 623, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 440 clock 628, transits in flight before this frame {}, opponent copy 0 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 445 clock 633, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1189 clock 1377, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1197 clock 1385, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1366 clock 1554, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1773 clock 1961, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 2121 clock 2309, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 2353 clock 2541, transits in flight before this frame {2353}, opponent copy 0 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 2853 clock 3041, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 3406 clock 3594, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 3411 clock 3599, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 3712 clock 3900, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 3716 clock 3904, transits in flight before this frame {}, opponent copy 0 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 3930 clock 4118, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 4153 clock 4341, transits in flight before this frame {4153}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 4596 clock 4784, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 4676 clock 4864, transits in flight before this frame {}, opponent copy 4 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 4875 clock 5063, transits in flight before this frame {4875}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 5462 clock 5650, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 5619 clock 5807, transits in flight before this frame {5619}, opponent copy 0 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 6120 clock 6308, transits in flight before this frame {6135}, opponent copy 1 frames behind, rollbacks so far 0
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1796061040,"at":1796061040}
+live: {"state":"playing","opp":"eeeeyuke","since":1796066808,"at":1796066808}

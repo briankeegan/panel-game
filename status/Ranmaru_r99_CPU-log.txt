@@ -1,6 +1,4 @@
-run 46360451043, as of 2026-11-30T06:33:07Z
-garbage landed: our stopWatch 22189 clock 22377, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 22380 stopWatch 22192 stop 60 pre-stop 147 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
+run 46360451043, as of 2026-11-30T06:35:11Z
 opponent topped out: clock 22410 stopWatch 22222 stop 60 pre-stop 117 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
 opponent topped out: clock 22440 stopWatch 22252 stop 60 pre-stop 87 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
 opponent topped out: clock 22470 stopWatch 22282 stop 60 pre-stop 57 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
@@ -147,6 +145,8 @@ match against: Tai
 match against id: 7012
 match over — bot won (pace: worst 0.33 frames off schedule); waiting for a rematch
 memory after match: rss 7720284 kB, threads 9, lua 45636 kB
+game about to start: both players are ready
+set over: the room is closed, back in the lobby
 game about to start: both players are ready
 set over: the room is closed, back in the lobby
 --- publish (the last 30 lines) ---

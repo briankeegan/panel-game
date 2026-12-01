@@ -1676,11 +1676,13 @@
 # run 473 -- run 472's bot (802f81f) on 7 colours (4/8 on run 452's bot; runs 455-461 changed play under garbage). 7 colours s23-24
 # run 473 -- (result, 15:13-15:21 ET 12-01) run 472's bot: 7 colours 5/8 (chain s23 15892, thicc s24 18107, insane s24 11114).
 # run 474 -- 7 colours only: the flatness floor's flatter first never half a break's time sooner, towered or not. 7 colours s23-24
-chain_garbage 23 9 9 1 21600 10 colors=7
-combo_storm 23 9 9 1 21600 10 colors=7
-thicc_combo_storm 23 9 9 1 21600 10 colors=7
-insane_combo_storm 23 9 9 1 21600 10 colors=7
-chain_garbage 24 9 9 1 21600 10 colors=7
-combo_storm 24 9 9 1 21600 10 colors=7
-thicc_combo_storm 24 9 9 1 21600 10 colors=7
-insane_combo_storm 24 9 9 1 21600 10 colors=7
+# run 474 -- (result, 15:23-15:31 ET 12-01) the flatness floor never half a break sooner: 7 COLOURS 7/8 (chain s24 1359) -- KEPT 3148182.
+# run 475 -- run 474's bot (3148182) on margin 4. margin 4 s25-26
+chain_garbage 25 9 9 1 21600 10 margin=4
+combo_storm 25 9 9 1 21600 10 margin=4
+thicc_combo_storm 25 9 9 1 21600 10 margin=4
+insane_combo_storm 25 9 9 1 21600 10 margin=4
+chain_garbage 26 9 9 1 21600 10 margin=4
+combo_storm 26 9 9 1 21600 10 margin=4
+thicc_combo_storm 26 9 9 1 21600 10 margin=4
+insane_combo_storm 26 9 9 1 21600 10 margin=4

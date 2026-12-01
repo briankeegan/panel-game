@@ -1371,3 +1371,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 471 (12-01 15:00-15:04 ET): depth 7 -- LC 6/8, 30.6/min, off. run 472: LC only, width 100 depth 6.
 - run 472 (12-01 15:06-15:11 ET): width 100 depth 6 -- LINE CLEAR 7/8 (15:6 won 34.4), KEPT 802f81f. run 473: it on 7 colours.
 - run 473 (12-01 15:13-15:21 ET): 802f81f -- 7c 5/8. run 474: 7c only, flatness floor never half a break sooner (all cases).
+- run 474 (12-01 15:23-15:31 ET): flatness floor guard -- 7C 7/8, KEPT 3148182. run 475: it on margin 4.

@@ -1,14 +1,4 @@
-run 46521029562, as of 2026-12-01T00:00:35Z
-garbage landed: our stopWatch 1721 clock 1909, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 2008 clock 2196, transits in flight before this frame {2008}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 2046 clock 2234, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 2244 clock 2432, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 2422 clock 2610, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 2568 clock 2756, transits in flight before this frame {2568,2583}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 2596 clock 2784, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 2925 clock 3113, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 2929 clock 3117, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 3155 clock 3343, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+run 46521029562, as of 2026-12-01T00:02:39Z
 garbage landed: our stopWatch 3469 clock 3657, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 3640 clock 3828, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 3959 clock 4147, transits in flight before this frame {3968}, opponent copy 1 frames behind, rollbacks so far 0
@@ -149,8 +139,17 @@ game about to start: both players are ready
 set over: the room is closed, back in the lobby
 game about to start: both players are ready
 set over: the room is closed, back in the lobby
+game about to start: both players are ready
+match opponent: javi
+match start: building the match (seed nil, stage nil, opponent ?)
+match start: the match is built
+match start: the match is started
+match start: gambit: creating the link
+match start: gambit: the link is created
+match start: gambit: the link is starting the match
+match start: gambit: the link has started the match
+both ready — match starting
 --- publish (the last 30 lines) ---
-live: {"state":"playing","opp":"Serra","since":1796081980,"at":1796081980}
 [publish] 24 games finished so far; between two games of a set; the last publish 105 s ago
 [publish] publishing the games so far (24 finished)
 [publish] run 46521029562: 1 games added (s4, d4bbb21a, 1 new replays)
@@ -180,3 +179,4 @@ live: {"state":"lobby","opp":null,"since":1796082279,"at":1796082279}
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] asked for the Cloudflare Pages copy
 [publish] published (attempt 1)
+live: {"state":"playing","opp":"javi","since":1796083350,"at":1796083350}

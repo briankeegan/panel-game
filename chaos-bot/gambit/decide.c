@@ -60,7 +60,9 @@ static int32_t opLineOn;
                            // taken on while it falls
 #define TA_MAXSW 10        // the swaps a design may take
 #define TA_EXT_WIDTH 80    // the chain going's search: the lines a level keeps, and its swaps deep (the chain puzzles: 80 and 9 went
-#define TA_EXT_DEPTH 8     // furthest on the huge tower, 12 links where 40 and 6 reached 8 to 11)
+// (run 470: 6, was 8 -- 25-37 links foreseen and not made a 7-colour stage: a link of 7-8 swaps is walked and pressed too slowly for the
+// fall it was found on; run 414's 10 found more and made fewer)
+#define TA_EXT_DEPTH 6     // furthest on the huge tower, 12 links where 40 and 6 reached 8 to 11)
 #define TA_TOP 10          // the stack's top at which a design is built whatever it holds, and the raise's -- a chain is taken to 13 only
                            // with the panels for it: the chain going finds its next link 46% of the time at 8 links, 25% at 10
 #define TA_MARGIN 30       // the frames to spare when the trigger goes down
@@ -2338,9 +2340,7 @@ static Played playOf(const Read *R, int n) {
     // is played as any is, levelled and raised)
     // (run 251: above six colours from 4 full rows, not 6 -- run 250 Line Clear 15:5 (7 colours): the design never built in 312 decisions,
     // 190 of them never searched, the chains only those taken on as they fell; 23-28 rows a minute where 26-32 were asked)
-    // (run 469: from 3 full rows, was 4 -- run 462's 15:6 stages spent 15% of their frames flattening and 7% raising before a design was
-    // searched; the rows come from the falls, and a design fired sooner begins one)
-    if (!taOn && nfull < 3) { if (taHave) { taReset(); taLog = -4; } }
+    if (!taOn && nfull < 4) { if (taHave) { taReset(); taLog = -4; } }
     else if (!taOn) {
       double left = C2.due ? C2.due - C2.margin - nowMs() : 100, ms = left * 0.7; if (ms < 2) ms = 2;
       readyStop();

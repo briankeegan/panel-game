@@ -1,6 +1,4 @@
-run 46711442179, as of 2026-12-01T19:26:16Z
-opponent topped out: clock 17040 stopWatch 16852 stop 0 pre-stop 50 shake 18 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 17070 stopWatch 16882 stop 0 pre-stop 20 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+run 46711442179, as of 2026-12-01T19:28:21Z
 opponent topped out: clock 17100 stopWatch 16912 stop 60 pre-stop 52 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 17130 stopWatch 16942 stop 60 pre-stop 22 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 garbage landed: our stopWatch 16951 clock 17139, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
@@ -147,6 +145,8 @@ match against: Bowser
 match against id: 9025
 match over — bot won (pace: worst 0.31 frames off schedule); waiting for a rematch
 memory after match: rss 5936788 kB, threads 9, lua 45390 kB
+game about to start: both players are ready
+set over: the room is closed, back in the lobby
 game about to start: both players are ready
 set over: the room is closed, back in the lobby
 --- publish (the last 30 lines) ---

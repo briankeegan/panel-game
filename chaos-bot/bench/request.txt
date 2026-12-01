@@ -1659,6 +1659,8 @@
 # run 465 -- Line Clear only: a design of six links built at once (TA_LINKS 6, was 13). Line Clear 15:3-6 s35-36
 # run 465 -- (result, 14:19-14:24 ET 12-01) TA_LINKS 6: Line Clear 6/8, 30.7 rows a minute (15:6 27.5, 26.7) -- OFF.
 # run 466 -- Line Clear only: a design up to 12 swaps (TA_MAXSW, was 10). Line Clear 15:3-6 s35-36
+# run 466 -- (result, 14:26-14:30 ET 12-01) TA_MAXSW 12: Line Clear 6/8, 29.5 rows a minute (15:6 23.2, 24.7) -- OFF.
+# run 467 -- Line Clear only: THE MODE AMONG LINES THAT LIVE not on a quiet board (the holds of 15:6). Line Clear 15:3-6 s35-36
 challenge 35 9 9 1 21600 10 challenge=15:3
 challenge 35 9 9 1 21600 10 challenge=15:4
 challenge 35 9 9 1 21600 10 challenge=15:5

@@ -58,9 +58,7 @@ static int32_t opLineOn;
 // each searched ~300 ms of decisions first; the rows come from the chains taken on as they fall, so the falls begin sooner)
 #define TA_DESIGN_MS 300   // the time searched on a design before it is built, at most -- a short start fired soon; the chain is
                            // taken on while it falls
-// (run 466: 12, was 10 -- with the design built after 150 ms (run 462) the 7-colour designs fired 1-5 links; run 266 tried 12 on a bot
-// that searched 600 ms)
-#define TA_MAXSW 12        // the swaps a design may take
+#define TA_MAXSW 10        // the swaps a design may take
 #define TA_EXT_WIDTH 80    // the chain going's search: the lines a level keeps, and its swaps deep (the chain puzzles: 80 and 9 went
 #define TA_EXT_DEPTH 8     // furthest on the huge tower, 12 links where 40 and 6 reached 8 to 11)
 #define TA_TOP 10          // the stack's top at which a design is built whatever it holds, and the raise's -- a chain is taken to 13 only

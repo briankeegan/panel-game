@@ -1663,6 +1663,8 @@
 # run 467 -- Line Clear only: THE MODE AMONG LINES THAT LIVE not on a quiet board (the holds of 15:6). Line Clear 15:3-6 s35-36
 # run 467 -- (result, 14:32-14:37 ET 12-01) the mode key off when quiet: Line Clear 6/8, 31.1 rows a minute (15:6 31.1, 27.0) -- OFF.
 # run 468 -- Line Clear only: within 600 frames of the time limit a design found is fired at once. Line Clear 15:3-6 s35-36
+# run 468 -- (result, 14:39-14:44 ET 12-01) the design fired near the wall: Line Clear 5/8, 27.9 rows a minute -- OFF.
+# run 469 -- Line Clear only: a design searched from 3 full rows (was 4). Line Clear 15:3-6 s35-36
 challenge 35 9 9 1 21600 10 challenge=15:3
 challenge 35 9 9 1 21600 10 challenge=15:4
 challenge 35 9 9 1 21600 10 challenge=15:5

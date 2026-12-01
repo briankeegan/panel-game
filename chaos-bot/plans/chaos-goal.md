@@ -1365,3 +1365,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 465 (12-01 14:19-14:24 ET): TA_LINKS 6 -- LC 6/8, 30.7/min, off. run 466: LC only, TA_MAXSW 12.
 - run 466 (12-01 14:26-14:30 ET): TA_MAXSW 12 -- LC 6/8, 29.5/min, off. run 467: LC only, the mode key off when quiet.
 - run 467 (12-01 14:32-14:37 ET): mode key off quiet -- LC 6/8, 31.1/min, off. run 468: LC only, design fired at once within 600 frames of the wall.
+- run 468 (12-01 14:39-14:44 ET): wall-soon design -- LC 5/8, 27.9/min, off. run 469: LC only, design from 3 full rows.

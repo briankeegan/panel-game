@@ -1307,7 +1307,6 @@ static int ranked(const Read *R, const Found *S) {
 typedef struct { const Judge *top, *line; int32_t name, nlive, ncands, urgent, wait, deferred; } Played;
 // (the hold put in a line's place only where the board it leaves is lost no sooner, as the engine has it: the owner -- you can't choose to
 // die)
-#define TA_WALL_SOON 600     // (run 468: the frames before the game's time limit from which a design found is fired at once)
 #define TA_WALL_FRAMES 150    // the frames before the game's time limit from which a falling chain is let end: a link or two, and the
                               // rows' way across -- a chain's slab leaves the telegraph once finalized and 91 frames past its first link,
                               // and lands 60 later (GarbageQueue.lua STAGING_DURATION, GARBAGE_DELAY_LAND_TIME; run 271: 150, was 120)
@@ -2339,7 +2338,9 @@ static Played playOf(const Read *R, int n) {
     // is played as any is, levelled and raised)
     // (run 251: above six colours from 4 full rows, not 6 -- run 250 Line Clear 15:5 (7 colours): the design never built in 312 decisions,
     // 190 of them never searched, the chains only those taken on as they fell; 23-28 rows a minute where 26-32 were asked)
-    if (!taOn && nfull < 4) { if (taHave) { taReset(); taLog = -4; } }
+    // (run 469: from 3 full rows, was 4 -- run 462's 15:6 stages spent 15% of their frames flattening and 7% raising before a design was
+    // searched; the rows come from the falls, and a design fired sooner begins one)
+    if (!taOn && nfull < 3) { if (taHave) { taReset(); taLog = -4; } }
     else if (!taOn) {
       double left = C2.due ? C2.due - C2.margin - nowMs() : 100, ms = left * 0.7; if (ms < 2) ms = 2;
       readyStop();
@@ -2353,10 +2354,7 @@ static Played playOf(const Read *R, int n) {
       if (tr && v > 0 && (!taHave || v >= taVal)) { taD = D; taTr = tr; taLinks = links; taSwaps = sw; taVal = v; taHave = 1; }
       // (run 252: above six colours built after half the search -- searched from 4 full rows now (run 251), the design was let go 18 times in
       // run 251 Line Clear 15:6 s35 (the board no longer held it) and never built, 67 decisions searching; 15:5 s36 built it 11 times and won)
-      // (run 468: AND NEAR THE GAME'S CLOCK, at once -- within TA_WALL_SOON frames of the time limit a design not fired is no rows at all: run
-      // 462's 15:6 stages made their last chain 560-600 frames before the wall, the rest flattening, raising and set-ups for a design never fired)
-      int wallSoon = gameTimeLimit() > 0 && decQ.b->stopWatch >= gameTimeLimit() - TA_WALL_SOON;
-      if (taHave && (taLinks >= TA_LINKS || taMs >= TA_DESIGN_MS / 2 || panelTop(decQ.b) >= TA_TOP || wallSoon)) taOn = 1;
+      if (taHave && (taLinks >= TA_LINKS || taMs >= TA_DESIGN_MS / 2 || panelTop(decQ.b) >= TA_TOP)) taOn = 1;
       // (and while it is searched, the board is left as it is -- a swap played meanwhile changes the rows the design is of -- unless it
       // is dying or raised: a raise only lifts the rows)
       else if (taHave && !R->taDying && !R->up && taHoldNoSooner(P.line, n)) decWhy = __LINE__, P.line = 0;

@@ -53,14 +53,15 @@ static int32_t chaosRaiseTo(const Board *b) {
 static int32_t refillAsked, refillReady, refillAlive;   // (the floor's raise: the rows asked, ready, alive -- the log's)
 static int32_t raiseWait; static Board *raiseWaitBoard;   // (the floor's raise put off to the frame the stack takes one, and that board)
 static int32_t opLineOn;
-#define TA_LINKS 13        // a design this long is built at once
+// (run 465: 6, was 13 -- a design of six links is built at once; run 462's faster build (150 ms) raised every stage's rate, run 463's
+// 75 ms took it back down: the short searches fire short designs, a found six need not wait)
+#define TA_LINKS 6         // a design this long is built at once
 // (run 462: 300, was 600 -- built after half: 150 ms, two decisions. Run 441-454's 7-colour stages fired 2-6 designs of 1-3 links a stage,
 // each searched ~300 ms of decisions first; the rows come from the chains taken on as they fall, so the falls begin sooner)
 #define TA_DESIGN_MS 300   // the time searched on a design before it is built, at most -- a short start fired soon; the chain is
                            // taken on while it falls
 #define TA_MAXSW 10        // the swaps a design may take
-// (run 464: 60, was 80 -- the chain going found a next link in 50-60% of its asks in ~80 ms; fewer lines a level reach its 8 swaps deep in the time)
-#define TA_EXT_WIDTH 60    // the chain going's search: the lines a level keeps, and its swaps deep (the chain puzzles: 80 and 9 went
+#define TA_EXT_WIDTH 80    // the chain going's search: the lines a level keeps, and its swaps deep (the chain puzzles: 80 and 9 went
 #define TA_EXT_DEPTH 8     // furthest on the huge tower, 12 links where 40 and 6 reached 8 to 11)
 #define TA_TOP 10          // the stack's top at which a design is built whatever it holds, and the raise's -- a chain is taken to 13 only
                            // with the panels for it: the chain going finds its next link 46% of the time at 8 links, 25% at 10

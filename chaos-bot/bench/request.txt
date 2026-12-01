@@ -1655,6 +1655,8 @@
 # run 463 -- Line Clear only: TA_DESIGN_MS 150 (built after 75 ms). Line Clear 15:3-6 s35-36
 # run 463 -- (result, 10:38-10:41 ET 11-29) TA_DESIGN_MS 150: Line Clear 5/8 (30.6 rows a minute, 32.3 at 300) -- OFF, back to 300 (564036e).
 # run 464 -- Line Clear only: the chain going's search 60 lines a level (TA_EXT_WIDTH, was 80). Line Clear 15:3-6 s35-36
+# run 464 -- (result, 14:12-14:17 ET 12-01) TA_EXT_WIDTH 60: Line Clear 6/8, 29.4 rows a minute (32.3 at 80), found 46-56% as before -- OFF.
+# run 465 -- Line Clear only: a design of six links built at once (TA_LINKS 6, was 13). Line Clear 15:3-6 s35-36
 challenge 35 9 9 1 21600 10 challenge=15:3
 challenge 35 9 9 1 21600 10 challenge=15:4
 challenge 35 9 9 1 21600 10 challenge=15:5

@@ -1686,6 +1686,8 @@
 # run 478 -- run 477's bot (f7e7828) on chaos mode. chaos mode s27-28
 # run 478 -- (result, 16:05-16:13 ET 12-01) run 477's bot: chaos mode 4/8 (7/8 on run 442's bot; no line x4, starved x2).
 # run 479 -- chaos mode only: the fewer actions (1'') not for a line lost half a break's time sooner. chaos mode s27-28
+# run 479 -- (result, 16:15-16:24 ET 12-01) fewer actions never half a break sooner: chaos mode 5/8 (4/8) -- KEPT b38477f. Seed 28 x3, no line.
+# run 480 -- chaos mode only: survival's last word off (run 457's). chaos mode s27-28
 chain_garbage 27 9 9 1 21600 10 chaosmode=1
 combo_storm 27 9 9 1 21600 10 chaosmode=1
 thicc_combo_storm 27 9 9 1 21600 10 chaosmode=1

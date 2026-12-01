@@ -2455,8 +2455,10 @@ static Played playOf(const Read *R, int n) {
   // 149 over 359, k1415 ready at 148 over 333, k1322 carry at 51 over 151)
   // (run 457: two breaks' time, was one -- run 456 at one: 8 colours 2/8 (3/8 before), its losses later (6906-20995, two within 800 of
   // the end) but fewer survived; only the flagrant sooner loss turned)
-  #define SURV_LAST 2
-  if (decF.under && !R->up && !P.wait && n > 1) {
+  // (run 480: off (0) -- kept at run 457 as no worse (8 colours 3/8 both ways); run 479 chaos mode lost three starved with no line, the
+  // latest-lost options it puts first clearing for stop time and breaking nothing)
+  #define SURV_LAST 0
+  if (SURV_LAST > 0 && decF.under && !R->up && !P.wait && n > 1) {
     const Judge *best = 0, *cur = 0; int anyLives = 0;
     for (int i = 0; i < n; i++) { const Judge *J = order[i]; if (J->o.lives) anyLives = 1;
       if (J->o.dead || J->wait) continue;

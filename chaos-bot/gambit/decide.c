@@ -2459,7 +2459,8 @@ static Played playOf(const Read *R, int n) {
   // the end) but fewer survived; only the flagrant sooner loss turned)
   // (run 480: off (0) -- kept at run 457 as no worse (8 colours 3/8 both ways); run 479 chaos mode lost three starved with no line, the
   // latest-lost options it puts first clearing for stop time and breaking nothing)
-  #define SURV_LAST 0
+  // (run 493: back to 2 for the test -- run 492's bot (guards at half) on 8 colours 4/8, run 461's (with it on) 7/8)
+  #define SURV_LAST 2
   if (SURV_LAST > 0 && decF.under && !R->up && !P.wait && n > 1) {
     const Judge *best = 0, *cur = 0; int anyLives = 0;
     for (int i = 0; i < n; i++) { const Judge *J = order[i]; if (J->o.lives) anyLives = 1;

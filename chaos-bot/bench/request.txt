@@ -1715,6 +1715,8 @@
 # run 491 -- run 488's bot (b210a19) on 8 colours (7/8 on run 461's bot). 8 colours s21-22
 # run 491 -- (result, 18:16-18:24 ET 12-01) the final bot (b210a19) on 8 colours: 1/8 -- a regression since run 461 (7/8). Bisecting on 8 colours.
 # run 492 -- 8 colours only: SOONER_OK back to half a break (run 486's quarter off). 8 colours s21-22
+# run 492 -- (result, 18:26-18:34 ET 12-01) guards back at half a break: 8 colours 4/8 (1/8) -- KEPT 4ef7559 (BALL to be checked).
+# run 493 -- 8 colours only: survival's last word on again (SURV_LAST 2, run 480 off). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

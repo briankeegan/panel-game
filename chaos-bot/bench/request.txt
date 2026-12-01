@@ -1707,11 +1707,13 @@
 # run 488 -- queue limit only: THE BOARD'S OWN CHAIN KEPT not where the keeping is lost a quarter break before the cut. queue limit s37-38
 # run 488 -- (result, 17:49-17:57 ET 12-01) the board's own chain kept not a quarter break sooner: QUEUE LIMIT 8/8 -- KEPT b210a19.
 # run 489 -- run 488's bot (b210a19) on training_random. training_random s39-40
-training_random 39 8 8 1 21600 10
-training_random 39 9 9 1 21600 10
-training_random 39 10 10 1 21600 10
-training_random 39 11 11 1 21600 10
-training_random 40 8 8 1 21600 10
-training_random 40 9 9 1 21600 10
-training_random 40 10 10 1 21600 10
-training_random 40 11 11 1 21600 10
+# run 489 -- (result, 17:59-18:07 ET 12-01) run 488's bot: TRAINING_RANDOM 7/8 (s40 L11 20201, the queue at 50).
+# run 490 -- run 488's bot (b210a19) on Challenge 11:5-8 (with this log line). Challenge s41-42
+challenge 41 9 9 1 21600 10 challenge=11:5
+challenge 41 9 9 1 21600 10 challenge=11:6
+challenge 41 9 9 1 21600 10 challenge=11:7
+challenge 41 9 9 1 21600 10 challenge=11:8
+challenge 42 9 9 1 21600 10 challenge=11:5
+challenge 42 9 9 1 21600 10 challenge=11:6
+challenge 42 9 9 1 21600 10 challenge=11:7
+challenge 42 9 9 1 21600 10 challenge=11:8

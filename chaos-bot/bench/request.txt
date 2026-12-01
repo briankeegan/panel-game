@@ -1709,11 +1709,15 @@
 # run 489 -- run 488's bot (b210a19) on training_random. training_random s39-40
 # run 489 -- (result, 17:59-18:07 ET 12-01) run 488's bot: TRAINING_RANDOM 7/8 (s40 L11 20201, the queue at 50).
 # run 490 -- run 488's bot (b210a19) on Challenge 11:5-8 (with this log line). Challenge s41-42
-challenge 41 9 9 1 21600 10 challenge=11:5
-challenge 41 9 9 1 21600 10 challenge=11:6
-challenge 41 9 9 1 21600 10 challenge=11:7
-challenge 41 9 9 1 21600 10 challenge=11:8
-challenge 42 9 9 1 21600 10 challenge=11:5
-challenge 42 9 9 1 21600 10 challenge=11:6
-challenge 42 9 9 1 21600 10 challenge=11:7
-challenge 42 9 9 1 21600 10 challenge=11:8
+# run 490 -- (result, 18:09-18:14 ET 12-01) run 488's bot: CHALLENGE 7/8 (11:5 s42 1286).
+#   EVERY MODE AT 7/8 OR BETTER, each on the bot of its run. Now the final bot (b210a19) on each mode measured on an earlier bot:
+#   8 colours, Line Clear, 7 colours, margin 4, chaos mode, 1HP, NST, BALL -- one a run.
+# run 491 -- run 488's bot (b210a19) on 8 colours (7/8 on run 461's bot). 8 colours s21-22
+chain_garbage 21 9 9 1 21600 10 colors=8
+combo_storm 21 9 9 1 21600 10 colors=8
+thicc_combo_storm 21 9 9 1 21600 10 colors=8
+insane_combo_storm 21 9 9 1 21600 10 colors=8
+chain_garbage 22 9 9 1 21600 10 colors=8
+combo_storm 22 9 9 1 21600 10 colors=8
+thicc_combo_storm 22 9 9 1 21600 10 colors=8
+insane_combo_storm 22 9 9 1 21600 10 colors=8

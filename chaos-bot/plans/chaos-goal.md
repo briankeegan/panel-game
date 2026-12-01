@@ -1387,3 +1387,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 487 (12-01 17:38-17:47 ET): 48c700f -- queue limit 6/8. run 488: queue limit only, own-chain-kept guard.
 - run 488 (12-01 17:49-17:57 ET): own-chain guard -- QUEUE LIMIT 8/8, KEPT b210a19. run 489: it on training_random.
 - run 489 (12-01 17:59-18:07 ET): b210a19 -- TRAINING_RANDOM 7/8. run 490: it on Challenge.
+- run 490 (12-01 18:09-18:14 ET): b210a19 -- CHALLENGE 7/8. ALL MODES >=7 (each on its run's bot). run 491: final-bot check, 8 colours.

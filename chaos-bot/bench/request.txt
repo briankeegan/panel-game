@@ -1688,6 +1688,9 @@
 # run 479 -- chaos mode only: the fewer actions (1'') not for a line lost half a break's time sooner. chaos mode s27-28
 # run 479 -- (result, 16:15-16:24 ET 12-01) fewer actions never half a break sooner: chaos mode 5/8 (4/8) -- KEPT b38477f. Seed 28 x3, no line.
 # run 480 -- chaos mode only: survival's last word off (run 457's). chaos mode s27-28
+# run 480 -- (result, 16:26-16:34 ET 12-01) survival's last word off: chaos mode 6/8 (5/8; insane s27 6191, insane s28 1948) -- KEPT 7a33441.
+#   (8 colours, 7 colours and margin 4 went to 7/8 with it on: checked again on the final bot.)
+# run 481 -- chaos mode only: the opening's high raise with four ready matches at the top (was three). chaos mode s27-28
 chain_garbage 27 9 9 1 21600 10 chaosmode=1
 combo_storm 27 9 9 1 21600 10 chaosmode=1
 thicc_combo_storm 27 9 9 1 21600 10 chaosmode=1

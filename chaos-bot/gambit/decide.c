@@ -482,7 +482,9 @@ static int readBoard_(Read *R) {
   // level on the same play, runs 363/382/383/385: 7, 5, 2, 3), Line Clear 6/8, the 6-colour stages faster)
   // (run 394: three, was two -- runs 386-393 on the opening raised high: 8 colours lost to the opening raised high (opening-high) in most
   // runs, Line Clear to the opening spent; a surer break in hand before the opening goes high)
-  #define OPEN_READY 3
+  // (run 481: four, was three -- run 480 chaos mode insane s28: the opening raised to 48 panels by 518, the first blocks spent it to 12 by
+  // 1448 with nothing to break them, lost at 1948)
+  #define OPEN_READY 4
   int openHigh = 0;
   // (run 421: the ready matches counted within OPEN_TOP_ROWS of the stack's top -- the break must be where the block lands: run 420 8 colours
   // insane s22 raised 36 to 60 panels before the first wave with matches a swap away low in the stack, lost at 988 (and at 572 and 1566 before))

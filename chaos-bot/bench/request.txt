@@ -1684,6 +1684,8 @@
 # run 477 -- margin 4 only: FOCUS (1'h) not for a near line lost half a break's time sooner. margin 4 s25-26
 # run 477 -- (result, 15:55-16:03 ET 12-01) focus never half a break sooner: MARGIN 4 7/8 (thicc s25 9243) -- KEPT f7e7828.
 # run 478 -- run 477's bot (f7e7828) on chaos mode. chaos mode s27-28
+# run 478 -- (result, 16:05-16:13 ET 12-01) run 477's bot: chaos mode 4/8 (7/8 on run 442's bot; no line x4, starved x2).
+# run 479 -- chaos mode only: the fewer actions (1'') not for a line lost half a break's time sooner. chaos mode s27-28
 chain_garbage 27 9 9 1 21600 10 chaosmode=1
 combo_storm 27 9 9 1 21600 10 chaosmode=1
 thicc_combo_storm 27 9 9 1 21600 10 chaosmode=1

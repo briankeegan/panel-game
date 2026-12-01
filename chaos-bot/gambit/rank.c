@@ -1697,7 +1697,11 @@ static int compareJudged(const Judge *x, const Judge *y) {
       // (then the fewer actions -- against the hold only where the move spends the reserve: a window that keeps a break's walk either way
       // buys nothing by holding)
       int wx = lineWalk(x), wy = lineWalk(y);
-      if (wx != wy && ((!x->hold && !y->hold) || spendsReserve(x->hold ? y : x))) return (cmpKey = __LINE__, (wx - wy));
+      // (run 479: nor the shorter walk lost half a break's time (rankSave) sooner -- run 478 chaos mode combo s27 9986, an entry lost at 306
+      // put over one lost at 366 for its walk, lost at 10562)
+      const Judge *sw = wx < wy ? x : y, *lw = wx < wy ? y : x;
+      if (wx != wy && ((!x->hold && !y->hold) || spendsReserve(x->hold ? y : x)) &&
+          !(!lw->o.dead && diesAt(lw) < 1e299 && diesAt(lw) - diesAt(sw) >= rankSave / 2)) return (cmpKey = __LINE__, (wx - wy));
     }
     // (of two that break: one that leaves a break in reach once the next block lands, where neither lives -- a dig runs dry on the
     // break it did not keep; then the one that breaks more garbage for each action it walks -- the window pays for every cell walked)

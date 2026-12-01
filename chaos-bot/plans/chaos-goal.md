@@ -1375,3 +1375,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 475 (12-01 15:33-15:42 ET): 3148182 -- margin 4 5/8. run 476: margin 4 only, ready-when-it-lands never half a break sooner.
 - run 476 (12-01 15:44-15:53 ET): ready guard -- margin 4 6/8, KEPT 146b5f3. run 477: margin 4 only, focus never half a break sooner.
 - run 477 (12-01 15:55-16:03 ET): focus guard -- MARGIN 4 7/8, KEPT f7e7828. run 478: it on chaos mode.
+- run 478 (12-01 16:05-16:13 ET): f7e7828 -- chaos 4/8. run 479: chaos only, fewer-actions never half a break sooner.

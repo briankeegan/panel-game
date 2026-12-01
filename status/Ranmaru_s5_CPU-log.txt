@@ -1,4 +1,4 @@
-run 46557044406, as of 2026-12-01T02:00:17Z
+run 46557044406, as of 2026-12-01T02:02:21Z
 
 === Bot 'Ranmaru_s5_CPU' (gambit, L10, cursor 4/12, unranked) is idle in the lobby on panelattack.com:49569 ===
     Open your client, CHALLENGE 'Ranmaru_s5_CPU' in the lobby, and play — it auto-accepts.
@@ -101,12 +101,25 @@ opponent topped out: clock 4380 stopWatch 4192 stop 0 pre-stop 0 shake 56 health
 opponent topped out: clock 4410 stopWatch 4222 stop 0 pre-stop 0 shake 26 health 1, top rows r12=gggggg r11=gggggg r10=000ggg
 REPLAY {"settings":{"panelSource":{"sourceType":3,"shockEnabled":true,"seed":7616380},"metadata":{"timestamp":1796090342,"gameModeName":"VS","stageId":"panel-attack-magellan-day","stacks":[{"publicId":12078,"characterId":"pa_characters_dragon","stackIndex":1,"name":"Ranmaru_s5_CPU","wins":0,"panelId
 engine rolled our stack back 0 times for late garbage this match
+match against: Corporate
+match against id: 6775
+match over — bot won (pace: worst 0.28 frames off schedule); waiting for a rematch
+memory after match: rss 5392780 kB, threads 9, lua 42670 kB
+game about to start: both players are ready
+set over: the room is closed, back in the lobby
 --- publish (the last 30 lines) ---
 live: {"state":"playing","opp":"Corporate","since":1796090294,"at":1796090294}
 live: {"state":"lobby","opp":null,"since":1796090340,"at":1796090340}
 live: {"state":"playing","opp":"Corporate","since":1796090344,"at":1796090344}
 [publish] 1 games finished so far; the set is over; the last publish 60 s ago
 [publish] publishing the games so far (1 finished)
+[publish] run 46557044406: 1 games added (s5, d4bbb21a, 1 new replays)
+[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 1)
+[publish] 2 games finished so far; the set is over; the last publish 60 s ago
+[publish] publishing the games so far (2 finished)
+live: {"state":"lobby","opp":null,"since":1796090418,"at":1796090418}
 [publish] run 46557044406: 1 games added (s5, d4bbb21a, 1 new replays)
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] asked for the Cloudflare Pages copy

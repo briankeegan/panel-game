@@ -1697,11 +1697,13 @@
 # run 483 -- 1HP only: no horizon credit under garbage for a non-breaking line leaving under four rows of panels (was three). 1HP s29-30
 # run 483 -- (result, 16:56-17:05 ET 12-01) horizon credit off from four rows: 1HP 8/8 (6/8) -- KEPT e54385c.
 # run 484 -- run 483's bot (e54385c) on no stop time. NST s31-32
-chain_garbage 31 9 9 1 21600 10 mode=3
-combo_storm 31 9 9 1 21600 10 mode=3
-thicc_combo_storm 31 9 9 1 21600 10 mode=3
-insane_combo_storm 31 9 9 1 21600 10 mode=3
-chain_garbage 32 9 9 1 21600 10 mode=3
-combo_storm 32 9 9 1 21600 10 mode=3
-thicc_combo_storm 32 9 9 1 21600 10 mode=3
-insane_combo_storm 32 9 9 1 21600 10 mode=3
+# run 484 -- (result, 17:07-17:16 ET 12-01) run 483's bot: NO STOP TIME 8/8.
+# run 485 -- run 483's bot (e54385c) on BALL, with this log line (no bot change). BALL s33-34
+chain_garbage 33 9 9 1 21600 10 mode=4
+combo_storm 33 9 9 1 21600 10 mode=4
+thicc_combo_storm 33 9 9 1 21600 10 mode=4
+insane_combo_storm 33 9 9 1 21600 10 mode=4
+chain_garbage 34 9 9 1 21600 10 mode=4
+combo_storm 34 9 9 1 21600 10 mode=4
+thicc_combo_storm 34 9 9 1 21600 10 mode=4
+insane_combo_storm 34 9 9 1 21600 10 mode=4

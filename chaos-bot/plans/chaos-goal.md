@@ -1385,3 +1385,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 485 (12-01 17:18-17:26 ET): e54385c -- BALL 6/8. run 486: BALL only, guards at a quarter break (SOONER_OK).
 - run 486 (12-01 17:28-17:36 ET): SOONER_OK quarter -- BALL 7/8, KEPT 48c700f. run 487: it on queue limit.
 - run 487 (12-01 17:38-17:47 ET): 48c700f -- queue limit 6/8. run 488: queue limit only, own-chain-kept guard.
+- run 488 (12-01 17:49-17:57 ET): own-chain guard -- QUEUE LIMIT 8/8, KEPT b210a19. run 489: it on training_random.

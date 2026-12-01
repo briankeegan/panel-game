@@ -1705,11 +1705,13 @@
 # run 487 -- run 486's bot (48c700f) on queue limit. queue limit s37-38
 # run 487 -- (result, 17:38-17:47 ET 12-01) run 486's bot: queue limit 6/8 (chain s37 2131, insane s37 4855; early, no line).
 # run 488 -- queue limit only: THE BOARD'S OWN CHAIN KEPT not where the keeping is lost a quarter break before the cut. queue limit s37-38
-chain_garbage 37 9 9 1 21600 10 qlimit=1
-combo_storm 37 9 9 1 21600 10 qlimit=1
-thicc_combo_storm 37 9 9 1 21600 10 qlimit=1
-insane_combo_storm 37 9 9 1 21600 10 qlimit=1
-chain_garbage 38 9 9 1 21600 10 qlimit=1
-combo_storm 38 9 9 1 21600 10 qlimit=1
-thicc_combo_storm 38 9 9 1 21600 10 qlimit=1
-insane_combo_storm 38 9 9 1 21600 10 qlimit=1
+# run 488 -- (result, 17:49-17:57 ET 12-01) the board's own chain kept not a quarter break sooner: QUEUE LIMIT 8/8 -- KEPT b210a19.
+# run 489 -- run 488's bot (b210a19) on training_random. training_random s39-40
+training_random 39 8 8 1 21600 10
+training_random 39 9 9 1 21600 10
+training_random 39 10 10 1 21600 10
+training_random 39 11 11 1 21600 10
+training_random 40 8 8 1 21600 10
+training_random 40 9 9 1 21600 10
+training_random 40 10 10 1 21600 10
+training_random 40 11 11 1 21600 10

@@ -1657,6 +1657,8 @@
 # run 464 -- Line Clear only: the chain going's search 60 lines a level (TA_EXT_WIDTH, was 80). Line Clear 15:3-6 s35-36
 # run 464 -- (result, 14:12-14:17 ET 12-01) TA_EXT_WIDTH 60: Line Clear 6/8, 29.4 rows a minute (32.3 at 80), found 46-56% as before -- OFF.
 # run 465 -- Line Clear only: a design of six links built at once (TA_LINKS 6, was 13). Line Clear 15:3-6 s35-36
+# run 465 -- (result, 14:19-14:24 ET 12-01) TA_LINKS 6: Line Clear 6/8, 30.7 rows a minute (15:6 27.5, 26.7) -- OFF.
+# run 466 -- Line Clear only: a design up to 12 swaps (TA_MAXSW, was 10). Line Clear 15:3-6 s35-36
 challenge 35 9 9 1 21600 10 challenge=15:3
 challenge 35 9 9 1 21600 10 challenge=15:4
 challenge 35 9 9 1 21600 10 challenge=15:5

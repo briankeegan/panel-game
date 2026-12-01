@@ -1362,3 +1362,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 462 (10:33-10:36 ET): design 300 -- LC 6/8, 32.3/min, KEPT 564036e. run 463: LC only, TA_DESIGN_MS 150.
 - run 463 (11-29 10:38-10:41 ET): design 150 -- LC 5/8, off. run 464 (12-01): LC only, TA_EXT_WIDTH 60.
 - run 464 (12-01 14:12-14:17 ET): width 60 -- LC 6/8 but 29.4/min, off. run 465: LC only, TA_LINKS 6.
+- run 465 (12-01 14:19-14:24 ET): TA_LINKS 6 -- LC 6/8, 30.7/min, off. run 466: LC only, TA_MAXSW 12.

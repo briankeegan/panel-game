@@ -1639,7 +1639,10 @@ static int compareJudged(const Judge *x, const Judge *y) {
     // (and a far line that breaks more garbage than the near one is not left for it: the near one is worked only where it breaks as much
     // -- the garbage broken for the walk decides, 1'' below)
     const Judge *nr = bx < by ? x : y, *fr = bx < by ? y : x;
-    if (bx != by && !(nr->apBroke > 0 && imax(0, nr->apBroke) < imax(0, fr->apBroke))) return (cmpKey = __LINE__, (bx - by));
+    // (run 477: nor the near one lost half a break's time (rankSave) sooner -- run 476 margin 4 chain s26 10493, an entry lost at 264
+    // put over one lost at 341 by the focus, lost at 10809)
+    if (bx != by && !(nr->apBroke > 0 && imax(0, nr->apBroke) < imax(0, fr->apBroke)) &&
+        !(!fr->o.dead && diesAt(fr) < 1e299 && diesAt(fr) - diesAt(nr) >= rankSave / 2)) return (cmpKey = __LINE__, (bx - by));
   }
   // 1'0. THE LINE IN PROGRESS OVER ONE IT OUTLASTS AND OUTBREAKS (the owner: a move is wasted only where survival asks it): of two that
   // survive alike, the line the last decision was playing before another lost no later that breaks no more garbage -- every swap

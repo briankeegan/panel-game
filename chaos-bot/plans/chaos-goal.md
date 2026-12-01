@@ -1373,3 +1373,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 473 (12-01 15:13-15:21 ET): 802f81f -- 7c 5/8. run 474: 7c only, flatness floor never half a break sooner (all cases).
 - run 474 (12-01 15:23-15:31 ET): flatness floor guard -- 7C 7/8, KEPT 3148182. run 475: it on margin 4.
 - run 475 (12-01 15:33-15:42 ET): 3148182 -- margin 4 5/8. run 476: margin 4 only, ready-when-it-lands never half a break sooner.
+- run 476 (12-01 15:44-15:53 ET): ready guard -- margin 4 6/8, KEPT 146b5f3. run 477: margin 4 only, focus never half a break sooner.

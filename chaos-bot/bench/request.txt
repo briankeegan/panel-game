@@ -1701,11 +1701,13 @@
 # run 485 -- run 483's bot (e54385c) on BALL, with this log line (no bot change). BALL s33-34
 # run 485 -- (result, 17:18-17:26 ET 12-01) run 483's bot: BALL 6/8 (chain s33 12761, insane s33 11851; no line).
 # run 486 -- BALL only: the sooner loss the guarded keys may take a quarter of a break's time (was half). BALL s33-34
-chain_garbage 33 9 9 1 21600 10 mode=4
-combo_storm 33 9 9 1 21600 10 mode=4
-thicc_combo_storm 33 9 9 1 21600 10 mode=4
-insane_combo_storm 33 9 9 1 21600 10 mode=4
-chain_garbage 34 9 9 1 21600 10 mode=4
-combo_storm 34 9 9 1 21600 10 mode=4
-thicc_combo_storm 34 9 9 1 21600 10 mode=4
-insane_combo_storm 34 9 9 1 21600 10 mode=4
+# run 486 -- (result, 17:28-17:36 ET 12-01) guards at a quarter break: BALL 7/8 (combo s34 5539) -- KEPT 48c700f.
+# run 487 -- run 486's bot (48c700f) on queue limit. queue limit s37-38
+chain_garbage 37 9 9 1 21600 10 qlimit=1
+combo_storm 37 9 9 1 21600 10 qlimit=1
+thicc_combo_storm 37 9 9 1 21600 10 qlimit=1
+insane_combo_storm 37 9 9 1 21600 10 qlimit=1
+chain_garbage 38 9 9 1 21600 10 qlimit=1
+combo_storm 38 9 9 1 21600 10 qlimit=1
+thicc_combo_storm 38 9 9 1 21600 10 qlimit=1
+insane_combo_storm 38 9 9 1 21600 10 qlimit=1

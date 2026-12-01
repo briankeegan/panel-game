@@ -1234,7 +1234,11 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // 409 behind them, lost at 1262)
   if (lx == ly && !decF.under && garbageComing() && (lx || lostAlike(x, y)) && x->readyNext != NOT_ASKED && y->readyNext != NOT_ASKED &&
       (x->readyNext == 1) != (y->readyNext == 1) &&
-      (lx || lostOf(x->readyNext == 1 ? x : y) >= lostOf(x->readyNext == 1 ? y : x)))   // (run 318: the run-313 test above six colours only)
+      (lx || lostOf(x->readyNext == 1 ? x : y) >= lostOf(x->readyNext == 1 ? y : x)) &&   // (run 318: the run-313 test above six colours only)
+      // (run 476: and living or not, never the ready one lost half a break's time (rankSave) sooner -- run 475 margin 4 insane s26 1863, an
+      // extend lost at 286 put over one lost at 491 by readiness, lost at 2057)
+      !(diesAt(x->readyNext == 1 ? y : x) < 1e299 && !(x->readyNext == 1 ? y : x)->o.dead &&
+        diesAt(x->readyNext == 1 ? y : x) - diesAt(x->readyNext == 1 ? x : y) >= rankSave / 2))
     return (cmpKey = __LINE__, (x->readyNext == 1 ? -1 : 1));
   // 1. NOTHING AMID THE GARBAGE (amidGarbage): under garbage, of two that do not live, a line that swaps among the slabs and breaks nothing
   // after one that does not -- unless it keeps the board a break's time (rankSave) longer

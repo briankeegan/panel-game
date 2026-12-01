@@ -1803,7 +1803,10 @@ static int compareJudged(const Judge *x, const Judge *y) {
     // chain spends the panels a break is made from, and a board short of them finds none after it
     if (cutsShort(x) != cutsShort(y)) { const Judge *keep = cutsShort(x) ? y : x, *cut = cutsShort(x) ? x : y;
       int spends = decF.belowFloor && cut->apBroke > 0 && !(keep->apBroke > 0) && lostOf(cut) - lostOf(keep) >= rankSave;
-      if (lostOf(keep) >= rankSave && !spends) return (cmpKey = __LINE__, (cutsShort(x) ? 1 : -1)); }
+      // (run 488: nor where the keeping is lost a quarter break (SOONER_OK) before the cut -- run 487 queue limit insane s37 4163, a hold lost
+      // at 173 kept over a cut lost at 244, lost at 4855)
+      int sooner = !cut->o.dead && diesAt(cut) < 1e299 && diesAt(cut) - diesAt(keep) >= SOONER_OK;
+      if (lostOf(keep) >= rankSave && !spends && !sooner) return (cmpKey = __LINE__, (cutsShort(x) ? 1 : -1)); }
     // 2. (neither lives) one that breaks garbage, while it leaves the next decision the time a break takes (rankSave): the panels a
     // break converts are what the next is made from -- a break lost before the next could be made converts them for nothing
     // -- on a board short of panels (below the floor) always; on one with panels to spare, not over a line lost a break's time later (run

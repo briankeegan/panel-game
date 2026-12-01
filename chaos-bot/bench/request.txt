@@ -1703,6 +1703,8 @@
 # run 486 -- BALL only: the sooner loss the guarded keys may take a quarter of a break's time (was half). BALL s33-34
 # run 486 -- (result, 17:28-17:36 ET 12-01) guards at a quarter break: BALL 7/8 (combo s34 5539) -- KEPT 48c700f.
 # run 487 -- run 486's bot (48c700f) on queue limit. queue limit s37-38
+# run 487 -- (result, 17:38-17:47 ET 12-01) run 486's bot: queue limit 6/8 (chain s37 2131, insane s37 4855; early, no line).
+# run 488 -- queue limit only: THE BOARD'S OWN CHAIN KEPT not where the keeping is lost a quarter break before the cut. queue limit s37-38
 chain_garbage 37 9 9 1 21600 10 qlimit=1
 combo_storm 37 9 9 1 21600 10 qlimit=1
 thicc_combo_storm 37 9 9 1 21600 10 qlimit=1

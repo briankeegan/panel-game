@@ -1691,11 +1691,13 @@
 # run 480 -- (result, 16:26-16:34 ET 12-01) survival's last word off: chaos mode 6/8 (5/8; insane s27 6191, insane s28 1948) -- KEPT 7a33441.
 #   (8 colours, 7 colours and margin 4 went to 7/8 with it on: checked again on the final bot.)
 # run 481 -- chaos mode only: the opening's high raise with four ready matches at the top (was three). chaos mode s27-28
-chain_garbage 27 9 9 1 21600 10 chaosmode=1
-combo_storm 27 9 9 1 21600 10 chaosmode=1
-thicc_combo_storm 27 9 9 1 21600 10 chaosmode=1
-insane_combo_storm 27 9 9 1 21600 10 chaosmode=1
-chain_garbage 28 9 9 1 21600 10 chaosmode=1
-combo_storm 28 9 9 1 21600 10 chaosmode=1
-thicc_combo_storm 28 9 9 1 21600 10 chaosmode=1
-insane_combo_storm 28 9 9 1 21600 10 chaosmode=1
+# run 481 -- (result, 16:36-16:45 ET 12-01) the opening raised high with four ready at the top: CHAOS MODE 8/8 -- KEPT 7455aea.
+# run 482 -- run 481's bot (7455aea) on 1HP. 1HP s29-30
+chain_garbage 29 9 9 1 21600 10 mode=2
+combo_storm 29 9 9 1 21600 10 mode=2
+thicc_combo_storm 29 9 9 1 21600 10 mode=2
+insane_combo_storm 29 9 9 1 21600 10 mode=2
+chain_garbage 30 9 9 1 21600 10 mode=2
+combo_storm 30 9 9 1 21600 10 mode=2
+thicc_combo_storm 30 9 9 1 21600 10 mode=2
+insane_combo_storm 30 9 9 1 21600 10 mode=2

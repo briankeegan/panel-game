@@ -1,14 +1,4 @@
-run 46738105935, as of 2026-12-01T22:34:17Z
-opponent topped out: clock 28080 stopWatch 27892 stop 6 pre-stop 62 shake 0 health 1, top rows r12=0ggggg r11=000ggg r10=gggggg
-opponent topped out: clock 28110 stopWatch 27922 stop 6 pre-stop 32 shake 0 health 1, top rows r12=0ggggg r11=000ggg r10=gggggg
-opponent topped out: clock 28140 stopWatch 27952 stop 6 pre-stop 2 shake 0 health 1, top rows r12=0ggggg r11=000ggg r10=gggggg
-opponent topped out: clock 28170 stopWatch 27982 stop 60 pre-stop 67 shake 24 health 1, top rows r12=gggggg r11=0ggggg r10=000ggg
-opponent topped out: clock 28200 stopWatch 28012 stop 60 pre-stop 37 shake 0 health 1, top rows r12=gggggg r11=0ggggg r10=000ggg
-opponent topped out: clock 28230 stopWatch 28042 stop 60 pre-stop 7 shake 0 health 1, top rows r12=gggggg r11=0ggggg r10=000ggg
-opponent topped out: clock 28260 stopWatch 28072 stop 90 pre-stop 46 shake 59 health 1, top rows r12=gggggg r11=gggggg r10=0ggggg
-opponent topped out: clock 28290 stopWatch 28102 stop 90 pre-stop 16 shake 29 health 1, top rows r12=gggggg r11=gggggg r10=0ggggg
-opponent topped out: clock 28320 stopWatch 28132 stop 92 pre-stop 53 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=0ggggg
-opponent topped out: clock 28350 stopWatch 28162 stop 92 pre-stop 23 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=0ggggg
+run 46738105935, as of 2026-12-01T22:36:21Z
 opponent topped out: clock 28380 stopWatch 28192 stop 85 pre-stop 0 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=0ggggg
 opponent topped out: clock 28410 stopWatch 28222 stop 94 pre-stop 246 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=0ggggg
 opponent topped out: clock 28440 stopWatch 28252 stop 94 pre-stop 216 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=0ggggg
@@ -149,8 +139,17 @@ match over — bot won (pace: worst 0.17 frames off schedule); waiting for a rem
 memory after match: rss 7315500 kB, threads 9, lua 46376 kB
 game about to start: both players are ready
 set over: the room is closed, back in the lobby
+game about to start: both players are ready
+match opponent: Bowser
+match start: building the match (seed nil, stage nil, opponent ?)
+match start: the match is built
+match start: the match is started
+match start: gambit: creating the link
+match start: gambit: the link is created
+match start: gambit: the link is starting the match
+match start: gambit: the link has started the match
+both ready — match starting
 --- publish (the last 30 lines) ---
-[publish] publishing the games so far (1 finished)
 live: {"state":"lobby","opp":null,"since":1796161333,"at":1796161333}
 live: {"state":"playing","opp":"LAZGamer","since":1796161338,"at":1796161338}
 [publish] run 46738105935: 1 games added (s10, 85e0f2d1, 1 new replays)
@@ -180,3 +179,4 @@ live: {"state":"lobby","opp":null,"since":1796164223,"at":1796164223}
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] asked for the Cloudflare Pages copy
 [publish] published (attempt 1)
+live: {"state":"playing","opp":"Bowser","since":1796164575,"at":1796164575}

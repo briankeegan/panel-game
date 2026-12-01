@@ -1653,6 +1653,8 @@
 # run 462 -- Line Clear only: the design built after 150 ms of search (TA_DESIGN_MS 300, was 600). Line Clear 15:3-6 s35-36
 # run 462 -- (result, 10:33-10:36 ET) the design built after 150 ms: Line Clear 6/8 (5/8), 32.3 rows a minute (15:5 31-32, 15:6 26.3/31.8) -- KEPT 564036e.
 # run 463 -- Line Clear only: TA_DESIGN_MS 150 (built after 75 ms). Line Clear 15:3-6 s35-36
+# run 463 -- (result, 10:38-10:41 ET 11-29) TA_DESIGN_MS 150: Line Clear 5/8 (30.6 rows a minute, 32.3 at 300) -- OFF, back to 300 (564036e).
+# run 464 -- Line Clear only: the chain going's search 60 lines a level (TA_EXT_WIDTH, was 80). Line Clear 15:3-6 s35-36
 challenge 35 9 9 1 21600 10 challenge=15:3
 challenge 35 9 9 1 21600 10 challenge=15:4
 challenge 35 9 9 1 21600 10 challenge=15:5

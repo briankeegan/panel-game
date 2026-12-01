@@ -254,7 +254,8 @@ static int32_t rankReact;   // (frames to the next decision: a reaction and a fr
 static int32_t rankSave;
 // (run 486: THE SOONER LOSS A KEY MAY TAKE -- a quarter of a break's time, as the rules above six colours have it (runs 200-227); runs
 // 455-479's guards took half, ~100 frames at level 10: run 485 BALL chain s33 12414-12449 put lines lost 36-71 frames sooner first)
-#define SOONER_OK (rankSave / 4)    // (and the frames one break takes after it: a full-width slab's row popped -- flash, face, a pop a cell)
+// (run 492: back to half, the test -- run 491 the final bot on 8 colours 1/8 (7/8 on run 461's bot, which had half))
+#define SOONER_OK (rankSave / 2)    // (and the frames one break takes after it: a full-width slab's row popped -- flash, face, a pop a cell)
 static double lostAtOf(int32_t t, int hold) { return t == FOREVER ? 1e300 : t == NOT_ASKED ? (hold ? -1 : 1e299) : t; }
 // (THE WALK COUNTED IN THE LOSS: a line's loss less WALK_FRAMES for each action the cursor walks for it -- an action spent comes back a
 // window later, as the survival search counts it (search/outlive.c OUT_ACT) -- so a line across the board is the later loss only where

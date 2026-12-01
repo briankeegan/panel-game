@@ -1380,3 +1380,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 480 (12-01 16:26-16:34 ET): surv last word off -- chaos 6/8, KEPT 7a33441. run 481: chaos only, OPEN_READY 4.
 - run 481 (12-01 16:36-16:45 ET): OPEN_READY 4 -- CHAOS MODE 8/8, KEPT 7455aea. run 482: it on 1HP.
 - run 482 (12-01 16:46-16:54 ET): 7455aea -- 1HP 6/8 (starved). run 483: 1HP only, horizon credit off from 4 rows.
+- run 483 (12-01 16:56-17:05 ET): credit off 4 rows -- 1HP 8/8, KEPT e54385c. run 484: it on NST.

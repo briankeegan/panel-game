@@ -1,6 +1,4 @@
-run 46557044406, as of 2026-12-01T06:00:27Z
-opponent topped out: clock 11310 stopWatch 11122 stop 90 pre-stop 22 shake 24 health 1, top rows r12=gggggg r11=0gggg0 r10=ggg000
-opponent topped out: clock 11310 stopWatch 11122 stop 90 pre-stop 22 shake 24 health 1, top rows r12=gggggg r11=0gggg0 r10=ggg000
+run 46557044406, as of 2026-12-01T06:02:31Z
 opponent topped out: clock 11340 stopWatch 11152 stop 90 pre-stop 79 shake 0 health 1, top rows r12=gggggg r11=0gggg0 r10=ggg000
 garbage landed: our stopWatch 11176 clock 11364, transits in flight before this frame {11176,11228}, opponent copy 1 frames behind, rollbacks so far 0
 opponent topped out: clock 11370 stopWatch 11182 stop 90 pre-stop 49 shake 0 health 1, top rows r12=gggggg r11=0gggg0 r10=ggg000
@@ -149,8 +147,9 @@ match over — bot won (pace: worst 0.27 frames off schedule); waiting for a rem
 memory after match: rss 9373612 kB, threads 9, lua 40608 kB
 game about to start: both players are ready
 set over: the room is closed, back in the lobby
+stop requested and no game is running: sitting out 8 s without readying, then leaving
+leaving
 --- publish (the last 30 lines) ---
-[publish] 47 games finished so far; the set is over; the last publish 60 s ago
 [publish] publishing the games so far (47 finished)
 [publish] run 46557044406: 1 games added (s5, d4bbb21a, 1 new replays)
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
@@ -180,3 +179,4 @@ live: {"state":"lobby","opp":null,"since":1796100814,"at":1796100814}
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] asked for the Cloudflare Pages copy
 [publish] published (attempt 1)
+live: this bot is leaving; the next one reports

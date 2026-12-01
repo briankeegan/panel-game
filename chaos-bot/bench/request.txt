@@ -1674,6 +1674,8 @@
 # run 472 -- (result, 15:06-15:11 ET 12-01) the chain going 100 wide, 6 deep: LINE CLEAR 7/8 (15:6 s35 WON at 34.4; s36 29.3), 32.3 rows a
 #   minute -- KEPT 802f81f. 8 colours 7/8 (461) and Line Clear 7/8 on the bot. Next: every other mode again on it, one at a time.
 # run 473 -- run 472's bot (802f81f) on 7 colours (4/8 on run 452's bot; runs 455-461 changed play under garbage). 7 colours s23-24
+# run 473 -- (result, 15:13-15:21 ET 12-01) run 472's bot: 7 colours 5/8 (chain s23 15892, thicc s24 18107, insane s24 11114).
+# run 474 -- 7 colours only: the flatness floor's flatter first never half a break's time sooner, towered or not. 7 colours s23-24
 chain_garbage 23 9 9 1 21600 10 colors=7
 combo_storm 23 9 9 1 21600 10 colors=7
 thicc_combo_storm 23 9 9 1 21600 10 colors=7

@@ -1370,3 +1370,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 470 (12-01 14:52-14:58 ET): depth 6 -- LC 5/8 (15:6 29.4/31.1), off. run 471: LC only, depth 7.
 - run 471 (12-01 15:00-15:04 ET): depth 7 -- LC 6/8, 30.6/min, off. run 472: LC only, width 100 depth 6.
 - run 472 (12-01 15:06-15:11 ET): width 100 depth 6 -- LINE CLEAR 7/8 (15:6 won 34.4), KEPT 802f81f. run 473: it on 7 colours.
+- run 473 (12-01 15:13-15:21 ET): 802f81f -- 7c 5/8. run 474: 7c only, flatness floor never half a break sooner (all cases).

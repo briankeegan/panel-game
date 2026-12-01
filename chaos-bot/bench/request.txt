@@ -1682,11 +1682,13 @@
 # run 476 -- margin 4 only: READY WHEN IT LANDS never half a break's time sooner, living or not. margin 4 s25-26
 # run 476 -- (result, 15:44-15:53 ET 12-01) ready when it lands never half a break sooner: margin 4 6/8 (5/8) -- KEPT 146b5f3.
 # run 477 -- margin 4 only: FOCUS (1'h) not for a near line lost half a break's time sooner. margin 4 s25-26
-chain_garbage 25 9 9 1 21600 10 margin=4
-combo_storm 25 9 9 1 21600 10 margin=4
-thicc_combo_storm 25 9 9 1 21600 10 margin=4
-insane_combo_storm 25 9 9 1 21600 10 margin=4
-chain_garbage 26 9 9 1 21600 10 margin=4
-combo_storm 26 9 9 1 21600 10 margin=4
-thicc_combo_storm 26 9 9 1 21600 10 margin=4
-insane_combo_storm 26 9 9 1 21600 10 margin=4
+# run 477 -- (result, 15:55-16:03 ET 12-01) focus never half a break sooner: MARGIN 4 7/8 (thicc s25 9243) -- KEPT f7e7828.
+# run 478 -- run 477's bot (f7e7828) on chaos mode. chaos mode s27-28
+chain_garbage 27 9 9 1 21600 10 chaosmode=1
+combo_storm 27 9 9 1 21600 10 chaosmode=1
+thicc_combo_storm 27 9 9 1 21600 10 chaosmode=1
+insane_combo_storm 27 9 9 1 21600 10 chaosmode=1
+chain_garbage 28 9 9 1 21600 10 chaosmode=1
+combo_storm 28 9 9 1 21600 10 chaosmode=1
+thicc_combo_storm 28 9 9 1 21600 10 chaosmode=1
+insane_combo_storm 28 9 9 1 21600 10 chaosmode=1

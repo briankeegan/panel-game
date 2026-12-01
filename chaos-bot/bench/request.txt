@@ -1669,6 +1669,8 @@
 # run 470 -- Line Clear only: the chain going 6 swaps deep (TA_EXT_DEPTH, was 8). Line Clear 15:3-6 s35-36
 # run 470 -- (result, 14:52-14:58 ET 12-01) TA_EXT_DEPTH 6: Line Clear 5/8 (15:5 s36 20.9), 15:6 29.4/31.1, found 51-64% -- OFF (5 < 6).
 # run 471 -- Line Clear only: the chain going 7 swaps deep. Line Clear 15:3-6 s35-36
+# run 471 -- (result, 15:00-15:04 ET 12-01) depth 7: Line Clear 6/8, 30.6 rows a minute (15:6 27.2, 25.9) -- OFF.
+# run 472 -- Line Clear only: the chain going 100 lines a level, 6 swaps deep. Line Clear 15:3-6 s35-36
 challenge 35 9 9 1 21600 10 challenge=15:3
 challenge 35 9 9 1 21600 10 challenge=15:4
 challenge 35 9 9 1 21600 10 challenge=15:5

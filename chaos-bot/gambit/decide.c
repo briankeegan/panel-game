@@ -59,11 +59,10 @@ static int32_t opLineOn;
 #define TA_DESIGN_MS 300   // the time searched on a design before it is built, at most -- a short start fired soon; the chain is
                            // taken on while it falls
 #define TA_MAXSW 10        // the swaps a design may take
-#define TA_EXT_WIDTH 80    // the chain going's search: the lines a level keeps, and its swaps deep (the chain puzzles: 80 and 9 went
-// (run 471: 7 -- run 470 at 6: Line Clear 5/8 (15:5 s36 at 20.9), but 15:6 at 29.4 and 31.1, found 51-64% (46-56% at 8))
-// (run 470: 6, was 8 -- 25-37 links foreseen and not made a 7-colour stage: a link of 7-8 swaps is walked and pressed too slowly for the
-// fall it was found on; run 414's 10 found more and made fewer)
-#define TA_EXT_DEPTH 7     // furthest on the huge tower, 12 links where 40 and 6 reached 8 to 11)
+// (run 472: 100 lines a level, 6 swaps deep (were 80 and 8) -- run 470 at 6 deep found 51-64% (46-56%) and 15:6 at 29.4/31.1; run
+// 471 at 7: 27.2/25.9; run 464's 60 lines at 8 deep: 29.4 a minute. The shallower search spends its time on breadth)
+#define TA_EXT_WIDTH 100   // the chain going's search: the lines a level keeps, and its swaps deep (the chain puzzles: 80 and 9 went
+#define TA_EXT_DEPTH 6     // furthest on the huge tower, 12 links where 40 and 6 reached 8 to 11)
 #define TA_TOP 10          // the stack's top at which a design is built whatever it holds, and the raise's -- a chain is taken to 13 only
                            // with the panels for it: the chain going finds its next link 46% of the time at 8 links, 25% at 10
 #define TA_MARGIN 30       // the frames to spare when the trigger goes down

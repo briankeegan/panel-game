@@ -1368,3 +1368,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 468 (12-01 14:39-14:44 ET): wall-soon design -- LC 5/8, 27.9/min, off. run 469: LC only, design from 3 full rows.
 - run 469 (12-01 14:46-14:50 ET): design from 3 rows -- LC 6/8, 28.9/min, off. run 470: LC only, TA_EXT_DEPTH 6.
 - run 470 (12-01 14:52-14:58 ET): depth 6 -- LC 5/8 (15:6 29.4/31.1), off. run 471: LC only, depth 7.
+- run 471 (12-01 15:00-15:04 ET): depth 7 -- LC 6/8, 30.6/min, off. run 472: LC only, width 100 depth 6.

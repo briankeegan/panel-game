@@ -1379,3 +1379,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 479 (12-01 16:15-16:24 ET): walk guard -- chaos 5/8, KEPT b38477f. run 480: chaos only, survival last word off.
 - run 480 (12-01 16:26-16:34 ET): surv last word off -- chaos 6/8, KEPT 7a33441. run 481: chaos only, OPEN_READY 4.
 - run 481 (12-01 16:36-16:45 ET): OPEN_READY 4 -- CHAOS MODE 8/8, KEPT 7455aea. run 482: it on 1HP.
+- run 482 (12-01 16:46-16:54 ET): 7455aea -- 1HP 6/8 (starved). run 483: 1HP only, horizon credit off from 4 rows.

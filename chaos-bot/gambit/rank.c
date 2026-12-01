@@ -933,11 +933,12 @@ static void creditPair(const Judge *x, const Judge *y, int *lxo, int *lyo) {
   // break offered again; r1362, 16120)
   if (lx && !x->o.lives && decF.under && brokeSeen(x) <= 0 && !y->hold && !y->o.dead && y->apBroke > 0 && diesAt(x) - diesAt(y) < rankSave) lx = 0;
   if (ly && !y->o.lives && decF.under && brokeSeen(y) <= 0 && !x->hold && !x->o.dead && x->apBroke > 0 && diesAt(y) - diesAt(x) < rankSave) ly = 0;
-  // (run 429: nor the credit of one that breaks nothing and leaves the board under three rows' worth of panels, beside a break: what it spends
+  // (run 483: four rows' worth, was three -- run 482 1HP thicc s29 and insane s29 starved, 167-300 panels on clears breaking nothing in their
+  // last 3600 frames, 5-9 panels left; run 432 tried four on run 431's bot with two modes) (run 429: nor the credit of one that breaks nothing and leaves the board under three rows' worth of panels, beside a break: what it spends
   // is the next break's material -- run 428 chaos mode chain s28: lines lived on the horizon's credit clearing 9-13 panels breaking nothing,
   // 48 panels to 12 under garbage, lost at 1581; run 419 7 colours insane s23, 55 to 31, lost at 1571)
-  if (lx && !x->o.lives && decF.under && brokeSeen(x) <= 0 && x->o.panelsLeft >= 0 && x->o.panelsLeft < 3 * W && !y->hold && !y->o.dead && y->apBroke > 0) lx = 0;
-  if (ly && !y->o.lives && decF.under && brokeSeen(y) <= 0 && y->o.panelsLeft >= 0 && y->o.panelsLeft < 3 * W && !x->hold && !x->o.dead && x->apBroke > 0) ly = 0;
+  if (lx && !x->o.lives && decF.under && brokeSeen(x) <= 0 && x->o.panelsLeft >= 0 && x->o.panelsLeft < 4 * W && !y->hold && !y->o.dead && y->apBroke > 0) lx = 0;
+  if (ly && !y->o.lives && decF.under && brokeSeen(y) <= 0 && y->o.panelsLeft >= 0 && y->o.panelsLeft < 4 * W && !x->hold && !x->o.dead && x->apBroke > 0) ly = 0;
   // (IN FINISH THEM, A BOARD THAT STANDS TWICE THE HORIZON IS SAFE -- the owner: survival is not pushed where the board is not dying: a
   // line whose board is lost FINISH_SAFE or more from now, its next moves played (diesAt: its own loss or the life after it), survives as
   // one that lives does, and the combos decide between them)

@@ -251,7 +251,10 @@ static int digWaits(const Judge *k, const Judge *H, int32_t react) {
 // (a line ready for the next block is lost where its readiness break leads, when that is later; a hold is not credited for the break
 // it waits for -- that break is a candidate of its own)
 static int32_t rankReact;   // (frames to the next decision: a reaction and a frame, set by the decision -- decide.c ranked)
-static int32_t rankSave;    // (and the frames one break takes after it: a full-width slab's row popped -- flash, face, a pop a cell)
+static int32_t rankSave;
+// (run 486: THE SOONER LOSS A KEY MAY TAKE -- a quarter of a break's time, as the rules above six colours have it (runs 200-227); runs
+// 455-479's guards took half, ~100 frames at level 10: run 485 BALL chain s33 12414-12449 put lines lost 36-71 frames sooner first)
+#define SOONER_OK (rankSave / 4)    // (and the frames one break takes after it: a full-width slab's row popped -- flash, face, a pop a cell)
 static double lostAtOf(int32_t t, int hold) { return t == FOREVER ? 1e300 : t == NOT_ASKED ? (hold ? -1 : 1e299) : t; }
 // (THE WALK COUNTED IN THE LOSS: a line's loss less WALK_FRAMES for each action the cursor walks for it -- an action spent comes back a
 // window later, as the survival search counts it (search/outlive.c OUT_ACT) -- so a line across the board is the later loss only where
@@ -1108,7 +1111,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
       const Judge *dig = bx > by ? x : y, *other = dig == x ? y : x;
       // (run 458: within half a break's time, was a whole one -- run 457 8 colours insane s21 19109-19155, digs lost 33-53 frames sooner
       // four decisions running, lost at 19464)
-      if (lostOf(other) - lostOf(dig) < rankSave / 2) return (cmpKey = __LINE__, (dig == x ? -1 : 1));
+      if (lostOf(other) - lostOf(dig) < SOONER_OK) return (cmpKey = __LINE__, (dig == x ? -1 : 1));
     }
   }
   // (CHAOS, STOP TIME IS A MAX, NOT A SUM: a new award only replaces what is left (checkMatches.lua awardStopTime), so panels cleared
@@ -1218,12 +1221,12 @@ static int compareJudged(const Judge *x, const Judge *y) {
       // run 452 8 colours insane s22 11231-11272, holds lost at 144, 130, 116, 103 put over lines lost at 386, 386, 381, 283, lost at 11799;
       // combo s21 11462 a hold at 136 over 344, lost at 11714)
       // (run 459: half a break's time, was a whole one -- run 458 8 colours combo s22 4236-4465, holds lost 32-71 frames sooner put first, lost at 4775)
-      int tallOk = tall && !t->o.dead && diesAt(t) < 1e299 ? diesAt(t) - diesAt(f) < rankSave / 2 : tall;
+      int tallOk = tall && !t->o.dead && diesAt(t) < 1e299 ? diesAt(t) - diesAt(f) < SOONER_OK : tall;
       if (!f->o.dead && diesAt(f) >= rankSave && diesAt(f) < 1e299 && (tallOk || lostAlike(f, t) || lostOf(f) >= lostOf(t)) &&
           (imax(0, f->apBroke) >= imax(0, t->apBroke) || !(t->apBroke > 0)) && (f->hold || lineWalk(f) <= WALK_EARN) &&
           // (run 474: and towered or not, never the flatter lost half a break's time sooner -- the tall case had it (runs 455/459); lost alike
           // past three breaks let the rest through: run 473 7 colours chain s23 15231, a carry lost at 159 put over one lost at 330, lost at 15892)
-          (t->o.dead || !(diesAt(t) < 1e299) || diesAt(t) - diesAt(f) < rankSave / 2))
+          (t->o.dead || !(diesAt(t) < 1e299) || diesAt(t) - diesAt(f) < SOONER_OK))
         return (cmpKey = __LINE__, (f == x ? -1 : 1));
     }
   }
@@ -1239,7 +1242,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
       // (run 476: and living or not, never the ready one lost half a break's time (rankSave) sooner -- run 475 margin 4 insane s26 1863, an
       // extend lost at 286 put over one lost at 491 by readiness, lost at 2057)
       !(diesAt(x->readyNext == 1 ? y : x) < 1e299 && !(x->readyNext == 1 ? y : x)->o.dead &&
-        diesAt(x->readyNext == 1 ? y : x) - diesAt(x->readyNext == 1 ? x : y) >= rankSave / 2))
+        diesAt(x->readyNext == 1 ? y : x) - diesAt(x->readyNext == 1 ? x : y) >= SOONER_OK))
     return (cmpKey = __LINE__, (x->readyNext == 1 ? -1 : 1));
   // 1. NOTHING AMID THE GARBAGE (amidGarbage): under garbage, of two that do not live, a line that swaps among the slabs and breaks nothing
   // after one that does not -- unless it keeps the board a break's time (rankSave) longer
@@ -1643,7 +1646,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
     // (run 477: nor the near one lost half a break's time (rankSave) sooner -- run 476 margin 4 chain s26 10493, an entry lost at 264
     // put over one lost at 341 by the focus, lost at 10809)
     if (bx != by && !(nr->apBroke > 0 && imax(0, nr->apBroke) < imax(0, fr->apBroke)) &&
-        !(!fr->o.dead && diesAt(fr) < 1e299 && diesAt(fr) - diesAt(nr) >= rankSave / 2)) return (cmpKey = __LINE__, (bx - by));
+        !(!fr->o.dead && diesAt(fr) < 1e299 && diesAt(fr) - diesAt(nr) >= SOONER_OK)) return (cmpKey = __LINE__, (bx - by));
   }
   // 1'0. THE LINE IN PROGRESS OVER ONE IT OUTLASTS AND OUTBREAKS (the owner: a move is wasted only where survival asks it): of two that
   // survive alike, the line the last decision was playing before another lost no later that breaks no more garbage -- every swap
@@ -1668,7 +1671,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
       int fx = fallbackOf(x), fy = fallbackOf(y);
       // (run 461: and not where the one firing none is lost half a break's time (rankSave) sooner -- run 459 8 colours insane s21
       // 14986-15031, holds lost at 210 and 165 put over fallbacks lost at 316 and 259 (alike past three breaks), lost at 15338)
-      if (fx != fy && !(diesAt(fx ? x : y) - diesAt(fx ? y : x) >= rankSave / 2 && !(fx ? x : y)->o.dead)) return (cmpKey = __LINE__, (fx ? 1 : -1));
+      if (fx != fy && !(diesAt(fx ? x : y) - diesAt(fx ? y : x) >= SOONER_OK && !(fx ? x : y)->o.dead)) return (cmpKey = __LINE__, (fx ? 1 : -1));
       // (and a swap toward an eight, lost no sooner and the reserve kept, before the wait -- set up between moves: rank.c nearerEight)
       int ex = nearerEight(x, y), ey = nearerEight(y, x);
       if (ex != ey) return (cmpKey = __LINE__, (ex ? -1 : 1));
@@ -1702,7 +1705,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
       // put over one lost at 366 for its walk, lost at 10562)
       const Judge *sw = wx < wy ? x : y, *lw = wx < wy ? y : x;
       if (wx != wy && ((!x->hold && !y->hold) || spendsReserve(x->hold ? y : x)) &&
-          !(!lw->o.dead && diesAt(lw) < 1e299 && diesAt(lw) - diesAt(sw) >= rankSave / 2)) return (cmpKey = __LINE__, (wx - wy));
+          !(!lw->o.dead && diesAt(lw) < 1e299 && diesAt(lw) - diesAt(sw) >= SOONER_OK)) return (cmpKey = __LINE__, (wx - wy));
     }
     // (of two that break: one that leaves a break in reach once the next block lands, where neither lives -- a dig runs dry on the
     // break it did not keep; then the one that breaks more garbage for each action it walks -- the window pays for every cell walked)

@@ -1699,6 +1699,8 @@
 # run 484 -- run 483's bot (e54385c) on no stop time. NST s31-32
 # run 484 -- (result, 17:07-17:16 ET 12-01) run 483's bot: NO STOP TIME 8/8.
 # run 485 -- run 483's bot (e54385c) on BALL, with this log line (no bot change). BALL s33-34
+# run 485 -- (result, 17:18-17:26 ET 12-01) run 483's bot: BALL 6/8 (chain s33 12761, insane s33 11851; no line).
+# run 486 -- BALL only: the sooner loss the guarded keys may take a quarter of a break's time (was half). BALL s33-34
 chain_garbage 33 9 9 1 21600 10 mode=4
 combo_storm 33 9 9 1 21600 10 mode=4
 thicc_combo_storm 33 9 9 1 21600 10 mode=4

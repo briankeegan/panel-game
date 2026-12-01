@@ -1382,3 +1382,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 482 (12-01 16:46-16:54 ET): 7455aea -- 1HP 6/8 (starved). run 483: 1HP only, horizon credit off from 4 rows.
 - run 483 (12-01 16:56-17:05 ET): credit off 4 rows -- 1HP 8/8, KEPT e54385c. run 484: it on NST.
 - run 484 (12-01 17:07-17:16 ET): e54385c -- NST 8/8. run 485: it on BALL.
+- run 485 (12-01 17:18-17:26 ET): e54385c -- BALL 6/8. run 486: BALL only, guards at a quarter break (SOONER_OK).

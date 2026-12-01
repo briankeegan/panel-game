@@ -1390,3 +1390,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 490 (12-01 18:09-18:14 ET): b210a19 -- CHALLENGE 7/8. ALL MODES >=7 (each on its run's bot). run 491: final-bot check, 8 colours.
 - run 491 (12-01 18:16-18:24 ET): b210a19 on 8c -- 1/8, regression. run 492: 8c only, SOONER_OK back to half.
 - run 492 (12-01 18:26-18:34 ET): guards half -- 8c 4/8, KEPT 4ef7559. run 493: 8c only, SURV_LAST 2 on again.
+- run 493 (12-01 18:36-18:44 ET): surv last word on -- 8c 4/8, off again. run 494: 8c only, OPEN_READY 3.

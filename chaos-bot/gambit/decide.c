@@ -484,7 +484,8 @@ static int readBoard_(Read *R) {
   // runs, Line Clear to the opening spent; a surer break in hand before the opening goes high)
   // (run 481: four, was three -- run 480 chaos mode insane s28: the opening raised to 48 panels by 518, the first blocks spent it to 12 by
   // 1448 with nothing to break them, lost at 1948)
-  #define OPEN_READY 4
+  // (run 494: back to three for the test -- the final bot's 8 colours lost early (2002, 2803, 5375) in runs 492-493)
+  #define OPEN_READY 3
   int openHigh = 0;
   // (run 421: the ready matches counted within OPEN_TOP_ROWS of the stack's top -- the break must be where the block lands: run 420 8 colours
   // insane s22 raised 36 to 60 panels before the first wave with matches a swap away low in the stack, lost at 988 (and at 572 and 1566 before))
@@ -2460,7 +2461,8 @@ static Played playOf(const Read *R, int n) {
   // (run 480: off (0) -- kept at run 457 as no worse (8 colours 3/8 both ways); run 479 chaos mode lost three starved with no line, the
   // latest-lost options it puts first clearing for stop time and breaking nothing)
   // (run 493: back to 2 for the test -- run 492's bot (guards at half) on 8 colours 4/8, run 461's (with it on) 7/8)
-  #define SURV_LAST 2
+  #undef SURV_LAST
+  #define SURV_LAST 0   // (run 494: off again -- run 493 with it on: 8 colours 4/8 as without; chaos mode better off (run 480))
   if (SURV_LAST > 0 && decF.under && !R->up && !P.wait && n > 1) {
     const Judge *best = 0, *cur = 0; int anyLives = 0;
     for (int i = 0; i < n; i++) { const Judge *J = order[i]; if (J->o.lives) anyLives = 1;

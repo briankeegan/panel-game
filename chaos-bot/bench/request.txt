@@ -1667,6 +1667,8 @@
 # run 469 -- Line Clear only: a design searched from 3 full rows (was 4). Line Clear 15:3-6 s35-36
 # run 469 -- (result, 14:46-14:50 ET 12-01) a design from 3 full rows: Line Clear 6/8, 28.9 rows a minute -- OFF.
 # run 470 -- Line Clear only: the chain going 6 swaps deep (TA_EXT_DEPTH, was 8). Line Clear 15:3-6 s35-36
+# run 470 -- (result, 14:52-14:58 ET 12-01) TA_EXT_DEPTH 6: Line Clear 5/8 (15:5 s36 20.9), 15:6 29.4/31.1, found 51-64% -- OFF (5 < 6).
+# run 471 -- Line Clear only: the chain going 7 swaps deep. Line Clear 15:3-6 s35-36
 challenge 35 9 9 1 21600 10 challenge=15:3
 challenge 35 9 9 1 21600 10 challenge=15:4
 challenge 35 9 9 1 21600 10 challenge=15:5

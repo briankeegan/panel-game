@@ -2018,6 +2018,9 @@
 # run 595 -- (result, 15:08-15:16 ET 12-02): 8 colours 4/8 (bar 7/8). Current bot 3873003. All four losses no-line, three early.
 # run 596 -- 8 colours only: current bot 3873003 plus, at eight colours with garbage on its way and none on the board, lines that live
 #   are asked their readiness too, so READY WHEN IT LANDS orders them (decide.c, rank.c readyLiving). 8 colours s21-22
+# run 596 -- (result, 15:19-15:27 ET 12-02) readiness asked of living lines between waves: 8 colours 5/8 (bar 7/8). Current bot b9fbe46.
+# run 597 -- 8 colours only: current bot b9fbe46 plus 1'i (room for what is coming: the garbage told of reaching the top, the lower
+#   stack first) on at eight colours (rank.c; run 596 chain s21 topped by slabs landing on a 7-row column at 915). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

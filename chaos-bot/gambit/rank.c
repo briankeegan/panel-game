@@ -1540,7 +1540,9 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // lands on a topped board with no stop running ends the game inside the shake. Run 111 8 colours insane s3: a 7-row board told of a
   // 5-row slab 50 frames out, the frames spent on a slow break and walks, lost 70 frames after it landed
   // (run 112: off -- 3/8; chain s3 and s4 lost, lived in run 110)
-  if (0 && decQ.b->colors > 6 && (lx || lostAlike(x, y)) && x->o.topAfter >= 0 && y->o.topAfter >= 0 && x->o.topAfter != y->o.topAfter) {
+  // (run 597: on again at eight colours, on the current bot -- run 596 chain s21 at 802-918: a 6-wide slab of 4 rows and one of 5 told of,
+  // the stack 20 panels with column 6 seven rows tall; the slabs landed on that column and topped the board, lost at 915)
+  if (decQ.b->colors >= 8 && (lx || lostAlike(x, y)) && x->o.topAfter >= 0 && y->o.topAfter >= 0 && x->o.topAfter != y->o.topAfter) {
     int32_t rows = 0, h = decQ.b->height ? decQ.b->height : 12;
     for (int i = 0; i < decQ.narr; i++) rows += decQ.arr[i].height > 0 ? decQ.arr[i].height : 1;
     for (int i = 0; i < decQ.b->ninc; i++) rows += decQ.b->inc[i].height > 0 ? decQ.b->inc[i].height : 1;

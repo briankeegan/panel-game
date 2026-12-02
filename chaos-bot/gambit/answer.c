@@ -956,6 +956,13 @@ static void answerTurn(int32_t qid, int32_t at, int32_t allowanceKnown, int32_t 
       const Judge *s2[2] = { top, ru };
       L_s(" wonBy=");
       for (int q = 0; q < 2; q++) { if (q) L_s(":"); if (s2[q]->o.lives) L_s("inf"); else { L_i((int64_t)diesAt(s2[q])); L_s("/"); L_i((int64_t)lostOf(s2[q])); } L_s("/w"); L_i(s2[q]->hold ? 0 : lineWalk(s2[q])); } }
+    // (run 536, log only: vsBest= -- the key that puts the line played before the option whose own board is lost latest, where that one
+    // is lost later: won= reads only the runner-up, most often a copy of the line played, so the sooner-dying picks were read by the wrong key)
+    { const Judge *bo = 0; double bt = lostAtOf(top->o.lostAt, top->hold);
+      for (int i = 0; i < P.ncands; i++) { const Judge *j = order[i]; if (j == top || j->o.dead || j->o.lives) continue;
+        double t = lostAtOf(j->o.lostAt, j->hold); if (t < 1e299 && t > bt && (!bo || t > lostAtOf(bo->o.lostAt, bo->hold))) bo = j; }
+      if (bo && !top->o.lives) { int c = compareJudged(top, bo); L_s(" vsBest="); L_s(c < 0 ? "k" : c > 0 ? "inv:k" : "tie:k"); L_i(cmpKey); L_s(":");
+        L_play(bo->hold ? PLAY_HOLD : bo->k.play); L_s(":"); L_i((int64_t)lostAtOf(bo->o.lostAt, bo->hold)); } }
     cmpKey = keepKey; }
   decWhy = 0;   // (a decision that does not pass through playOf is not labelled with the last one's)
   L_s(" opts=");

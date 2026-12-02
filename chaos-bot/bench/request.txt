@@ -1820,6 +1820,10 @@
 # run 534 -- (result, 01:48-01:57 ET 12-02) no promise counted with garbage coming, 8c: 8 colours 4/8 -- OFF (7d16142).
 # run 535 -- 8 colours only: bot 7d16142 plus A PROMISE NEVER BEATS A BREAK gives way at eight colours to a board lost half a break
 #   later (rank.c; run 534 combo s21 15599, insane s22 2358). 8 colours s21-22
+# run 535 -- (result, 01:59-02:07 ET 12-02) break rule gives way at half a break, 8c: 8 colours 4/8 -- OFF (7d16142).
+# run 536 -- 8 colours only: bot 7d16142 plus OUT_Q (the horizon credit taken back) at eight colours on the own boards too (rank.c; run 535
+#   insane s22 1662). Log only: vsBest= in each decision, the key putting the line played before the latest-lost option (won= reads
+#   only the runner-up, most often a copy of the line played; at level 10 rankSave is 94 frames). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

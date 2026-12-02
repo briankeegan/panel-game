@@ -936,7 +936,11 @@ static void creditPair(const Judge *x, const Judge *y, int *lxo, int *lyo) {
   // lives or is lost a break's time later, is a line that is lost -- death is never an option)
   // (run 210: above six colours, nor beside a board lost a quarter of a break's time later -- as lostAlike there. Run 208 8 colours chain
   // s21 2664: a carry_wait lost at 232 kept by the horizon credit over a convert lost at 319 (1. lives before does not), lost at 3201)
-  #define OUT_Q(A, B) (!(A)->o.dead && ((A)->o.lives || diesAt(A) - diesAt(B) >= rankSave / 4))
+  // (run 536: at eight colours on the own boards too, no next moves credited -- run 535 insane s22 1662, a carry credited living by
+  // the horizon lost at 313 put over a survive lost at 383 (1. lives before does not), lost at 2193)
+  #define OUT_Q(A, B) (!(A)->o.dead && ((A)->o.lives || diesAt(A) - diesAt(B) >= rankSave / 4 || \
+    (decQ.b && decQ.b->colors >= 8 && !(B)->o.lives && lostAtOf((A)->o.lostAt, (A)->hold) < 1e299 && lostAtOf((B)->o.lostAt, (B)->hold) >= 0 && \
+     lostAtOf((A)->o.lostAt, (A)->hold) - lostAtOf((B)->o.lostAt, (B)->hold) >= rankSave / 4)))
   if (lx && !x->o.lives && (outlives(y, x) || OUT_Q(y, x)) && !calmKept(x, y)) lx = 0;
   if (ly && !y->o.lives && (outlives(x, y) || OUT_Q(x, y)) && !calmKept(y, x)) ly = 0;
   // (nor, under garbage, the credit of a line that breaks nothing beside a break lost within a break's time of it: the break is the way
@@ -1420,11 +1424,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
     if (bx != by) {
       const Judge *b = bx ? x : y, *o = bx ? y : x;
       double bb = lostAtOf(b->o.lostAt, 0), ob = lostAtOf(o->o.lostAt, o->hold);
-      // (run 535: at eight colours it gives way to a board lost half a break later (SOONER_OK) -- run 534 combo s21 15599 a break of 5 lost
-      // at 315 over an entry lost at 370, lost at 15882; insane s22 2358 a break of 6 at 191 over an extend at 279, lost at 2859. Run 522
-      // tried a quarter: 3/8)
-      int give = decQ.b && decQ.b->colors >= 8 ? SOONER_OK : rankSave;
-      if (!o->o.lives && bb >= rankSave && ob - bb < give) return (cmpKey = __LINE__, (bx ? -1 : 1));
+      if (!o->o.lives && bb >= rankSave && ob - bb < rankSave) return (cmpKey = __LINE__, (bx ? -1 : 1));
     }
   }
   // (A PROMISE NEVER BEATS A LIFE: of two that do not live, one whose own board -- no next moves credited, the walk pressed on the

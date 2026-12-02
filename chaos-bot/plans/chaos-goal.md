@@ -1432,3 +1432,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 532 (12-02 01:28-01:35 ET): break-per-action own board 8c -- 3/8, off. run 533: 8c only, run 527's last word also with garbage coming.
 - run 533 (12-02 01:38-01:46 ET): last word + garbage coming 8c -- 1/8, off. run 534: 8c only, no promise counted with garbage coming.
 - run 534 (12-02 01:48-01:57 ET): no promise with garbage coming 8c -- 4/8, off. run 535: 8c only, break rule gives way at half a break.
+- run 535 (12-02 01:59-02:07 ET): break rule half 8c -- 4/8, off. run 536: 8c only, OUT_Q on own boards; log vsBest= (won= reads only the runner-up).

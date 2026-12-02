@@ -1901,6 +1901,10 @@
 # run 558 -- (result, 05:48-05:55 ET 12-02) chain-reach guard half a break, 8c: 8 colours 4/8 -- OFF (5f7b570).
 # run 559 -- 8 colours only: bot 5f7b570 with A PROMISE NEVER BEATS A BREAK giving way at a quarter break (was half) at eight colours
 #   (rank.c; run 558 insane s22 14892). 8 colours s21-22
+# run 559 -- (result, 05:58-06:05 ET 12-02) break rule quarter on 5f7b570: 8 colours 6/8 -- KEPT (no worse): bot c24d032. Lost insane
+#   s21 8106, insane s22 21211 (389 frames from the end).
+# run 560 -- 8 colours only: bot c24d032 plus 8d (the nearer line) at eight colours gives way to a line lost a quarter break later
+#   (rank.c; run 559 insane s21 7406). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

@@ -1970,7 +1970,13 @@ static int compareJudged(const Judge *x, const Judge *y) {
     // fired, the others kept, each to be fired on its own
     if (ax < MAXAIMS && lx) { if (moreIdeas(x, y)) return (cmpKey = __LINE__, (-1)); if (moreIdeas(y, x)) return (cmpKey = __LINE__, (1)); }
     // 8d. THE NEARER LINE: of two that meet the same entry, the one the cursor walks less -- a far line has to earn its walk
-    if (ax < MAXAIMS) { int wx = lineWalk(x), wy = lineWalk(y); if (wx != wy) return (cmpKey = __LINE__, (wx - wy)); } }
+    // (run 560: at eight colours, nor the nearer one lost a quarter break sooner (lostOf: the own board there) -- run 559 insane s21 7406
+    // the hold lost at 305 over an entry lost at 356 meeting the same entry, lost at 8106. Run 540 tried it on 7d16142: 2/8)
+    if (ax < MAXAIMS) { int wx = lineWalk(x), wy = lineWalk(y);
+      if (decQ.b && decQ.b->colors >= 8 && !x->o.lives && !y->o.lives && !x->o.dead && !y->o.dead && lostOf(x) >= 0 && lostOf(y) >= 0 &&
+          lostOf(x) < 1e299 && lostOf(y) < 1e299 && (lostOf(x) - lostOf(y) >= rankSave / 4 || lostOf(y) - lostOf(x) >= rankSave / 4))
+        return (cmpKey = __LINE__, (lostOf(x) > lostOf(y) ? -1 : 1));
+      if (wx != wy) return (cmpKey = __LINE__, (wx - wy)); } }
   // 9. the tier, then its keys in turn (facts.c tierOf; the life its panels leave and the nearest break after the list's own keys)
   // (two that do not live and survive alike: the later loss, before the kind of line)
   // -- under garbage, of two alike (as many tries left) the one nearer its next break first: with no break in reach, the frames a hold

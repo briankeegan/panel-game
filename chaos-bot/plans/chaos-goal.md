@@ -2,7 +2,7 @@
 
 ## NOW -- the one goal, and the standing orders (the owner, 2026-11-27: "Set your goal so it's clear and you don't keep stopping")
 
-**CURRENT (2026-12-02 05:37 ET): kept bot 5f7b570 (run 556, 8 colours 6/8: 1334f9d plus the flatness floor's guard at a quarter break at 8 colours). Every mode
+**CURRENT (2026-12-02 06:06 ET): kept bot c24d032 (run 559, 8 colours 6/8: 5f7b570 with the break rule giving way at a quarter break at 8 colours). Every mode
 must reach 7/8 on this same current bot (the owner: "earlier bots dont count"), one mode per run ("only supposed to run one at a time").
 Now: 8 colours (s21-22) to 7/8, then the other modes in turn on the bot that gets there. Report vsBest= (losses.txt) to aim fixes.**
 
@@ -1460,3 +1460,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 556 (12-02 05:28-05:36 ET): floor quarter on 1334f9d -- 6/8, KEPT (bot 5f7b570). run 557: opener keeps 30 panels for credited lines until garbage lands, 8c.
 - run 557 (12-02 05:38-05:46 ET): opener material credited 8c -- 5/8, off. run 558: chain-reach guard half a break at 8c.
 - run 558 (12-02 05:48-05:55 ET): chain-reach guard 8c -- 4/8, off. run 559: break rule quarter on 5f7b570.
+- run 559 (12-02 05:58-06:05 ET): break rule quarter on 5f7b570 -- 6/8, KEPT (bot c24d032). run 560: 8d nearer line guard on c24d032.

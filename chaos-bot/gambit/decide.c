@@ -424,9 +424,6 @@ static int readBoard_(Read *R) {
   // with -- the rows the next break is made of brought in)
   int32_t to = rule->raiseTo ? rule->raiseTo : theTables.raiseTo;
   if (to < 0) to = chaosRaiseTo(decQ.b);   // (chaos: the rules' "raise": {"to": -1} -- the ceiling read off the level being played)
-  // (run 580: at eight colours a row higher -- fewer matches on a board of eight colours, so the first blocks are broken from more panels:
-  // runs 561-579's 8 colours losses mostly early or no-line with 27-38 panels when the first garbage landed)
-  if (to > 0 && decQ.b->colors >= 8 && to + 1 <= (decQ.b->height ? decQ.b->height : 12) - CHAOS_BLOCK_ROWS) to++;
   int opening = !gambitHit && !F->known[FACT_US_CONTACT] && !R->topped && decQ.b->clock < OPENING_RAISE;
   // (and A LOW STACK: under LOW_ROWS rows of panels, not topped, it is raised all the same -- the owner's rule: below six rows, raise high;
   // in a game garbage has reached or is on its way to -- the owner: the opener raise changed only where it kills, and with no garbage
@@ -2466,6 +2463,15 @@ static Played playOf(const Read *R, int n) {
   // (run 493: back to 2 for the test -- run 492's bot (guards at half) on 8 colours 4/8, run 461's (with it on) 7/8)
   #undef SURV_LAST
   #define SURV_LAST 0   // (run 494: off again -- run 493 with it on: 8 colours 4/8 as without; chaos mode better off (run 480))
+  // (run 581, A LINE THAT LIVES IS PLAYED: at eight colours, where the line played does not live and one in the order does -- its own board
+  // standing past the horizon, no credit -- that one is played, the first such in the order: run 580 chain s22 3179/3229, an extend and a
+  // break breaking 34 lost at 403 and 405 played over lines that lived (breaking 22 and 6), lost at 3750)
+  if (decQ.b && decQ.b->colors >= 8 && !R->up && !P.wait && n > 1 && !decWhy) {
+    const Judge *cur = 0;
+    for (int i = 0; i < n; i++) { const Judge *J = order[i]; if (P.line ? J == P.line : J->hold) { cur = J; break; } }
+    if (cur && !cur->o.lives) for (int i = 0; i < n; i++) { const Judge *J = order[i];
+      if (J != cur && J->o.lives && !J->o.dead && !J->wait) { decWhy = __LINE__, P.line = J->hold ? 0 : J; P.top = J; P.deferred = 0; break; } }
+  }
   if (SURV_LAST > 0 && decF.under && !R->up && !P.wait && n > 1) {
     const Judge *best = 0, *cur = 0; int anyLives = 0;
     for (int i = 0; i < n; i++) { const Judge *J = order[i]; if (J->o.lives) anyLives = 1;

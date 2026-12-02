@@ -1811,6 +1811,9 @@
 # run 531 -- (result, 01:17-01:26 ET 12-02) SURVIVAL FIRST by own boards at half a break, 8c: 8 colours 5/8 -- under 6/8, OFF (7d16142).
 # run 532 -- 8 colours only: bot 7d16142 plus 1'''s garbage-per-action between breaks gives way at eight colours to an own board lost half
 #   a break later (rank.c; run 531 thicc s21 19842, combo s22 2013). 8 colours s21-22
+# run 532 -- (result, 01:28-01:35 ET 12-02) break-per-action gives way to own board, 8c: 8 colours 3/8 -- OFF (7d16142).
+# run 533 -- 8 colours only: bot 7d16142 plus run 527's survival's last word (own boards, a break) with garbage on its way too, not only
+#   on the board (decide.c; run 532 chain s21 651-960). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

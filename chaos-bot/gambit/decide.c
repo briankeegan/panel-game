@@ -2444,11 +2444,7 @@ static Played playOf(const Read *R, int n) {
     // (run 167 at 6647, the top at row 10), a 6-wide slab landed on row 12 perched on one panel, and the waves after buried it at 7886)
     // (runs 170-171 tried it, 3/8 and 0/8 (from the start, then once garbage first landed): back to the ceiling)
     int32_t room = 1;
-    // (run 511: AND FROM 25 WAITING, the next piece -- the whole queue never fits past that and is held back to the loss: run 509 8 colours
-    // insane s22 24-33 waiting from 20077 with 44 panels spent to 18 on clears breaking nothing, lost at 21337; run 445 tried it from 40,
-    // run 438 at any length: 0/16)
-    int32_t next = decQ.b->inc[0].height > 0 ? decQ.b->inc[0].height : 1;
-    if (panelTop(decQ.b) + waiting <= h - room || (decQ.b->ninc >= 25 && panelTop(decQ.b) + next <= h - room)) { decWhy = __LINE__, P.line = 0; P.deferred = 0; chaosLetDrop++; }
+    if (panelTop(decQ.b) + waiting <= h - room) { decWhy = __LINE__, P.line = 0; P.deferred = 0; chaosLetDrop++; }
   }
   // (runs 75-76 tried draining the queue under garbage -- the hold over lines breaking nothing from 25 waiting, then over any line from 40:
   // level 8 6/8 then 5/8, the queue still reaching fifty (CHAOS_QUEUE_LIMIT) with full health -- a hold does not quiet a board whose

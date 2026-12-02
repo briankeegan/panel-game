@@ -948,7 +948,10 @@ static int ranked(const Read *R, const Found *S) {
   readyShare(0); readyFresh = 0; readyKnownOnly = 0;
   sortJudged(order, n);
   // (none lives: each is asked too whether a break is in reach once the next block lands -- the order puts those first)
-  if (!(n && order[0]->o.lives)) {
+  // (run 596: and at eight colours with garbage on its way and none on the board, lines that live are asked too -- READY WHEN IT LANDS
+  // (rank.c) orders lines that live by it, but a line that lives was never asked, so between waves the break was never kept ready: run
+  // 595's four losses were all no-line, three early)
+  if (!(n && order[0]->o.lives) || readyLiving()) {
     int own = 0; for (int i = 0; i < n; i++) own += !EXTRA(order[i]);
     for (int i = 0; i < n; i++) if (!EXTRA(order[i])) { readyShare(own--); readyNextFor(order[i]); }
     readyShare(0); sortJudged(order, n);

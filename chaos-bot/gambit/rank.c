@@ -233,8 +233,11 @@ static void holdCand(const Read *R, int wait, Judge *J) {
 // A DIG THAT CAN WAIT: a line toward a break that lives no longer than the hold, and is still done before the hold is lost after one
 // more decision (react frames) -- never one that leaves the board nearer a break than the hold does: the frames it waits are frames
 // the break is no nearer in
+static int garbageComing(void);
+// (run 596: at eight colours, with garbage on its way and none on the board, a line that lives is asked its readiness too)
+static int readyLiving(void) { return decQ.b && decQ.b->colors >= 8 && !decF.under && garbageComing(); }
 static void readyNextFor(Judge *J) {
-  if (J->o.lives || J->readyNext != NOT_ASKED) return;
+  if ((J->o.lives && !readyLiving()) || J->readyNext != NOT_ASKED) return;
   J->readyNext = readyNextOf(J->k.seq, J->k.nseq, J->hold ? 0 : J->settled, &J->extLost);
 }
 static int digWaits(const Judge *k, const Judge *H, int32_t react) {

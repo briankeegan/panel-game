@@ -2015,6 +2015,9 @@
 # run 594 -- (result, 14:58-15:06 ET 12-02) set-up guard: 8 colours 3/8 (bar 7/8). Current bot fb11a51.
 # run 595 -- 8 colours only: current bot fb11a51 plus the 30-panel floor until garbage lands for lines counted living by the horizon too
 #   (rank.c; run 594 chain s21 met its first garbage with 18 panels). 8 colours s21-22
+# run 595 -- (result, 15:08-15:16 ET 12-02): 8 colours 4/8 (bar 7/8). Current bot 3873003. All four losses no-line, three early.
+# run 596 -- 8 colours only: current bot 3873003 plus, at eight colours with garbage on its way and none on the board, lines that live
+#   are asked their readiness too, so READY WHEN IT LANDS orders them (decide.c, rank.c readyLiving). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

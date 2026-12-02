@@ -1544,3 +1544,8 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   8 colours was 7/8 (and 6/8 held out) on it. If it holds there, the additions are what cost 8 colours -- find which, not guess.
 - run 602 (12-02 18:15-18:23 ET): run 227's bot -- 6/8: now the current bot (286d0b3). run 603: + where the next piece lands.
 - run 604 (12-02 ~18:35 ET): current bot 168f23f + room for what is coming at 8c (losses at 48-49 panels).
+- run 604 (12-02 18:35-18:43 ET): room for what is coming at 8c -- 5/8 (lost chain s21 18533, combo s21 8508, combo s22 4418), off.
+- **WHERE 8 COLOURS STANDS (12-02 18:50 ET, history.txt runs 540-604, 512 games): 253/512 = 49% survived.** Per game: chain s21 48%, chain
+  s22 59%, combo s21 58%, combo s22 64%, insane s21 36%, insane s22 42%, thicc s21 47%, thicc s22 41%. No game is a sure loss and none a sure
+  win: every bot since run 540 plays each game at about even odds. 7/8 needs ~88% a game. Rank rules moved single games, never the rate --
+  the gap is the bot's strength under garbage at 8 colours (no break found), not a game to fix.

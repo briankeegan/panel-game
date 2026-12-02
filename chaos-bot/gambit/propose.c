@@ -1266,7 +1266,7 @@ static int proposeAll(const Read *R, const Found *S, Cand *out, int cap) {
   // (run 122: and above six colours whenever garbage is held up -- run 121 8 colours thicc s5, garbage left on a three-panel tower in
   // column 0 over cleared columns 1-5 at 658, no break in reach, lost at 643 game frames: the tower walked out from under it lets it down)
   // (run 154 measured the above-six-colours branch off: 3/8 against 5/8 -- back on)
-  if (R->topped || R->dying || R->under) {
+  if (R->topped || R->dying || (decQ.b->colors > 6 && R->under)) {
     static Perches pd; perchedDrops(decQ.b, &pd);
     for (int i = 0; i < pd.n; i++) { int m0 = n; ADD(PLAY_LEVEL, pd.seq[i], pd.len[i], -1, 0); if (n > m0) out[m0].drop = 1; }
   }
@@ -1287,7 +1287,7 @@ static int proposeAll(const Read *R, const Found *S, Cand *out, int cap) {
   // (run 131: whenever the two panels swapped are at rest -- lineUpSwaps swaps only resting panels -- not only on a board with nothing
   // moving: under garbage something is nearly always popping or falling, and run 130's losses held 15-22 times a minute at the end)
   // (run 158 measured the line-up swaps off on the wide search: 4/8 against 5/8 -- back on)
-  if (!swapQueued(decQ.b)) {
+  if (decQ.b->colors > 6 && !swapQueued(decQ.b)) {
     // (run 139 offered five, not three: 3/8 against 6/8 -- back to three)
     int32_t lu[3]; int nlu = lineUpSwaps(decQ.b, lu, 3);
     for (int i = 0; i < nlu; i++) { if (seenDigHas(decQ.b, lu[i])) continue; int32_t one = lu[i]; ADD(PLAY_SETUP, &one, 1, -1, 0); }

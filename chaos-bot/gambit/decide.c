@@ -37,7 +37,6 @@ static int32_t raiseOpening, raiseTo, raiseRows;
 // faster level, or the speed's climb through a game, lowers it by itself. Never below CHAOS_RAISE_MIN rows (a board needs rows to
 // break with) nor above the height less CHAOS_BLOCK_ROWS.
 #define CHAOS_BLOCK_ROWS 3
-static int32_t survLast;   // (run 456: survival's last word, the decisions it turned)
 static int32_t decFuelLow;   // (the fuel raise's test this decision, logged as fuel=: 0 not low, 1 low, 2 low with room)
 #define CHAOS_QUEUE_WAIT 10    // (pieces waiting from which a stopped board is left quiet for the queue: run 79)
 #define CHAOS_QUEUE_LIMIT 50   // (pieces waiting: the loss at this many, chaos Stack queue limit)
@@ -54,15 +53,11 @@ static int32_t refillAsked, refillReady, refillAlive;   // (the floor's raise: t
 static int32_t raiseWait; static Board *raiseWaitBoard;   // (the floor's raise put off to the frame the stack takes one, and that board)
 static int32_t opLineOn;
 #define TA_LINKS 13        // a design this long is built at once
-// (run 462: 300, was 600 -- built after half: 150 ms, two decisions. Run 441-454's 7-colour stages fired 2-6 designs of 1-3 links a stage,
-// each searched ~300 ms of decisions first; the rows come from the chains taken on as they fall, so the falls begin sooner)
-#define TA_DESIGN_MS 300   // the time searched on a design before it is built, at most -- a short start fired soon; the chain is
+#define TA_DESIGN_MS 600   // the time searched on a design before it is built, at most -- a short start fired soon; the chain is
                            // taken on while it falls
 #define TA_MAXSW 10        // the swaps a design may take
-// (run 472: 100 lines a level, 6 swaps deep (were 80 and 8) -- run 470 at 6 deep found 51-64% (46-56%) and 15:6 at 29.4/31.1; run
-// 471 at 7: 27.2/25.9; run 464's 60 lines at 8 deep: 29.4 a minute. The shallower search spends its time on breadth)
-#define TA_EXT_WIDTH 100   // the chain going's search: the lines a level keeps, and its swaps deep (the chain puzzles: 80 and 9 went
-#define TA_EXT_DEPTH 6     // furthest on the huge tower, 12 links where 40 and 6 reached 8 to 11)
+#define TA_EXT_WIDTH 80    // the chain going's search: the lines a level keeps, and its swaps deep (the chain puzzles: 80 and 9 went
+#define TA_EXT_DEPTH 8     // furthest on the huge tower, 12 links where 40 and 6 reached 8 to 11)
 #define TA_TOP 10          // the stack's top at which a design is built whatever it holds, and the raise's -- a chain is taken to 13 only
                            // with the panels for it: the chain going finds its next link 46% of the time at 8 links, 25% at 10
 #define TA_MARGIN 30       // the frames to spare when the trigger goes down
@@ -194,10 +189,7 @@ static int readBoard_(Read *R) {
   // while the board is lost within OPENER_LOST, its breaks the board's way out, and the opener takes up again once it stands -- its
   // chains, thrown before or after, add up to the eight; set 86 combo_storm 2, a 4 thrown, the opener ended, and a 5 at 1027 the mode's)
   openerPaused = aboutLost && !openerOver;
-  // (run 588: at eight colours the opener ends once garbage is told of -- the block on its way is broken with what the opener has not spent:
-  // chain s21 met its first garbage with 18-21 panels (opening-spent) in runs 556-587 again and again, lost at 1001 in run 587; run 571 (no
-  // opener at eight colours) met it with 30-37)
-  if (((theOpp.has && theOpp.out) || thrown || (decQ.b && decQ.b->colors >= 8 && (decQ.narr > 0 || decQ.b->ninc > 0))) && !openerOver) {
+  if (((theOpp.has && theOpp.out) || thrown) && !openerOver) {
     openerOver = 1; openerAt = decQ.b->clock;
     if (nswitch && modeRule < 0) modeRule = modeAt(0);   // (switching: the schedule's first mode from the opener's end on)
     int ni = modeRule >= 0 && thenRule >= 0 ? namedRule(modeRule) : -1;
@@ -207,11 +199,6 @@ static int readBoard_(Read *R) {
   int oi = -1;
   for (int i = 0; i < theTables.n && oi < 0 && !openerOver && !openerPaused && modeRule < 0; i++) if (theTables.r[i].table == 2) oi = i;
   int pausedRule = openerPaused ? (thenRule >= 0 ? namedRule(thenRule) : nswitch ? namedRule(modeAt(0)) : -1) : -1;
-  // (run 339: ONE GAME EVERYWHERE -- the owner: it plays the same regardless, garbage always taken as coming; a Line Clear stage measures
-  // the rows that game sends, it is not played another way. lineclear.words (time attack) is retired, and so is the switch to it on a
-  // clock with nobody across (run 338))
-  // (run 346: the quiet board's attack (runs 340-345) taken out -- with garbage taken as coming its play sent no more rows (run 345 Line Clear
-  // 0/8 at 11.9 a minute, run 339's 11.7 without it), and played as though none could come it cost 8 colours (run 342 2/8). One game)
   int ri = oi >= 0 ? oi : pausedRule >= 0 ? pausedRule : modeRule >= 0 ? namedRule(modeRule) : chooseRule(F);
   // (THE MODE DEBOUNCED -- the owner: a board flickering at a line does not switch the mode back and forth: the enemy topped out calls
   // finish them at once; any other change of the mode the facts call is played once it has been called MODE_DEBOUNCE frames running)
@@ -226,19 +213,13 @@ static int readBoard_(Read *R) {
   if (ri < 0) return 0;
   const Rule *rule = &theTables.r[ri];
   R->rule = ri;
-  // (run 343: garbage is always taken as coming -- the owner: assume garbage is being sent. The attacking rule a quiet board plays (run
-  // 340) keeps every rule that guards against garbage: nothing is played as though none can come. Run 342 8 colours 2/8 (6/8 before):
-  // the opening is quiet until the first garbage, and time attack's no-garbage play raised it high and spent it -- four early losses)
-  ruleNoEnemy = 0; (void)asksNoEnemy;
+  ruleNoEnemy = asksNoEnemy(rule);
   // (A GAME WITH GARBAGE IN IT: garbage on the board once this game, or on its way -- a stack topped by its own rise is none. The floor,
   // the searches' and the rank's, and the floor's raise are the next break's material; with no garbage ever, endless, they hold the stack
   // seven rows high at forty-seven frames a row)
   if (F->known[FACT_US_CONTACT] || decQ.narr > 0 || decQ.b->ninc > 0) garbageSeen = 1;
   int garbageGame = garbageSeen;
-  // (run 399: THE MATERIAL FLOOR IN EVERY GAME FROM THE START -- was only once garbage had come: before the first block, and in a game none
-  // comes to, nothing kept the panels the next break or chain is made of. Run 398 8 colours thicc s22: a 12-panel clear before the first
-  // garbage (50 panels to 34), the board thin when the waves came, lost at 1477; Line Clear's losses starved)
-  R->keep = rule->keep.on ? rule->keep : theTables.keep; R->keepOn = R->keep.on;
+  R->keep = rule->keep.on ? rule->keep : theTables.keep; R->keepOn = R->keep.on && garbageGame;
   floorKeep = R->keep; floorKeepOn = R->keepOn; floorOf = decisionFloor;
   R->list = rule->list; R->end = rule->end;
   // (run 97, CHAOS, THE COMBO SIZE BY THE PANELS: a four buys about 23 frames of freeze and stop a panel, an eight about 15 (40 x
@@ -270,8 +251,7 @@ static int readBoard_(Read *R) {
   // (run 155: the 8-colour aims off, the profile's own list kept -- run 110 brought them in on the narrow search (40 x 7), measured now
   // on the wide one (64 x 6))
   // (run 155 measured them off on the wide search: 2/8 -- back on)
-  // (run 338: in every game with garbage able to come -- was above six colours only, a mode; a game with nobody across keeps its rule's list)
-  if (R->list.n > 0 && !ruleNoEnemy) {
+  if (decQ.b->colors > 6 && R->list.n > 0) {
     List L; memset(&L, 0, sizeof L);
     // (run 121: starving -- garbage on the board and under four rows' worth of panels -- each aim is met only by a line that breaks
     // garbage (facts.c: brk 1): a chain breaking nothing spends the panels the next break needs. Run 119 thicc s5, 40 -> 13 panels on
@@ -330,12 +310,6 @@ static int readBoard_(Read *R) {
     }
     R->list = L;
   }
-  // (run 353: A QUIET BOARD AIMS AT LONG CHAINS -- no garbage on the board, queued or told of: time attack's list (a chain of 8 or more) in
-  // place of the stop-time list above, which is for a board under garbage. Run 352 Line Clear: the 7-colour stages' designs fired at 1-2.6
-  // links (3-5 at 6 colours), 15-19 rows a minute where 25-30 were asked)
-  { int quiet = taQuiet && decQ.narr == 0 && decQ.b->ninc == 0 && !garbOnBoard() && !F->known[FACT_US_CONTACT];   // (taQuiet: the last decision's, run 357)
-    int ti = namedRule(0);
-    if (quiet && ti >= 0 && theTables.r[ti].list.n > 0) R->list = theTables.r[ti].list; }
   // (EIGHT AND UP -- the owner: 8x plus, 9s and 10s alike: in a list that asks combos and no chain, an entry of exactly eight asks eight
   // or more -- a two-column eight of 11 or 12 panels is the attack asked, never a combo outside the list taken out as a wasted three;
   // set 86 combo_storm 1, 261 of 277 eights taken out so)
@@ -371,7 +345,7 @@ static int readBoard_(Read *R) {
   // spends the panels the board digs out with; one already begun is the line in progress, never dropped for the frame: rank.c judgeCand)
   if (oi >= 0 && ri == oi && decF.next != NOT_ASKED && decF.next > 0 && (R->by == NOT_ASKED || decF.next < R->by)) R->by = decF.next;
   // (below the material floor a step that clears and breaks nothing is out, as the judge drops it)
-  R->belowFloor = R->keepOn && R->keep.t[KEEP_MATERIAL].op && !test(F->v[FACT_US_MATERIAL], R->keep.t[KEEP_MATERIAL]);
+  R->belowFloor = garbageGame && R->keepOn && R->keep.t[KEEP_MATERIAL].op && !test(F->v[FACT_US_MATERIAL], R->keep.t[KEEP_MATERIAL]);
   theList = R->list; listOn = 1; decF.belowFloor = R->belowFloor;
   // (an eight is set up ahead wherever some mode asks one -- outcome.c twinAfter, rank.c 7d)
   twinWanted = 0;
@@ -379,11 +353,6 @@ static int readBoard_(Read *R) {
   // (garbage on the board: the search asks every entry to break it too; garbage on it or topped out, the deadline is a break's -- before
   // the board dies; the rule's `by` is an attack's)
   R->under = !theTables.underIgnore && F->known[FACT_US_CONTACT];
-  // (run 358: quiet is nothing coming now -- no garbage on the board, queued or told of (run 357's twenty seconds without any: 8 colours 1/8
-  // all the same, the quiet play hardly running; Line Clear would lose its first twenty seconds -- the owner: no trade-off, both)
-  // (run 360: and past the opening -- OPENING_RAISE frames, or garbage first reaching the board: a training game is quiet until its first
-  // wave (~700 frames), and run 358's 8 colours lost two openings with the quiet play on (opening spent))
-  taQuiet = decQ.narr == 0 && decQ.b->ninc == 0 && !garbOnBoard() && !R->under && (decQ.b->clock >= OPENING_RAISE || F->known[FACT_US_CONTACT] || gambitHit);
   if (R->under) { for (int i = 0; i < R->guides.n; i++) R->guides.aim[i].brk = 1; R->end = 1; }
   decF.under = R->under;
   // (the owner: the reason is dying -- the rise tops the board out as surely as garbage lands on it, and the moves that keep it alive are
@@ -428,7 +397,6 @@ static int readBoard_(Read *R) {
   int32_t to = rule->raiseTo ? rule->raiseTo : theTables.raiseTo;
   if (to < 0) to = chaosRaiseTo(decQ.b);   // (chaos: the rules' "raise": {"to": -1} -- the ceiling read off the level being played)
   int opening = !gambitHit && !F->known[FACT_US_CONTACT] && !R->topped && decQ.b->clock < OPENING_RAISE;
-  rankNotHit = !gambitHit && !F->known[FACT_US_CONTACT] && !R->topped;   // (run 593: rank.c)
   // (and A LOW STACK: under LOW_ROWS rows of panels, not topped, it is raised all the same -- the owner's rule: below six rows, raise high;
   // in a game garbage has reached or is on its way to -- the owner: the opener raise changed only where it kills, and with no garbage
   // ever it does: endless at level 11, 15 of 28 raising, 25 of 28 not)
@@ -455,51 +423,9 @@ static int readBoard_(Read *R) {
   // (TIME ATTACK'S RAISE: no design being built and the stack under its top -- the owner: flatten, raise to the top, then the chain; no
   // garbage is coming, so the rows are raised as they are, never held to a break's readiness. The top is TA_TOP less each row the tallest
   // column stands over the shortest past TA_EVEN: an uneven stack raised to TA_TOP puts its tallest column where the rise ends it)
-  // (run 281: above six colours the top lowered only past TA_EVEN + 1 rows of unevenness -- seven colours flatten slowly, and runs 277-280's
-  // 15:6 stood on ~30 panels: the chain going takes a falling chain on with the panels there are; run 258 took the lowering off whole)
-  int32_t taTo = TA_TOP - imax(0, evenOf(decQ.b) - (TA_EVEN + 1));
-  // (run 354: A QUIET BOARD RAISES -- no garbage on the board, queued or told of, past the opening: up to QUIET_TOP rows (time attack's
-  // TA_TOP less two: a block told of meanwhile stops the raise where the board lives through it, as any raise). Run 353 Line Clear's 7-colour
-  // stages raised 0-2 times and sent 16-21 rows a minute; run 340, raising 27-37 times, 25-28)
-  // (run 355: 10, time attack's own top -- run 354 at 8: 25.5 rows a minute (20.1), the 7-colour stages raising 8-15 times and sending 20-25
-  // where 25-30 are asked)
-  // (run 441: 11, a row over time attack's top, the unevenness lowering it as time attack's -- runs 354-355: 8 rows sent 25.5 a minute,
-  // 10 sent 28.4; Line Clear 15:6 still 23-27 where ~33 is asked (runs 435, 440))
-  // (run 452: back to 10 under time attack's top -- run 451 margin 4 on the bot with 11: 4/8 (8/8 on run 408's), the quiet spells there
-  // the longest; Line Clear 6/8 with 11 or 10)
-  #define QUIET_TOP 10
-  if (!ruleNoEnemy && taQuiet) taTo = imin(taTo, QUIET_TOP);
-  // (run 358: RAISE HIGH WITH A BREAK READY -- the owner: generally the best move is to raise high and have a break. The quiet raise only
-  // while QUIET_READY matches or more are a swap away on the board (judge.c readyOf): one breaks what lands, one after it)
-  // (run 362: off (0) -- runs 359 and 361 Line Clear with it at two and one: 23.2 and 23.5 rows a minute, 28.4 without it (run 355); 8 colours
-  // 3/8 both times with it)
-  #define QUIET_READY 0
-  int32_t qReady = 0, qReadyBreak = 0; if (taQuiet && !ruleNoEnemy) readyOf(decQ.b, &qReady, &qReadyBreak);
-  int taRaise = (ruleNoEnemy || (taQuiet && qReady >= QUIET_READY)) && !opening && !refill && !R->topped && !R->taDying && !taOn && panelTop(decQ.b) < taTo;
+  int32_t taTo = TA_TOP - imax(0, evenOf(decQ.b) - TA_EVEN);
+  int taRaise = ruleNoEnemy && !opening && !refill && !R->topped && !R->taDying && !taOn && panelTop(decQ.b) < taTo;
   if (taRaise) to = taTo;
-  // (run 253: and with nobody across the opening raises to time attack's top too, not to the chaos ceiling, which keeps room for blocks
-  // that cannot come there -- run 247 tried it on run 241's bot (the design never built then): rows a minute up, one stage fewer. Now the
-  // design is searched and built (runs 251-252): Line Clear 15:6 at 28-29 rows a minute where about 32 are asked)
-  // (run 386: RAISE HIGH WITH A BREAK READY, IN THE OPENING TOO (run 367's) -- the owner: generally the best move is to raise high and have
-  // a break. Any game, nothing told of or queued and OPEN_READY matches or more a swap away: the opening raises to time attack's top; a
-  // block told of meanwhile stops it where the board lives through it (OPEN_TOP's cap below). Run 367: 8 colours 6/8 (this bot's own
-  // level on the same play, runs 363/382/383/385: 7, 5, 2, 3), Line Clear 6/8, the 6-colour stages faster)
-  // (run 394: three, was two -- runs 386-393 on the opening raised high: 8 colours lost to the opening raised high (opening-high) in most
-  // runs, Line Clear to the opening spent; a surer break in hand before the opening goes high)
-  // (run 481: four, was three -- run 480 chaos mode insane s28: the opening raised to 48 panels by 518, the first blocks spent it to 12 by
-  // 1448 with nothing to break them, lost at 1948)
-  // (run 494: back to three for the test -- the final bot's 8 colours lost early (2002, 2803, 5375) in runs 492-493)
-  #define OPEN_READY 3
-  int openHigh = 0;
-  // (run 421: the ready matches counted within OPEN_TOP_ROWS of the stack's top -- the break must be where the block lands: run 420 8 colours
-  // insane s22 raised 36 to 60 panels before the first wave with matches a swap away low in the stack, lost at 988 (and at 572 and 1566 before))
-  #define OPEN_TOP_ROWS 2
-  // (run 425: and only while the board's own rise leaves it OPEN_SAFE frames -- run 424 8 colours combo s22: raised to 48 panels, the rise
-  // alone then losing it by 539, so 9-12 panels at a time were cleared for stop before any garbage, 31 left when the first block came, lost at 946)
-  #define OPEN_SAFE 900
-  if (opening && !ruleNoEnemy && decQ.narr == 0 && decQ.b->ninc == 0)
-    openHigh = topReadyOf(decQ.b, OPEN_TOP_ROWS) >= OPEN_READY && (!F->known[FACT_US_DIES] || F->v[FACT_US_DIES] <= 0 || F->v[FACT_US_DIES] >= OPEN_SAFE);
-  if ((ruleNoEnemy || openHigh) && opening && !R->topped && taTo > to) to = taTo;
   raiseRefill = refill; raiseOpening = opening; raiseTo = to;
   int32_t rowsUp = to - (opening ? fullTop(decQ.b) : panelTop(decQ.b));
   if (chaosFuelRaise) { to = panelTop(decQ.b) + 1; rowsUp = 1; }   // (one row at a time: the next decision asks again)
@@ -525,7 +451,7 @@ static int readBoard_(Read *R) {
   // (run 162: 2/8 -- off)
   if (0 && !chaosOpenQuiet && decQ.b->colors > 6 && !F->known[FACT_US_CONTACT] && !R->under && panelTop(decQ.b) < LOW_ROWS) chaosOpenQuiet = 1;
   // (run 160: and the other side -- above six colours, the opening's stack at seven rows or more makes room: rank.c)
-  chaosOpenHigh = opening && panelTop(decQ.b) >= LOW_ROWS + 1;
+  chaosOpenHigh = opening && decQ.b->colors > 6 && panelTop(decQ.b) >= LOW_ROWS + 1;
   R->low = to && (opening || refill || taRaise) && rowsUp > 0 && chaosRaisable; R->up = R->low && !cascadeLive(decQ.b) && canRaiseNow;
   refillAsked = refillReady = refillAlive = 0; raiseWait = 0; opRaiseLog[4] = 0;
   // (THE FLOOR'S RAISE, TIMED: a board busy now -- a cascade, panels moving, the shake -- is one the engine would not raise; it is run on,
@@ -568,16 +494,6 @@ static int readBoard_(Read *R) {
     // (the opening's raise a row a decision: the next decision looks again, and garbage told of meanwhile stops it where the board lives
     // through it -- set 86 large_garbage 2 finish: four rows raised at 192 in one go, a tall block told of at 209, the board lost at 744)
     if (opening && rows > 1) rows = 1;
-    // (and the opening's raise never takes the tallest column past OPEN_TOP rows (vanilla GameCreator 97d4a50f78 + 33e255e18d, ported run
-    // 311) -- garbage is coming in every game with somebody across: run 310 8 colours lost insane s21 at 4115 and s22 at 2762, both early;
-    // vanilla: a start whose column stood seven rows raised to nine, blocks landing on it at 455, lost by 900. Time attack keeps its own top)
-    #define OPEN_TOP 6
-    // (run 318: above six colours only -- added at 8 colours (run 311))
-    // (run 334: off -- run 333 7 colours lost thicc s23 at 2515 and thicc s24 at 1284, both early, with it on)
-    // (run 337: the same in every game, by what the board shows, never by the mode -- the owner: the bot plays the same whatever the
-    // mode, as it will on the server. The cap holds while garbage is told of, queued or on the board: run 335 8 colours with it off lost
-    // thicc s21 at 2128 and thicc s22 at 5780, both early under garbage; run 333 7 colours with it on in every opening lost two early)
-    if (opening && !ruleNoEnemy && (rq.narr > 0 || R->under || rq.b->ninc > 0)) rows = imin(rows, OPEN_TOP - panelTop(rq.b));
     if (rows <= 0) { R->up = R->low = 0; raiseWait = 0; } else to = fullTop(rq.b) + rows;
   }
   R->to = to;
@@ -948,10 +864,7 @@ static int ranked(const Read *R, const Found *S) {
   readyShare(0); readyFresh = 0; readyKnownOnly = 0;
   sortJudged(order, n);
   // (none lives: each is asked too whether a break is in reach once the next block lands -- the order puts those first)
-  // (run 596: and at eight colours with garbage on its way and none on the board, lines that live are asked too -- READY WHEN IT LANDS
-  // (rank.c) orders lines that live by it, but a line that lives was never asked, so between waves the break was never kept ready: run
-  // 595's four losses were all no-line, three early)
-  if (!(n && order[0]->o.lives) || readyLiving()) {
+  if (!(n && order[0]->o.lives)) {
     int own = 0; for (int i = 0; i < n; i++) own += !EXTRA(order[i]);
     for (int i = 0; i < n; i++) if (!EXTRA(order[i])) { readyShare(own--); readyNextFor(order[i]); }
     readyShare(0); sortJudged(order, n);
@@ -1319,25 +1232,6 @@ static int ranked(const Read *R, const Found *S) {
 typedef struct { const Judge *top, *line; int32_t name, nlive, ncands, urgent, wait, deferred; } Played;
 // (the hold put in a line's place only where the board it leaves is lost no sooner, as the engine has it: the owner -- you can't choose to
 // die)
-#define TA_WALL_FRAMES 150    // the frames before the game's time limit from which a falling chain is let end: a link or two, and the
-                              // rows' way across -- a chain's slab leaves the telegraph once finalized and 91 frames past its first link,
-                              // and lands 60 later (GarbageQueue.lua STAGING_DURATION, GARBAGE_DELAY_LAND_TIME; run 271: 150, was 120)
-// (run 339: no time limit is read -- every game is played the same; the wall's rules below only ever applied to time attack, now retired)
-// (run 382: THE GAME'S CLOCK read again -- the owner: they all use the clock. A match with a time limit (Match.lua timeLimit, in frames:
-// bench/play.sh passes it as GC_GAMBIT_TIME_LIMIT; unset or 0 for a game with none) sends a chain's rows only when the chain ends, so
-// within TA_WALL_FRAMES of the limit the chain going is no longer extended and the chain is let end)
-char *getenv(const char *);
-static int32_t gameTimeLimit(void) {
-  static int32_t lim = -1;
-  if (lim < 0) { const char *e = getenv("GC_GAMBIT_TIME_LIMIT"); lim = 0; for (; e && *e >= '0' && *e <= '9'; e++) lim = lim * 10 + (*e - '0'); }
-  return lim;
-}
-// (run 383: read on the game's frame count, the one its decisions are logged on and its stage ends on (7243-7252 there) -- run 382 15:6 s35
-// extended its chain at 7143 and 7169 (to 9 links at the end, 56.5 rows of 60): the stopwatch read had not reached the wall)
-// (run 427: on the stage's own clock, the stopwatch -- the board's clock runs ~180 frames ahead of it (the countdown), so the max of the two
-// stopped the chain going ~330 frames before the stage's end: run 426 15:6 s35 held, levelled and raised from 6929 (board clock) to the end,
-// 31.7 rows a minute, about 32 asked. The stage ends at 7243-7252 on the stopwatch (result.txt frames))
-static int taWallNear(const Board *b) { int32_t lim = gameTimeLimit(); return lim > 0 && b->stopWatch >= lim - TA_WALL_FRAMES; }
 static int taHoldNoSooner(const Judge *line, int n) {
   if (!line) return 1;
   for (int i = 0; i < n; i++) if (order[i]->k.play == PLAY_HOLD) return diesAt(order[i]) >= diesAt(line);
@@ -1730,9 +1624,7 @@ static Played playOf(const Read *R, int n) {
   // is gone -- a line that saves it is played now)
   int holdLives = 0;
   for (int i = 0; i < n; i++) if (order[i]->hold && !order[i]->o.dead) { holdLost = lostOf(order[i]); holdLives = !!order[i]->o.lives; }
-  // (run 280: never with nobody across above six colours -- the stage is against the clock, and the decisions held so (held=timing) were
-  // 1-13 a 7-colour Line Clear in runs 271-279, each a swap pressed a decision later than it could be)
-  if (P.line && holdLives && !ruleNoEnemy && P.line->apNats >= 2 && P.line->apAts[1] - P.line->apAts[0] > 2 * rankReact && holdLost > P.line->apAts[1] &&
+  if (P.line && holdLives && P.line->apNats >= 2 && P.line->apAts[1] - P.line->apAts[0] > 2 * rankReact && holdLost > P.line->apAts[1] &&
       firstClear(&decQ, P.line->k.seq, P.line->k.nseq, 0) != 0 && !clockOut()) {
     const Judge *L = P.line;
     Outcome d = outcomeOf(L->k.seq, L->k.nseq, L->settled, 0, L->apAts[1] - rankReact);
@@ -2295,12 +2187,7 @@ static Played playOf(const Read *R, int n) {
   taLog = 0; taxMs = -1;
   // (A CHAIN GOING, TIME ATTACK: the extension given the decision's time, and its longest line -- up to 13 -- played, every decision the
   // chain falls; the panel-game puzzles' way: a chain is taken a link at a time, a swap a link, in the time its own clears stop the rise)
-  // (run 270: A STAGE'S WALL -- a Challenge stage (CHAOSBOT_CHALLENGE, the launcher's) ends at two minutes of the stopwatch (Match.lua
-  // timeLimit 120), and a chain's rows are sent when it ends: a chain taken on past the wall sends none of them. Run 269 Line Clear 15:6
-  // s35 counted 64 rows (60 asked) with a 5-chain begun at 7095 still going at the wall. Within TA_WALL_FRAMES of it the chain going is
-  // no longer extended, so the chain ends and its rows land)
-  if ((ruleNoEnemy || taQuiet) && !R->under && !R->topped && clockFrameOut && !clockFrameOut() && (cascadeLive(decQ.b) || decQ.b->chainCounter > 0) &&
-      !taWallNear(decQ.b)) {
+  if (ruleNoEnemy && !R->under && !R->topped && clockFrameOut && !clockFrameOut() && (cascadeLive(decQ.b) || decQ.b->chainCounter > 0)) {
     double keepDue = clockDue, keepShare = clockShare; clockDue = 0; clockShare = 0;
     double left = C2.due ? C2.due - C2.margin - nowMs() : 100, ms = left * 0.8; if (ms < 2) ms = 2;
     readyStop();
@@ -2318,39 +2205,16 @@ static Played playOf(const Read *R, int n) {
         else taLog = -20 - lastDrop;
       }
     }
-    // (run 282: THE LINE BEGUN KEPT -- a new answer takes the place of the line the frame loop is pressing (front.c), so a line whose
-    // deciding swap is due after the next decision is planned again and again and never pressed: run 281's 15:6 s35 played the chain going
-    // five decisions running at 1981-2093 and 391-475, each time a 2-chain foreseen in 1-3 swaps and none made. So the line in progress
-    // (carried) that makes the chain at least as long, and lives as long, is played on in the new line's place)
-    if (taLog == 3 && P.line) {
-      const Judge *NL = P.line;
-      for (int i = 0; i < n; i++) { const Judge *J = order[i];
-        if (!J->carried || J == NL || J->o.dead || J->o.j.made.chain < NL->o.j.made.chain || J->o.j.made.chain <= 0) continue;
-        if (!(J->o.lives || diesAt(J) >= diesAt(NL))) continue;
-        decWhy = __LINE__, P.line = J; taLog = 4; break; }
-    }
-    // (run 442: and where the extension found nothing longer -- the line in progress that makes a chain is played on over the rank's line
-    // making a shorter one (or the hold, where it lives), living as long: run 441's 15:6 stages foresaw 18-30 links a stage and made none of
-    // them, the lines dropped for others (not carried, 3) or held (2) -- 63-69 rows made where ~66 and the enemy's recovery are asked)
-    else if (taLog != 3) {
-      const Judge *NL = P.line; int32_t nc = NL ? NL->o.j.made.chain : 0;
-      for (int i = 0; i < n; i++) { const Judge *J = order[i];
-        if (!J->carried || J == NL || J->hold || J->o.dead || J->o.j.made.chain < 2 || J->o.j.made.chain <= nc) continue;
-        if (!(J->o.lives || (NL && diesAt(J) >= diesAt(NL)))) continue;
-        decWhy = __LINE__, P.line = J; taLog = 5; break; }
-    }
     clockDue = keepDue; clockShare = keepShare;
   }
-  else if ((ruleNoEnemy || taQuiet) && !R->under && !R->topped && clockFrameOut && !clockFrameOut() && !cascadeLive(decQ.b) && !R->pop) {
+  else if (ruleNoEnemy && !R->under && !R->topped && clockFrameOut && !clockFrameOut() && !cascadeLive(decQ.b) && !R->pop) {
     double keepDue = clockDue, keepShare = clockShare; clockDue = 0; clockShare = 0;
     static CbGrid G; cbOfBoard(decQ.b, &G);
     if (taHave) { int sft = cbShiftOf(&G, &taD); if (sft < 0) { taReset(); taLog = -1; } else cbShiftUp(&taD, &G, sft); }
     int nfull = 0; for (int r = 1; r <= G.rows; r++) nfull += cbFull(&G, r);
     // (flattened and raised first -- the owner's order: a design is searched only on a board with TA_FULL full rows; till then the board
     // is played as any is, levelled and raised)
-    // (run 251: above six colours from 4 full rows, not 6 -- run 250 Line Clear 15:5 (7 colours): the design never built in 312 decisions,
-    // 190 of them never searched, the chains only those taken on as they fell; 23-28 rows a minute where 26-32 were asked)
-    if (!taOn && nfull < 4) { if (taHave) { taReset(); taLog = -4; } }
+    if (!taOn && nfull < TA_FULL) { if (taHave) { taReset(); taLog = -4; } }
     else if (!taOn) {
       double left = C2.due ? C2.due - C2.margin - nowMs() : 100, ms = left * 0.7; if (ms < 2) ms = 2;
       readyStop();
@@ -2362,9 +2226,7 @@ static Played playOf(const Read *R, int n) {
       int32_t v = cbDesignAll(&G, taHave ? &taD : 0, ms, &D, &tr, &links, &sw);
       taMs += ms;
       if (tr && v > 0 && (!taHave || v >= taVal)) { taD = D; taTr = tr; taLinks = links; taSwaps = sw; taVal = v; taHave = 1; }
-      // (run 252: above six colours built after half the search -- searched from 4 full rows now (run 251), the design was let go 18 times in
-      // run 251 Line Clear 15:6 s35 (the board no longer held it) and never built, 67 decisions searching; 15:5 s36 built it 11 times and won)
-      if (taHave && (taLinks >= TA_LINKS || taMs >= TA_DESIGN_MS / 2 || panelTop(decQ.b) >= TA_TOP)) taOn = 1;
+      if (taHave && (taLinks >= TA_LINKS || taMs >= TA_DESIGN_MS || panelTop(decQ.b) >= TA_TOP)) taOn = 1;
       // (and while it is searched, the board is left as it is -- a swap played meanwhile changes the rows the design is of -- unless it
       // is dying or raised: a raise only lifts the rows)
       else if (taHave && !R->taDying && !R->up && taHoldNoSooner(P.line, n)) decWhy = __LINE__, P.line = 0;
@@ -2395,15 +2257,9 @@ static Played playOf(const Read *R, int n) {
     }
     clockDue = keepDue; clockShare = keepShare;
   }
-  // (and the rank's own line that takes the falling chain on, near the wall, held -- the chain let end, its rows sent -- where the board
-  // lives as long held)
-  // (run 271: any line, not only one the judge counts as lengthening it -- run 270 15:6 s36's 2-chain fired at 7047 was taken to 6 by
-  // 7224 through lines carried on and set-ups; and no line put in the hold's place on the way to the action, below)
-  int wallHold = (ruleNoEnemy || taQuiet) && taWallNear(decQ.b) && decQ.b->chainCounter > 0 && !R->taDying;
-  if (wallHold && P.line && taHoldNoSooner(P.line, n)) decWhy = __LINE__, P.line = 0;
   // (AND NO WAITING WHERE THERE IS A WAY TO THE ACTION: where the move is the hold or a line in progress waiting for the board, the best
   // line on the way to the action (enRoute) is played instead -- lost no sooner than the hold, the next break's reserve kept)
-  if (!R->up && !P.wait && enOn && !wallHold && (!P.line || P.line->k.play == PLAY_CARRYWAIT)) {
+  if (!R->up && !P.wait && enOn && (!P.line || P.line->k.play == PLAY_CARRYWAIT)) {
     const Judge *H = 0; for (int i = 0; i < n && !H; i++) if (order[i]->hold) H = order[i];
     const Judge *T = P.top ? P.top : H;   // (the line it would take the place of: the order's first, the hold among them)
     for (int i = 0; i < n && H && T && !H->o.dead; i++) { const Judge *J = order[i];
@@ -2434,11 +2290,7 @@ static Played playOf(const Read *R, int n) {
   // (run 166: above six colours from twenty-five waiting, not thirty-five -- the late 8-colour losses carry 20-35 waiting for thousands of
   // frames (run 165 insane s8: 21-35 from 12000 to the loss at 20355); only a quiet board drops, and from 25 the slabs held back come down
   // at once. Run 142 lowered the ranking rule (the top row kept empty) instead: 2/8)
-  // (run 234: above six colours from fifteen waiting -- run 232 7 colours thicc s24 17000-19013: 26-32 waiting for a thousand frames with
-  // 14-20 panels on the board, the breaks three cells each, lost at 19013; what drops and is broken is the panels the board was short of)
-  // (run 418: and only with three rows' worth of panels to break what drops with -- runs 410-416 on it: the starving modes (NST, chaos mode,
-  // training_random) lost starved, the garbage let down onto a board with nothing to break it)
-  int queueNear = decQ.b->marginTime == 1 && decQ.b->ninc >= CHAOS_QUEUE_LIMIT - 42 && panelsOn(decQ.b) >= 3 * W;   // (run 408: from eight -- at six (runs 406-407) 8 colours 6/8, 1 HP 8/8, 7 colours 2/8; at ten (run 405) 7 colours 8/8, 8 colours 4/8) (run 406: from six waiting -- run 405 from ten: 7 colours 8/8, 8 colours 4/8 all late with 13-19 waiting; run 405: from ten, was fifteen -- run 403 7 colours insane s24, 16-23 waiting, lost at 20107)
+  int queueNear = decQ.b->marginTime == 1 && decQ.b->ninc >= CHAOS_QUEUE_LIMIT - (decQ.b->colors > 6 ? 25 : QUEUE_ROOM);
   if (P.line && (!R->under || queueNear) && !R->up && decQ.b->ninc > 0 && P.line->apBroke <= 0) {
     int32_t waiting = 0;
     for (int i = 0; i < decQ.b->ninc; i++) waiting += decQ.b->inc[i].height > 0 ? decQ.b->inc[i].height : 1;
@@ -2459,26 +2311,6 @@ static Played playOf(const Read *R, int n) {
   // (runs 78-79 left the board quiet for the queue -- a living hold, then the hold while stopped: level 7 2/8 both times. A quiet board
   // drops nothing with anything in the top row (Stack:shouldDropGarbage: panels_in_top_row first): run 79 combo s1 held 150 frames at
   // stop 258-114 with 25 waiting and none dropped. Reverted; run 80 digs instead (rank.c))
-  // (run 456: SURVIVAL'S LAST WORD -- under garbage, every option lost, the move played no less than a break's time (rankSave) sooner lost
-  // than the latest-lost option: that one is played. Runs 452-455's 8 colours losses: picks lost 50-200 frames sooner put first by rules
-  // each with its own reason (the tower, the plan kept, the backlog dug, the window spent) -- k1220 hold at 164 over 228, k1108 carry at
-  // 149 over 359, k1415 ready at 148 over 333, k1322 carry at 51 over 151)
-  // (run 457: two breaks' time, was one -- run 456 at one: 8 colours 2/8 (3/8 before), its losses later (6906-20995, two within 800 of
-  // the end) but fewer survived; only the flagrant sooner loss turned)
-  // (run 480: off (0) -- kept at run 457 as no worse (8 colours 3/8 both ways); run 479 chaos mode lost three starved with no line, the
-  // latest-lost options it puts first clearing for stop time and breaking nothing)
-  // (run 493: back to 2 for the test -- run 492's bot (guards at half) on 8 colours 4/8, run 461's (with it on) 7/8)
-  #undef SURV_LAST
-  #define SURV_LAST 0   // (run 494: off again -- run 493 with it on: 8 colours 4/8 as without; chaos mode better off (run 480))
-  if (SURV_LAST > 0 && decF.under && !R->up && !P.wait && n > 1) {
-    const Judge *best = 0, *cur = 0; int anyLives = 0;
-    for (int i = 0; i < n; i++) { const Judge *J = order[i]; if (J->o.lives) anyLives = 1;
-      if (J->o.dead || J->wait) continue;
-      if (!best || diesAt(J) > diesAt(best)) best = J;
-      if (P.line ? J == P.line : J->hold) cur = J; }
-    if (!anyLives && best && cur && best != cur && diesAt(best) < 1e299 && diesAt(cur) >= 0 && diesAt(best) - diesAt(cur) >= SURV_LAST * rankSave) {
-      decWhy = __LINE__, P.line = best->hold ? 0 : best; P.top = best; P.deferred = 0; survLast++; }
-  }
   P.name = P.line ? P.line->k.play : R->up ? -2 : PLAY_HOLD;   // -2: the raise
   for (int i = 0; i < n; i++) if (order[i]->o.lives) P.nlive++;
   P.ncands = n; orderN = n;

@@ -1540,3 +1540,5 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 601 (12-02 ~17:20 ET): current bot 47a39d4 + the break beam guided by how short of a break a board is (no longer blind past NEAR_MISS) at 8c.
 - run 601 (12-02 17:15-17:23 ET): break beam guided past NEAR_MISS -- 2/8; the searches cut with no break barely moved (28-33%, was
   35-40%): reverted. Current bot 47a39d4.
+- run 602 (12-02 ~18:35 ET): run 227's bot (3188633, no workers) on today's harness: the bot since is it + 495 lines in 11 files;
+  8 colours was 7/8 (and 6/8 held out) on it. If it holds there, the additions are what cost 8 colours -- find which, not guess.

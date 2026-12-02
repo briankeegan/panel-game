@@ -377,23 +377,6 @@ static void readyOf(const Board *b, int32_t *ready, int32_t *readyBreak) {
   int nr = gridOf(b, g);
   gridReady(g, nr, ready, readyBreak);
 }
-// (run 421: THE READY MATCHES AT THE TOP -- the single swaps that make a match within `rows` rows of the stack's top: the breaks the next
-// block, landing on the top, is broken with; a match low in the stack breaks nothing that lands)
-static int32_t topReadyOf(const Board *b, int rows) {
-  static LOCAL int g[64][W + 2];
-  int nr = gridOf(b, g), top = 0;
-  for (int r = 1; r < nr; r++) for (int c = 1; c <= W; c++) if (g[r][c] > 0 || g[r][c] == -2) top = r;
-  int32_t n = 0;
-  for (int r = top - rows + 1 > 1 ? top - rows + 1 : 1; r <= top && r < nr; r++) for (int c = 1; c < W; c++) {
-    int a = g[r][c], bb = g[r][c + 1];
-    if (a <= 0 || bb <= 0 || a == bb) continue;
-    g[r][c] = bb; g[r][c + 1] = a;
-    int touch = 0, made = gridMatchAt(g, nr, r, c, &touch) | gridMatchAt(g, nr, r, c + 1, &touch);
-    g[r][c] = a; g[r][c + 1] = bb;
-    n += made;
-  }
-  return n;
-}
 // (run 116, CHAOS, TWO SWAPS THAT LINE COLOURS UP: the best pair of swaps -- the first making no match, the second any swap after it
 // making none -- by the breaks a swap away they leave (4 each) then the matches a swap away, where the pair beats every single swap: at
 // 8 colours the row under the garbage seldom needs one move to be stocked (run 115 thicc s6: one panel under a 2-row slab, no break in

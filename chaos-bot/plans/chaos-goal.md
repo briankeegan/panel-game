@@ -1492,3 +1492,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 586 (12-02 10:23-10:32 ET): list guard 8c -- 5/8 (bar 7/8), off. run 587: mode-among-living guard quarter, 8c.
 - run 587 (12-02 10:34-10:45 ET): mode guard quarter 8c -- 5/8 (bar 7/8), off. run 588: opener ends when garbage is told of, 8c.
 - run 588 (12-02 10:47-10:55 ET): opener ends when garbage told 8c -- 6/8 (bar 7/8), KEPT as no worse (bot 4c7b65d). run 589: 1'e flat guard half a break, 8c.
+- run 589 (12-02 10:57-11:05 ET): 1'e guard 8c -- 4/8 (bar 7/8), off. run 590: no openHigh at 8c on 4c7b65d.

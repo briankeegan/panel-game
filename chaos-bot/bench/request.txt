@@ -1993,6 +1993,9 @@
 #   2147d2f's 6/8): bot 4c7b65d. seed 21 4/4; lost chain s22 5169, thicc s22 2276 (both early).
 # run 589 -- 8 colours only: bot 4c7b65d plus 1'e (flat, no garbage on its way) never puts first the flatter lost half a break sooner at
 #   eight colours (rank.c; run 588 chain s22 4489). 8 colours s21-22
+# run 589 -- (result, 10:57-11:05 ET 12-02) 1'e flat guard half a break, 8c: 8 colours 4/8 (bar 7/8) -- OFF (4c7b65d).
+# run 590 -- 8 colours only: bot 4c7b65d, no opening raise to the top with a break ready at eight colours (decide.c openHigh; run 589
+#   thicc s21 opening-high, 47 panels). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

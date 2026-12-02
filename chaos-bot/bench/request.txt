@@ -1767,6 +1767,8 @@
 # run 516 -- (result, 22:33-22:41 ET 12-01) guards 476/477/479/488 off at eight colours: 8 colours 4/8 -- OFF (7d16142).
 #   Runs 506-516's 51 losses: no-line 30, early 18 (first block ~690 on 30-34 panels), backlog 10, starved 9.
 # run 517 -- 8 colours only: the opening's high raise with 600 frames of the board's own rise (was 900). 8 colours s21-22
+# run 517 -- (result, 22:43-22:52 ET 12-01) OPEN_SAFE 600: 8 colours 5/8 (two early: 3771, 4287) -- OFF (7d16142).
+# run 518 -- 8 colours only: THE OPENER KEEPS ITS MATERIAL to forty panels at eight colours (thirty below). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

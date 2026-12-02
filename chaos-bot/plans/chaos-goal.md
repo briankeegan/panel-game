@@ -1414,3 +1414,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 514 (12-01 22:12-22:19 ET): OPEN_TOP_ROWS 1 -- 8c 3/8, off. run 515: 8c only, dig guard on diesAt too.
 - run 515 (12-01 22:22-22:30 ET): dig guard diesAt -- 8c 3/8, off. run 516: 8c only, guards 476/477/479/488 off at 8 colours.
 - run 516 (12-01 22:33-22:41 ET): 4 guards off at 8c -- 4/8, off. run 517: 8c only, OPEN_SAFE 600.
+- run 517 (12-01 22:43-22:52 ET): OPEN_SAFE 600 -- 8c 5/8, off. run 518: 8c only, opener keeps 40 panels at 8 colours.

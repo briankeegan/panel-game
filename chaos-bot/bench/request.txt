@@ -1740,6 +1740,8 @@
 # run 503 -- run 502's bot (17fa2c4) on 7 colours. 7 colours s23-24
 # run 503 -- (result, 20:20-20:28 ET 12-01) run 502's bot: 7 colours 2/8 (late, backlogs; thicc s24 1556).
 # run 504 -- 7 colours only: the flatness floor's every-case guard at a quarter break (the tall case's at half). 7 colours s23-24
+# run 504 -- (result, 20:30-20:38 ET 12-01) the tower's every-case guard at a quarter: 7 colours 5/8 (2/8) -- KEPT 38019ca.
+# run 505 -- 7 colours only: the next moves' promise counted under garbage again (run 501's change off). 7 colours s23-24
 chain_garbage 23 9 9 1 21600 10 colors=7
 combo_storm 23 9 9 1 21600 10 colors=7
 thicc_combo_storm 23 9 9 1 21600 10 colors=7

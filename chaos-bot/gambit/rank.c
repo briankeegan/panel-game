@@ -982,15 +982,6 @@ static int32_t chaosOpenQuiet;   // (decide.c: the opening -- before garbage fir
 static int32_t chaosOpenHigh;    // (decide.c: the opening above six colours with the stack seven rows or more)
 static int compareJudged(const Judge *x, const Judge *y) {
   int lx, ly; creditPair(x, y, &lx, &ly);
-  // (run 523, ABOVE SEVEN COLOURS, THE LATER LOSS BEFORE THE BIGGER BREAK: under garbage at eight colours, of two that do not live,
-  // neither dead, the one whose own board -- no next moves credited -- is lost half a break's time later (SOONER_OK) first, whatever
-  // either breaks: run 522 chain s21 6536 a break of 10 lost at 210 over a survive lost at 350; insane s21 12084 a break of 6 lost at 89
-  // over a break of 3 lost at 306; combo s22 17363 a break of 30 lost at 260 over one of 21 lost at 394 -- each game lost there)
-  if (decF.under && decQ.b && decQ.b->colors >= 8 && !lx && !ly && !x->o.lives && !y->o.lives && !x->o.dead && !y->o.dead) {
-    double ox = lostAtOf(x->o.lostAt, x->hold), oy = lostAtOf(y->o.lostAt, y->hold);
-    if (ox >= 0 && oy >= 0 && ox < 1e299 && oy < 1e299 && (ox - oy >= SOONER_OK || oy - ox >= SOONER_OK))
-      return (cmpKey = __LINE__, (ox > oy ? -1 : 1));
-  }
   // (run 87, CHAOS, SCARCE FUEL UNDER GARBAGE IS NOT SPENT ON ATTACK: under garbage with fewer than five rows of panels under it
   // (materialOn < 5 x W), of two lines that both live and break no garbage, the one clearing fewer panels first -- what is under the
   // garbage is the next break's material, and Training's garbage is scripted, so attack buys nothing. Only among living lines (run 49's
@@ -1247,7 +1238,12 @@ static int compareJudged(const Judge *x, const Judge *y) {
           // one lost at 350 (97 frames, under half); run 497's quarter on both cost 8 colours)
           // (run 507: by the colours on the board -- a quarter break at six and seven, half at eight: run 504's quarter took 7 colours
           // 2/8 to 5/8 and cost 8 colours (506: 4/8; run 497's quarter on both cases 1/8). More colours, a flat board is worth more)
-          (t->o.dead || !(diesAt(t) < 1e299) || diesAt(t) - diesAt(f) < imax(rankSave / 4, rankSave * (decQ.b->colors - 6) / 4)))
+          (t->o.dead || !(diesAt(t) < 1e299) || diesAt(t) - diesAt(f) < imax(rankSave / 4, rankSave * (decQ.b->colors - 6) / 4)) &&
+          // (run 524: at eight colours, and the same of the two own boards, no next moves credited either side -- run 523 combo s21 8679
+          // a ready line lost at 113 (promising 460) over a carry lost at 210, lost at 8689; chain s22 653 a clear lost at 166 (promising
+          // 434) over an extend lost at 256, lost at 1271)
+          !(decQ.b->colors >= 8 && !t->o.dead && !t->o.lives && lostAtOf(t->o.lostAt, t->hold) < 1e299 && lostAtOf(f->o.lostAt, f->hold) >= 0 &&
+            lostAtOf(t->o.lostAt, t->hold) - lostAtOf(f->o.lostAt, f->hold) >= rankSave / 2))
         return (cmpKey = __LINE__, (f == x ? -1 : 1));
     }
   }

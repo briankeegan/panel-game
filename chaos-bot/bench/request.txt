@@ -1782,6 +1782,9 @@
 # run 523 -- 8 colours only: bot 7d16142 plus, under garbage at eight colours, of two that do not live, the own board lost half a break
 #   later first, whatever either breaks (rank.c compareJudged head; run 522 chain s21, insane s21, combo s22 broke into losses 130-220
 #   frames sooner). 8 colours s21-22
+# run 523 -- (result, 23:47-23:55 ET 12-01) later own loss first under garbage at 8c: 8 colours 4/8 -- OFF (7d16142).
+# run 524 -- 8 colours only: bot 7d16142 plus the flatness floor at eight colours never puts first a flatter line whose own board (no
+#   promise counted) is lost half a break sooner (rank.c; run 523 combo s21 8679, chain s22 653). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

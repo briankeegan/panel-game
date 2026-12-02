@@ -1361,7 +1361,9 @@ jobs:
               done
             done
             # this workflow's own finished runs (not every workflow's: pushes and page builds would push the bot runs out of the first 100)
-            runs=$(for pg in 1 2 3 4 5; do gh api "repos/$repo/actions/workflows/bot-prod-smoke-test.yml/runs?per_page=100&page=$pg&status=completed" --jq '.workflow_runs[] | select(.display_title | test("^live · .* · [A-Za-z0-9_]*_[a-z][0-9]+_") or startswith("live · '"$CHAOS_SERVER"' · ")) | [.id, .display_title, .run_started_at, .updated_at, .created_at] | @tsv'; done | sort -t$'\t' -k5 | cut -f1-4)
+            runs=$({ for pg in 1 2 3 4 5; do gh api "repos/$repo/actions/workflows/bot-prod-smoke-test.yml/runs?per_page=100&page=$pg" --jq '.workflow_runs[] | select(.status == "completed") | select(.display_title | test("^live · .* · [A-Za-z0-9_]*_[a-z][0-9]+_") or startswith("live · '"$CHAOS_SERVER"' · ")) | [.id, .display_title, .run_started_at, .updated_at, .created_at] | @tsv'; done
+                   # (a run in redo.txt is read by its id: it may be older than the 500 newest runs, and GitHub's filtered lists lag)
+                   for rid in $redo_ids; do gh api "repos/$repo/actions/runs/$rid" --jq '[.id, .display_title, .run_started_at, .updated_at, .created_at] | @tsv' 2>/dev/null; done; } | sort -u | sort -t$'\t' -k5 | cut -f1-4)
             todo=0
             while IFS=$'\t' read -r id title started ended; do
               [ -n "$id" ] || continue

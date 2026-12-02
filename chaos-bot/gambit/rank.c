@@ -1242,7 +1242,9 @@ static int compareJudged(const Judge *x, const Judge *y) {
           // one lost at 350 (97 frames, under half); run 497's quarter on both cost 8 colours)
           // (run 507: by the colours on the board -- a quarter break at six and seven, half at eight: run 504's quarter took 7 colours
           // 2/8 to 5/8 and cost 8 colours (506: 4/8; run 497's quarter on both cases 1/8). More colours, a flat board is worth more)
-          (t->o.dead || !(diesAt(t) < 1e299) || diesAt(t) - diesAt(f) < imax(rankSave / 4, rankSave * (decQ.b->colors - 6) / 4)))
+          // (run 549: a quarter break at eight colours too -- on bot 4ce5952 diesAt reads the own board there; run 548 combo s22 12187 the
+          // hold lost at 105 put over a carry lost at 149 (44 frames, inside half), lost at 12420)
+          (t->o.dead || !(diesAt(t) < 1e299) || diesAt(t) - diesAt(f) < rankSave / 4))
         return (cmpKey = __LINE__, (f == x ? -1 : 1));
     }
   }

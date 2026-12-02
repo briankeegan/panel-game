@@ -1864,6 +1864,10 @@
 #   beats by compareJudged (decide.c; run 546 chain s21 739/773). 8 colours s21-22
 # run 547 -- (result, 04:00-04:08 ET 12-02) the keys' own winner, 8c: 8 colours 3/8 -- OFF (4ce5952).
 # run 548 -- 8 colours only: bot 4ce5952, three search workers (was two) (bench/play.sh). 8 colours s21-22
+# run 548 -- (result, 04:10-04:17 ET 12-02) three search workers on 4ce5952: 8 colours 4/8 -- OFF (4ce5952). insane s21 lost at 19340
+#   with full health (the queue's limit).
+# run 549 -- 8 colours only: bot 4ce5952 plus the flatness floor's sooner-loss guard a quarter break at eight colours too (was half)
+#   (rank.c; run 548 combo s22 12187). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

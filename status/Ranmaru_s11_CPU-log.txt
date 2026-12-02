@@ -1,5 +1,4 @@
-run 46780052165, as of 2026-12-02T02:54:31Z
-garbage landed: our stopWatch 466 clock 654, transits in flight before this frame {466}, opponent copy 1 frames behind, rollbacks so far 0
+run 46780052165, as of 2026-12-02T02:56:35Z
 garbage landed: our stopWatch 473 clock 661, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 1101 clock 1289, transits in flight before this frame {1101}, opponent copy 1 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 1124 clock 1312, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
@@ -149,6 +148,7 @@ match over — bot won (pace: worst 0.22 frames off schedule); waiting for a rem
 memory after match: rss 5754836 kB, threads 9, lua 42392 kB
 game about to start: both players are ready
 set over: the room is closed, back in the lobby
+game about to start: both players are ready
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1796171776,"at":1796171776}
 live: {"state":"playing","opp":"Bowser","since":1796174917,"at":1796174917}

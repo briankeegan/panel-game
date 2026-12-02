@@ -1123,7 +1123,9 @@ static int compareJudged(const Judge *x, const Judge *y) {
       const Judge *dig = bx > by ? x : y, *other = dig == x ? y : x;
       // (run 458: within half a break's time, was a whole one -- run 457 8 colours insane s21 19109-19155, digs lost 33-53 frames sooner
       // four decisions running, lost at 19464)
-      if (lostOf(other) - lostOf(dig) < SOONER_OK) return (cmpKey = __LINE__, (dig == x ? -1 : 1));
+      // (run 544: a quarter break at eight colours -- run 543's 8 colours put digs lost 33-37 frames sooner first by it: combo s21 15120 a break
+      // of 24 lost at 254 over a carry at 291, lost at 15702; insane s22 4981 198 over 231, lost at 5608; chain s22 7604 484 over 520)
+      if (lostOf(other) - lostOf(dig) < (decQ.b && decQ.b->colors >= 8 ? rankSave / 4 : SOONER_OK)) return (cmpKey = __LINE__, (dig == x ? -1 : 1));
     }
   }
   // (CHAOS, STOP TIME IS A MAX, NOT A SUM: a new award only replaces what is left (checkMatches.lua awardStopTime), so panels cleared
@@ -1424,11 +1426,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
     if (bx != by) {
       const Judge *b = bx ? x : y, *o = bx ? y : x;
       double bb = lostAtOf(b->o.lostAt, 0), ob = lostAtOf(o->o.lostAt, o->hold);
-      // (run 543: at eight colours it gives way to a board lost half a break later (SOONER_OK) -- run 542's vsBest= read this key five times
-      // on breaks lost 40-73 frames sooner: insane s21 16722 a break lost at 257 over a carry at 330, lost at 17012; thicc s22 6017 202
-      // over a survive at 242, lost at 6439. Runs 522 (a quarter) and 535 (half) tried it on 7d16142, the promise still read elsewhere)
-      int give = decQ.b && decQ.b->colors >= 8 ? SOONER_OK : rankSave;
-      if (!o->o.lives && bb >= rankSave && ob - bb < give) return (cmpKey = __LINE__, (bx ? -1 : 1));
+      if (!o->o.lives && bb >= rankSave && ob - bb < rankSave) return (cmpKey = __LINE__, (bx ? -1 : 1));
     }
   }
   // (A PROMISE NEVER BEATS A LIFE: of two that do not live, one whose own board -- no next moves credited, the walk pressed on the

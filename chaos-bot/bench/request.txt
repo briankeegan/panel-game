@@ -1791,6 +1791,9 @@
 # run 525 -- (result, 00:08-00:15 ET 12-02) set-up before hold reads own board at 8c: 8 colours 4/8 -- OFF (7d16142).
 # run 526 -- 8 colours only: bot 7d16142 plus, at eight colours, NO CHANGING MINDS never keeps a line over one whose own board is lost
 #   half a break later (rank.c; run 525 chain s22 10211/10229). 8 colours s21-22
+# run 526 -- (result, 00:18-00:26 ET 12-02) no changing minds gives way to own board at 8c: 8 colours 4/8 -- OFF (7d16142).
+# run 527 -- 8 colours only: bot 7d16142 plus survival's last word at eight colours on the own boards at a break's time (decide.c;
+#   runs 521-526's sooner-dying picks, 60-180 frames, each from a different rule). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

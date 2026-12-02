@@ -1423,3 +1423,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 523 (12-01 23:47-23:55 ET): later own loss first 8c -- 4/8, off. run 524: 8c only, flatness floor checks own boards at half a break.
 - run 524 (12-01/02 23:57-00:05 ET): floor own boards 8c -- 3/8, off. run 525: 8c only, set-up before hold checks own board at half break.
 - run 525 (12-02 00:08-00:15 ET): set-up own board 8c -- 4/8, off. run 526: 8c only, NO CHANGING MINDS gives way to own board half a break later.
+- run 526 (12-02 00:18-00:26 ET): no changing minds own board 8c -- 4/8, off. run 527: 8c only, survival last word on own boards at one break.

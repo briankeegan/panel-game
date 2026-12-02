@@ -2,6 +2,11 @@
 
 ## NOW -- the one goal, and the standing orders (the owner, 2026-11-27: "Set your goal so it's clear and you don't keep stopping")
 
+**NO LOCAL TESTS (the owner, 2026-12-02 ~13:30 ET: "why don't you just run on the fucking action like you're supposed to?" -- "This is
+why I don't like local tests." -- "It says so in the goal.")** Every measurement is a games run on GitHub Actions. The local replay
+(12-02 13:00) was wrong by its own scale: its "x1.0" was 20,000 engine frames a decision where a real decision steps ~137,000 -- its
+"more search finds more" read boards at a fraction of a game's budget. Do not build on it; do not test locally.
+
 **NO MORE RERUNNING (the owner, 2026-12-02 11:20 ET: "Do you have a plan to fix it, or are you just rerunning randomly?" -- "don't do that.
 Take your time and figure out what each time. Don't just like fucking rerun. It takes a lot of time and money. So really, please think
 about it carefully." -- "Focus on one mode at a time until it gets to 7 to 8, then move to the next one." -- "This should all be in your
@@ -9,10 +14,9 @@ goal.")** This replaces "always keep a run in flight" and "push the next run imm
 - One mode at a time until it reaches 7/8, then the next. Now: 8 colours (s21-22), kept bot 4c7b65d (6/8).
 - A games run on Actions costs time and money. Push one only when the change has been worked out and checked first -- never as a
   guess, never to keep something in flight. No run is better than a random run.
-- The plan for 8 colours (runs 541-590 showed the picks are no longer what loses -- 0-3 sooner-dying picks a run -- and one 8-game run
-  cannot tell a one-game change from noise, 3/8 to 6/8 on the same bot): the losses are boards where the search finds no break under
-  garbage (no-line, starved, early on thicc/insane). Build an offline test set from those boards (gambit's replay, build.sh), measure
-  breaks found and how soon, change the search against it there, and push a run only for a change that clearly finds more.
+- The plan for 8 colours (runs 541-590 showed the picks are no longer what loses -- 0-3 sooner-dying picks a run): the losses are boards
+  where the search finds no break under garbage (no-line, starved, early on thicc/insane). Read them from the Actions runs' own reports and
+  logs; each change is reasoned from them and measured by a games run on Actions -- no local tests.
 
 **THE BAR IS 7/8 (the owner, 2026-12-02 09:55 ET: "The bar is 7 out of 8, not 6 out of 8"): a mode is done only at 7/8 on the current bot; 6/8 is
 not the bar. A change is kept when it is no worse than the kept bot (the kept bot's 6/8 is a comparison, never a pass).**

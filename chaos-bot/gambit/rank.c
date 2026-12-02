@@ -1325,7 +1325,11 @@ static int compareJudged(const Judge *x, const Judge *y) {
     const Judge *f = offMode(x) ? x : y, *o = f == x ? y : x;
     // (garbage on its way counts as garbage on the board: set 86 combo_storm 2, 14200, the hold lost at 245 put before a line breaking the
     // garbage 81 frames off and lost at 409 -- the board lost at 14666 with no break)
-    if (livesOn(o) && (!(decF.under || garbageComing()) || imax(0, brokeSeen(o)) >= imax(0, brokeSeen(f))))
+    // (run 572: at eight colours, never where the one on the mode lives by the horizon alone and the other's own board is lost half a break
+    // later -- run 571 combo s21 9154, a carry on the mode lost at 240 counted living put over an entry off it lost at 327, lost at 9473)
+    int fLater = decQ.b && decQ.b->colors >= 8 && !o->o.lives && !f->o.dead && !f->o.lives && lostOf(f) < 1e299 && lostOf(o) >= 0 &&
+                 lostOf(f) - lostOf(o) >= SOONER_OK;
+    if (livesOn(o) && !fLater && (!(decF.under || garbageComing()) || imax(0, brokeSeen(o)) >= imax(0, brokeSeen(f))))
       return (cmpKey = __LINE__, (f == x ? 1 : -1));
   }
   // 1. (neither lives) SURVIVAL FIRST: the later loss, unless the two are lost alike (lostAlike: as many breaks' time left) -- every key

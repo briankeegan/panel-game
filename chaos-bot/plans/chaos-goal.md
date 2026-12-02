@@ -1472,3 +1472,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 568 (12-02 07:24-07:32 ET): break beam 100 at 8c -- 3/8, off. run 569: break dive from 10 queued at 8c.
 - run 569 (12-02 07:34-07:42 ET): dive from 10 at 8c -- 3/8, off. run 570: dig the backlog quarter on 2147d2f.
 - run 570 (12-02 07:44-07:51 ET): dig backlog quarter on 2147d2f -- 3/8, off. run 571: no opener at 8c (opening-spent losses).
+- run 571 (12-02 07:53-08:01 ET): no opener 8c -- 5/8, off (no opening-spent losses). run 572: mode-among-living credit guard 8c.

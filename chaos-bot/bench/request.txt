@@ -1862,6 +1862,8 @@
 #   No sooner-dying picks; chain s21 lost at 1107 with vsBest=inv (the keys put a later line first, the sort did not).
 # run 547 -- 8 colours only: bot 4ce5952 plus THE KEYS' OWN WINNER at eight colours: the line played is never one an option lost later
 #   beats by compareJudged (decide.c; run 546 chain s21 739/773). 8 colours s21-22
+# run 547 -- (result, 04:00-04:08 ET 12-02) the keys' own winner, 8c: 8 colours 3/8 -- OFF (4ce5952).
+# run 548 -- 8 colours only: bot 4ce5952, three search workers (was two) (bench/play.sh). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

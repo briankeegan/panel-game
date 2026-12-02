@@ -1403,3 +1403,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 503 (12-01 20:20-20:28 ET): 17fa2c4 -- 7c 2/8. run 504: 7c only, tower every-case guard quarter.
 - run 504 (12-01 20:30-20:38 ET): tower every-case quarter -- 7c 5/8, KEPT 38019ca. run 505: 7c only, run 501's lostOf change off.
 - run 505 (12-01 20:40-20:48 ET): promise back -- 7C 7/8, KEPT b6e1d8f. run 506: it on 8 colours again.
+- run 506 (12-01 20:50-20:58 ET): b6e1d8f -- 8c 4/8. run 507: 8c only, tower every-case guard by colours (1/4 at 6-7, 1/2 at 8).

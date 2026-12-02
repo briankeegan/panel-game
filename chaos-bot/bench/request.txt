@@ -1744,6 +1744,8 @@
 # run 505 -- 7 colours only: the next moves' promise counted under garbage again (run 501's change off). 7 colours s23-24
 # run 505 -- (result, 20:40-20:48 ET 12-01) the promise counted under garbage again: 7 COLOURS 7/8 (chain s23 3773) -- KEPT b6e1d8f.
 # run 506 -- run 505's bot (b6e1d8f) on 8 colours again (runs 504-505 changed what it went to 7/8 on). 8 colours s21-22
+# run 506 -- (result, 20:50-20:58 ET 12-01) run 505's bot on 8 colours: 4/8 (7/8 on run 502's) -- the tower's every-case quarter (504) and the promise (505).
+# run 507 -- 8 colours only: the tower's every-case guard by the board's colours (a quarter at 6-7, half at 8). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

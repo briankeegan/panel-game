@@ -1232,7 +1232,9 @@ static int compareJudged(const Judge *x, const Judge *y) {
           // past three breaks let the rest through: run 473 7 colours chain s23 15231, a carry lost at 159 put over one lost at 330, lost at 15892)
           // (run 504: this case at a quarter break, the tall case at half -- run 503 7 colours chain s23 15243, an entry lost at 253 put over
           // one lost at 350 (97 frames, under half); run 497's quarter on both cost 8 colours)
-          (t->o.dead || !(diesAt(t) < 1e299) || diesAt(t) - diesAt(f) < rankSave / 4))
+          // (run 507: by the colours on the board -- a quarter break at six and seven, half at eight: run 504's quarter took 7 colours
+          // 2/8 to 5/8 and cost 8 colours (506: 4/8; run 497's quarter on both cases 1/8). More colours, a flat board is worth more)
+          (t->o.dead || !(diesAt(t) < 1e299) || diesAt(t) - diesAt(f) < imax(rankSave / 4, rankSave * (decQ.b->colors - 6) / 4)))
         return (cmpKey = __LINE__, (f == x ? -1 : 1));
     }
   }

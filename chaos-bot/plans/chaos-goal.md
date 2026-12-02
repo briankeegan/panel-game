@@ -1531,3 +1531,5 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 598 (12-02 ~15:50 ET): current bot 995a901 + where the next piece lands (narrow pieces' landing columns kept low) at 8c.
 - run 599 (12-02 ~15:55 ET): current bot 834deeb + the 30-36 panel band until garbage first lands at 8c.
 - run 600 (12-02 ~16:05 ET): current bot 47a39d4 + under garbage no clear for nothing below 4 rows of panels at 8c.
+- run 600 (12-02 16:02-16:10 ET): no clear for nothing under 4 rows -- 3/8; its target (insane s21 starved) still starved: reverted.
+  Current bot back to 47a39d4.

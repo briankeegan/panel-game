@@ -2463,20 +2463,6 @@ static Played playOf(const Read *R, int n) {
   // (run 493: back to 2 for the test -- run 492's bot (guards at half) on 8 colours 4/8, run 461's (with it on) 7/8)
   #undef SURV_LAST
   #define SURV_LAST 0   // (run 494: off again -- run 493 with it on: 8 colours 4/8 as without; chaos mode better off (run 480))
-  // (run 582: run 527's on bot 2147d2f, where every loss is read on the own board at eight colours -- 5/8 there on 7d16142; a net under
-  // whatever key still puts first a line lost a break's time sooner)
-  // (run 527: at eight colours on, on the own boards -- no next moves credited -- at one break's time: runs 521-526, every one 3-4/8,
-  // lost with picks whose own boards were lost 60-180 frames sooner than another option's, each put first by a different rule)
-  if (SURV_LAST == 0 && decQ.b && decQ.b->colors >= 8 && decF.under && !R->up && !P.wait && n > 1) {
-    const Judge *best = 0, *cur = 0; int anyLives = 0;
-    for (int i = 0; i < n; i++) { const Judge *J = order[i]; if (J->o.lives) anyLives = 1;
-      if (J->o.dead || J->wait) continue;
-      if (!best || lostAtOf(J->o.lostAt, J->hold) > lostAtOf(best->o.lostAt, best->hold)) best = J;
-      if (P.line ? J == P.line : J->hold) cur = J; }
-    double ob = best ? lostAtOf(best->o.lostAt, best->hold) : -1, oc = cur ? lostAtOf(cur->o.lostAt, cur->hold) : -1;
-    if (!anyLives && best && cur && best != cur && ob < 1e299 && oc >= 0 && ob - oc >= rankSave) {
-      decWhy = __LINE__, P.line = best->hold ? 0 : best; P.top = best; P.deferred = 0; survLast++; }
-  }
   if (SURV_LAST > 0 && decF.under && !R->up && !P.wait && n > 1) {
     const Judge *best = 0, *cur = 0; int anyLives = 0;
     for (int i = 0; i < n; i++) { const Judge *J = order[i]; if (J->o.lives) anyLives = 1;

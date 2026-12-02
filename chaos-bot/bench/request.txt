@@ -1973,6 +1973,8 @@
 #   insane 0/4.
 # run 582 -- 8 colours only: bot 2147d2f plus run 527's survival's last word (own boards, a break's time, under garbage) at eight colours
 #   (decide.c). 8 colours s21-22
+# run 582 -- (result, 09:43-09:51 ET 12-02) run 527's last word on 2147d2f: 8 colours 3/8 -- OFF (2147d2f).
+# run 583 -- 8 colours only: bot 2147d2f, the break search's first beam 45 at eight colours (search/break.c). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

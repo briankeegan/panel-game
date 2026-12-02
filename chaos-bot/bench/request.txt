@@ -1762,6 +1762,8 @@
 # run 514 -- 8 colours only: the opening's ready matches counted in the stack's top row only (was two rows). 8 colours s21-22
 # run 514 -- (result, 22:12-22:19 ET 12-01) OPEN_TOP_ROWS 1: 8 colours 3/8 -- OFF (7d16142). Runs 510-514 all 1-3/8 on changes over a 6/8 bot.
 # run 515 -- 8 colours only: DIG THE BACKLOG's guard on the boards' own losses too (diesAt). 8 colours s21-22
+# run 515 -- (result, 22:22-22:30 ET 12-01) the dig's guard on diesAt: 8 colours 3/8 -- OFF (7d16142). Runners alike across runs 494-515.
+# run 516 -- 8 colours only: the guards of runs 476/477/479/488 (added for margin 4, chaos mode, queue limit) off at eight colours. 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

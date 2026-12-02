@@ -1412,3 +1412,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 512 (12-01 21:51-21:59 ET): plan-kept guard -- 8c 3/8, off. run 513: 8c only, OPEN_READY 2.
 - run 513 (12-01 22:01-22:10 ET): OPEN_READY 2 -- 8c 3/8, off. run 514: 8c only, OPEN_TOP_ROWS 1.
 - run 514 (12-01 22:12-22:19 ET): OPEN_TOP_ROWS 1 -- 8c 3/8, off. run 515: 8c only, dig guard on diesAt too.
+- run 515 (12-01 22:22-22:30 ET): dig guard diesAt -- 8c 3/8, off. run 516: 8c only, guards 476/477/479/488 off at 8 colours.

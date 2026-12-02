@@ -2028,6 +2028,9 @@
 # run 598 -- (result, 15:42-15:49 ET 12-02) where the next piece lands: 8 colours 5/8 (bar 7/8); thicc 2/2. Current bot 834deeb.
 # run 599 -- 8 colours only: current bot 834deeb plus THE BAND BEFORE THE FIRST BLOCK at eight colours: 30-36 panels left first until
 #   garbage first lands (rank.c; run 598 chain s21 rose to 42 on set-ups, then spent to 21 surviving). 8 colours s21-22
+# run 599 -- (result, 15:52-16:00 ET 12-02) the 30-36 band: 8 colours 4/8 (bar 7/8); chain s21 survived. Current bot 47a39d4.
+# run 600 -- 8 colours only: current bot 47a39d4 plus, at eight colours under garbage, no clear for nothing down under four rows of panels
+#   (rank.c; run 599 insane s21, chain s22 starved). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

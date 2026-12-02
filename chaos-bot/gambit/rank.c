@@ -990,6 +990,14 @@ static int32_t chaosOpenQuiet;   // (decide.c: the opening -- before garbage fir
 static int32_t chaosOpenHigh;    // (decide.c: the opening above six colours with the stack seven rows or more)
 static int compareJudged(const Judge *x, const Judge *y) {
   int lx, ly; creditPair(x, y, &lx, &ly);
+  // (run 600, AT EIGHT COLOURS UNDER GARBAGE, THE NEXT BREAK'S PANELS KEPT: of two that live or are lost alike, a line that breaks nothing
+  // and clears panels down under four rows' worth (4 x W) after one that does not -- a panel cleared for nothing is one the next break is
+  // not made of: run 599 insane s21 and chain s22 starved (10-12 panels at the last) with 25-27 lines a minute clearing and breaking none)
+  if (decF.under && decQ.b && decQ.b->colors >= 8 && (lx == ly) && (lx || lostAlike(x, y))) {
+    int sx = !x->hold && x->apBroke <= 0 && x->o.j.clearedPanels > 0 && panelsOn(decQ.b) - x->o.j.clearedPanels < 4 * W;
+    int sy = !y->hold && y->apBroke <= 0 && y->o.j.clearedPanels > 0 && panelsOn(decQ.b) - y->o.j.clearedPanels < 4 * W;
+    if (sx != sy) return (cmpKey = __LINE__, (sx ? 1 : -1));
+  }
   // (run 87, CHAOS, SCARCE FUEL UNDER GARBAGE IS NOT SPENT ON ATTACK: under garbage with fewer than five rows of panels under it
   // (materialOn < 5 x W), of two lines that both live and break no garbage, the one clearing fewer panels first -- what is under the
   // garbage is the next break's material, and Training's garbage is scripted, so attack buys nothing. Only among living lines (run 49's

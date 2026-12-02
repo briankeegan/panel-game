@@ -1731,6 +1731,8 @@
 # run 499 -- 8 colours only: SOONER_OK two thirds of a break (was half). 8 colours s21-22
 # run 499 -- (result, 19:37-19:46 ET 12-01) SOONER_OK two thirds: 8 colours 3/8 -- OFF (half stays; 604fd44).
 # run 500 -- 8 colours only: the opening's high raise only with 1200 frames of the board's own rise (was 900). 8 colours s21-22
+# run 500 -- (result, 19:48-19:55 ET 12-01) OPEN_SAFE 1200: 8 colours 3/8 -- OFF (604fd44).
+# run 501 -- 8 colours only: under garbage a line's loss is its own, the next moves' promise not counted (lostOf). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

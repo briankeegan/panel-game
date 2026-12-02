@@ -358,7 +358,9 @@ static double nextBreakDelay(int walk);
 static double lostOf(const Judge *x) {
   if (x->idle) return x->idleLost;   // (a move must beat doing nothing: markIdle)
   double own = lostAtOf(x->o.lostAt, x->hold);
-  if (extCounts(x)) { double ext = lostAtOf(x->extLost, 0); if (ext > own) own = ext; }
+  // (run 501: under garbage, the line's own loss only -- its next moves promised are no loss told: runs 494-500's 8 colours losses put
+  // survive lines first by SURVIVAL FIRST lost 30-70 frames sooner on their own boards)
+  if (extCounts(x) && !decF.under) { double ext = lostAtOf(x->extLost, 0); if (ext > own) own = ext; }
   if (x->hold || own >= 1e299 || own < 0 || waitWalks(x)) return own;
   int walk = lineWalk(x);
   double charge = (double)WALK_FRAMES * walk, delay = nextBreakDelay(walk);

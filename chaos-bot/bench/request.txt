@@ -1805,6 +1805,9 @@
 # run 529 -- (result, 00:57-01:04 ET 12-02) garbage-let-down own-board guard, 8c: 8 colours 2/8 -- OFF (7d16142).
 # run 530 -- 8 colours only: bot 7d16142 plus the break search's share under garbage at eight colours 0.9, was 0.75 (answer.c; most
 #   losses no-line). 8 colours s21-22
+# run 530 -- (result, 01:06-01:15 ET 12-02) break search share 0.9 under garbage, 8c: 8 colours 2/8 -- OFF (7d16142).
+# run 531 -- 8 colours only: bot 7d16142 plus SURVIVAL FIRST, THE LATER LOSS at eight colours goes by the own boards where they are half
+#   a break apart (rank.c; run 530 thicc s21 3716, chain s22 15704). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

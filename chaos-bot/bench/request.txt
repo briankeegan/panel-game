@@ -1788,6 +1788,9 @@
 # run 524 -- (result, 23:57-00:05 ET 12-01/02) flatness floor reads own boards at 8c: 8 colours 3/8 -- OFF (7d16142).
 # run 525 -- 8 colours only: bot 7d16142 plus, at eight colours, 1''s set-up before the hold never where the set-up's own board is lost
 #   half a break sooner (rank.c; run 524 combo s22 5387). 8 colours s21-22
+# run 525 -- (result, 00:08-00:15 ET 12-02) set-up before hold reads own board at 8c: 8 colours 4/8 -- OFF (7d16142).
+# run 526 -- 8 colours only: bot 7d16142 plus, at eight colours, NO CHANGING MINDS never keeps a line over one whose own board is lost
+#   half a break later (rank.c; run 525 chain s22 10211/10229). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

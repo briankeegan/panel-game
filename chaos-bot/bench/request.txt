@@ -1953,6 +1953,9 @@
 # run 574 -- (result, 08:23-08:31 ET 12-02) opener ends under 30 panels at 8c: 8 colours 4/8 -- OFF (2147d2f). chain s21 survived.
 # run 575 -- 8 colours only: bot 2147d2f plus run 573's credit taken back at eight colours, at a quarter break (was half) (rank.c
 #   creditPair; run 574 insane s21 2466, thicc s22 9200). 8 colours s21-22
+# run 575 -- (result, 08:33-08:40 ET 12-02) credit revoke at a quarter break, 8c: 8 colours 4/8 -- OFF (2147d2f).
+# run 576 -- 8 colours only: bot 2147d2f plus THE ORDER'S MOST WINS at eight colours: of the order's first six, the line the keys put
+#   before the most others is played (decide.c; run 575 combo s22 4347 vsBest=inv). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

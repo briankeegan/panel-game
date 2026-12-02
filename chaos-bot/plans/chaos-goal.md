@@ -1476,3 +1476,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 572 (12-02 08:03-08:11 ET): mode credit guard 8c -- 4/8, off. run 573: creditPair revokes credit at half a break sooner, 8c.
 - run 573 (12-02 08:13-08:21 ET): credit revoke 8c -- 5/8, off. run 574: opener ends under 30 panels at 8c.
 - run 574 (12-02 08:23-08:31 ET): opener ends under 30 panels 8c -- 4/8, off. run 575: credit revoke at a quarter break, 8c.
+- run 575 (12-02 08:33-08:40 ET): credit revoke quarter 8c -- 4/8, off. run 576: the order's most wins (Copeland over the first six) at 8c.

@@ -2465,6 +2465,8 @@ static Played playOf(const Read *R, int n) {
   #define SURV_LAST 0   // (run 494: off again -- run 493 with it on: 8 colours 4/8 as without; chaos mode better off (run 480))
   // (run 527: at eight colours on, on the own boards -- no next moves credited -- at one break's time: runs 521-526, every one 3-4/8,
   // lost with picks whose own boards were lost 60-180 frames sooner than another option's, each put first by a different rule)
+  // (run 528: half a break's time (SOONER_OK), was a whole one -- run 527 at a break 5/8: insane s22 15043-15091 it turned three
+  // breaks lost at 188-210 into lines lost at 327-373; the picks it let through, 186 over 257 at 15207, under a break, lost at 15751)
   if (SURV_LAST == 0 && decQ.b && decQ.b->colors >= 8 && decF.under && !R->up && !P.wait && n > 1) {
     const Judge *best = 0, *cur = 0; int anyLives = 0;
     for (int i = 0; i < n; i++) { const Judge *J = order[i]; if (J->o.lives) anyLives = 1;
@@ -2472,7 +2474,7 @@ static Played playOf(const Read *R, int n) {
       if (!best || lostAtOf(J->o.lostAt, J->hold) > lostAtOf(best->o.lostAt, best->hold)) best = J;
       if (P.line ? J == P.line : J->hold) cur = J; }
     double ob = best ? lostAtOf(best->o.lostAt, best->hold) : -1, oc = cur ? lostAtOf(cur->o.lostAt, cur->hold) : -1;
-    if (!anyLives && best && cur && best != cur && ob < 1e299 && oc >= 0 && ob - oc >= rankSave) {
+    if (!anyLives && best && cur && best != cur && ob < 1e299 && oc >= 0 && ob - oc >= SOONER_OK) {
       decWhy = __LINE__, P.line = best->hold ? 0 : best; P.top = best; P.deferred = 0; survLast++; }
   }
   if (SURV_LAST > 0 && decF.under && !R->up && !P.wait && n > 1) {

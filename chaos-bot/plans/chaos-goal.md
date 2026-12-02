@@ -1450,3 +1450,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 546 (12-02 03:50-03:57 ET): rule 5 quarter 8c -- 5/8, off. run 547: 8c only, the keys' own winner (sort intransitivity) in decide.c.
 - run 547 (12-02 04:00-04:08 ET): keys' own winner 8c -- 3/8, off. run 548: 8c only, 4ce5952 with three search workers.
 - run 548 (12-02 04:10-04:17 ET): 3 workers on 4ce5952 -- 4/8, off. run 549: 8c only, floor guard at a quarter break.
+- run 549 (12-02 04:19-04:27 ET): floor quarter 8c -- 4/8, off. run 550: 8c only, garbage-per-action gives way at a quarter break.

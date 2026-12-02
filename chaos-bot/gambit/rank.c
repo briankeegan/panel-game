@@ -1242,9 +1242,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
           // one lost at 350 (97 frames, under half); run 497's quarter on both cost 8 colours)
           // (run 507: by the colours on the board -- a quarter break at six and seven, half at eight: run 504's quarter took 7 colours
           // 2/8 to 5/8 and cost 8 colours (506: 4/8; run 497's quarter on both cases 1/8). More colours, a flat board is worth more)
-          // (run 549: a quarter break at eight colours too -- on bot 4ce5952 diesAt reads the own board there; run 548 combo s22 12187 the
-          // hold lost at 105 put over a carry lost at 149 (44 frames, inside half), lost at 12420)
-          (t->o.dead || !(diesAt(t) < 1e299) || diesAt(t) - diesAt(f) < rankSave / 4))
+          (t->o.dead || !(diesAt(t) < 1e299) || diesAt(t) - diesAt(f) < imax(rankSave / 4, rankSave * (decQ.b->colors - 6) / 4)))
         return (cmpKey = __LINE__, (f == x ? -1 : 1));
     }
   }
@@ -1745,6 +1743,12 @@ static int compareJudged(const Judge *x, const Judge *y) {
       // (THE DIG ZIPPED -- the owner: digging goes for the zipper: of two that break as much garbage, walking within ZIP_WALK actions of
       // each other, the one that leaves the colours more zippered -- fewer of a colour touching, more a swap apart: judge.c spreadOf)
       if (x->apBroke == y->apBroke && iabs(sx - sy) <= ZIP_WALK && x->o.j.spread != y->o.j.spread) return (cmpKey = __LINE__, (x->o.j.spread > y->o.j.spread ? -1 : 1));
+      // (run 550: at eight colours, nor the more garbage for each action over a break lost a quarter break later (lostOf: the own board
+      // there) -- run 549's vsBest= read this key three times: chain s21 16135/16149 a carry breaking 6 lost at 328 and 314 over a survive
+      // breaking 6 lost at 358 and 344 (the walk sunk in the carry charged to the other), lost at 16381. Run 532 tried half on 7d16142)
+      if (decQ.b && decQ.b->colors >= 8 && !x->o.dead && !y->o.dead && lostOf(x) < 1e299 && lostOf(y) < 1e299 && lostOf(x) >= 0 && lostOf(y) >= 0 &&
+          (lostOf(x) - lostOf(y) >= rankSave / 4 || lostOf(y) - lostOf(x) >= rankSave / 4))
+        return (cmpKey = __LINE__, (lostOf(x) > lostOf(y) ? -1 : 1));
       int64_t px = (int64_t)x->apBroke * imax(1, sy), py = (int64_t)y->apBroke * imax(1, sx); if (px != py) return (cmpKey = __LINE__, (px > py ? -1 : 1));
     }
   }

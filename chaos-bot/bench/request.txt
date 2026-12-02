@@ -1868,6 +1868,9 @@
 #   with full health (the queue's limit).
 # run 549 -- 8 colours only: bot 4ce5952 plus the flatness floor's sooner-loss guard a quarter break at eight colours too (was half)
 #   (rank.c; run 548 combo s22 12187). 8 colours s21-22
+# run 549 -- (result, 04:19-04:27 ET 12-02) floor guard at a quarter break, 8c: 8 colours 4/8 -- OFF (4ce5952).
+# run 550 -- 8 colours only: bot 4ce5952 plus 1'''s garbage-per-action between breaks gives way at eight colours to a break lost a quarter
+#   break later (rank.c; run 549 vsBest= k1748 x3). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

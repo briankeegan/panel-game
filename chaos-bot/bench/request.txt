@@ -1735,11 +1735,14 @@
 # run 501 -- 8 colours only: under garbage a line's loss is its own, the next moves' promise not counted (lostOf). 8 colours s21-22
 # run 501 -- (result, 19:58-20:07 ET 12-01) under garbage a line's own loss: 8 colours 6/8, both late (16289, 19056) -- KEPT 2737cfc.
 # run 502 -- 8 colours only: the fallback-after-the-hold guard at a quarter break (the others at half). 8 colours s21-22
-chain_garbage 21 9 9 1 21600 10 colors=8
-combo_storm 21 9 9 1 21600 10 colors=8
-thicc_combo_storm 21 9 9 1 21600 10 colors=8
-insane_combo_storm 21 9 9 1 21600 10 colors=8
-chain_garbage 22 9 9 1 21600 10 colors=8
-combo_storm 22 9 9 1 21600 10 colors=8
-thicc_combo_storm 22 9 9 1 21600 10 colors=8
-insane_combo_storm 22 9 9 1 21600 10 colors=8
+# run 502 -- (result, 20:09-20:18 ET 12-01) the fallback guard at a quarter: 8 COLOURS 7/8 (insane s22 7419) -- KEPT 17fa2c4.
+# OWNER (20:2x ET): earlier bots don't count. Every mode is measured again on this bot (17fa2c4), one a run; fixes keep 8 colours checked.
+# run 503 -- run 502's bot (17fa2c4) on 7 colours. 7 colours s23-24
+chain_garbage 23 9 9 1 21600 10 colors=7
+combo_storm 23 9 9 1 21600 10 colors=7
+thicc_combo_storm 23 9 9 1 21600 10 colors=7
+insane_combo_storm 23 9 9 1 21600 10 colors=7
+chain_garbage 24 9 9 1 21600 10 colors=7
+combo_storm 24 9 9 1 21600 10 colors=7
+thicc_combo_storm 24 9 9 1 21600 10 colors=7
+insane_combo_storm 24 9 9 1 21600 10 colors=7

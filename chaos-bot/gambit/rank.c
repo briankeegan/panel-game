@@ -286,7 +286,7 @@ static double diesAt(const Judge *x) {
   double own = lostAtOf(x->o.lostAt, x->hold);
   // (run 509: as lostOf (run 508) -- under garbage at eight colours the line's own loss only: the guards read diesAt, and run 508's 8 colours
   // combo s22 4193 put a ready line lost at 144 over one lost at 377, the promise counted on its side)
-  if (extCounts(x) && !(decF.under && decQ.b && decQ.b->colors >= 8)) { double ext = lostAtOf(x->extLost, 0); if (ext > own) own = ext; }
+  if (extCounts(x) && !(decQ.b && decQ.b->colors >= 8)) { double ext = lostAtOf(x->extLost, 0); if (ext > own) own = ext; }
   return own;
 }
 // (THE WALK NEVER TURNS A LIFE INTO A DEATH: two boards lost a break's time apart or more on the frame each is lost, the later of them,
@@ -365,8 +365,12 @@ static double lostOf(const Judge *x) {
   // (run 505: the promise counted under garbage again, the test -- 7 colours went to 7/8 with it (run 474))
   // (run 508: under garbage, not at eight colours -- with it 8 colours 4/8 twice (506, 507: SURVIVAL FIRST, 1437, on lines lost 33-104
   // frames sooner), without it 7/8 (502); 7 colours 7/8 with it (505), 5/8 without (504))
-  if (extCounts(x) && !(decF.under && decQ.b && decQ.b->colors >= 8)) { double ext = lostAtOf(x->extLost, 0); if (ext > own) own = ext; }
+  if (extCounts(x) && !(decQ.b && decQ.b->colors >= 8)) { double ext = lostAtOf(x->extLost, 0); if (ext > own) own = ext; }
   if (x->hold || own >= 1e299 || own < 0 || waitWalks(x)) return own;
+  // (run 541: at eight colours the own board only, everywhere -- no promise counted (above, and diesAt), no walk charged: runs 537-540's
+  // vsBest= read SURVIVAL FIRST (1441) most, on lines lost 23-140 frames sooner on their own boards put first for a promise or a walk;
+  // runs 531/538 with it by own boards in that rule alone 5/8 and 4/8, the rest of the order still reading the promise)
+  if (decQ.b && decQ.b->colors >= 8) return own;
   int walk = lineWalk(x);
   double charge = (double)WALK_FRAMES * walk, delay = nextBreakDelay(walk);
   return own - (delay > charge ? delay : charge);
@@ -1953,15 +1957,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
     // fired, the others kept, each to be fired on its own
     if (ax < MAXAIMS && lx) { if (moreIdeas(x, y)) return (cmpKey = __LINE__, (-1)); if (moreIdeas(y, x)) return (cmpKey = __LINE__, (1)); }
     // 8d. THE NEARER LINE: of two that meet the same entry, the one the cursor walks less -- a far line has to earn its walk
-    // (run 540: at eight colours, nor the nearer one whose own board, no next moves credited, is lost a quarter break sooner -- run 539's
-    // vsBest= read this key on the hold lost at 309 over an entry lost at 360 (chain s21 5172) and at 143 over an extend at 203 (thicc
-    // s22 8317), both games lost)
-    if (ax < MAXAIMS) { int wx = lineWalk(x), wy = lineWalk(y);
-      double ox = lostAtOf(x->o.lostAt, x->hold), oy = lostAtOf(y->o.lostAt, y->hold);
-      int ownApart = decQ.b && decQ.b->colors >= 8 && !x->o.lives && !y->o.lives && !x->o.dead && !y->o.dead && ox >= 0 && oy >= 0 &&
-                     ox < 1e299 && oy < 1e299 && (ox - oy >= rankSave / 4 || oy - ox >= rankSave / 4);
-      if (ownApart) return (cmpKey = __LINE__, (ox > oy ? -1 : 1));
-      if (wx != wy) return (cmpKey = __LINE__, (wx - wy)); } }
+    if (ax < MAXAIMS) { int wx = lineWalk(x), wy = lineWalk(y); if (wx != wy) return (cmpKey = __LINE__, (wx - wy)); } }
   // 9. the tier, then its keys in turn (facts.c tierOf; the life its panels leave and the nearest break after the list's own keys)
   // (two that do not live and survive alike: the later loss, before the kind of line)
   // -- under garbage, of two alike (as many tries left) the one nearer its next break first: with no break in reach, the frames a hold

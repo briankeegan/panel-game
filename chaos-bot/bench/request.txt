@@ -1989,6 +1989,10 @@
 # run 587 -- (result, 10:34-10:45 ET 12-02) mode-among-living guard quarter, 8c: 8 colours 5/8 (bar 7/8; kept 6/8) -- OFF (2147d2f).
 #   chain s21 opening-spent again, lost at 1001.
 # run 588 -- 8 colours only: bot 2147d2f, the opener ends once garbage is told of at eight colours (decide.c). 8 colours s21-22
+# run 588 -- (result, 10:47-10:55 ET 12-02) the opener ends once garbage is told of, 8c: 8 colours 6/8 (bar 7/8) -- KEPT (no worse than
+#   2147d2f's 6/8): bot 4c7b65d. seed 21 4/4; lost chain s22 5169, thicc s22 2276 (both early).
+# run 589 -- 8 colours only: bot 4c7b65d plus 1'e (flat, no garbage on its way) never puts first the flatter lost half a break sooner at
+#   eight colours (rank.c; run 588 chain s22 4489). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

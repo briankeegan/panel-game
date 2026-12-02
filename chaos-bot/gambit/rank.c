@@ -1506,7 +1506,11 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // whole opening, so the rule never acted there. Run 147 combo s8 (and run 145): the opening's clears from 431 dug columns 1-5 to rows
   // 3-6 beside an eight-row tower in column 0; the first 6-wide slab perched on it at 707 out of every break's reach, lost at 812)
   if ((lx || lostAlike(x, y)) && !decF.under && decQ.b->chainCounter < 2 &&
-      x->o.j.even >= 0 && y->o.j.even >= 0 && iabs(x->o.j.even - y->o.j.even) >= FLAT_ROWS + ruleNoEnemy)
+      x->o.j.even >= 0 && y->o.j.even >= 0 && iabs(x->o.j.even - y->o.j.even) >= FLAT_ROWS + ruleNoEnemy &&
+      // (run 589: at eight colours, nor the flatter lost half a break sooner (lostOf: the own board there) -- alike past three breaks: run
+      // 588 chain s22 4489, a survive lost at 330 put over one lost at 391 for its flatness, lost at 5169)
+      !(decQ.b->colors >= 8 && !x->o.lives && !y->o.lives && lostOf(x) < 1e299 && lostOf(y) < 1e299 &&
+        (x->o.j.even < y->o.j.even ? lostOf(y) - lostOf(x) : lostOf(x) - lostOf(y)) >= SOONER_OK))
     return (cmpKey = __LINE__, (x->o.j.even - y->o.j.even));
   // (run 98: off -- 1'g alone L10 seeds 15-16 7/8, the gate's bot 7/8; with the other changes seeds 13-16 13-14/16, the gate's 14/16)
   // 1'g. (run 94, CHAOS) UNDER GARBAGE, NO CANYON UNDER IT: garbage on the board, of two that both live or are lost alike and break

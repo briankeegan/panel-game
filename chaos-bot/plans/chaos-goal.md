@@ -4,7 +4,7 @@
 
 **THE BAR IS 7/8 (the owner, 2026-12-02 09:55 ET: "The bar is 7 out of 8, not 6 out of 8"): a mode is done only at 7/8 on the current bot; 6/8 is
 not the bar. A change is kept when it is no worse than the kept bot (the kept bot's 6/8 is a comparison, never a pass).**
-**CURRENT (2026-12-02 06:25 ET): kept bot 2147d2f (run 561, 8 colours 6/8: c24d032 plus rule 2's break first giving way at half a break with panels to spare at 8 colours). -- 8 colours NOT done (best 6/8; needs 7/8). Every mode
+**CURRENT (2026-12-02 10:56 ET): kept bot 4c7b65d (run 588, 8 colours 6/8: 2147d2f plus the opener ending once garbage is told of at 8 colours). -- 8 colours NOT done (best 6/8; needs 7/8). Every mode
 must reach 7/8 on this same current bot (the owner: "earlier bots dont count"), one mode per run ("only supposed to run one at a time").
 Now: 8 colours (s21-22) to 7/8, then the other modes in turn on the bot that gets there. Report vsBest= (losses.txt) to aim fixes.**
 
@@ -1491,3 +1491,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 585 (12-02 10:13-10:21 ET): lineup beam x2 8c -- 3/8 (bar 7/8), off. run 586: the list guard half a break, 8c.
 - run 586 (12-02 10:23-10:32 ET): list guard 8c -- 5/8 (bar 7/8), off. run 587: mode-among-living guard quarter, 8c.
 - run 587 (12-02 10:34-10:45 ET): mode guard quarter 8c -- 5/8 (bar 7/8), off. run 588: opener ends when garbage is told of, 8c.
+- run 588 (12-02 10:47-10:55 ET): opener ends when garbage told 8c -- 6/8 (bar 7/8), KEPT as no worse (bot 4c7b65d). run 589: 1'e flat guard half a break, 8c.

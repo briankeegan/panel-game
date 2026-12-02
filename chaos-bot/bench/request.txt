@@ -1814,6 +1814,9 @@
 # run 532 -- (result, 01:28-01:35 ET 12-02) break-per-action gives way to own board, 8c: 8 colours 3/8 -- OFF (7d16142).
 # run 533 -- 8 colours only: bot 7d16142 plus run 527's survival's last word (own boards, a break) with garbage on its way too, not only
 #   on the board (decide.c; run 532 chain s21 651-960). 8 colours s21-22
+# run 533 -- (result, 01:38-01:46 ET 12-02) last word own boards also with garbage coming, 8c: 8 colours 1/8 -- OFF (7d16142).
+# run 534 -- 8 colours only: bot 7d16142 plus, at eight colours, diesAt/lostOf count no promise with garbage on its way either (rank.c;
+#   run 533 chain s22 9207/9297, levels 42-133 frames sooner in three games). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

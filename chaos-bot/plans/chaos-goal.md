@@ -1430,3 +1430,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 530 (12-02 01:06-01:15 ET): break share 0.9 8c -- 2/8, off. run 531: 8c only, SURVIVAL FIRST later loss by own boards at half a break.
 - run 531 (12-02 01:17-01:26 ET): SURVIVAL FIRST own boards 8c -- 5/8, off. run 532: 8c only, break-per-action gives way to own board half break later.
 - run 532 (12-02 01:28-01:35 ET): break-per-action own board 8c -- 3/8, off. run 533: 8c only, run 527's last word also with garbage coming.
+- run 533 (12-02 01:38-01:46 ET): last word + garbage coming 8c -- 1/8, off. run 534: 8c only, no promise counted with garbage coming.

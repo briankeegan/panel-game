@@ -282,11 +282,15 @@ static int extCounts(const Judge *x) {
   if (decF.under && !(x->apBroke > 0) && lostAtOf(x->o.lostAt, 0) - rankHoldOwn < (double)WALK_FRAMES * lineWalk(x)) return 0;
   return lostAtOf(x->o.lostAt, 0) >= rankHoldOwn;
 }
+// (run 534: at eight colours the promise is not counted with garbage on its way either, as on the board (runs 508-509) -- run 533
+// chain s22 9207 a survive lost at 111 promising 520 over an entry lost at 163, 9297 a clear lost at 138 promising 297 over a survive
+// lost at 182, 20-21 queued, lost at 9548; combo s22 12244, combo s21 19830, thicc s21 3992 levels lost 42-133 frames sooner)
+static int garbageComing(void);
 static double diesAt(const Judge *x) {
   double own = lostAtOf(x->o.lostAt, x->hold);
   // (run 509: as lostOf (run 508) -- under garbage at eight colours the line's own loss only: the guards read diesAt, and run 508's 8 colours
   // combo s22 4193 put a ready line lost at 144 over one lost at 377, the promise counted on its side)
-  if (extCounts(x) && !(decF.under && decQ.b && decQ.b->colors >= 8)) { double ext = lostAtOf(x->extLost, 0); if (ext > own) own = ext; }
+  if (extCounts(x) && !((decF.under || garbageComing()) && decQ.b && decQ.b->colors >= 8)) { double ext = lostAtOf(x->extLost, 0); if (ext > own) own = ext; }
   return own;
 }
 // (THE WALK NEVER TURNS A LIFE INTO A DEATH: two boards lost a break's time apart or more on the frame each is lost, the later of them,
@@ -365,7 +369,7 @@ static double lostOf(const Judge *x) {
   // (run 505: the promise counted under garbage again, the test -- 7 colours went to 7/8 with it (run 474))
   // (run 508: under garbage, not at eight colours -- with it 8 colours 4/8 twice (506, 507: SURVIVAL FIRST, 1437, on lines lost 33-104
   // frames sooner), without it 7/8 (502); 7 colours 7/8 with it (505), 5/8 without (504))
-  if (extCounts(x) && !(decF.under && decQ.b && decQ.b->colors >= 8)) { double ext = lostAtOf(x->extLost, 0); if (ext > own) own = ext; }
+  if (extCounts(x) && !((decF.under || garbageComing()) && decQ.b && decQ.b->colors >= 8)) { double ext = lostAtOf(x->extLost, 0); if (ext > own) own = ext; }
   if (x->hold || own >= 1e299 || own < 0 || waitWalks(x)) return own;
   int walk = lineWalk(x);
   double charge = (double)WALK_FRAMES * walk, delay = nextBreakDelay(walk);

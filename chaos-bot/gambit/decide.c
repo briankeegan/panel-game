@@ -485,12 +485,13 @@ static int readBoard_(Read *R) {
   // (run 481: four, was three -- run 480 chaos mode insane s28: the opening raised to 48 panels by 518, the first blocks spent it to 12 by
   // 1448 with nothing to break them, lost at 1948)
   // (run 494: back to three for the test -- the final bot's 8 colours lost early (2002, 2803, 5375) in runs 492-493)
-  // (run 513: two -- four cost 8 colours its early games (runs 491-493), three restored them (494); the other way once more)
-  #define OPEN_READY 2
+  #define OPEN_READY 3
   int openHigh = 0;
   // (run 421: the ready matches counted within OPEN_TOP_ROWS of the stack's top -- the break must be where the block lands: run 420 8 colours
   // insane s22 raised 36 to 60 panels before the first wave with matches a swap away low in the stack, lost at 988 (and at 572 and 1566 before))
-  #define OPEN_TOP_ROWS 2
+  // (run 514: the top row only, was two -- run 513's 8 colours thicc s22 raised to 48 by 493 and spent 23 before the first block; runs
+  // 512-513 lost 3-4 a run before 6300)
+  #define OPEN_TOP_ROWS 1
   // (run 425: and only while the board's own rise leaves it OPEN_SAFE frames -- run 424 8 colours combo s22: raised to 48 panels, the rise
   // alone then losing it by 539, so 9-12 panels at a time were cleared for stop before any garbage, 31 left when the first block came, lost at 946)
   #define OPEN_SAFE 900

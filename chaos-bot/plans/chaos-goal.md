@@ -1410,3 +1410,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 510 (12-01 21:30-21:38 ET): later-loss tie-break -- 8c 1/8, off. run 511: 8c only, let-drop next piece from 25 waiting.
 - run 511 (12-01 21:41-21:49 ET): let-drop from 25 -- 8c 2/8, off. run 512: 8c only, plan-kept guard (half) living or not.
 - run 512 (12-01 21:51-21:59 ET): plan-kept guard -- 8c 3/8, off. run 513: 8c only, OPEN_READY 2.
+- run 513 (12-01 22:01-22:10 ET): OPEN_READY 2 -- 8c 3/8, off. run 514: 8c only, OPEN_TOP_ROWS 1.

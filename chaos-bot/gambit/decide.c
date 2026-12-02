@@ -369,6 +369,10 @@ static int readBoard_(Read *R) {
   if (oi >= 0 && ri == oi && decF.next != NOT_ASKED && decF.next > 0 && (R->by == NOT_ASKED || decF.next < R->by)) R->by = decF.next;
   // (below the material floor a step that clears and breaks nothing is out, as the judge drops it)
   R->belowFloor = R->keepOn && R->keep.t[KEEP_MATERIAL].op && !test(F->v[FACT_US_MATERIAL], R->keep.t[KEEP_MATERIAL]);
+  // (run 519: AT EIGHT COLOURS, under garbage, three rows' worth of material is the floor where the profile sets none -- runs 506-518's 8
+  // colours losses spent 200-300 panels on clears breaking nothing in their last 3600 frames; run 448 set it at every count and starved
+  // chaos mode and no stop time)
+  if (!R->keepOn && decQ.b->colors >= 8 && garbageOn(decQ.b) && F->known[FACT_US_MATERIAL] && F->v[FACT_US_MATERIAL] < 3 * W) R->belowFloor = 1;
   theList = R->list; listOn = 1; decF.belowFloor = R->belowFloor;
   // (an eight is set up ahead wherever some mode asks one -- outcome.c twinAfter, rank.c 7d)
   twinWanted = 0;

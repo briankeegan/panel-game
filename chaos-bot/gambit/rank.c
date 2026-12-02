@@ -1087,10 +1087,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // the one leaving 30 panels or more before one leaving fewer: the first block is broken with what the opener kept. Run 235 margin 4 combo
   // s25 192-605: three attack combos (6, 8, 6) fired from 30 panels, the first block met with 22 at 691, starved, lost at 4737)
   if (inOpener && !decF.under && x->o.lives && y->o.lives && x->apBroke <= 0 && y->apBroke <= 0) {
-    // (run 518: forty at eight colours, thirty below -- five panels a colour at six, under four at eight: runs 506-517's 8 colours lost 18
-    // of 51 before 5500, the first block landing on 30-34 panels with no break in them)
-    int keepN = decQ.b->colors >= 8 ? 40 : 30;
-    int kx = panelsOn(decQ.b) - x->o.j.clearedPanels >= keepN, ky = panelsOn(decQ.b) - y->o.j.clearedPanels >= keepN;
+    int kx = panelsOn(decQ.b) - x->o.j.clearedPanels >= 30, ky = panelsOn(decQ.b) - y->o.j.clearedPanels >= 30;
     if (kx != ky) return (cmpKey = __LINE__, (kx ? -1 : 1));
   }
   // THE LAST CHANCE: the hold lost inside a break's time, beside a line lost no sooner whose next moves promise a break's time more (the

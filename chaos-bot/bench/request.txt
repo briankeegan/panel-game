@@ -1999,6 +1999,9 @@
 # run 590 -- (result, 11:07-11:15 ET 12-02) no openHigh at 8c on 4c7b65d: 8 colours 3/8 (bar 7/8) -- OFF (4c7b65d).
 # run 591 -- 8 colours only: bot 4c7b65d plus rule 5 never holds over a line lost a quarter break later at eight colours (rank.c; run 590
 #   insane s21 5096-5123). 8 colours s21-22
+# run 591 (first push 4f02bd3 never started a run; withdrawn) -- 8 colours only: bot 4c7b65d, three search workers (was two) (bench/play.sh):
+#   does more search in a real decision win 8 colours games? (the local replay's answer is void -- its budget was 1/7 of a game's).
+#   8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

@@ -1516,3 +1516,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   +252 at 4x (40% more boards with a break). A line that lives is almost never there at any work (13 boards). (The replay starts each
   board fresh -- no line carried -- so it matched the game's own play on 54 of 128; it measures what more search finds, not the game.)
   Next: calibrate 1x to the games' real budget, then find where a decision's time goes and get more search out of it.
+- run 591 (12-02 ~13:35 ET): 8c, bot 4c7b65d with three search workers -- the Actions test of whether more search wins games.

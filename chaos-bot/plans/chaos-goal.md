@@ -1456,3 +1456,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 552 (12-02 04:48-04:56 ET): break rule half on 574d9be -- 6/8, KEPT (bot 1334f9d). run 553: lostAlike quarter-only at 8c.
 - run 553 (12-02 04:58-05:06 ET): lostAlike quarter-only 8c -- 1/8, off. run 554: lostAlike under garbage half a break at 8c.
 - run 554 (12-02 05:08-05:16 ET): lostAlike half 8c -- 3/8, off. run 555: combo-entry key gives way to half a break later at 8c.
+- run 555 (12-02 05:18-05:25 ET): combo-entry guard 8c -- 3/8, off. run 556: floor guard quarter on 1334f9d.

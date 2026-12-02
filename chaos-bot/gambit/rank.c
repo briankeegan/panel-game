@@ -1242,7 +1242,9 @@ static int compareJudged(const Judge *x, const Judge *y) {
           // one lost at 350 (97 frames, under half); run 497's quarter on both cost 8 colours)
           // (run 507: by the colours on the board -- a quarter break at six and seven, half at eight: run 504's quarter took 7 colours
           // 2/8 to 5/8 and cost 8 colours (506: 4/8; run 497's quarter on both cases 1/8). More colours, a flat board is worth more)
-          (t->o.dead || !(diesAt(t) < 1e299) || diesAt(t) - diesAt(f) < imax(rankSave / 4, rankSave * (decQ.b->colors - 6) / 4)))
+          // (run 556: a quarter break at eight colours too, on bot 1334f9d -- run 555 chain s22 5045 a level lost at 102 put over a lineup
+          // lost at 147 by the floor, lost at 5736; the same key in runs 548 and 550. Run 549 tried it on 4ce5952: 4/8)
+          (t->o.dead || !(diesAt(t) < 1e299) || diesAt(t) - diesAt(f) < rankSave / 4))
         return (cmpKey = __LINE__, (f == x ? -1 : 1));
     }
   }
@@ -1734,12 +1736,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
     else if (wastesFour(x) != wastesFour(y) && (wastesFour(x) ? y : x)->apBroke >= (wastesFour(x) ? x : y)->apBroke) return (cmpKey = __LINE__, (wastesFour(x) ? 1 : -1));
     else if (x->readyNext != NOT_ASKED && y->readyNext != NOT_ASKED && (x->readyNext == 1) != (y->readyNext == 1)) return (cmpKey = __LINE__, (x->readyNext == 1 ? -1 : 1));
     // (of two that break: the one that meets the earlier combo entry of the mode's list -- the combo the mode asks goes with the break)
-    // (run 555: at eight colours, not over a break lost half a break later (lostOf: the own board there) -- lost alike past three breaks
-    // let the list's combo decide: run 554 combo s21 1485/1499, a carry breaking 9 with the combo lost at 321 and 307 over a survive breaking
-    // 6 lost at 429 and 414, lost at 2061)
-    else if (comboEntry(x) != comboEntry(y) && !(decQ.b && decQ.b->colors >= 8 && !x->o.dead && !y->o.dead && lostOf(x) < 1e299 && lostOf(y) < 1e299 &&
-             (lostOf(x) - lostOf(y) >= SOONER_OK || lostOf(y) - lostOf(x) >= SOONER_OK)))
-      return (cmpKey = __LINE__, (comboEntry(x) - comboEntry(y)));
+    else if (comboEntry(x) != comboEntry(y)) return (cmpKey = __LINE__, (comboEntry(x) - comboEntry(y)));
     // (of two that break: the one that meets the mode's first entry, chain or combo -- the mode's attack under garbage, the break with
     // it: the owner, the mode passed over for survival only)
     else if (goalLine(x) != goalLine(y)) return (cmpKey = __LINE__, (goalLine(x) ? -1 : 1));

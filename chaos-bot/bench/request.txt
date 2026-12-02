@@ -1983,6 +1983,9 @@
 # run 585 -- (result, 10:13-10:21 ET 12-02) lineup beam x2 at 8c: 8 colours 3/8 (bar 7/8) -- OFF (2147d2f). thicc 2/2 this time.
 # run 586 -- 8 colours only: bot 2147d2f plus 8 (THE LIST) never puts first a line lost half a break sooner at eight colours (rank.c;
 #   run 585 combo s22 10047). 8 colours s21-22
+# run 586 -- (result, 10:23-10:32 ET 12-02) the list guard half a break, 8c: 8 colours 5/8 (bar 7/8; kept 6/8) -- OFF (2147d2f).
+# run 587 -- 8 colours only: bot 2147d2f plus run 572's MODE AMONG LINES THAT LIVE guard at a quarter break (was half) at eight colours
+#   (rank.c; run 586 thicc s21 19518/19552, insane s22 11179/11193). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

@@ -2025,6 +2025,9 @@
 #   s22 (narrow pieces stacked on one side to the top), insane s22 early.
 # run 598 -- 8 colours only: current bot 995a901 plus 1'k WHERE THE NEXT PIECE LANDS at eight colours: a narrow piece told of, the line
 #   leaving its landing columns two rows lower first (outcome.c landAfter, rank.c). 8 colours s21-22
+# run 598 -- (result, 15:42-15:49 ET 12-02) where the next piece lands: 8 colours 5/8 (bar 7/8); thicc 2/2. Current bot 834deeb.
+# run 599 -- 8 colours only: current bot 834deeb plus THE BAND BEFORE THE FIRST BLOCK at eight colours: 30-36 panels left first until
+#   garbage first lands (rank.c; run 598 chain s21 rose to 42 on set-ups, then spent to 21 surviving). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

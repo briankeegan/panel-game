@@ -20,7 +20,7 @@ goal.")** This replaces "always keep a run in flight" and "push the next run imm
 
 **THE BAR IS 7/8 (the owner, 2026-12-02 09:55 ET: "The bar is 7 out of 8, not 6 out of 8"): a mode is done only at 7/8 on the current bot; 6/8 is
 not the bar. A change is kept when it is no worse than the kept bot (the kept bot's 6/8 is a comparison, never a pass).**
-**CURRENT (2026-12-02 15:50 ET): bot 995a901, 8 colours 5/8 (run 597); the owner: build forward from the current bot, report the current, not the past. Bar 7/8. Every mode
+**CURRENT (2026-12-02 15:55 ET): bot 834deeb, 8 colours 5/8 (run 598); the owner: build forward from the current bot, report the current, not the past. Bar 7/8. Every mode
 must reach 7/8 on this same current bot (the owner: "earlier bots dont count"), one mode per run ("only supposed to run one at a time").
 Now: 8 colours (s21-22) to 7/8, then the other modes in turn on the bot that gets there. Report vsBest= (losses.txt) to aim fixes.**
 
@@ -1529,3 +1529,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 596 (12-02 ~15:20 ET): current bot 3873003 + readiness asked of living lines between waves at 8c (the break kept ready for the block).
 - run 597 (12-02 ~15:35 ET): current bot b9fbe46 + room for what is coming (lower stack first when the told garbage reaches the top) at 8c.
 - run 598 (12-02 ~15:50 ET): current bot 995a901 + where the next piece lands (narrow pieces' landing columns kept low) at 8c.
+- run 599 (12-02 ~15:55 ET): current bot 834deeb + the 30-36 panel band until garbage first lands at 8c.

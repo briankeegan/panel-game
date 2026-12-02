@@ -1103,6 +1103,15 @@ static int compareJudged(const Judge *x, const Judge *y) {
       ((x->o.lives && y->o.lives) || (rankNotHit && decQ.b && decQ.b->colors >= 8 && lx && ly))) {
     int kx = panelsOn(decQ.b) - x->o.j.clearedPanels >= 30, ky = panelsOn(decQ.b) - y->o.j.clearedPanels >= 30;
     if (kx != ky) return (cmpKey = __LINE__, (kx ? -1 : 1));
+    // (run 599, THE BAND BEFORE THE FIRST BLOCK: at eight colours until garbage first lands, and not over 36 either -- the stack left to rise
+    // past six rows on set-ups is one every line dies on before the block comes, and the survival clears then spend it under the floor:
+    // run 598 chain s21, 30 panels at 252 to 42 by 600 on set-ups, every line dying from 666, survival clears to 21 by the first garbage at
+    // 951, lost at 2737)
+    if (rankNotHit && decQ.b && decQ.b->colors >= 8) {
+      int left_x = panelsOn(decQ.b) - x->o.j.clearedPanels, left_y = panelsOn(decQ.b) - y->o.j.clearedPanels;
+      int bx = left_x >= 30 && left_x <= 36, by = left_y >= 30 && left_y <= 36;
+      if (bx != by) return (cmpKey = __LINE__, (bx ? -1 : 1));
+    }
   }
   // THE LAST CHANCE: the hold lost inside a break's time, beside a line lost no sooner whose next moves promise a break's time more (the
   // readiness break, the survival search after it): the line first -- holding is the loss for certain. Only against the hold: the

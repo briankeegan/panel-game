@@ -1934,6 +1934,9 @@
 # run 568 -- (result, 07:24-07:32 ET 12-02) break search first beam 100 at 8c: 8 colours 3/8 -- OFF (2147d2f).
 # run 569 -- 8 colours only: bot 2147d2f, the break search's dive from ten waiting at eight colours (was twenty-five) (search/break.c).
 #   8 colours s21-22
+# run 569 -- (result, 07:34-07:42 ET 12-02) break dive from 10 queued at 8c: 8 colours 3/8 -- OFF (2147d2f).
+# run 570 -- 8 colours only: bot 2147d2f plus DIG THE BACKLOG within a quarter break at eight colours (rank.c; insane s22 21222 and
+#   k1126 in runs 562-569). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

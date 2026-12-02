@@ -491,10 +491,7 @@ static int touchBeam(BS *s, Line **firsts, int nfirsts) {
       // (run 323: only under a deep backlog -- twenty-five or more waiting (run 322 at fifteen: chaos mode 5/8, its queues reaching 16-22): the dive finished training_random at garbage level 10-11 (run 306), queues
       // of 25-48, and cost chaos mode, 6 colours, queues under 16 -- 8/8 and 7/8 without it (runs 320-321), 4/8 with it (run 319): its
       // search time is the beam's)
-      // (run 569: at eight colours from ten waiting -- 8 colours' losses there are mostly no-line with 10-20 queued (runs 560-568), the
-      // beam reaching no break; run 567's wider first beam 5/8, run 568's widest 3/8)
-      int diveFrom = decQ.b && decQ.b->colors >= 8 ? 10 : 25;
-      for (int i = 0; i < ntl && i < DIVE_N && decQ.b && decQ.b->ninc >= diveFrom && !SEARCH_OUT(); i++) {
+      for (int i = 0; i < ntl && i < DIVE_N && decQ.b && decQ.b->ninc >= 25 && !SEARCH_OUT(); i++) {
         Line *l = tl[i]; static LOCAL int32_t dl[MAXPATH]; int dn = 0;
         const Board *db = ensureBoard(x, l->n);
         if (!db || breakNearLine(db, dl, &dn) >= NEAR_MISS || dn <= 0 || l->len + dn > MAXPATH) continue;

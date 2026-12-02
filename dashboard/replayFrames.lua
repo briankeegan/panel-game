@@ -15,6 +15,29 @@ for i, st in ipairs(match.stacks) do
   for _, c in ipairs(rp.inputs[i] or {}) do st:receiveConfirmedInput(c) end
   st:setMaxRunsPerFrame(1)
 end
+-- THE GAME'S OWN STATS, for the viewer's side panels: each board's swaps, cursor moves, matches and finished chains, as events on the
+-- match clock -- the page adds them up to the frame shown. Counted as the game's analytics count them (client/src/PlayerStack.lua):
+-- a move only on a fresh press (not the held key's repeat), a chain when it ends, a match with its size and metal panels.
+-- (An engine without signals -- an older build -- records none, and the page shows no panels.)
+local an, keep = {}, {}
+for i, st in ipairs(match.stacks) do
+  local e = { sw = {}, mv = {}, m = {}, ch = {} }
+  an[i] = e
+  if st.connectSignal and st.signalSubscriptions then
+    local sub = {}; keep[#keep + 1] = sub   -- (subscriptions are weak: the subscriber has to stay referenced)
+    pcall(function()
+      st:connectSignal("panelsSwapped", sub, function() e.sw[#e.sw + 1] = match.clock end)
+      st:connectSignal("cursorMoved", sub, function(_, pr, pc)
+        if (st.cur_timer == 0 or st.cur_timer == st.cur_wait_time) and (st.cur_row ~= pr or st.cur_col ~= pc) and st.cur_timer ~= st.cur_wait_time then e.mv[#e.mv + 1] = match.clock end
+      end)
+      st:connectSignal("matched", sub, function(_, _, _, _, combo, metal) e.m[#e.m + 1] = { match.clock, combo or 0, metal or 0 } end)
+    end)
+    local og = st.outgoingGarbage
+    if og and og.connectSignal and og.signalSubscriptions and og.signalSubscriptions.chainEnded then
+      pcall(function() og:connectSignal("chainEnded", sub, function(_, ch) e.ch[#e.ch + 1] = { match.clock, #((ch and ch.linkTimes) or {}) + 1 } end) end)
+    end
+  end
+end
 local grids, gidx, frames = {}, {}, {}
 local STATE = { normal = "n", swapping = "s", matched = "m", popping = "p", popped = "x", hovering = "h", falling = "f", landing = "l", dimmed = "d" }
 local B36 = "0123456789abcdefghijklmnopqrstuvwxyz"
@@ -100,7 +123,7 @@ do
   end
 end
 local out = io.open(arg[2], "w")
-out:write(json.encode({ mine = rp.mine, width = match.stacks[1].width, grids = grids, queues = queues, frames = frames, ended = match:hasEnded(), levels = levels,
+out:write(json.encode({ mine = rp.mine, width = match.stacks[1].width, grids = grids, queues = queues, frames = frames, ended = match:hasEnded(), levels = levels, an = an,
   fc = (function() local f = match.stacks[1].levelData and match.stacks[1].levelData.frameConstants or {}; return { flash = f.FLASH, face = f.FACE, pop = f.POP } end)() }))
 out:close()
 print(string.format("frames %d, distinct boards %d, clock %d, ended %s", #frames, #grids, match.clock, tostring(match:hasEnded())))

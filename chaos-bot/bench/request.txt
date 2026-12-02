@@ -1871,6 +1871,10 @@
 # run 549 -- (result, 04:19-04:27 ET 12-02) floor guard at a quarter break, 8c: 8 colours 4/8 -- OFF (4ce5952).
 # run 550 -- 8 colours only: bot 4ce5952 plus 1'''s garbage-per-action between breaks gives way at eight colours to a break lost a quarter
 #   break later (rank.c; run 549 vsBest= k1748 x3). 8 colours s21-22
+# run 550 -- (result, 04:29-04:37 ET 12-02) garbage-per-action gives way at a quarter break, 8c: 8 colours 6/8 -- KEPT (no worse):
+#   bot 574d9be. Lost thicc s22 10673, insane s22 21314.
+# run 551 -- 8 colours only: bot 574d9be plus run 547's THE KEYS' OWN WINNER at eight colours (decide.c; run 550 vsBest=inv x3).
+#   8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

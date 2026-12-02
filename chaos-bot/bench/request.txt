@@ -1925,6 +1925,9 @@
 # run 565 -- (result, 06:55-07:03 ET 12-02) no life-after-the-line search at 8c: 8 colours 4/8 -- OFF (2147d2f).
 # run 566 -- 8 colours only: bot 2147d2f plus 1'''s break first never over a line lost half a break later at eight colours (rank.c;
 #   run 565 thicc s22 15329). 8 colours s21-22
+# run 566 -- (result, 07:05-07:12 ET 12-02) 1'' break-first guard, 8c: 8 colours 3/8 -- OFF (2147d2f). Sooner-dying picks: 1.
+# run 567 -- 8 colours only: bot 2147d2f, the break search's first beam twice as wide at eight colours (60, was 30) (search/break.c;
+#   the losses mostly no-line, the picks no longer the cause). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

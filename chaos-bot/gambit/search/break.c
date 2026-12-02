@@ -432,7 +432,10 @@ static int touchBeam(BS *s, Line **firsts, int nfirsts) {
   for (int i = 0; i < nfirsts && !(s->again && nseeds); i++) if (liveNode(x, firsts[i]->n) && within(s, firsts[i]->n) && (pressAllowance < 0 || spentOn(s, firsts[i]->path, 1) <= allowLeftAt(0, 0))) tl0[n0++] = firsts[i];
   int tpath = 0;
   for (int tb = touchFrom; tb < 2 && !tpath && !SEARCH_OUT(); tb++) {
-    int beam = tb ? TOUCH_WIDE : TOUCH_BEAM, ntl = n0;
+    // (run 567: at eight colours the first beam twice as wide -- the garbage there takes more swaps to reach with fewer matches on the board,
+    // and 8 colours' losses are mostly no-line: runs 560-566, 14 of 35 losses with no break found in the minute before; the wide pass is
+    // reached only once the first finds nothing)
+    int beam = tb ? TOUCH_WIDE : (decQ.b && decQ.b->colors >= 8 ? 2 * TOUCH_BEAM : TOUCH_BEAM), ntl = n0;
     // (A CHEAPER BREAK ONE SWAP ON: a break found that the cursor walks more than CHEAP_BREAK actions for is kept, and the level after
     // searched too -- one more swap near the cursor can cost fewer actions than one far from it; the better of the two by the level's
     // own key, actions before the material)

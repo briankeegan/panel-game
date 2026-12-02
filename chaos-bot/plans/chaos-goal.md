@@ -1407,3 +1407,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 507 (12-01 21:00-21:08 ET): tower guard by colours -- 8c 4/8, kept 67d00ff. run 508: 8c only, promise off under garbage at 8 colours.
 - run 508 (12-01 21:10-21:18 ET): promise off at 8 colours in lostOf -- 8c 5/8, KEPT 6ac3885. run 509: 8c only, same in diesAt.
 - run 509 (12-01 21:20-21:28 ET): diesAt promise off at 8c -- 8c 6/8, KEPT 7d16142. run 510: 8c only, later loss before the nearer first swap.
+- run 510 (12-01 21:30-21:38 ET): later-loss tie-break -- 8c 1/8, off. run 511: 8c only, let-drop next piece from 25 waiting.

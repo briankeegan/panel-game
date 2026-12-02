@@ -1984,10 +1984,6 @@ static int compareJudged(const Judge *x, const Judge *y) {
   if (decF.under && x->hold != y->hold) return (cmpKey = __LINE__, (x->hold ? 1 : -1));
   // 11. THE NEARER FIRST SWAP: of two lines every key leaves equal, the one whose first swap the cursor reaches in fewer actions
   // (core/nodes.h actionsFor, as the frame loop walks) -- the hold presses nothing, nearest of all
-  // (run 510: but first, of two every key leaves equal, the one lost SOONER_OK later -- run 509 8 colours insane s21 4868, a level lost at
-  // 78 put first over one lost at 161 for its nearer first swap, lost at 4772)
-  if (!x->o.dead && !y->o.dead && diesAt(x) < 1e299 && diesAt(y) < 1e299 && (diesAt(x) - diesAt(y) >= SOONER_OK || diesAt(y) - diesAt(x) >= SOONER_OK))
-    return (cmpKey = __LINE__, (diesAt(y) > diesAt(x) ? 1 : -1));
   { int nx = firstWalk(x), ny = firstWalk(y); if (nx != ny) return (cmpKey = __LINE__, (nx - ny)); }
   return (cmpKey = __LINE__, (0));
 }

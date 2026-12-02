@@ -1964,6 +1964,8 @@
 # run 578 -- (result, 09:02-09:10 ET 12-02) 1'' set-up guard half a break, 8c: 8 colours 5/8 -- under 6/8, OFF (2147d2f). No sooner-dying picks.
 # run 579 -- 8 colours only: bot 2147d2f, the judge's horizon a quarter longer at eight colours (outcome.c HORIZON, answer.c).
 #   8 colours s21-22
+# run 579 -- (result, 09:12-09:20 ET 12-02) horizon x1.25 at 8c: 8 colours 3/8 -- OFF (2147d2f). seed 21 3/4, seed 22 0/4.
+# run 580 -- 8 colours only: bot 2147d2f, the raise a row higher at eight colours (decide.c). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

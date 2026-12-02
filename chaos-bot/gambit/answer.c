@@ -1220,10 +1220,6 @@ static void answerQuestion(int qid, int at, int topped, int oppHas, int oppOut, 
   decQ = hostQ; decQ.b = hostBoard;
   levelBreak = C2.reaction + 1 + decQ.b->fFLASH + decQ.b->fFACE + decQ.b->fPOP * (3 + W);   // (outcome.c: the level's break, as rankSave)
   if (levelBreak <= 0) levelBreak = LEVEL11_BREAK;
-  // (run 579: at eight colours the horizon a quarter longer -- there a line counted living by the horizon alone is most often a board lost
-  // soon after it: the credit puts lines first that die (runs 561-578, 'lives before does not' the most frequent key in the losses' last
-  // decisions), and a longer horizon judges more of them lost)
-  horizonPct = decQ.b && decQ.b->colors >= 8 ? 125 : 100;
   ncache = 0; nrested = 0; rootBuildable = NOT_ASKED; rootQueueAt = QUEUE_UNSET;
   // (switching: the mode in force at the question's frame; a change lets go of what the old mode carried)
   // (the opener plays from the countdown to its end -- the top-out, or nobody across its chain thrown -- and the schedule runs from there)

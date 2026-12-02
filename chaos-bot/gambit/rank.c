@@ -1962,7 +1962,11 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // run 12's two Level 10 losses held 10-12% of their frames so, the hold meeting an attack entry the dig did not. The keys after decide)
   // (run 24 took every line out of the list's order under a backlog: survived 5/8, three early losses -- reverted to the hold alone)
   int chaosBacklog = decF.under && decQ.b->ninc > 0 && (x->hold || y->hold);
-  { int ax = x->met >= 0 ? x->met : MAXAIMS, ay = y->met >= 0 ? y->met : MAXAIMS; if (ax != ay && !chaosBacklog) return (cmpKey = __LINE__, (ax - ay));
+  // (run 586: at eight colours the list never puts first a line lost half a break sooner (lostOf: the own board there) -- alike past three
+  // breaks let the list through: run 585 combo s22 10047, an extend meeting the list lost at 289 over a survive lost at 349, lost at 10736)
+  int listSooner = decQ.b && decQ.b->colors >= 8 && !x->o.lives && !y->o.lives && !x->o.dead && !y->o.dead && lostOf(x) < 1e299 && lostOf(y) < 1e299 &&
+                   (lostOf(x) - lostOf(y) >= SOONER_OK || lostOf(y) - lostOf(x) >= SOONER_OK);
+  { int ax = x->met >= 0 ? x->met : MAXAIMS, ay = y->met >= 0 ? y->met : MAXAIMS; if (ax != ay && !chaosBacklog && !listSooner) return (cmpKey = __LINE__, (ax - ay));
     // 8a. MORE THROWN (several ideas at once): of two that live and meet the same entry, the one that throws more blocks, every attack
     // its own -- two ideas fired before one. (Not of two that die: there the panels a line spends are the next break's material.)
     if (ax < MAXAIMS && lx) { int tx = thrownOf(x), ty = thrownOf(y); if (tx != ty) return (cmpKey = __LINE__, (ty - tx)); }

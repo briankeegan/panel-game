@@ -1980,6 +1980,9 @@
 #   8 colours s21-22
 # run 584 -- (result, 10:03-10:11 ET 12-02) no openHigh at 8c: 8 colours 4/8 (bar 7/8) -- OFF (2147d2f).
 # run 585 -- 8 colours only: bot 2147d2f, the lineup search's beam twice as wide at eight colours (search/break.c). 8 colours s21-22
+# run 585 -- (result, 10:13-10:21 ET 12-02) lineup beam x2 at 8c: 8 colours 3/8 (bar 7/8) -- OFF (2147d2f). thicc 2/2 this time.
+# run 586 -- 8 colours only: bot 2147d2f plus 8 (THE LIST) never puts first a line lost half a break sooner at eight colours (rank.c;
+#   run 585 combo s22 10047). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

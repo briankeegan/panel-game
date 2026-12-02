@@ -128,6 +128,7 @@ select.dash-select{font:inherit;padding:6px 8px;border-radius:8px;border:1px sol
 .gw-sp .cc > div { display: flex; flex-direction: column; gap: 3px; }
 .gw-sp .k { display: flex; align-items: center; gap: 3px; font-weight: 600; } .gw-sp .k i { font-style: normal; font-size: .82em; font-weight: 700; color: #fff; border-radius: 3px; min-width: 1.75em; text-align: center; line-height: 1.45; }
 .gw-sp .k.ch i { background: #2f9e44; } .gw-sp .k.co i { background: #d9433f; }
+.gw-sp.narrow { font-size: 8.5px; } .gw-sp.tiny { font-size: 7.6px; } .gw-sp.narrow .r { height: 11px; gap: 2px; } .gw-sp.narrow .r small { font-size: .8em; margin-left: -2px; } .gw-sp.narrow svg { width: 8px; height: 8px; } .gw-sp.narrow .cc { grid-template-columns: 1fr; gap: 2px; } .gw-sp.narrow .cc > div { gap: 2px; }
 @media (max-width: 699px) { .gw-sp { --spw: 47px; font-size: 9px; } .gw-sp .r { height: 13px; gap: 3px; } .gw-sp svg { width: 9px; height: 9px; } .gw-sp .cc { margin-top: 4px; gap: 0; } .gw-sp .cc > div { gap: 2px; } .gw-sp .k { gap: 1px; } .gw-sp .k i { min-width: 0; padding: 0 1px; font-size: .8em; } }
 .gw-board figcaption { display: flex; justify-content: space-between; gap: 8px; font-size: var(--cds-font-size-caption); margin-bottom: 4px; }
 .gw-board figcaption b { font-weight: 600; }
@@ -2192,6 +2193,14 @@ function projectPlan(G, seq, cursor) {
   }
   function drawSP(slot, e, c) {
     const el = g$('sp' + slot); if (!e) { el.classList.remove('on'); return; }
+    // just outside the board, in the room the card has there; on a phone as wide as that room allows (small type, and the chains and
+    // combos in one column when it is very narrow); none where there is no room at all
+    const fig = g$('b' + slot), cv = g$('c' + slot), phone = window.innerWidth < 700, gap = phone ? 2 : 8, card = $('sec-watch').getBoundingClientRect(), fr = fig.getBoundingClientRect();
+    const room = slot === 1 ? fr.left + cv.offsetLeft - card.left - 2 - gap : card.right - 2 - (fr.left + cv.offsetLeft + cv.offsetWidth) - gap;
+    const w = phone ? Math.min(47, Math.floor(room)) : 86;
+    if (w < 30 || w > room) { el.classList.remove('on'); return; }
+    el.style.width = w + 'px'; el.classList.toggle('narrow', w < 44); el.classList.toggle('tiny', w < 33); el.classList.add('on');
+    const narrowP = w < 44;
     const s = statsAt(e, c);
     const I = { panels: '<rect x="2" y="2" width="12" height="12" rx="3" fill="#e0475b"/><path d="M8 11.5 4.8 8.4a1.9 1.9 0 0 1 3.2-2 1.9 1.9 0 0 1 3.2 2z" fill="#fff"/>',
       garbage: '<rect x="1" y="4" width="14" height="8" rx="2" fill="#8f5bd6"/><circle cx="6" cy="8" r="1.1" fill="#fff"/><circle cx="10" cy="8" r="1.1" fill="#fff"/>',
@@ -2200,14 +2209,10 @@ function projectPlan(G, seq, cursor) {
       swaps: '<path d="M2 5h11M10 2l3 3-3 3M14 11H3M6 8l-3 3 3 3" fill="none" stroke="currentColor" stroke-width="1.6"/>' };
     const row = (ic, v, unit, t) => '<div class="r" title="' + t + '">' + (ic ? '<svg viewBox="0 0 16 16" aria-hidden="true">' + I[ic] + '</svg>' : '<svg viewBox="0 0 16 16" aria-hidden="true"></svg>') + '<b>' + v + '</b>' + (unit ? '<small>' + unit + '</small>' : '') + '</div>';
     const chips = (o, cls, f) => Object.keys(o).map(Number).sort((x, y) => x - y).map((n) => '<div class="k ' + cls + '"><i>' + f(n) + '</i>' + o[n] + '</div>').join('');
-    el.innerHTML = row('panels', s.panels, '', 'Panels cleared') + row('garbage', Math.round(s.lines), '', 'Garbage lines sent') + row('gpm', s.gpm.toFixed(1), '/m', 'Garbage lines a minute') +
+    el.innerHTML = row('panels', s.panels, '', 'Panels cleared') + row('garbage', Math.round(s.lines), '', 'Garbage lines sent') + row('gpm', s.gpm.toFixed(narrowP ? 0 : 1), '/m', 'Garbage lines a minute') +
       row('moves', s.mv, '', 'Cursor moves') + row('swaps', s.sw, '', 'Swaps') + row('', Math.round(s.apm), '/m', 'Actions (moves + swaps) a minute') +
       '<div class="cc"><div title="Chains">' + chips(s.chains, 'ch', (n) => '×' + n) + '</div><div title="Combos">' + chips(s.combos, 'co', (n) => n) + '</div></div>';
-    // just outside the board; none where the page has no room for it
-    el.classList.add('on');
-    const fig = g$('b' + slot), cv = g$('c' + slot), w = el.offsetWidth, gap = window.innerWidth < 700 ? 2 : 8, card = $('sec-watch').getBoundingClientRect(), fr = fig.getBoundingClientRect();
     const left = slot === 1 ? cv.offsetLeft - gap - w : cv.offsetLeft + cv.offsetWidth + gap;
-    if (fr.left + left < card.left + 2 || fr.left + left + w > card.right - 2) { el.classList.remove('on'); return; }
     el.style.top = cv.offsetTop + 'px'; el.style.left = left + 'px'; el.style.right = '';
     el.classList.add('on');
   }

@@ -1775,6 +1775,9 @@
 # run 520 -- 8 colours only: lostOf without the walk charge under garbage at eight colours. 8 colours s21-22
 # run 520 -- (result, 23:13-23:21 ET 12-01) no walk charge at eight colours: 8 colours 4/8 -- OFF (7d16142).
 # run 521 -- 8 colours only: three search workers (was two), bot 7d16142 unchanged. 8 colours s21-22
+# run 521 -- (result, 23:24-23:33 ET 12-01) three search workers: 8 colours 3/8 -- OFF (7d16142).
+# run 522 -- 8 colours only: bot 7d16142 plus A PROMISE NEVER BEATS A BREAK gives way at eight colours to a board lost a quarter
+#   break later (rank.c; run 521 chain s22, combo s22 broke into losses 59-82 frames sooner). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

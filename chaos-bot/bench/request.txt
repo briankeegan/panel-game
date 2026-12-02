@@ -1969,6 +1969,10 @@
 # run 580 -- (result, 09:22-09:29 ET 12-02) the raise a row higher at 8c: 8 colours 2/8 -- OFF (2147d2f).
 # run 581 -- 8 colours only: bot 2147d2f plus A LINE THAT LIVES IS PLAYED at eight colours: the line played does not live and one in the
 #   order does -- that one (decide.c; run 580 chain s22 3179/3229). 8 colours s21-22
+# run 581 -- (result, 09:32-09:40 ET 12-02) a line that lives is played, 8c: 8 colours 4/8 -- OFF (2147d2f). chain and combo 4/4, thicc and
+#   insane 0/4.
+# run 582 -- 8 colours only: bot 2147d2f plus run 527's survival's last word (own boards, a break's time, under garbage) at eight colours
+#   (decide.c). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

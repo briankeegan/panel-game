@@ -1842,6 +1842,10 @@
 # run 540 -- (result, 02:51-02:59 ET 12-02) 8d nearer line gives way to own board, 8c: 8 colours 2/8 -- OFF (7d16142).
 # run 541 -- 8 colours only: bot 7d16142 plus, at eight colours, diesAt and lostOf the own board only everywhere -- no promise counted,
 #   no walk charged (rank.c; runs 537-540 vsBest= SURVIVAL FIRST most). Log vsBest= kept. 8 colours s21-22
+# run 541 -- (result, 03:01-03:09 ET 12-02) own board only at eight colours: 8 colours 6/8 -- KEPT (no worse than 6/8): bot 4ce5952.
+#   Lost thicc s22 2116, insane s22 16753; sooner-dying picks 2.
+# run 542 -- 8 colours only: bot 4ce5952 plus rule 2 (the break first) at eight colours below the floor gives way to a line lost half a
+#   break later (rank.c; run 541 thicc s22 1885). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

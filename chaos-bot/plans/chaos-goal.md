@@ -1438,3 +1438,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 538 (12-02 02:32-02:40 ET): SURVIVAL FIRST own quarter 8c -- 4/8, off (sooner picks 17 -> 5). run 539: 8c only, 1b goals skip where own boards a quarter apart.
 - run 539 (12-02 02:42-02:49 ET): 1b own-board skip 8c -- 1/8, off. run 540: 8c only, 8d nearer line gives way to own board a quarter later.
 - run 540 (12-02 02:51-02:59 ET): 8d own board 8c -- 2/8, off. run 541: 8c only, diesAt/lostOf own board only everywhere.
+- run 541 (12-02 03:01-03:09 ET): own board only 8c -- 6/8, KEPT (bot 4ce5952). run 542: 8c only, rule 2 below floor gives way at half a break.

@@ -1961,6 +1961,9 @@
 # run 577 -- (result, 08:52-09:00 ET 12-02) break share 0.9 under garbage on 2147d2f: 8 colours 3/8 -- OFF (2147d2f).
 # run 578 -- 8 colours only: bot 2147d2f plus 1'''s set-up before the hold or another line never where it is lost half a break sooner at
 #   eight colours (rank.c; run 577 chain s22 18220). 8 colours s21-22
+# run 578 -- (result, 09:02-09:10 ET 12-02) 1'' set-up guard half a break, 8c: 8 colours 5/8 -- under 6/8, OFF (2147d2f). No sooner-dying picks.
+# run 579 -- 8 colours only: bot 2147d2f, the judge's horizon a quarter longer at eight colours (outcome.c HORIZON, answer.c).
+#   8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

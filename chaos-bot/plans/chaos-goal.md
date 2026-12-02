@@ -1479,3 +1479,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 575 (12-02 08:33-08:40 ET): credit revoke quarter 8c -- 4/8, off. run 576: the order's most wins (Copeland over the first six) at 8c.
 - run 576 (12-02 08:43-08:50 ET): Copeland pick 8c -- 4/8, off. run 577: break share 0.9 under garbage on 2147d2f.
 - run 577 (12-02 08:52-09:00 ET): break share 0.9 on 2147d2f -- 3/8, off. run 578: 1'' set-up guard half a break, 8c.
+- run 578 (12-02 09:02-09:10 ET): set-up guard 8c -- 5/8, off. run 579: horizon x1.25 at 8c.

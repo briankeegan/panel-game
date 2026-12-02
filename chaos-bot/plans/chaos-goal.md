@@ -1454,3 +1454,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 550 (12-02 04:29-04:37 ET): garbage-per-action quarter 8c -- 6/8, KEPT (bot 574d9be). run 551: keys' own winner on 574d9be.
 - run 551 (12-02 04:39-04:46 ET): keys' own winner on 574d9be -- 3/8, off. run 552: break rule half give-way on 574d9be.
 - run 552 (12-02 04:48-04:56 ET): break rule half on 574d9be -- 6/8, KEPT (bot 1334f9d). run 553: lostAlike quarter-only at 8c.
+- run 553 (12-02 04:58-05:06 ET): lostAlike quarter-only 8c -- 1/8, off. run 554: lostAlike under garbage half a break at 8c.

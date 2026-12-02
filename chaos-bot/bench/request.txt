@@ -1882,6 +1882,9 @@
 #   Lost chain s22 11025, thicc s22 14866; seed 21 4/4.
 # run 553 -- 8 colours only: bot 1334f9d plus lostAlike at eight colours only within a quarter break (no 'past three breaks', no 'same
 #   break') (rank.c; run 552 thicc s22 14341, chain s22 10798). 8 colours s21-22
+# run 553 -- (result, 04:58-05:06 ET 12-02) lostAlike quarter-only at 8c: 8 colours 1/8 (four early) -- OFF (1334f9d).
+# run 554 -- 8 colours only: bot 1334f9d plus lostAlike under garbage at eight colours within half a break (was a quarter) (rank.c;
+#   the other way from run 553). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

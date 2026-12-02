@@ -1844,7 +1844,11 @@ static int compareJudged(const Judge *x, const Judge *y) {
     // 443, pressure, 47 panels: a break lost at 193 played over a line lost at 335). Short, the panels a break converts are the next
     // break's (run 444: large_garbage 7 to 3 of 8 with the break held to the later loss everywhere)
     int bx = x->apBroke > 0 && lostOf(x) >= rankSave, by = y->apBroke > 0 && lostOf(y) >= rankSave;
-    if (bx != by) { const Judge *b = bx ? x : y, *o = bx ? y : x; if (decF.belowFloor || lostOf(o) - lostOf(b) < rankSave) return (cmpKey = __LINE__, (bx ? -1 : 1)); }
+    // (run 561: with panels to spare at eight colours, not over a line lost half a break later (SOONER_OK) -- as A PROMISE NEVER BEATS A
+    // BREAK there (runs 552, 559): run 560 combo s21 9375/9407, 52 panels, breaks of 9 lost at 242 and 210 over a survive lost at 324 and
+    // 287, lost at 9990)
+    if (bx != by) { const Judge *b = bx ? x : y, *o = bx ? y : x;
+      if (decF.belowFloor || lostOf(o) - lostOf(b) < (decQ.b && decQ.b->colors >= 8 ? SOONER_OK : rankSave)) return (cmpKey = __LINE__, (bx ? -1 : 1)); }
     // 2'. (neither lives, under garbage) THE LINEUP FIRST: of two that break, the one that converts more full rows of the block -- the
     // lineup that keeps a slab breaking, row after row -- unless it is lost a break's time sooner: a row a line leaves is a row a later
     // break must make, and the board dies when the rows on it and coming outrun the rows broken (1d596973)
@@ -1970,13 +1974,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
     // fired, the others kept, each to be fired on its own
     if (ax < MAXAIMS && lx) { if (moreIdeas(x, y)) return (cmpKey = __LINE__, (-1)); if (moreIdeas(y, x)) return (cmpKey = __LINE__, (1)); }
     // 8d. THE NEARER LINE: of two that meet the same entry, the one the cursor walks less -- a far line has to earn its walk
-    // (run 560: at eight colours, nor the nearer one lost a quarter break sooner (lostOf: the own board there) -- run 559 insane s21 7406
-    // the hold lost at 305 over an entry lost at 356 meeting the same entry, lost at 8106. Run 540 tried it on 7d16142: 2/8)
-    if (ax < MAXAIMS) { int wx = lineWalk(x), wy = lineWalk(y);
-      if (decQ.b && decQ.b->colors >= 8 && !x->o.lives && !y->o.lives && !x->o.dead && !y->o.dead && lostOf(x) >= 0 && lostOf(y) >= 0 &&
-          lostOf(x) < 1e299 && lostOf(y) < 1e299 && (lostOf(x) - lostOf(y) >= rankSave / 4 || lostOf(y) - lostOf(x) >= rankSave / 4))
-        return (cmpKey = __LINE__, (lostOf(x) > lostOf(y) ? -1 : 1));
-      if (wx != wy) return (cmpKey = __LINE__, (wx - wy)); } }
+    if (ax < MAXAIMS) { int wx = lineWalk(x), wy = lineWalk(y); if (wx != wy) return (cmpKey = __LINE__, (wx - wy)); } }
   // 9. the tier, then its keys in turn (facts.c tierOf; the life its panels leave and the nearest break after the list's own keys)
   // (two that do not live and survive alike: the later loss, before the kind of line)
   // -- under garbage, of two alike (as many tries left) the one nearer its next break first: with no break in reach, the frames a hold

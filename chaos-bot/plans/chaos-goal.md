@@ -1461,3 +1461,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 557 (12-02 05:38-05:46 ET): opener material credited 8c -- 5/8, off. run 558: chain-reach guard half a break at 8c.
 - run 558 (12-02 05:48-05:55 ET): chain-reach guard 8c -- 4/8, off. run 559: break rule quarter on 5f7b570.
 - run 559 (12-02 05:58-06:05 ET): break rule quarter on 5f7b570 -- 6/8, KEPT (bot c24d032). run 560: 8d nearer line guard on c24d032.
+- run 560 (12-02 06:07-06:14 ET): 8d guard 8c -- 0/8, off (greedy later loss late in the order hurts: also 553). run 561: rule 2 with panels gives way at half a break, 8c.

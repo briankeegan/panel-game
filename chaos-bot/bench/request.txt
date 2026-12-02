@@ -1905,6 +1905,10 @@
 #   s21 8106, insane s22 21211 (389 frames from the end).
 # run 560 -- 8 colours only: bot c24d032 plus 8d (the nearer line) at eight colours gives way to a line lost a quarter break later
 #   (rank.c; run 559 insane s21 7406). 8 colours s21-22
+# run 560 -- (result, 06:07-06:14 ET 12-02) 8d nearer line gives way at a quarter break, 8c: 8 colours 0/8 -- OFF (c24d032). The later
+#   loss put before the tier and its keys at the end of the order is greed (as run 553: 1/8).
+# run 561 -- 8 colours only: bot c24d032 plus rule 2 (the break first) with panels to spare at eight colours gives way to a line lost half
+#   a break later (rank.c; run 560 combo s21 9375/9407). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

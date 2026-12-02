@@ -1778,11 +1778,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
     int keep = lx ? !(o->met >= 0 && (c->met < 0 || o->met < c->met)) : (lostOf(o) <= lostOf(c) || (finishAsked() ? finishAlike(c, o) : lostAlike(c, o))) && !oBreaks && !oOutlives;
     // (and under garbage, a break in progress over another break that costs more presses than what is left of it -- switching spends the
     // window on swaps pressed for nothing -- unless the one in progress is lost within a break's time)
-    // (run 564: at eight colours, nor where the other is lost half a break later (SOONER_OK) -- run 563 chain s21 11846, a break of 15 in
-    // progress lost at 159 kept over an extend breaking 6 lost at 245 for its walk, lost at 12130; thicc s21 2980/3006 203 and 177 over 276
-    // and 250, lost at 3202)
-    int oLater = decQ.b && decQ.b->colors >= 8 && !o->o.dead && oOwn < 1e299 && cOwn < 1e299 && oOwn - cOwn >= SOONER_OK;
-    if (!keep && !oOutlives && !oLater && decF.under && c->apBroke > 0 && o->apBroke > 0 && lineWalk(o) > lineWalk(c) && lostOf(c) >= rankSave) keep = 1;
+    if (!keep && !oOutlives && decF.under && c->apBroke > 0 && o->apBroke > 0 && lineWalk(o) > lineWalk(c) && lostOf(c) >= rankSave) keep = 1;
     if (finishEightBy(o, c)) keep = 0;
     if (keep) return (cmpKey = __LINE__, (x->carried ? -1 : 1));
   }

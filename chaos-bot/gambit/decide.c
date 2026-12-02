@@ -982,7 +982,9 @@ static int ranked(const Read *R, const Found *S) {
   // (asked up to the move's own frame, the host's hard stop, as the judging is -- the decision's own time is spent by then -- each line its
   // own CONT_MS)
   contAsked = 0;
-  if (n && !order[0]->o.lives && clockFrameOut && !clockFrameOut()) {
+  // (run 565: not at eight colours -- there a line's loss is read on its own board, no next moves credited (rank.c, run 541): the life
+  // after the line is searched for nothing, to the move's own frame, and the move waits for it)
+  if (n && !order[0]->o.lives && clockFrameOut && !clockFrameOut() && !(decQ.b && decQ.b->colors >= 8)) {
     double due = clockDue, share = clockShare; clockDue = 0; clockShare = 0;
     for (int pass = 0; pass < 2; pass++)
       for (int i = 0; i < n && contAsked < CONT_LINES && !clockFrameOut(); i++) {

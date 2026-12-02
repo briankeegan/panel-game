@@ -2088,6 +2088,66 @@ function projectPlan(G, seq, cursor) {
     const min = Math.max(c, 1) / 3600;
     return { panels, lines, gpm: lines / min, sw, mv, apm: (sw + mv) / min, combos, chains };
   }
+  // A REPLAY WITHOUT "an" (made before the bot recorded the events): the same events read off the boards, frame by frame -- a cursor
+  // that moved (not carried up by a rise), panels that start a swap, panels that start to clear (a combo: how many at once; a chain link
+  // when one of them was falling or hovering, as panels do once the clear under them is gone), and a chain's end when the board settles
+  function deriveAn(D) {
+    if (D._an) return D._an;
+    const out = [1, 2].map((k) => {
+      const e = { sw: [], mv: [], m: [], ch: [] }, b = 1 + 9 * (k - 1);
+      let prev = null, pg = null, PF = [], link = 0, lastMv = -99, lastDir = '', pend = null;
+      for (const f of D.frames) {
+        const c = f[0], row = f[b + 4], col = f[b + 5], disp = f[b + 8], g = parseGrid(D.grids[f[b + 6]]);
+        if (prev) {
+          const rose = disp > prev[2], moved = col !== prev[1] || (row !== prev[0] && !(rose && row === prev[0] + 1));
+          // the game counts key presses: a held key moves again 10 frames on and then every frame, and those repeats are not counted
+          // (a turn the next frame is a new press); nor are the cursor's own moves in the countdown
+          // (a move 10 frames after one the same way is a repeat only if the key is still down the next frame: it waits a frame to tell)
+          const dir = moved ? (col - prev[1]) + ',' + (rose ? 0 : row - prev[0]) : '';
+          if (pend !== null && !(moved && dir === lastDir && c - lastMv === 1)) e.mv.push(pend);
+          pend = null;
+          if (moved) {
+            if (c > 36 && !(dir === lastDir && c - lastMv === 1)) { if (dir === lastDir && c - lastMv === 10) pend = c; else e.mv.push(c); }
+            lastMv = c; lastDir = dir;
+          }
+          // chain panels, as the engine marks them (common/engine/Panel.lua, checkMatches.lua): a panel that starts to hover above one
+          // that is clearing (or above a hovering chain panel, or a garbage cell turning into a panel) is one; it keeps that as it falls,
+          // and loses it the first frame it could match and does not (unless a swap is going on under it). A match with one in it is a link.
+          const F = g.map((rw) => rw.map(() => false));
+          let nm = 0, chained = false; const newM = [];
+          const real = (x) => x && x.col !== '0', gb = (x) => x && (x.col === 'g' || x.col === 'G');
+          for (let r = g.length - 1; r >= 0; r--) {
+            let nl = 0, nr = 0;
+            for (let q = 0; q < 6; q++) {
+              const k2 = g[r][q]; if (!real(k2)) continue;
+              const p2 = pg[r] && pg[r][q], pa = pg[r - 1] && pg[r - 1][q], bl = g[r + 1] && g[r + 1][q];
+              const had = (real(p2) && PF[r] && PF[r][q] && p2.col === k2.col) || (real(pa) && 'hf'.includes(pa.st) && PF[r - 1] && PF[r - 1][q] && pa.col === k2.col);
+              if (k2.st === 's' && !(p2 && p2.st === 's')) { if (k2.dir === 'L') nl++; else nr++; }
+              if (gb(k2)) { if (k2.st === 'm' && !(p2 && p2.st === 'm')) newM.push([r, q]); else if ('mpx'.includes(k2.st)) F[r][q] = !!(PF[r] && PF[r][q]); continue; }   // garbage a link clears: part of it
+              if (k2.st === 'h') { const pb = pg[r + 1] && pg[r + 1][q]; F[r][q] = had || gb(p2) || (real(bl) && ('mpx'.includes(bl.st) || (bl.st === 'h' && F[r + 1][q]))) || (!real(bl) && real(pb) && 'mpx'.includes(pb.st)); }
+              else if (k2.st === 'f') F[r][q] = had;
+              else if (k2.st === 'm' && !(p2 && p2.st === 'm')) { nm++; newM.push([r, q]); if (had) chained = true; }
+              else if ('mpx'.includes(k2.st)) F[r][q] = !!(PF[r] && PF[r][q]);      // a chain link's panels stay chain panels until they are gone
+              // (the engine looks for matches before it moves panels: one that just landed is looked at the next frame)
+              else if (k2.st === 'n' || k2.st === 'l') F[r][q] = had && ((real(p2) && 'hf'.includes(p2.st)) || (real(pa) && 'hf'.includes(pa.st)) || (real(bl) && bl.st === 's'));
+            }
+            for (let i = 0; i < Math.max(nl, nr); i++) e.sw.push(c);
+          }
+          if (chained) newM.forEach(([r, q]) => { F[r][q] = true; });
+          PF = F;
+          // the engine's chain counter (Stack.lua): 2 at the first link, one more each link after; it ends once no chain panel is left
+          if (nm) e.m.push([c, nm, 0]);
+          if (chained) link = link ? link + 1 : 2;
+          else if (link && !F.some((rw) => rw.some(Boolean))) { e.ch.push([c, link]); link = 0; }
+        }
+        prev = [row, col, disp]; pg = g;
+      }
+      if (link >= 2) e.ch.push([D.frames[D.frames.length - 1][0], link]);
+      if (pend !== null) e.mv.push(pend);
+      return e;
+    });
+    D._an = out; return out;
+  }
   function drawSP(slot, e, c) {
     const el = g$('sp' + slot); if (!e) { el.classList.remove('on'); return; }
     const s = statsAt(e, c);
@@ -2124,8 +2184,8 @@ function projectPlan(G, seq, cursor) {
       
       showIncoming(g$('i' + slot), D.queues ? D.queues[st[7]] : '', st[0]);
       g$(fb).classList.toggle('topped', topped);
-      g$('boards').classList.toggle('sp', !!D.an); g$('stage').classList.toggle('sp', !!D.an);
-      drawSP(slot, D.an && D.an[k - 1], f[0]);
+      g$('boards').classList.add('sp'); g$('stage').classList.add('sp');
+      drawSP(slot, (D.an || deriveAn(D))[k - 1], f[0]);
       g$(fs).textContent = 'health ' + st[1] + ' · stop ' + st[2] + ' · shake ' + st[3] + (topped ? ' · topped out' : '');
     });
     const last = D.frames.length - 1;

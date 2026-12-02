@@ -1688,7 +1688,11 @@ static int compareJudged(const Judge *x, const Judge *y) {
     int bx = breaksFirst(x, lx), by = breaksFirst(y, lx);
     // (but not over the mode's first entry thrown where the break meets none of it: the mode is played under garbage too -- the goal
     // decides between them, 1b)
-    if (bx != by && !((bx ? y : x)->modeFirst && !(bx ? x : y)->modeFirst)) return (cmpKey = __LINE__, (bx ? -1 : 1));
+    // (run 566: at eight colours, not over a line lost half a break later (lostOf: the own board there) -- alike past three breaks let the
+    // break through: run 565 thicc s22 15329, a break of 4 lost at 283 over the line in progress lost at 410, 21 panels, lost at 15897)
+    int bLater = bx != by && decQ.b && decQ.b->colors >= 8 && !(bx ? y : x)->o.dead && !(bx ? y : x)->o.lives && lostOf(bx ? y : x) < 1e299 &&
+                 lostOf(bx ? y : x) - lostOf(bx ? x : y) >= SOONER_OK;
+    if (bx != by && !bLater && !((bx ? y : x)->modeFirst && !(bx ? x : y)->modeFirst)) return (cmpKey = __LINE__, (bx ? -1 : 1));
     // (of two that break nothing: a fallback after a line that fires none -- the mode's list before the walk; then the fewer actions)
     if (!bx) {
       int fx = fallbackOf(x), fy = fallbackOf(y);

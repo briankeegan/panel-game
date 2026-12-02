@@ -20,7 +20,7 @@ goal.")** This replaces "always keep a run in flight" and "push the next run imm
 
 **THE BAR IS 7/8 (the owner, 2026-12-02 09:55 ET: "The bar is 7 out of 8, not 6 out of 8"): a mode is done only at 7/8 on the current bot; 6/8 is
 not the bar. A change is kept when it is no worse than the kept bot (the kept bot's 6/8 is a comparison, never a pass).**
-**CURRENT (2026-12-02 16:05 ET): bot 47a39d4, 8 colours 4/8 (run 599); the owner: build forward from the current bot, report the current, not the past. Bar 7/8. Every mode
+**CURRENT (2026-12-02 16:15 ET): bot 47a39d4, 8 colours 4/8 (run 599); the owner: build forward from the current bot, report the current, not the past. Bar 7/8. Every mode
 must reach 7/8 on this same current bot (the owner: "earlier bots dont count"), one mode per run ("only supposed to run one at a time").
 Now: 8 colours (s21-22) to 7/8, then the other modes in turn on the bot that gets there. Report vsBest= (losses.txt) to aim fixes.**
 
@@ -1533,3 +1533,7 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 600 (12-02 ~16:05 ET): current bot 47a39d4 + under garbage no clear for nothing below 4 rows of panels at 8c.
 - run 600 (12-02 16:02-16:10 ET): no clear for nothing under 4 rows -- 3/8; its target (insane s21 starved) still starved: reverted.
   Current bot back to 47a39d4.
+- 12-02 16:20 ET, WHY THERE IS NO BREAK (current bot 47a39d4's Actions logs, four lost games, every decision under garbage): the break
+  search ran out of time without a break in 35-40% of them (cut at ~250 of ~300 ms, its beam 5-12 swaps deep, a line toward one only);
+  searched out with nothing in another 20-25%; a break found in ~30%. Next: order the break search's beam so lines that bring panels to
+  the garbage come first (a break found sooner in the same time), and keep the stack in contact with the garbage.

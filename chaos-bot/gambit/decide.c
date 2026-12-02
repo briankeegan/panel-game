@@ -428,6 +428,7 @@ static int readBoard_(Read *R) {
   int32_t to = rule->raiseTo ? rule->raiseTo : theTables.raiseTo;
   if (to < 0) to = chaosRaiseTo(decQ.b);   // (chaos: the rules' "raise": {"to": -1} -- the ceiling read off the level being played)
   int opening = !gambitHit && !F->known[FACT_US_CONTACT] && !R->topped && decQ.b->clock < OPENING_RAISE;
+  rankNotHit = !gambitHit && !F->known[FACT_US_CONTACT] && !R->topped;   // (run 593: rank.c)
   // (and A LOW STACK: under LOW_ROWS rows of panels, not topped, it is raised all the same -- the owner's rule: below six rows, raise high;
   // in a game garbage has reached or is on its way to -- the owner: the opener raise changed only where it kills, and with no garbage
   // ever it does: endless at level 11, 15 of 28 raising, 25 of 28 not)

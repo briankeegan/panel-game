@@ -982,6 +982,7 @@ static void creditPair(const Judge *x, const Judge *y, int *lxo, int *lyo) {
   }
   *lxo = lx; *lyo = ly;
 }
+static int32_t rankNotHit;   // (decide.c: no garbage has landed on the board yet this game)
 static int32_t chaosOpenQuiet;   // (decide.c: the opening -- before garbage first comes)
 static int32_t chaosOpenHigh;    // (decide.c: the opening above six colours with the stack seven rows or more)
 static int compareJudged(const Judge *x, const Judge *y) {
@@ -1090,7 +1091,10 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // (run 236, THE OPENER KEEPS ITS MATERIAL -- every mode: in the opener, no garbage on the board yet, of two living lines that break nothing,
   // the one leaving 30 panels or more before one leaving fewer: the first block is broken with what the opener kept. Run 235 margin 4 combo
   // s25 192-605: three attack combos (6, 8, 6) fired from 30 panels, the first block met with 22 at 691, starved, lost at 4737)
-  if (inOpener && !decF.under && x->o.lives && y->o.lives && x->apBroke <= 0 && y->apBroke <= 0) {
+  // (run 593: at eight colours until garbage first lands, the opener over or not -- run 588 ends the opener there once garbage is told
+  // of, and with it this floor: run 592 insane s21, attacks fired at 343 and 508 with garbage told, the first garbage met with 21 panels
+  // at 768 (opening-spent), lost at 5562)
+  if ((inOpener || (rankNotHit && decQ.b && decQ.b->colors >= 8)) && !decF.under && x->o.lives && y->o.lives && x->apBroke <= 0 && y->apBroke <= 0) {
     int kx = panelsOn(decQ.b) - x->o.j.clearedPanels >= 30, ky = panelsOn(decQ.b) - y->o.j.clearedPanels >= 30;
     if (kx != ky) return (cmpKey = __LINE__, (kx ? -1 : 1));
   }

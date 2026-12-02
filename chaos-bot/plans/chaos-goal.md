@@ -1522,3 +1522,5 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   thicc s22 2070 (early), insane s22 13129. Back to two workers.
 - run 592 (12-02 ~14:20 ET): 8c, bot 4c7b65d plus no well before the garbage (two living lines, no garbage on the board: the one leaving no
   tower first) -- from run 591 thicc s22's boards: a chain dug the middle at 454-690, the slabs rested on the towers, no break in reach.
+- run 592 (12-02 14:36-14:45 ET): no well before the garbage -- 4/8 (bar 7/8). Its target, thicc s22, survived; kept as the fix of
+  its cause (owner: "If you know the problem, you can fix it"). run 593: + the 30-panel floor until garbage lands at 8c (insane s21 opening-spent).

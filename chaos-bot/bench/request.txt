@@ -2031,6 +2031,9 @@
 # run 599 -- (result, 15:52-16:00 ET 12-02) the 30-36 band: 8 colours 4/8 (bar 7/8); chain s21 survived. Current bot 47a39d4.
 # run 600 -- 8 colours only: current bot 47a39d4 plus, at eight colours under garbage, no clear for nothing down under four rows of panels
 #   (rank.c; run 599 insane s21, chain s22 starved). 8 colours s21-22
+# run 600 -- (result, 16:02-16:10 ET 12-02): 3/8, its target not fixed -- reverted; current bot 47a39d4 (4/8, run 599).
+# run 601 -- 8 colours only: current bot 47a39d4 plus, at eight colours, the break search's beam placed by how short of a break each board
+#   is (nearOf) where none is in walking reach, not all alike (search/break.c nearScore). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

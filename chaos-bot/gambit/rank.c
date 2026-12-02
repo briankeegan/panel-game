@@ -982,7 +982,6 @@ static void creditPair(const Judge *x, const Judge *y, int *lxo, int *lyo) {
   }
   *lxo = lx; *lyo = ly;
 }
-static int32_t rankNotHit;   // (decide.c: no garbage has landed on the board yet this game)
 static int32_t chaosOpenQuiet;   // (decide.c: the opening -- before garbage first comes)
 static int32_t chaosOpenHigh;    // (decide.c: the opening above six colours with the stack seven rows or more)
 static int compareJudged(const Judge *x, const Judge *y) {
@@ -1091,13 +1090,6 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // (run 236, THE OPENER KEEPS ITS MATERIAL -- every mode: in the opener, no garbage on the board yet, of two living lines that break nothing,
   // the one leaving 30 panels or more before one leaving fewer: the first block is broken with what the opener kept. Run 235 margin 4 combo
   // s25 192-605: three attack combos (6, 8, 6) fired from 30 panels, the first block met with 22 at 691, starved, lost at 4737)
-  // (run 557: at eight colours, the same until garbage first lands, the opener over or not, and of two counted living by the horizon too --
-  // run 556 thicc s21 433-763: 2-, 3-, 5- and 6-chains counted living by the horizon spent the stack to 21 panels by the first garbage at
-  // 901 (opening-spent), lost at 2512)
-  if (rankNotHit && decQ.b && decQ.b->colors >= 8 && !decF.under && lx && ly && x->apBroke <= 0 && y->apBroke <= 0) {
-    int kx = panelsOn(decQ.b) - x->o.j.clearedPanels >= 30, ky = panelsOn(decQ.b) - y->o.j.clearedPanels >= 30;
-    if (kx != ky) return (cmpKey = __LINE__, (kx ? -1 : 1));
-  }
   if (inOpener && !decF.under && x->o.lives && y->o.lives && x->apBroke <= 0 && y->apBroke <= 0) {
     int kx = panelsOn(decQ.b) - x->o.j.clearedPanels >= 30, ky = panelsOn(decQ.b) - y->o.j.clearedPanels >= 30;
     if (kx != ky) return (cmpKey = __LINE__, (kx ? -1 : 1));
@@ -1500,7 +1492,10 @@ static int compareJudged(const Judge *x, const Judge *y) {
       // window under half a break's walk where the other leaves it more: the next break would not be there to press)
       int spends = (spendsReserve(lc) && !spendsReserve(sc)) ||
                    (decF.under && pressAllowance >= 0 && pressAllowance - lineWalk(lc) < BREAK_WALK / 2 && reserveShort(lc) > reserveShort(sc));
-      if (cx != cy && !brokeMore && !spends) return (cmpKey = __LINE__, (cy - cx));
+      // (run 558: at eight colours, nor a chain taken further on a board lost half a break sooner (lostOf: the own board there) -- run 557
+      // insane s21 2123, an entry taking the board's chain on lost at 182 over an extend lost at 250, alike within a break, lost at 2377)
+      int sooner = decQ.b && decQ.b->colors >= 8 && !lx && !sc->o.dead && lostOf(sc) < 1e299 && lostOf(sc) - lostOf(lc) >= SOONER_OK;
+      if (cx != cy && !brokeMore && !spends && !sooner) return (cmpKey = __LINE__, (cy - cx));
     }
   }
   // 1'e. FLAT, NO GARBAGE ON ITS WAY (the stack at speed: a well between towers is where the board dies -- a canyon is never dug out at

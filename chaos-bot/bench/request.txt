@@ -1750,6 +1750,8 @@
 # run 508 -- 8 colours only: the next moves' promise not counted under garbage at eight colours (counted below). 8 colours s21-22
 # run 508 -- (result, 21:10-21:18 ET 12-01) the promise off under garbage at eight colours (lostOf): 8 colours 5/8 (4/8) -- KEPT 6ac3885.
 # run 509 -- 8 colours only: the same in diesAt (the guards' own reading). 8 colours s21-22
+# run 509 -- (result, 21:20-21:28 ET 12-01) the promise off at eight colours in diesAt: 8 colours 6/8 (5/8; insane s22 21337) -- KEPT 7d16142.
+# run 510 -- 8 colours only: before the nearer first swap (11), the later loss by SOONER_OK. 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

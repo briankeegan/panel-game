@@ -2,6 +2,10 @@
 
 ## NOW -- the one goal, and the standing orders (the owner, 2026-11-27: "Set your goal so it's clear and you don't keep stopping")
 
+**CURRENT (2026-12-02 03:10 ET): kept bot 4ce5952 (run 541, 8 colours 6/8; at 8 colours losses read on the own board only). Every mode
+must reach 7/8 on this same current bot (the owner: "earlier bots dont count"), one mode per run ("only supposed to run one at a time").
+Now: 8 colours (s21-22) to 7/8, then the other modes in turn on the bot that gets there. Report vsBest= (losses.txt) to aim fixes.**
+
 **EACH MODE HAS ITS OWN SEEDS (the owner, 2026-11-27 16:20 ET: "I just want to make sure that when you're doing 8-color, 7-color,
 chaos margin, etc., they're all on different seeds, because I don't want it to just be trained towards just the 8 different seeds";
 "you got to redo all of this and rerun. They have to be on different seeds. Yes, you can rerun on the same seeds, but each mode has to

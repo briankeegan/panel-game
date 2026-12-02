@@ -1548,6 +1548,12 @@ static int compareJudged(const Judge *x, const Judge *y) {
     for (int i = 0; i < decQ.b->ninc; i++) rows += decQ.b->inc[i].height > 0 ? decQ.b->inc[i].height : 1;
     if (rows > 0 && fullTop(decQ.b) + rows >= h - 1) return (cmpKey = __LINE__, (x->o.topAfter - y->o.topAfter));
   }
+  // 1'k. (run 598) AT EIGHT COLOURS, WHERE THE NEXT PIECE LANDS: a piece narrower than the board told of, of two that live or are lost
+  // alike, the one leaving the columns it lands on two rows or more lower first -- a narrow piece rests on the tallest of its own columns,
+  // and the pieces after it stack there: run 597 thicc s21 6973-7407, three-wide pieces stacked on columns 1-3 to the top while 4-6 stood
+  // at rows 2-6, no break in reach of them, lost at 7219; thicc s22 the same, lost at 9095
+  if (decQ.b->colors >= 8 && (lx || lostAlike(x, y)) && x->o.landAfter >= 0 && y->o.landAfter >= 0 && iabs(x->o.landAfter - y->o.landAfter) >= 2)
+    return (cmpKey = __LINE__, (x->o.landAfter - y->o.landAfter));
   // 1'j. (run 127, CHAOS) ABOVE SIX COLOURS UNDER GARBAGE, THE PANELS KEPT EVEN: of two that live or are lost alike and break the same
   // garbage, the one leaving its panel columns two rows or more more even (judge.c panelEvenOf: garbage never counted) first -- every
   // canyon of runs 115-126 was panel towers beside emptied columns with the garbage resting on the towers (run 126 thicc s6: columns 3-5

@@ -1438,7 +1438,18 @@ static int compareJudged(const Judge *x, const Judge *y) {
   if (!lx && walkTurns(x, y)) return (cmpKey = __LINE__, (diesAt(y) > diesAt(x) ? 1 : -1));
   // (SURVIVAL FIRST, THE LATER LOSS: neither lives and the two are not lost alike -- the one lost later first; the '1. (neither lives)
   // SURVIVAL FIRST' rule above, applied here after the exceptions to it)
-  if (!lx && !lostAlike(x, y) && !boughtWithPanels(x, y) && !goalNoSooner && lostOf(x) != lostOf(y)) return (cmpKey = __LINE__, (lostOf(y) > lostOf(x) ? 1 : -1));
+  if (!lx && !lostAlike(x, y) && !boughtWithPanels(x, y) && !goalNoSooner && lostOf(x) != lostOf(y)) {
+    // (run 531: at eight colours, where the own boards -- no walk charged, no next moves credited -- are half a break apart, the later
+    // own board: run 530 thicc s21 3716 an entry lost at 311 (promising 371) over a survive lost at 395 for its walk, lost at 4083;
+    // chain s22 15704 a survive lost at 202 over a nearest lost at 262, lost at 15922; runs 524 and 526 the same rule four times more)
+    // (run 538: a quarter break, was half (run 531: 5/8) -- run 537's vsBest= read this key the most (5 of 32): combo s22 3883 an extend
+    // lost at 153 (promising 378) over a survive lost at 292, 4151 the hold at 301 over a survive at 346 (45 frames, under half), lost at 4402)
+    double ox = lostAtOf(x->o.lostAt, x->hold), oy = lostAtOf(y->o.lostAt, y->hold);
+    if (decQ.b && decQ.b->colors >= 8 && !x->o.dead && !y->o.dead && ox >= 0 && oy >= 0 && ox < 1e299 && oy < 1e299 &&
+        (ox - oy >= rankSave / 4 || oy - ox >= rankSave / 4))
+      return (cmpKey = __LINE__, (ox > oy ? -1 : 1));
+    return (cmpKey = __LINE__, (lostOf(y) > lostOf(x) ? 1 : -1));
+  }
   // (neither lives, lost alike, under garbage, the window short) OF TWO BREAKS, THE CHEAPER: the game allows 76 actions in 600 frames, a
   // block lands every 100-150 in factory and a break walks 15-25 -- once the window holds less than three breaks' walks, the break that
   // spends CHEAP_STEP actions fewer comes first, before the panels and the mode: the actions it keeps are the next break's (run 4604,
@@ -1658,12 +1669,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
     // (run 477: nor the near one lost half a break's time (rankSave) sooner -- run 476 margin 4 chain s26 10493, an entry lost at 264
     // put over one lost at 341 by the focus, lost at 10809)
     if (bx != by && !(nr->apBroke > 0 && imax(0, nr->apBroke) < imax(0, fr->apBroke)) &&
-        !(!fr->o.dead && diesAt(fr) < 1e299 && diesAt(fr) - diesAt(nr) >= SOONER_OK) &&
-        // (run 537: at eight colours, nor where the near one's own board, no next moves credited, is lost half a break sooner -- run 536
-        // chain s22 20596, an extend lost at 152 (promising 271) put over one lost at 200 (promising 245) by the focus, lost at 20818;
-        // the same key in runs 530, 533, 535)
-        !(decQ.b && decQ.b->colors >= 8 && !fr->o.dead && !fr->o.lives && lostAtOf(fr->o.lostAt, fr->hold) < 1e299 && lostAtOf(nr->o.lostAt, nr->hold) >= 0 &&
-          lostAtOf(fr->o.lostAt, fr->hold) - lostAtOf(nr->o.lostAt, nr->hold) >= SOONER_OK)) return (cmpKey = __LINE__, (bx - by));
+        !(!fr->o.dead && diesAt(fr) < 1e299 && diesAt(fr) - diesAt(nr) >= SOONER_OK)) return (cmpKey = __LINE__, (bx - by));
   }
   // 1'0. THE LINE IN PROGRESS OVER ONE IT OUTLASTS AND OUTBREAKS (the owner: a move is wasted only where survival asks it): of two that
   // survive alike, the line the last decision was playing before another lost no later that breaks no more garbage -- every swap

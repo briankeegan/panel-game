@@ -1828,6 +1828,10 @@
 #   kept no field it did not name: not seen.
 # run 537 -- 8 colours only: bot 7d16142 plus the focus (1'h) at eight colours never puts first a near line whose own board is lost half a
 #   break sooner (rank.c; run 536 chain s22 20596). Log: vsBest= kept (answer.c), now in losses.txt (report.py). 8 colours s21-22
+# run 537 -- (result, 02:21-02:29 ET 12-02) focus own-board guard, 8c: 8 colours 2/8 -- OFF (7d16142). vsBest= (the key putting the
+#   line played before the latest-lost option) over its 32 reads: SURVIVAL FIRST, THE LATER LOSS (1441) 5, the list (1868) 5, 1788 4, 1184 4.
+# run 538 -- 8 colours only: bot 7d16142 plus run 531's SURVIVAL FIRST by own boards at eight colours, at a quarter break (was half: 5/8)
+#   (rank.c). Log vsBest= kept. 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

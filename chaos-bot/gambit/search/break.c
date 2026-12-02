@@ -432,9 +432,7 @@ static int touchBeam(BS *s, Line **firsts, int nfirsts) {
   for (int i = 0; i < nfirsts && !(s->again && nseeds); i++) if (liveNode(x, firsts[i]->n) && within(s, firsts[i]->n) && (pressAllowance < 0 || spentOn(s, firsts[i]->path, 1) <= allowLeftAt(0, 0))) tl0[n0++] = firsts[i];
   int tpath = 0;
   for (int tb = touchFrom; tb < 2 && !tpath && !SEARCH_OUT(); tb++) {
-    // (run 568: at eight colours the first beam as wide as the second (TOUCH_WIDE) -- the garbage there takes more swaps to reach with fewer
-    // matches on the board, and 8 colours' losses are mostly no-line; run 567 at twice the narrow beam (60): 5/8, no sooner-dying picks)
-    int beam = tb ? TOUCH_WIDE : (decQ.b && decQ.b->colors >= 8 ? TOUCH_WIDE : TOUCH_BEAM), ntl = n0;
+    int beam = tb ? TOUCH_WIDE : TOUCH_BEAM, ntl = n0;
     // (A CHEAPER BREAK ONE SWAP ON: a break found that the cursor walks more than CHEAP_BREAK actions for is kept, and the level after
     // searched too -- one more swap near the cursor can cost fewer actions than one far from it; the better of the two by the level's
     // own key, actions before the material)
@@ -493,7 +491,10 @@ static int touchBeam(BS *s, Line **firsts, int nfirsts) {
       // (run 323: only under a deep backlog -- twenty-five or more waiting (run 322 at fifteen: chaos mode 5/8, its queues reaching 16-22): the dive finished training_random at garbage level 10-11 (run 306), queues
       // of 25-48, and cost chaos mode, 6 colours, queues under 16 -- 8/8 and 7/8 without it (runs 320-321), 4/8 with it (run 319): its
       // search time is the beam's)
-      for (int i = 0; i < ntl && i < DIVE_N && decQ.b && decQ.b->ninc >= 25 && !SEARCH_OUT(); i++) {
+      // (run 569: at eight colours from ten waiting -- 8 colours' losses there are mostly no-line with 10-20 queued (runs 560-568), the
+      // beam reaching no break; run 567's wider first beam 5/8, run 568's widest 3/8)
+      int diveFrom = decQ.b && decQ.b->colors >= 8 ? 10 : 25;
+      for (int i = 0; i < ntl && i < DIVE_N && decQ.b && decQ.b->ninc >= diveFrom && !SEARCH_OUT(); i++) {
         Line *l = tl[i]; static LOCAL int32_t dl[MAXPATH]; int dn = 0;
         const Board *db = ensureBoard(x, l->n);
         if (!db || breakNearLine(db, dl, &dn) >= NEAR_MISS || dn <= 0 || l->len + dn > MAXPATH) continue;

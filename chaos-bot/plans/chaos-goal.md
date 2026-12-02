@@ -1469,3 +1469,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 565 (12-02 06:55-07:03 ET): no cont search 8c -- 4/8, off. run 566: 1'' break-first guard half a break, 8c.
 - run 566 (12-02 07:05-07:12 ET): 1'' guard 8c -- 3/8, off. run 567: break search first beam 60 at 8c.
 - run 567 (12-02 07:14-07:22 ET): break beam 60 at 8c -- 5/8, off. run 568: break beam 100 first at 8c.
+- run 568 (12-02 07:24-07:32 ET): break beam 100 at 8c -- 3/8, off. run 569: break dive from 10 queued at 8c.

@@ -1310,11 +1310,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
     if (finishAsked() && !o->hold && !o->o.dead && chainPastTwo(c) && !chainPastTwo(o) && diesAt(o) >= diesAt(c)) modeOver = 1;
     // (run 218: above six colours a quarter of a break's time is outliving here too (OUT_Q, creditPair) -- run 216 8 colours insane s21
     // 7195 a carry lost at 225 kept over an entry lost at 289, 7607/7621 137 and 123 over 181 and 171 (10-12 queued), lost at 7746)
-    // (run 526: at eight colours, nor over a line whose own board, no next moves credited either side, is lost half a break later --
-    // run 525 8 colours chain s22 10211/10229: a carry breaking 18 lost at 254 and 236 kept over a survive lost at 414, lost at 10826)
-    int ownLater = decQ.b && decQ.b->colors >= 8 && !o->o.dead && !o->o.lives && !c->o.lives && lostAtOf(o->o.lostAt, o->hold) < 1e299 &&
-                   lostAtOf(c->o.lostAt, c->hold) >= 0 && lostAtOf(o->o.lostAt, o->hold) - lostAtOf(c->o.lostAt, c->hold) >= SOONER_OK;
-    if (!c->hold && !modeOver && !ownLater && imax(0, brokeSeen(c)) >= imax(0, brokeSeen(o)) && !c->o.dead && ((!outlives(o, c) && !OUT_Q(o, c)) || calmKept(c, o))) return (cmpKey = __LINE__, (x->carried ? -1 : 1));
+    if (!c->hold && !modeOver && imax(0, brokeSeen(c)) >= imax(0, brokeSeen(o)) && !c->o.dead && ((!outlives(o, c) && !OUT_Q(o, c)) || calmKept(c, o))) return (cmpKey = __LINE__, (x->carried ? -1 : 1));
   }
   // 1. THE MODE, AMONG LINES THAT LIVE (the owner: just don't die; the mode is respected, garbage on the board or not): a line off the
   // mode after one that keeps to it and lives -- where the one keeping to it does not live, the later loss decides. Under garbage, only

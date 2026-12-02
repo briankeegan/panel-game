@@ -1203,10 +1203,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
         // insane s22 7060-7100 (11 queued): a carry lost at 213, 195, 173 (promising 369, 351, 329) kept over entries lost at 304, 286, 225
         // (promising 349, 331, 347), lost at 7635)
         !(!c->o.lives && !o->o.lives && !o->o.dead &&
-          lostAtOf(o->o.lostAt, o->hold) - lostAtOf(c->o.lostAt, c->hold) >= rankSave / 4) &&
-        // (run 512: and living or not, never the plan lost SOONER_OK sooner -- run 511 8 colours insane s21 15861 and thicc s22 7114, carries
-        // lost at 150 and 215 kept over lines lost at 210 and 262, lost at 16501 and 7610)
-        !(!o->o.dead && diesAt(o) < 1e299 && diesAt(o) - diesAt(c) >= SOONER_OK))
+          lostAtOf(o->o.lostAt, o->hold) - lostAtOf(c->o.lostAt, c->hold) >= rankSave / 4))
       return (cmpKey = __LINE__, (x->carried ? -1 : 1));
   }
   // 1. THE FLATNESS FLOOR (vanilla GameCreator 8de2105d76/dbc07addca/7882e43c6a/1b522c7753, ported run 303, on again run 310 at 8 colours; the owner: it prefers not

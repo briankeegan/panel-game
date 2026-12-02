@@ -1428,7 +1428,9 @@ static int compareJudged(const Judge *x, const Judge *y) {
       double bb = lostAtOf(b->o.lostAt, 0), ob = lostAtOf(o->o.lostAt, o->hold);
       // (run 552: at eight colours it gives way to a board lost half a break later (SOONER_OK) -- run 551's vsBest= read this key five
       // times: insane s22 4652-4712 breaks lost at 289, 243, 229 over carries lost at 349, 293, 279, lost at 5292. Run 543 on 4ce5952: 5/8)
-      int give = decQ.b && decQ.b->colors >= 8 ? SOONER_OK : rankSave;
+      // (run 559: a quarter break, was half (run 552) -- run 558 insane s22 14892 a break lost at 134 over a nearest at 173 (42 frames),
+      // lost at 15383)
+      int give = decQ.b && decQ.b->colors >= 8 ? rankSave / 4 : rankSave;
       if (!o->o.lives && bb >= rankSave && ob - bb < give) return (cmpKey = __LINE__, (bx ? -1 : 1));
     }
   }
@@ -1492,10 +1494,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
       // window under half a break's walk where the other leaves it more: the next break would not be there to press)
       int spends = (spendsReserve(lc) && !spendsReserve(sc)) ||
                    (decF.under && pressAllowance >= 0 && pressAllowance - lineWalk(lc) < BREAK_WALK / 2 && reserveShort(lc) > reserveShort(sc));
-      // (run 558: at eight colours, nor a chain taken further on a board lost half a break sooner (lostOf: the own board there) -- run 557
-      // insane s21 2123, an entry taking the board's chain on lost at 182 over an extend lost at 250, alike within a break, lost at 2377)
-      int sooner = decQ.b && decQ.b->colors >= 8 && !lx && !sc->o.dead && lostOf(sc) < 1e299 && lostOf(sc) - lostOf(lc) >= SOONER_OK;
-      if (cx != cy && !brokeMore && !spends && !sooner) return (cmpKey = __LINE__, (cy - cx));
+      if (cx != cy && !brokeMore && !spends) return (cmpKey = __LINE__, (cy - cx));
     }
   }
   // 1'e. FLAT, NO GARBAGE ON ITS WAY (the stack at speed: a well between towers is where the board dies -- a canyon is never dug out at

@@ -1459,3 +1459,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 555 (12-02 05:18-05:25 ET): combo-entry guard 8c -- 3/8, off. run 556: floor guard quarter on 1334f9d.
 - run 556 (12-02 05:28-05:36 ET): floor quarter on 1334f9d -- 6/8, KEPT (bot 5f7b570). run 557: opener keeps 30 panels for credited lines until garbage lands, 8c.
 - run 557 (12-02 05:38-05:46 ET): opener material credited 8c -- 5/8, off. run 558: chain-reach guard half a break at 8c.
+- run 558 (12-02 05:48-05:55 ET): chain-reach guard 8c -- 4/8, off. run 559: break rule quarter on 5f7b570.

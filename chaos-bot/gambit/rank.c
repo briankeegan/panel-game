@@ -1424,7 +1424,11 @@ static int compareJudged(const Judge *x, const Judge *y) {
     if (bx != by) {
       const Judge *b = bx ? x : y, *o = bx ? y : x;
       double bb = lostAtOf(b->o.lostAt, 0), ob = lostAtOf(o->o.lostAt, o->hold);
-      if (!o->o.lives && bb >= rankSave && ob - bb < rankSave) return (cmpKey = __LINE__, (bx ? -1 : 1));
+      // (run 543: at eight colours it gives way to a board lost half a break later (SOONER_OK) -- run 542's vsBest= read this key five times
+      // on breaks lost 40-73 frames sooner: insane s21 16722 a break lost at 257 over a carry at 330, lost at 17012; thicc s22 6017 202
+      // over a survive at 242, lost at 6439. Runs 522 (a quarter) and 535 (half) tried it on 7d16142, the promise still read elsewhere)
+      int give = decQ.b && decQ.b->colors >= 8 ? SOONER_OK : rankSave;
+      if (!o->o.lives && bb >= rankSave && ob - bb < give) return (cmpKey = __LINE__, (bx ? -1 : 1));
     }
   }
   // (A PROMISE NEVER BEATS A LIFE: of two that do not live, one whose own board -- no next moves credited, the walk pressed on the
@@ -1831,11 +1835,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
     // 443, pressure, 47 panels: a break lost at 193 played over a line lost at 335). Short, the panels a break converts are the next
     // break's (run 444: large_garbage 7 to 3 of 8 with the break held to the later loss everywhere)
     int bx = x->apBroke > 0 && lostOf(x) >= rankSave, by = y->apBroke > 0 && lostOf(y) >= rankSave;
-    // (run 542: at eight colours below the floor too, not over a line lost half a break later (SOONER_OK) -- run 541 thicc s22 1885, 22
-    // panels: a break of 6 lost at 231 over an extend lost at 284, lost at 2116)
-    if (bx != by) { const Judge *b = bx ? x : y, *o = bx ? y : x;
-      int later = decQ.b && decQ.b->colors >= 8 && !o->o.dead && lostOf(o) < 1e299 && lostOf(o) - lostOf(b) >= SOONER_OK;
-      if ((decF.belowFloor && !later) || lostOf(o) - lostOf(b) < rankSave) return (cmpKey = __LINE__, (bx ? -1 : 1)); }
+    if (bx != by) { const Judge *b = bx ? x : y, *o = bx ? y : x; if (decF.belowFloor || lostOf(o) - lostOf(b) < rankSave) return (cmpKey = __LINE__, (bx ? -1 : 1)); }
     // 2'. (neither lives, under garbage) THE LINEUP FIRST: of two that break, the one that converts more full rows of the block -- the
     // lineup that keeps a slab breaking, row after row -- unless it is lost a break's time sooner: a row a line leaves is a row a later
     // break must make, and the board dies when the rows on it and coming outrun the rows broken (1d596973)

@@ -1443,3 +1443,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 539 (12-02 02:42-02:49 ET): 1b own-board skip 8c -- 1/8, off. run 540: 8c only, 8d nearer line gives way to own board a quarter later.
 - run 540 (12-02 02:51-02:59 ET): 8d own board 8c -- 2/8, off. run 541: 8c only, diesAt/lostOf own board only everywhere.
 - run 541 (12-02 03:01-03:09 ET): own board only 8c -- 6/8, KEPT (bot 4ce5952). run 542: 8c only, rule 2 below floor gives way at half a break.
+- run 542 (12-02 03:11-03:19 ET): rule 2 half 8c -- 3/8, off. run 543: 8c only, break rule half give-way on 4ce5952.

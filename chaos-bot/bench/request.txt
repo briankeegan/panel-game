@@ -1846,6 +1846,9 @@
 #   Lost thicc s22 2116, insane s22 16753; sooner-dying picks 2.
 # run 542 -- 8 colours only: bot 4ce5952 plus rule 2 (the break first) at eight colours below the floor gives way to a line lost half a
 #   break later (rank.c; run 541 thicc s22 1885). 8 colours s21-22
+# run 542 -- (result, 03:11-03:19 ET 12-02) rule 2 below floor gives way at half a break, 8c: 8 colours 3/8 -- OFF (4ce5952).
+# run 543 -- 8 colours only: bot 4ce5952 plus A PROMISE NEVER BEATS A BREAK gives way at eight colours to a board lost half a break later
+#   (rank.c; run 542 vsBest= k1427 x5). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

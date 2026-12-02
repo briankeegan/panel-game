@@ -2002,6 +2002,9 @@
 # run 591 (first push 4f02bd3 never started a run; withdrawn) -- 8 colours only: bot 4c7b65d, three search workers (was two) (bench/play.sh):
 #   does more search in a real decision win 8 colours games? (the local replay's answer is void -- its budget was 1/7 of a game's).
 #   8 colours s21-22
+# run 591 -- (result, 13:27-13:36 ET 12-02) three search workers: 8 colours 4/8 (bar 7/8) -- OFF (4c7b65d).
+# run 592 -- 8 colours only: bot 4c7b65d plus NO WELL BEFORE THE GARBAGE at eight colours: with no garbage on the board, of two living
+#   lines the one leaving no tower first (rank.c; run 591 thicc s22: a 6-chain dug the middle, the slabs rested on the towers). s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

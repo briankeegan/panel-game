@@ -1223,6 +1223,13 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // (run 318: above six colours only -- added at 8 colours (run 310); margin 4, 6 colours, went 8/8 to 6/8 on the bot with it, 7/8 without)
   // (run 330: never with nobody across -- a tower is where garbage rests, and a Line Clear has none; run 329 Line Clear 15:5-6 (7 colours)
   // on this bot 5/8, run 282's before the floor 8/8)
+  // (run 592, NO WELL BEFORE THE GARBAGE: at eight colours with no garbage on the board, of two that live, the one that leaves no tower
+  // (TOWER_ROWS or more over its lowest column) before one that does -- a chain dug down the middle leaves towers the first slab rests on,
+  // out of every break's reach: run 591 thicc s22, a combo fired at 454 on a full 8-row stack ran to a 6-chain that cleared columns 3-5
+  // to row 4; the slabs landed at 690 on columns 1, 2 and 6, 2 breaks offered in 161 decisions under it, lost at 2070)
+  if (!ruleNoEnemy && decQ.b && decQ.b->colors >= 8 && !decF.under && lx && ly && x->o.j.pEven >= 0 && y->o.j.pEven >= 0 &&
+      (x->o.j.pEven >= TOWER_ROWS) != (y->o.j.pEven >= TOWER_ROWS))
+    return (cmpKey = __LINE__, (x->o.j.pEven >= TOWER_ROWS ? 1 : -1));
   if (!ruleNoEnemy && !lx && !ly && x->o.j.pEven >= 0 && y->o.j.pEven >= 0) {
     int tx = x->o.j.pEven, ty = y->o.j.pEven;
     int tall = imax(tx, ty) >= TOWER_HIGH && (decF.under || garbageComing());

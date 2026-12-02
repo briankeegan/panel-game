@@ -1520,3 +1520,5 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 591 (12-02 13:27-13:36 ET): three search workers on 4c7b65d -- 4/8 (bar 7/8), off. Three workers now 3/8, 4/8, 4/8 on three bots:
   more search threads do not win 8 colours games. Lost thicc s21 20088 and insane s21 21502 (98 frames from the end, queue 40-46),
   thicc s22 2070 (early), insane s22 13129. Back to two workers.
+- run 592 (12-02 ~14:20 ET): 8c, bot 4c7b65d plus no well before the garbage (two living lines, no garbage on the board: the one leaving no
+  tower first) -- from run 591 thicc s22's boards: a chain dug the middle at 454-690, the slabs rested on the towers, no break in reach.

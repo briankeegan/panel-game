@@ -596,8 +596,10 @@ jobs:
             # the status says "standby" (built, not logged in): the deploy reads that as "the new bot is up" and asks the old bots to leave
             echo standby > "$RUNNER_TEMP/bot-state"
             began=$(date -u +%s)
+            # (an older bot is a run IN PROGRESS: one only queued has no bot in the lobby -- on 2026-12-02 an Actions outage left a run
+            # queued for hours, uncancellable, and the next bot waited on it)
             while :; do
-              out=$(GH_TOKEN="$GH_TOKEN" gh api "repos/$GITHUB_REPOSITORY/actions/runs?per_page=50" --jq "[ ([.workflow_runs[] | select(.status != \"completed\") | select(.id < $GITHUB_RUN_ID) | select(.display_title | startswith(\"$who\"))] | length), ([.workflow_runs[] | select(.display_title == \"bot-handoff · $BOT_HOST:$BOT_PORT\") | select((.created_at | fromdateiso8601) > $began)] | length) ] | @tsv" 2>/dev/null || echo "1 0")
+              out=$(GH_TOKEN="$GH_TOKEN" gh api "repos/$GITHUB_REPOSITORY/actions/runs?per_page=50" --jq "[ ([.workflow_runs[] | select(.status == \"in_progress\") | select(.id < $GITHUB_RUN_ID) | select(.display_title | startswith(\"$who\"))] | length), ([.workflow_runs[] | select(.display_title == \"bot-handoff · $BOT_HOST:$BOT_PORT\") | select((.created_at | fromdateiso8601) > $began)] | length) ] | @tsv" 2>/dev/null || echo "1 0")
               set -- $out; older=${1:-1}; handoff=${2:-0}
               # every check is visible: the status feed shows it, and the log prints each change
               printf 'older live bots=%s, handoff seen=%s, checked %s\n' "$older" "$handoff" "$(date -u +%H:%M:%S)" > "$RUNNER_TEMP/standby-check"

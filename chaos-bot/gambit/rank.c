@@ -1424,11 +1424,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
     if (bx != by) {
       const Judge *b = bx ? x : y, *o = bx ? y : x;
       double bb = lostAtOf(b->o.lostAt, 0), ob = lostAtOf(o->o.lostAt, o->hold);
-      // (run 545: at eight colours it gives way to a board lost a quarter break later -- runs 542-544's vsBest= read this key the most (5, -, 6)
-      // on breaks lost 27-73 frames sooner: run 544 insane s21 20288-20661 breaks lost at 206, 234, 190 over lines lost at 245, 261, 262, lost
-      // at 20953; combo s22 8698 208 over 266, lost at 9261. Half (run 543): 5/8)
-      int give = decQ.b && decQ.b->colors >= 8 ? rankSave / 4 : rankSave;
-      if (!o->o.lives && bb >= rankSave && ob - bb < give) return (cmpKey = __LINE__, (bx ? -1 : 1));
+      if (!o->o.lives && bb >= rankSave && ob - bb < rankSave) return (cmpKey = __LINE__, (bx ? -1 : 1));
     }
   }
   // (A PROMISE NEVER BEATS A LIFE: of two that do not live, one whose own board -- no next moves credited, the walk pressed on the
@@ -1873,7 +1869,10 @@ static int compareJudged(const Judge *x, const Judge *y) {
     // one rule's last clear, after its entries and the three that breaks
     int sameBreak = decF.under && x->apBroke > 0 && y->apBroke > 0 && imax(0, x->apBroke) / W == imax(0, y->apBroke) / W;
     if (x->outside != y->outside && (sameBreak || (!(decF.under && x->apBroke > 0 && y->apBroke > 0) && !(decF.under && !x->spends && !y->spends))) &&
-        !((x->hold || y->hold) && (lostOf(x) > lostOf(y) ? lostOf(x) - lostOf(y) : lostOf(y) - lostOf(x)) >= rankSave)) return (cmpKey = __LINE__, (x->outside ? 1 : -1));
+        // (run 546: at eight colours a quarter break -- run 545 combo s22 5585-5630, the hold lost at 320-275 put over a survive outside the
+        // list lost 63 frames later four decisions running, lost at 5952)
+        !((x->hold || y->hold) && (lostOf(x) > lostOf(y) ? lostOf(x) - lostOf(y) : lostOf(y) - lostOf(x)) >= (decQ.b && decQ.b->colors >= 8 ? rankSave / 4 : rankSave)))
+      return (cmpKey = __LINE__, (x->outside ? 1 : -1));
   }
   // 5a. TWO THAT LIVE: the list before the material -- a board that lives either way throws the attack the list asks, not the cheaper
   // break (the owner: twice as aggressive)

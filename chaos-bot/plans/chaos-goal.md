@@ -1486,3 +1486,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 580 (12-02 09:22-09:29 ET): raise +1 row 8c -- 2/8, off. run 581: a line that lives is played (8c, decide.c).
 - run 581 (12-02 09:32-09:40 ET): living line played 8c -- 4/8, off. run 582: run 527's last word on 2147d2f.
 - run 582 (12-02 09:43-09:51 ET): last word on 2147d2f -- 3/8, off. run 583: break beam 45 at 8c.
+- run 583 (12-02 09:53-10:01 ET): break beam 45 8c -- 4/8 (bar 7/8), off. run 584: no openHigh raise at 8c.

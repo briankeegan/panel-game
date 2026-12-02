@@ -980,6 +980,13 @@ static void creditPair(const Judge *x, const Judge *y, int *lxo, int *lyo) {
     if (lx && !x->o.lives && !finishSafe(x) && !y->o.dead && diesAt(y) >= diesAt(x) && diesAt(y) < 1e299) lx = 0;
     if (ly && !y->o.lives && !finishSafe(y) && !x->o.dead && diesAt(x) >= diesAt(y) && diesAt(x) < 1e299) ly = 0;
   }
+  // (run 573: at eight colours no credit, the horizon's or the finish's safe board, for a line whose own board is lost half a break before
+  // the other's -- run 572 chain s21 5215, a carry lost at 238 counted safe put over one lost at 288 (1. lives before does not), lost at 5827)
+  if (decQ.b && decQ.b->colors >= 8 && !x->o.dead && !y->o.dead) {
+    double ox = lostAtOf(x->o.lostAt, x->hold), oy = lostAtOf(y->o.lostAt, y->hold);
+    if (lx && !x->o.lives && ox >= 0 && (y->o.lives || (oy < 1e299 && oy - ox >= SOONER_OK))) lx = 0;
+    if (ly && !y->o.lives && oy >= 0 && (x->o.lives || (ox < 1e299 && ox - oy >= SOONER_OK))) ly = 0;
+  }
   *lxo = lx; *lyo = ly;
 }
 static int32_t chaosOpenQuiet;   // (decide.c: the opening -- before garbage first comes)
@@ -1325,11 +1332,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
     const Judge *f = offMode(x) ? x : y, *o = f == x ? y : x;
     // (garbage on its way counts as garbage on the board: set 86 combo_storm 2, 14200, the hold lost at 245 put before a line breaking the
     // garbage 81 frames off and lost at 409 -- the board lost at 14666 with no break)
-    // (run 572: at eight colours, never where the one on the mode lives by the horizon alone and the other's own board is lost half a break
-    // later -- run 571 combo s21 9154, a carry on the mode lost at 240 counted living put over an entry off it lost at 327, lost at 9473)
-    int fLater = decQ.b && decQ.b->colors >= 8 && !o->o.lives && !f->o.dead && !f->o.lives && lostOf(f) < 1e299 && lostOf(o) >= 0 &&
-                 lostOf(f) - lostOf(o) >= SOONER_OK;
-    if (livesOn(o) && !fLater && (!(decF.under || garbageComing()) || imax(0, brokeSeen(o)) >= imax(0, brokeSeen(f))))
+    if (livesOn(o) && (!(decF.under || garbageComing()) || imax(0, brokeSeen(o)) >= imax(0, brokeSeen(f))))
       return (cmpKey = __LINE__, (f == x ? 1 : -1));
   }
   // 1. (neither lives) SURVIVAL FIRST: the later loss, unless the two are lost alike (lostAlike: as many breaks' time left) -- every key

@@ -1944,6 +1944,9 @@
 #   panels in its losses (none opening-spent); chain s21 and thicc s21 survived.
 # run 572 -- 8 colours only: bot 2147d2f plus THE MODE AMONG LINES THAT LIVE never puts a line counted living only by the horizon over an
 #   off-mode line lost half a break later at eight colours (rank.c; run 571 combo s21 9154). 8 colours s21-22
+# run 572 -- (result, 08:03-08:11 ET 12-02) mode-among-living credit guard, 8c: 8 colours 4/8 -- OFF (2147d2f).
+# run 573 -- 8 colours only: bot 2147d2f plus, at eight colours, no survival credit (horizon or finish's safe board) for a line whose own
+#   board is lost half a break before the other's (rank.c creditPair; run 572 chain s21 5215). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

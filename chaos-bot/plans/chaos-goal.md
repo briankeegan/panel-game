@@ -2,7 +2,7 @@
 
 ## NOW -- the one goal, and the standing orders (the owner, 2026-11-27: "Set your goal so it's clear and you don't keep stopping")
 
-**CURRENT (2026-12-02 04:38 ET): kept bot 574d9be (run 550, 8 colours 6/8: 4ce5952's own-board losses at 8 colours, plus garbage per action giving way at a quarter break). Every mode
+**CURRENT (2026-12-02 04:57 ET): kept bot 1334f9d (run 552, 8 colours 6/8: 574d9be plus the break rule giving way at half a break at 8 colours). Every mode
 must reach 7/8 on this same current bot (the owner: "earlier bots dont count"), one mode per run ("only supposed to run one at a time").
 Now: 8 colours (s21-22) to 7/8, then the other modes in turn on the bot that gets there. Report vsBest= (losses.txt) to aim fixes.**
 
@@ -1453,3 +1453,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 549 (12-02 04:19-04:27 ET): floor quarter 8c -- 4/8, off. run 550: 8c only, garbage-per-action gives way at a quarter break.
 - run 550 (12-02 04:29-04:37 ET): garbage-per-action quarter 8c -- 6/8, KEPT (bot 574d9be). run 551: keys' own winner on 574d9be.
 - run 551 (12-02 04:39-04:46 ET): keys' own winner on 574d9be -- 3/8, off. run 552: break rule half give-way on 574d9be.
+- run 552 (12-02 04:48-04:56 ET): break rule half on 574d9be -- 6/8, KEPT (bot 1334f9d). run 553: lostAlike quarter-only at 8c.

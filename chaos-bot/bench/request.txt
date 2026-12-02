@@ -1878,6 +1878,10 @@
 # run 551 -- (result, 04:39-04:46 ET 12-02) keys' own winner on 574d9be: 8 colours 3/8 -- OFF (574d9be).
 # run 552 -- 8 colours only: bot 574d9be plus A PROMISE NEVER BEATS A BREAK gives way at eight colours to a board lost half a break later
 #   (rank.c; run 551 vsBest= k1427 x5). 8 colours s21-22
+# run 552 -- (result, 04:48-04:56 ET 12-02) break rule half give-way on 574d9be: 8 colours 6/8 -- KEPT (no worse): bot 1334f9d.
+#   Lost chain s22 11025, thicc s22 14866; seed 21 4/4.
+# run 553 -- 8 colours only: bot 1334f9d plus lostAlike at eight colours only within a quarter break (no 'past three breaks', no 'same
+#   break') (rank.c; run 552 thicc s22 14341, chain s22 10798). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

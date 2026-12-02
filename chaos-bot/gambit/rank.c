@@ -803,6 +803,10 @@ static int lostAlike(const Judge *x, const Judge *y) {
   // (run 200: above six colours under garbage, alike only within a quarter of a break's time -- run 199 8 colours, the line put first
   // over one lost later, both breaking the same: combo s22 12984 a break lost at 241 over a convert at 297 (20 broken each), thicc s21
   // 7959 225 over an entry at 308 (12 each); the rules after alike kept the sooner loss, lost at 13227 and 8428)
+  // (run 553: at eight colours alike only within a quarter break, garbage or not, past three breaks too -- the losses read on the own board
+  // there (run 541): run 552 thicc s22 14341 a nearest lost at 277 kept over one lost at 309, chain s22 10798 a carry at 221 over an entry
+  // at 246, alike past three breaks or in the same break, both games lost)
+  if (decQ.b && decQ.b->colors >= 8) return lo >= rankSave && hi - lo < rankSave / 4;
   if (decQ.b && decF.under) return lo >= rankSave && (tlo >= 3 || hi - lo < rankSave / 4);
   return lo >= rankSave && (tlo == thi || tlo >= 3 || hi - lo < rankSave);   // (or lost less than a break's time apart: the later buys no break more)
 }

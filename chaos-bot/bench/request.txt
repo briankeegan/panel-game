@@ -1947,6 +1947,9 @@
 # run 572 -- (result, 08:03-08:11 ET 12-02) mode-among-living credit guard, 8c: 8 colours 4/8 -- OFF (2147d2f).
 # run 573 -- 8 colours only: bot 2147d2f plus, at eight colours, no survival credit (horizon or finish's safe board) for a line whose own
 #   board is lost half a break before the other's (rank.c creditPair; run 572 chain s21 5215). 8 colours s21-22
+# run 573 -- (result, 08:13-08:21 ET 12-02) creditPair revokes credit at half a break, 8c: 8 colours 5/8 -- under 6/8, OFF (2147d2f).
+#   chain s21 opening-spent again (18 panels at the first garbage).
+# run 574 -- 8 colours only: bot 2147d2f, the opener ends once the stack is under 30 panels at eight colours (decide.c). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

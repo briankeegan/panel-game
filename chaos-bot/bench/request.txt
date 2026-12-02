@@ -1956,6 +1956,8 @@
 # run 575 -- (result, 08:33-08:40 ET 12-02) credit revoke at a quarter break, 8c: 8 colours 4/8 -- OFF (2147d2f).
 # run 576 -- 8 colours only: bot 2147d2f plus THE ORDER'S MOST WINS at eight colours: of the order's first six, the line the keys put
 #   before the most others is played (decide.c; run 575 combo s22 4347 vsBest=inv). 8 colours s21-22
+# run 576 -- (result, 08:43-08:50 ET 12-02) the order's most wins at 8c: 8 colours 4/8 -- OFF (2147d2f).
+# run 577 -- 8 colours only: bot 2147d2f, the break search's share under garbage 0.9 at eight colours (answer.c). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

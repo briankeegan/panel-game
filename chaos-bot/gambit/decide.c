@@ -2463,19 +2463,6 @@ static Played playOf(const Read *R, int n) {
   // (run 493: back to 2 for the test -- run 492's bot (guards at half) on 8 colours 4/8, run 461's (with it on) 7/8)
   #undef SURV_LAST
   #define SURV_LAST 0   // (run 494: off again -- run 493 with it on: 8 colours 4/8 as without; chaos mode better off (run 480))
-  // (run 576, THE ORDER'S MOST WINS: at eight colours, of the order's first COPE_N lines, the one the order's own keys (compareJudged) put
-  // before the most of the others is played, the order's first where none wins more -- the keys meet pair by pair and do not chain, so the
-  // sort can leave first a line most of the rest beat: run 575 combo s22 4347, a level lost at 116 played though the keys put the hold lost
-  // at 218 before it (vsBest=inv), lost at 4786; inv: in most 8 colours runs since 550)
-  #define COPE_N 6
-  if (decQ.b && decQ.b->colors >= 8 && !R->up && !P.wait && n > 2 && !decWhy && P.top == order[0]) {
-    int m = n < COPE_N ? n : COPE_N, wins[COPE_N] = {0}; int32_t keep = cmpKey;
-    for (int i = 0; i < m; i++) for (int j = i + 1; j < m; j++) { int c = compareJudged(order[i], order[j]); if (c < 0) wins[i]++; else if (c > 0) wins[j]++; }
-    cmpKey = keep;
-    int best = 0; for (int i = 1; i < m; i++) if (wins[i] > wins[best]) best = i;
-    if (best != 0 && !order[best]->o.dead && !order[best]->wait) { const Judge *pick = order[best]; decWhy = __LINE__, P.line = pick->hold ? 0 : (Judge *)pick; P.top = pick; P.deferred = 0; }
-  }
-  #undef COPE_N
   if (SURV_LAST > 0 && decF.under && !R->up && !P.wait && n > 1) {
     const Judge *best = 0, *cur = 0; int anyLives = 0;
     for (int i = 0; i < n; i++) { const Judge *J = order[i]; if (J->o.lives) anyLives = 1;

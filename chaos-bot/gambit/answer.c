@@ -299,6 +299,9 @@ static void breakRunTo(const Read *R, double by, Broke *into) {
 static int breakSearch(const Read *R, int32_t lineFrom, int32_t linePressed, double *ms) {
   int fill = fillName >= 0 && R->rule >= 0 && R->rule < theTables.n && theTables.r[R->rule].name == fillName;
   double share = R->under ? (fill ? FILL_UNDER_SHARE : underShare) : breakShare;
+  // (run 577: at eight colours under garbage the fill's share, 0.9, on bot 2147d2f -- there the picks are no longer what loses (runs 561-576:
+  // 0-3 sooner-dying picks a run), the losses no-line; run 530 tried it on 7d16142, the promise still read: 2/8)
+  if (R->under && !fill && decQ.b && decQ.b->colors >= 8 && share < FILL_UNDER_SHARE) share = FILL_UNDER_SHARE;
   *ms = 0; brCut = 0; brResumed = 0;
   // (no break search on a question due sooner than it could take: the answer would come late -- the searches' time is what it takes
   // first, and short of that, the judging's quarter: a board this near its end has a break one swap away or none (run 447, combo_storm-2

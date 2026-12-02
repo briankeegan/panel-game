@@ -1605,10 +1605,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // mode does not want
   if ((lx || lostAlike(x, y)) && comboOutside(x) != comboOutside(y)) {
     const Judge *cb = comboOutside(x) ? x : y, *o = comboOutside(x) ? y : x;
-    // (run 562: at eight colours, nor over a combo lost half a break later (lostOf: the own board there) -- alike in the same break: run 561
-    // insane s21 11288, a zip lost at 110 over an extend lost at 161 making a combo the list does not ask, lost at 11628)
-    int later = decQ.b && decQ.b->colors >= 8 && !cb->o.dead && !o->o.lives && lostOf(cb) < 1e299 && lostOf(cb) - lostOf(o) >= SOONER_OK;
-    if (imax(0, o->apBroke) >= imax(0, cb->apBroke) && !later) return (cmpKey = __LINE__, (comboOutside(x) ? 1 : -1));
+    if (imax(0, o->apBroke) >= imax(0, cb->apBroke)) return (cmpKey = __LINE__, (comboOutside(x) ? 1 : -1));
   }
   // 1'c. THE FINISH SENDS NO CHAIN PAST A 2 (the owner: in finish them a chain, if any, is a 2x -- large chains down, eights up): of two
   // that survive alike, a line whose whole chain -- the board's own falling chain with it -- runs past two after one whose does not:
@@ -1889,7 +1886,10 @@ static int compareJudged(const Judge *x, const Judge *y) {
     // one rule's last clear, after its entries and the three that breaks
     int sameBreak = decF.under && x->apBroke > 0 && y->apBroke > 0 && imax(0, x->apBroke) / W == imax(0, y->apBroke) / W;
     if (x->outside != y->outside && (sameBreak || (!(decF.under && x->apBroke > 0 && y->apBroke > 0) && !(decF.under && !x->spends && !y->spends))) &&
-        !((x->hold || y->hold) && (lostOf(x) > lostOf(y) ? lostOf(x) - lostOf(y) : lostOf(y) - lostOf(x)) >= rankSave)) return (cmpKey = __LINE__, (x->outside ? 1 : -1));
+        // (run 563: at eight colours half a break -- run 562 chain s22 15171/15238, the hold lost at 255 and 232 put over a survive outside
+        // the list lost at 340 and 322, lost at 15778. Run 546 tried a quarter on 4ce5952: 5/8)
+        !((x->hold || y->hold) && (lostOf(x) > lostOf(y) ? lostOf(x) - lostOf(y) : lostOf(y) - lostOf(x)) >= (decQ.b && decQ.b->colors >= 8 ? SOONER_OK : rankSave)))
+      return (cmpKey = __LINE__, (x->outside ? 1 : -1));
   }
   // 5a. TWO THAT LIVE: the list before the material -- a board that lives either way throws the attack the list asks, not the cheaper
   // break (the owner: twice as aggressive)

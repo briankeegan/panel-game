@@ -1913,6 +1913,9 @@
 #   2147d2f. Lost thicc s21 20045, insane s21 11628; seed 22 4/4; no sooner-dying picks.
 # run 562 -- 8 colours only: bot 2147d2f plus 1'b (combos only where the mode asks) never over a combo lost half a break later at eight
 #   colours (rank.c; run 561 insane s21 11288). 8 colours s21-22
+# run 562 -- (result, 06:26-06:34 ET 12-02) 1'b combo guard half a break, 8c: 8 colours 2/8 -- OFF (2147d2f).
+# run 563 -- 8 colours only: bot 2147d2f plus rule 5 (the list before outside it) never holds over a line lost half a break later at eight
+#   colours (was a whole break) (rank.c; run 562 chain s22 15171/15238). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

@@ -1463,3 +1463,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 559 (12-02 05:58-06:05 ET): break rule quarter on 5f7b570 -- 6/8, KEPT (bot c24d032). run 560: 8d nearer line guard on c24d032.
 - run 560 (12-02 06:07-06:14 ET): 8d guard 8c -- 0/8, off (greedy later loss late in the order hurts: also 553). run 561: rule 2 with panels gives way at half a break, 8c.
 - run 561 (12-02 06:16-06:24 ET): rule 2 half 8c -- 6/8, KEPT (bot 2147d2f). run 562: 1'b combo guard half a break, 8c.
+- run 562 (12-02 06:26-06:34 ET): 1'b guard 8c -- 2/8, off. run 563: rule 5 hold guard half a break on 2147d2f.

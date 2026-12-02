@@ -1836,6 +1836,9 @@
 #   Sooner-dying picks a quarter break or more: 5 (run 537: 17) -- the losses not from the picks.
 # run 539 -- 8 colours only: bot 7d16142 plus the mode's goals (1b) at eight colours never decide where the own boards are a quarter
 #   break apart (rank.c; run 537 vsBest= k1793 x4). Log vsBest= kept. 8 colours s21-22
+# run 539 -- (result, 02:42-02:49 ET 12-02) 1b goals skip on own boards a quarter apart, 8c: 8 colours 1/8 -- OFF (7d16142).
+# run 540 -- 8 colours only: bot 7d16142 plus 8d (the nearer line of two meeting the same entry) at eight colours gives way to an own board
+#   lost a quarter break later (rank.c; run 539 vsBest= chain s21 5172, thicc s22 8317). Log vsBest= kept. 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

@@ -1782,14 +1782,8 @@ static int compareJudged(const Judge *x, const Judge *y) {
     // quarter break -- run 213 chain s21 3085-3112 (9 queued): the hold lost at 175, 162, 148 put over entries lost at 267, 213, 240 by the
     // goal, both counted safe, lost at 3444)
     int credOnly = !x->o.lives && !y->o.lives && hi - lo >= rankSave / 4;
-    // (run 539: at eight colours, nor where the own boards -- no walk charged, no next moves credited -- are a quarter break apart: run 537's
-    // vsBest= read this key four times on picks lost 45-47 frames sooner: combo s22 4245 the hold lost at 207 over an extend lost at 254;
-    // insane s22 16595/16608 the hold at 155 and 142 over a survive at 200 and 187, lost at 16769)
-    double gox = lostAtOf(x->o.lostAt, x->hold), goy = lostAtOf(y->o.lostAt, y->hold);
-    int ownApart = decQ.b && decQ.b->colors >= 8 && !x->o.lives && !y->o.lives && !x->o.dead && !y->o.dead && gox >= 0 && goy >= 0 &&
-                   gox < 1e299 && goy < 1e299 && (gox - goy >= rankSave / 4 || goy - gox >= rankSave / 4);
-    if (!ownApart && ((lx && !credOnly) || (!ruleNoEnemy && !(decQ.b->gameMode >= 3 && decF.under) && lo >= rankSave &&
-               hi - lo < rankSave / 4))) {
+    if ((lx && !credOnly) || (!ruleNoEnemy && !(decQ.b->gameMode >= 3 && decF.under) && lo >= rankSave &&
+               hi - lo < rankSave / 4)) {
       int gx = goalKeyUnder(x), gy = goalKeyUnder(y);
       if (gx != gy) return (cmpKey = __LINE__, (gx - gy));
       // (and of two that make the first entry, or two set-ups toward it, the fewer presses: the owner, the goal first and the shortest
@@ -1959,7 +1953,15 @@ static int compareJudged(const Judge *x, const Judge *y) {
     // fired, the others kept, each to be fired on its own
     if (ax < MAXAIMS && lx) { if (moreIdeas(x, y)) return (cmpKey = __LINE__, (-1)); if (moreIdeas(y, x)) return (cmpKey = __LINE__, (1)); }
     // 8d. THE NEARER LINE: of two that meet the same entry, the one the cursor walks less -- a far line has to earn its walk
-    if (ax < MAXAIMS) { int wx = lineWalk(x), wy = lineWalk(y); if (wx != wy) return (cmpKey = __LINE__, (wx - wy)); } }
+    // (run 540: at eight colours, nor the nearer one whose own board, no next moves credited, is lost a quarter break sooner -- run 539's
+    // vsBest= read this key on the hold lost at 309 over an entry lost at 360 (chain s21 5172) and at 143 over an extend at 203 (thicc
+    // s22 8317), both games lost)
+    if (ax < MAXAIMS) { int wx = lineWalk(x), wy = lineWalk(y);
+      double ox = lostAtOf(x->o.lostAt, x->hold), oy = lostAtOf(y->o.lostAt, y->hold);
+      int ownApart = decQ.b && decQ.b->colors >= 8 && !x->o.lives && !y->o.lives && !x->o.dead && !y->o.dead && ox >= 0 && oy >= 0 &&
+                     ox < 1e299 && oy < 1e299 && (ox - oy >= rankSave / 4 || oy - ox >= rankSave / 4);
+      if (ownApart) return (cmpKey = __LINE__, (ox > oy ? -1 : 1));
+      if (wx != wy) return (cmpKey = __LINE__, (wx - wy)); } }
   // 9. the tier, then its keys in turn (facts.c tierOf; the life its panels leave and the nearest break after the list's own keys)
   // (two that do not live and survive alike: the later loss, before the kind of line)
   // -- under garbage, of two alike (as many tries left) the one nearer its next break first: with no break in reach, the frames a hold

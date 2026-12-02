@@ -631,7 +631,9 @@ static int lineups(BS *s, Line **firsts, int nfirsts) {
       for (int i = 0; i < nl; i++) { Board *b = ensureBoard(x, level[i]->n); level[i]->s = 10 * pairsOf(b, want) - uneven(b); idx[i] = i; keyS[i] = level[i]->s; }
       sortByKeyDesc(idx, nl, keyS, tmp);
       for (int i = 0; i < nl; i++) next[i] = level[idx[i]];
-      if (nl > LINEUP_BEAM) nl = LINEUP_BEAM;
+      // (run 585: at eight colours twice as wide -- a slab's rows converted take more swaps with fewer matches; thicc lost in most 8 colours
+      // runs since 561, both seeds in run 584)
+      { int lb = decQ.b && decQ.b->colors >= 8 ? 2 * LINEUP_BEAM : LINEUP_BEAM; if (nl > lb) nl = lb; }
       for (int i = 0; i < nl; i++) level[i] = next[i];
       // the level's swaps, and the boards that stand up a pair waited to the pop's end
       int n3 = 0;

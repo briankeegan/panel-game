@@ -493,10 +493,7 @@ static int readBoard_(Read *R) {
   // (run 425: and only while the board's own rise leaves it OPEN_SAFE frames -- run 424 8 colours combo s22: raised to 48 panels, the rise
   // alone then losing it by 539, so 9-12 panels at a time were cleared for stop before any garbage, 31 left when the first block came, lost at 946)
   #define OPEN_SAFE 900
-  // (run 584: never at eight colours -- with fewer matches a board raised high in the opening is one the first blocks bury before a break
-  // is in reach: runs 561-583's 8 colours early losses (thicc and insane, 1688-5906) dying from the first block, 'every option loses the
-  // board' before it lands)
-  if (opening && !ruleNoEnemy && decQ.narr == 0 && decQ.b->ninc == 0 && decQ.b->colors < 8)
+  if (opening && !ruleNoEnemy && decQ.narr == 0 && decQ.b->ninc == 0)
     openHigh = topReadyOf(decQ.b, OPEN_TOP_ROWS) >= OPEN_READY && (!F->known[FACT_US_DIES] || F->v[FACT_US_DIES] <= 0 || F->v[FACT_US_DIES] >= OPEN_SAFE);
   if ((ruleNoEnemy || openHigh) && opening && !R->topped && taTo > to) to = taTo;
   raiseRefill = refill; raiseOpening = opening; raiseTo = to;

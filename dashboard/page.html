@@ -86,7 +86,7 @@
 .gw-sp .cc > div { display: flex; flex-direction: column; gap: 3px; }
 .gw-sp .k { display: flex; align-items: center; gap: 3px; font-weight: 600; } .gw-sp .k i { font-style: normal; font-size: .82em; font-weight: 700; color: #fff; border-radius: 3px; min-width: 1.75em; text-align: center; line-height: 1.45; }
 .gw-sp .k.ch i { background: #2f9e44; } .gw-sp .k.co i { background: #d9433f; }
-.gw-sp.narrow { font-size: 8.5px; } .gw-sp.tiny { font-size: 7.6px; } .gw-sp.narrow .r { height: 11px; gap: 2px; } .gw-sp.narrow .r small { font-size: .8em; margin-left: -2px; } .gw-sp.narrow svg { width: 8px; height: 8px; } .gw-sp.narrow .cc { grid-template-columns: 1fr; gap: 2px; } .gw-sp.narrow .cc > div { gap: 2px; }
+.gw-sp.narrow { font-size: 8.5px; } .gw-sp.tiny { font-size: 7.6px; } .gw-sp.narrow .r { height: 10px; gap: 2px; } .gw-sp.narrow .r small { font-size: .8em; margin-left: -2px; } .gw-sp.narrow svg { width: 8px; height: 8px; } .gw-sp.narrow .cc { grid-template-columns: 1fr; gap: 1px; margin-top: 3px; } .gw-sp.narrow .cc > div { gap: 1px; } .gw-sp.narrow .k i { line-height: 1.25; }
 @media (max-width: 699px) { .gw-sp { --spw: 47px; font-size: 9px; } .gw-sp .r { height: 13px; gap: 3px; } .gw-sp svg { width: 9px; height: 9px; } .gw-sp .cc { margin-top: 4px; gap: 0; } .gw-sp .cc > div { gap: 2px; } .gw-sp .k { gap: 1px; } .gw-sp .k i { min-width: 0; padding: 0 1px; font-size: .8em; } }
 .gw-board figcaption { display: flex; justify-content: space-between; gap: 8px; font-size: var(--cds-font-size-caption); margin-bottom: 4px; }
 .gw-board figcaption b { font-weight: 600; }
@@ -2190,6 +2190,10 @@ function projectPlan(G, seq, cursor) {
       showIncoming(g$('i' + slot), D.queues ? D.queues[st[7]] : '', st[0]);
       g$(fb).classList.toggle('topped', topped);
       g$('boards').classList.add('sp'); g$('stage').classList.add('sp');
+      if (slot === 1) {   // the two names can wrap to different heights: the shorter one is given the other's, so the boards start level
+        const n1 = g$('b1').querySelector('figcaption'), n2 = g$('b2').querySelector('figcaption'); n1.style.minHeight = n2.style.minHeight = '';
+        const h = Math.max(n1.offsetHeight, n2.offsetHeight); n1.style.minHeight = n2.style.minHeight = h + 'px';
+      }
       drawSP(slot, (D.an || deriveAn(D))[k - 1], f[0]);
       g$(fs).textContent = 'health ' + st[1] + ' · stop ' + st[2] + ' · shake ' + st[3] + (topped ? ' · topped out' : '');
     });

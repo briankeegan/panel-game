@@ -2037,6 +2037,10 @@
 # run 601 -- (result, 17:15-17:23 ET 12-02): 2/8, its target barely moved -- reverted; current bot 47a39d4 (4/8).
 # run 602 -- 8 colours only: RUN 227'S BOT (gambit at 3188633, no workers, as it ran) on today's harness -- it scored 7/8 on these seeds and
 #   6/8 held out; the bot since is it plus 495 lines (11 files): does 8 colours still go 6-7/8 without them? 8 colours s21-22
+# run 602 -- (result, 18:15-18:23 ET 12-02) run 227's bot (3188633, no workers): 8 colours 6/8 (bar 7/8) -- the best since, simpler. Current
+#   bot 286d0b3. Lost insane s21 14066 (no-line, 47 panels), thicc s22 3009 (early).
+# run 603 -- 8 colours only: current bot 286d0b3 plus 1'k WHERE THE NEXT PIECE LANDS at eight colours (outcome.c landAfter, rank.c --
+#   the fix that kept both thicc games alive in run 598). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

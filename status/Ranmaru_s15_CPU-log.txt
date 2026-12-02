@@ -1,4 +1,4 @@
-run 46874551117, as of 2026-12-02T14:55:30Z
+run 46874551117, as of 2026-12-02T14:57:34Z
 garbage landed: our stopWatch 7375 clock 7563, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 7546 clock 7734, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 7552 clock 7740, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
@@ -153,12 +153,6 @@ set over: the room is closed, back in the lobby
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] asked for the Cloudflare Pages copy
 [publish] published (attempt 1)
-[publish] 6 games finished so far; between two games of a set; the last publish 60 s ago
-[publish] publishing the games so far (6 finished)
-[publish] run 46874551117: 1 games added (s15, bdfbea3d, 1 new replays)
-[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
-[publish] asked for the Cloudflare Pages copy
-[publish] published (attempt 1)
 [publish] 7 games finished so far; between two games of a set; the last publish 60 s ago
 [publish] publishing the games so far (7 finished)
 [publish] run 46874551117: 1 games added (s15, bdfbea3d, 1 new replays)
@@ -180,3 +174,9 @@ live: {"state":"playing","opp":"BackSlash26","since":1796222930,"at":1796222930}
 [publish] asked for the Cloudflare Pages copy
 [publish] published (attempt 1)
 live: {"state":"lobby","opp":null,"since":1796223327,"at":1796223327}
+[publish] 10 games finished so far; the set is over; the last publish 120 s ago
+[publish] publishing the games so far (10 finished)
+[publish] run 46874551117: 1 games added (s15, bdfbea3d, 1 new replays)
+[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 1)

@@ -1,7 +1,40 @@
-run 46829050097, as of 2026-12-02T07:05:28Z
+run 46829050097, as of 2026-12-02T07:07:32Z
 
 === Bot 'Ranmaru_s13_CPU' (gambit, L10, cursor 4/12, unranked) is idle in the lobby on panelattack.com:49569 ===
     Open your client, CHALLENGE 'Ranmaru_s13_CPU' in the lobby, and play — it auto-accepts.
     Ctrl+C to stop.
+
+game about to start: both players are ready
+match opponent: Spyda_89_PERCENT
+match start: building the match (seed nil, stage nil, opponent ?)
+match start: the match is built
+match start: the match is started
+match start: gambit: creating the link
+match start: gambit: the link is created
+match start: gambit: the link is starting the match
+match start: gambit: the link has started the match
+both ready — match starting
+garbage landed: our stopWatch 630 clock 818, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 639 clock 827, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1369 clock 1557, transits in flight before this frame {1369}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1578 clock 1766, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1584 clock 1772, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1840 clock 2028, transits in flight before this frame {1840}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 2114 clock 2302, transits in flight before this frame {2114}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 2510 clock 2698, transits in flight before this frame {2510}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 2548 clock 2736, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 2553 clock 2741, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+opponent topped out: clock 2790 stopWatch 2602 stop 0 pre-stop 0 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=ggggg0
+garbage landed: our stopWatch 3320 clock 3508, transits in flight before this frame {3348}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 3327 clock 3515, transits in flight before this frame {3348}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 3348 clock 3536, transits in flight before this frame {3348}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 3850 clock 4038, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 3857 clock 4045, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+opponent topped out: clock 4050 stopWatch 3862 stop 0 pre-stop 19 shake 39 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 4080 stopWatch 3892 stop 0 pre-stop 0 shake 61 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 4110 stopWatch 3922 stop 0 pre-stop 0 shake 31 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 4140 stopWatch 3952 stop 0 pre-stop 183 shake 1 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 4170 stopWatch 3982 stop 0 pre-stop 153 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1796195002,"at":1796195002}
+live: {"state":"playing","opp":"Spyda_89_PERCENT","since":1796195184,"at":1796195184}

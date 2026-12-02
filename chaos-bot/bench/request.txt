@@ -1916,6 +1916,9 @@
 # run 562 -- (result, 06:26-06:34 ET 12-02) 1'b combo guard half a break, 8c: 8 colours 2/8 -- OFF (2147d2f).
 # run 563 -- 8 colours only: bot 2147d2f plus rule 5 (the list before outside it) never holds over a line lost half a break later at eight
 #   colours (was a whole break) (rank.c; run 562 chain s22 15171/15238). 8 colours s21-22
+# run 563 -- (result, 06:35-06:43 ET 12-02) rule 5 hold guard half a break, 8c: 8 colours 3/8 -- OFF (2147d2f).
+# run 564 -- 8 colours only: bot 2147d2f plus 1a's break in progress kept over a costlier break never where the other is lost half a
+#   break later at eight colours (rank.c; run 563 chain s21 11846, thicc s21 2980/3006). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

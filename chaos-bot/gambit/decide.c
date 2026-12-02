@@ -194,7 +194,10 @@ static int readBoard_(Read *R) {
   // while the board is lost within OPENER_LOST, its breaks the board's way out, and the opener takes up again once it stands -- its
   // chains, thrown before or after, add up to the eight; set 86 combo_storm 2, a 4 thrown, the opener ended, and a 5 at 1027 the mode's)
   openerPaused = aboutLost && !openerOver;
-  if (((theOpp.has && theOpp.out) || thrown) && !openerOver) {
+  // (run 588: at eight colours the opener ends once garbage is told of -- the block on its way is broken with what the opener has not spent:
+  // chain s21 met its first garbage with 18-21 panels (opening-spent) in runs 556-587 again and again, lost at 1001 in run 587; run 571 (no
+  // opener at eight colours) met it with 30-37)
+  if (((theOpp.has && theOpp.out) || thrown || (decQ.b && decQ.b->colors >= 8 && (decQ.narr > 0 || decQ.b->ninc > 0))) && !openerOver) {
     openerOver = 1; openerAt = decQ.b->clock;
     if (nswitch && modeRule < 0) modeRule = modeAt(0);   // (switching: the schedule's first mode from the opener's end on)
     int ni = modeRule >= 0 && thenRule >= 0 ? namedRule(modeRule) : -1;

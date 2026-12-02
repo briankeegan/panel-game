@@ -1986,6 +1986,9 @@
 # run 586 -- (result, 10:23-10:32 ET 12-02) the list guard half a break, 8c: 8 colours 5/8 (bar 7/8; kept 6/8) -- OFF (2147d2f).
 # run 587 -- 8 colours only: bot 2147d2f plus run 572's MODE AMONG LINES THAT LIVE guard at a quarter break (was half) at eight colours
 #   (rank.c; run 586 thicc s21 19518/19552, insane s22 11179/11193). 8 colours s21-22
+# run 587 -- (result, 10:34-10:45 ET 12-02) mode-among-living guard quarter, 8c: 8 colours 5/8 (bar 7/8; kept 6/8) -- OFF (2147d2f).
+#   chain s21 opening-spent again, lost at 1001.
+# run 588 -- 8 colours only: bot 2147d2f, the opener ends once garbage is told of at eight colours (decide.c). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

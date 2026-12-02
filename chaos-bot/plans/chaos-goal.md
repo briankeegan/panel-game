@@ -1490,3 +1490,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 584 (12-02 10:03-10:11 ET): no openHigh 8c -- 4/8 (bar 7/8), off. run 585: lineup beam x2 at 8c.
 - run 585 (12-02 10:13-10:21 ET): lineup beam x2 8c -- 3/8 (bar 7/8), off. run 586: the list guard half a break, 8c.
 - run 586 (12-02 10:23-10:32 ET): list guard 8c -- 5/8 (bar 7/8), off. run 587: mode-among-living guard quarter, 8c.
+- run 587 (12-02 10:34-10:45 ET): mode guard quarter 8c -- 5/8 (bar 7/8), off. run 588: opener ends when garbage is told of, 8c.

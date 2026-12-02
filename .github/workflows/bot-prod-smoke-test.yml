@@ -599,7 +599,9 @@ jobs:
             # (an older bot is a run IN PROGRESS: one only queued has no bot in the lobby -- on 2026-12-02 an Actions outage left a run
             # queued for hours, uncancellable, and the next bot waited on it)
             while :; do
-              out=$(GH_TOKEN="$GH_TOKEN" gh api "repos/$GITHUB_REPOSITORY/actions/runs?per_page=50" --jq "[ ([.workflow_runs[] | select(.status == \"in_progress\") | select(.id < $GITHUB_RUN_ID) | select(.display_title | startswith(\"$who\"))] | length), ([.workflow_runs[] | select(.display_title == \"bot-handoff · $BOT_HOST:$BOT_PORT\") | select((.created_at | fromdateiso8601) > $began)] | length) ] | @tsv" 2>/dev/null || echo "1 0")
+              # (.github/scripts/runs.sh: this workflow's runs, unfiltered; an older bot counts only while its run is in progress)
+              out=$(export GH_TOKEN; . "$GITHUB_WORKSPACE/.github/scripts/runs.sh" && wf_runs_json 7 | jq -r --arg me "$GITHUB_RUN_ID" --arg who "$who" --arg ho "bot-handoff · $BOT_HOST:$BOT_PORT" --argjson began "$began" \
+                '[ ([.workflow_runs[] | select(.status == "in_progress") | select(.id < ($me | tonumber)) | select(.display_title | startswith($who))] | length), ([.workflow_runs[] | select(.display_title == $ho) | select((.created_at | fromdateiso8601) > $began)] | length) ] | @tsv' 2>/dev/null) || out=""
               set -- $out; older=${1:-1}; handoff=${2:-0}
               # every check is visible: the status feed shows it, and the log prints each change
               printf 'older live bots=%s, handoff seen=%s, checked %s\n' "$older" "$handoff" "$(date -u +%H:%M:%S)" > "$RUNNER_TEMP/standby-check"
@@ -645,8 +647,8 @@ jobs:
                   || echo "$why: the deploy could not be started (the fallback below takes over in 40 minutes)"
               fi
               if [ -e "$RUNNER_TEMP/restart-deploy" ] && [ ! -e "$RUNNER_TEMP/planned-restart" ] && [ $(( $(date -u +%s) - $(cat "$RUNNER_TEMP/restart-deploy") )) -ge 2400 ] \
-                 && GH_TOKEN="$GH_TOKEN" gh api "repos/$GITHUB_REPOSITORY/actions/runs?per_page=30" \
-                      --jq ".workflow_runs[] | select(.id != $GITHUB_RUN_ID and .status != \"completed\" and (.display_title | startswith(\"live · $BOT_HOST:$BOT_PORT · \"))) | .id" 2>/dev/null | grep -q .; then
+                 && (export GH_TOKEN; . "$GITHUB_WORKSPACE/.github/scripts/runs.sh" && wf_runs_json 7 | jq -r --arg me "$GITHUB_RUN_ID" --arg p "live · $BOT_HOST:$BOT_PORT · " \
+                      ".workflow_runs[] | select(.id != (\$me | tonumber)) | select($RUN_ALIVE) | select(.display_title | startswith(\$p)) | .id") 2>/dev/null | grep -q .; then
                 # a newer bot is still finding a fast runner (the deploy re-runs it as long as it takes): stay, and look again in 40 minutes
                 date -u +%s > "$RUNNER_TEMP/restart-deploy"; echo "the replacement is still finding a fast runner: staying"
               fi
@@ -655,7 +657,7 @@ jobs:
               fi
               # one listing serves both checks. A stop counts whether or not it has finished yet (it was made after this bot started),
               # so a stop run quicker than the 30 s between checks is not missed.
-              runsjson=$(GH_TOKEN="$GH_TOKEN" gh api "repos/$GITHUB_REPOSITORY/actions/runs?per_page=50" 2>/dev/null || echo '{"workflow_runs":[]}')
+              runsjson=$(export GH_TOKEN; . "$GITHUB_WORKSPACE/.github/scripts/runs.sh" && wf_runs_json 7 2>/dev/null) || runsjson='{"workflow_runs":[]}'
               ids=$(printf '%s' "$runsjson" | jq -r ".workflow_runs[] | select(.display_title | test(\"^(ranmaru-stop|fight-start) · $BOT_HOST:$BOT_PORT( · .*)?\$\")) | select((.created_at | fromdateiso8601) > $started) | select(((.display_title | capture(\"except=(?<x>[0-9]+)\")? | .x) // \"0\") != \"$GITHUB_RUN_ID\") | .id" 2>/dev/null || true)
               # the NEWEST live bot on this server is never asked to leave (the one with the latest code): a stop only removes older bots
               newest=$(printf '%s' "$runsjson" | jq -r "[.workflow_runs[] | select(.status == \"in_progress\") | select(.display_title | startswith(\"live · $BOT_HOST:$BOT_PORT · \")) | .id] | max // 0" 2>/dev/null || echo 0)
@@ -991,19 +993,21 @@ jobs:
           if [ -e "$RUNNER_TEMP/stop-after-the-game" ] && [ ! -e "$RUNNER_TEMP/planned-restart" ]; then echo "a stop or deploy asked this bot to leave: nothing to restart"; exit 0; fi
           ran=$(( $(date +%s) - ${RUN_START:-$(date +%s)} ))
           if [ "$ran" -lt 600 ]; then echo "ended after only $ran s: not restarting (it would loop)"; exit 0; fi
-          runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?per_page=100" --jq '.workflow_runs[] | "\(.id)\t\(.status)\t\(.created_at)\t\(.display_title)"' 2>/dev/null) || { echo "could not list the runs: not restarting"; exit 0; }
+          . "$GITHUB_WORKSPACE/.github/scripts/runs.sh"   # (this workflow's runs, unfiltered; "up" = RUN_ALIVE: see the script)
+          lsruns() { wf_runs_json 7 | jq -r ".workflow_runs[] | [.id, (if $RUN_ALIVE then \"up\" else .status end), .created_at, .display_title] | @tsv"; }
+          runs=$(lsruns 2>/dev/null) || { echo "could not list the runs: not restarting"; exit 0; }
           mine="$GITHUB_RUN_ID"
           # (A deploy or stop that replaced this bot left the stop-file, caught above. Deploys that merely happened while it ran -- the
           # auto-redeploy's only-if-running ones -- are NOT a reason to stay down: that check kept the lobby empty after q33.)
           # A deploy, stop, handoff or fight still open may be about to start a bot -- or may decide to start nothing. Wait for it to
           # finish (up to 20 minutes), then decide on what is actually running.
           for _ in $(seq 1 40); do
-            printf '%s\n' "$runs" | awk -F'\t' -v me="$mine" '$1!=me && $2!="completed" && $4 ~ /^(ranmaru-stop|ranmaru-deploy|bot-handoff|fight)/ {f=1} END{exit !f}' || break
+            printf '%s\n' "$runs" | awk -F'\t' -v me="$mine" '$1!=me && $2=="up" && $4 ~ /^(ranmaru-stop|ranmaru-deploy|bot-handoff|fight)/ {f=1} END{exit !f}' || break
             echo "a deploy/stop/handoff is still open: waiting for it before deciding"; sleep 30
-            runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?per_page=100" --jq '.workflow_runs[] | "\(.id)\t\(.status)\t\(.created_at)\t\(.display_title)"' 2>/dev/null) || runs=""
+            runs=$(lsruns 2>/dev/null) || runs=""
           done
           # another bot on this server (a live run still going, other than this one): nothing to do
-          if printf '%s\n' "$runs" | awk -F'\t' -v me="$mine" -v s="live · ${SERVER_EFF} · " '$1!=me && $2!="completed" && index($4,s)==1 {f=1} END{exit !f}'; then echo "another bot is already running on ${SERVER_EFF}: not restarting"; exit 0; fi
+          if printf '%s\n' "$runs" | awk -F'\t' -v me="$mine" -v s="live · ${SERVER_EFF} · " '$1!=me && $2=="up" && index($4,s)==1 {f=1} END{exit !f}'; then echo "another bot is already running on ${SERVER_EFF}: not restarting"; exit 0; fi
           echo "the bot ended on its own after $((ran / 60)) min, and nothing else is up: starting ${BOT_NAME} again"
           # the deploy path gives the NEXT number (Ranmaru_p#_CPU -> p7, p8, ...), so the restart is named by the build's number, not the old name
           # one naming scheme everywhere: Ranmaru_p#_CPU gives the next number (the letter moves to q after 99)
@@ -1056,7 +1060,8 @@ jobs:
         run: |
           set -u
           repo="${{ github.repository }}"
-          line=$(gh api "repos/$repo/actions/runs?per_page=60" --jq '.workflow_runs[] | select(.status != "completed") | .display_title' | grep -E "^live · $SERVER · [A-Za-z0-9_]*[a-z][0-9]+_[A-Za-z0-9_]*$" | head -n 1 || true)
+          . .github/scripts/runs.sh   # (this workflow's runs, unfiltered; a bot is up when RUN_ALIVE says so)
+          line=$(wf_runs_json 7 | jq -r ".workflow_runs[] | select($RUN_ALIVE) | .display_title" | grep -E "^live · $SERVER · [A-Za-z0-9_]*[a-z][0-9]+_[A-Za-z0-9_]*$" | head -n 1 || true)
           if [ -z "$line" ]; then
             echo "No numbered bot is deployed on $SERVER: nothing to do." >> "$GITHUB_STEP_SUMMARY"; echo "SKIP=1" >> "$GITHUB_ENV"; exit 0
           fi
@@ -1163,7 +1168,7 @@ jobs:
           for _ in $(seq 1 24); do
             # (no event= or status= filter: GitHub's filtered run lists lag and can leave a new run out for hours -- 2026-12-02 16:30, when
             # the new bot got a slow runner, was never found, so it was never re-run and the lobby emptied)
-            id=$(gh api "repos/$repo/actions/runs?per_page=30" --jq ".workflow_runs[] | select(.created_at > \"$began\") | select(.display_title | startswith(\"live · $SERVER · $NEWNAME\")) | .id" | head -n 1)
+            id=$( (. .github/scripts/runs.sh && wf_runs_json 1) | jq -r ".workflow_runs[] | select(.created_at > \"$began\") | select(.display_title | startswith(\"live · $SERVER · $NEWNAME\")) | .id" | head -n 1) || id=""
             [ -n "$id" ] && break; sleep 5
           done
           [ -n "$id" ] || { echo "::error::the new bot's run did not appear: the old bots are left alone"; exit 1; }
@@ -1217,8 +1222,9 @@ jobs:
           began=$(gh api "repos/$repo/actions/runs/$GITHUB_RUN_ID" --jq .created_at)
           except=$(echo "$ADVANCED" | tr ' ' '\n' | sed -n 's/^except=//p' | head -n 1); except=${except:-0}
           # every bot run on this server, whatever its name: "live · SERVER · NAME[,PLAYER]" and "fight · SERVER · ..."
-          runs() { gh api "repos/$repo/actions/runs?per_page=60" --jq ".workflow_runs[] | select(.id != $GITHUB_RUN_ID) | select(.id != $except) | select(.created_at < \"$began\") | select(.display_title | startswith(\"live · $SERVER · \") or startswith(\"fight · $SERVER · \")) | select($1) | .id"; }
-          ids=$(runs '.status != "completed"')
+          . .github/scripts/runs.sh   # (this workflow's runs, unfiltered, the last 7 hours: every bot run is shorter)
+          runs() { wf_runs_json 7 | jq -r ".workflow_runs[] | select(.id != $GITHUB_RUN_ID) | select(.id != $except) | select(.created_at < \"$began\") | select(.display_title | startswith(\"live · $SERVER · \") or startswith(\"fight · $SERVER · \")) | select($1) | .id"; }
+          ids=$(runs "$RUN_ALIVE")
           now=0; case " $ADVANCED " in *" now "*) now=1;; esac
           # A lobby bot (a "live" run) is not interrupted: it sees this run, finishes the game it is in and leaves, and this
           # run waits for that however long it takes. `now` in Advanced cancels at once; a fight.sh bot is always cancelled.
@@ -1253,7 +1259,7 @@ jobs:
             python3 .github/scripts/ranmaru_summary.py "$id" "https://github.com/$repo/actions/runs/$id" "pulled/$id" >> "$GITHUB_STEP_SUMMARY"
           done
           # bots still up on other servers (not touched)
-          others=$(gh api "repos/$repo/actions/runs?status=in_progress&per_page=60" --jq ".workflow_runs[] | select(.id != $GITHUB_RUN_ID) | select(.display_title | startswith(\"live · \") or startswith(\"fight · \")) | select(.display_title | contains(\" · $SERVER · \") | not) | \"- \" + .display_title + \" (run \" + (.id|tostring) + \")\"")
+          others=$(wf_runs_json 7 | jq -r ".workflow_runs[] | select(.status == \"in_progress\") | select(.id != $GITHUB_RUN_ID) | select(.display_title | startswith(\"live · \") or startswith(\"fight · \")) | select(.display_title | contains(\" · $SERVER · \") | not) | \"- \" + .display_title + \" (run \" + (.id|tostring) + \")\"")
           if [ -n "$others" ]; then { echo; echo "### Still up on other servers (not touched)"; echo "$others"; } >> "$GITHUB_STEP_SUMMARY"; fi
 
       - name: Fight

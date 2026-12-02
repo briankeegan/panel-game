@@ -1674,7 +1674,9 @@ static int compareJudged(const Judge *x, const Judge *y) {
       int fx = fallbackOf(x), fy = fallbackOf(y);
       // (run 461: and not where the one firing none is lost half a break's time (rankSave) sooner -- run 459 8 colours insane s21
       // 14986-15031, holds lost at 210 and 165 put over fallbacks lost at 316 and 259 (alike past three breaks), lost at 15338)
-      if (fx != fy && !(diesAt(fx ? x : y) - diesAt(fx ? y : x) >= SOONER_OK && !(fx ? x : y)->o.dead)) return (cmpKey = __LINE__, (fx ? 1 : -1));
+      // (run 502: this one at a quarter break -- run 501 8 colours insane s21 16131, a hold lost at 187 over a fallback lost at 231; the
+      // quarter that cost 8 colours (runs 491, 497) was the tower's)
+      if (fx != fy && !(diesAt(fx ? x : y) - diesAt(fx ? y : x) >= rankSave / 4 && !(fx ? x : y)->o.dead)) return (cmpKey = __LINE__, (fx ? 1 : -1));
       // (and a swap toward an eight, lost no sooner and the reserve kept, before the wait -- set up between moves: rank.c nearerEight)
       int ex = nearerEight(x, y), ey = nearerEight(y, x);
       if (ex != ey) return (cmpKey = __LINE__, (ex ? -1 : 1));

@@ -1398,3 +1398,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 498 (12-01 19:28-19:36 ET): tower all-case off -- 8c 6/8, back on. run 499: 8c only, SOONER_OK 2/3.
 - run 499 (12-01 19:37-19:46 ET): SOONER_OK 2/3 -- 8c 3/8, off. run 500: 8c only, OPEN_SAFE 1200.
 - run 500 (12-01 19:48-19:55 ET): OPEN_SAFE 1200 -- 8c 3/8, off. run 501: 8c only, lostOf without ext credit under garbage.
+- run 501 (12-01 19:58-20:07 ET): own loss under garbage -- 8c 6/8 (late losses), KEPT 2737cfc. run 502: 8c only, fallback guard quarter.

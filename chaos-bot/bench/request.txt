@@ -1738,6 +1738,8 @@
 # run 502 -- (result, 20:09-20:18 ET 12-01) the fallback guard at a quarter: 8 COLOURS 7/8 (insane s22 7419) -- KEPT 17fa2c4.
 # OWNER (20:2x ET): earlier bots don't count. Every mode is measured again on this bot (17fa2c4), one a run; fixes keep 8 colours checked.
 # run 503 -- run 502's bot (17fa2c4) on 7 colours. 7 colours s23-24
+# run 503 -- (result, 20:20-20:28 ET 12-01) run 502's bot: 7 colours 2/8 (late, backlogs; thicc s24 1556).
+# run 504 -- 7 colours only: the flatness floor's every-case guard at a quarter break (the tall case's at half). 7 colours s23-24
 chain_garbage 23 9 9 1 21600 10 colors=7
 combo_storm 23 9 9 1 21600 10 colors=7
 thicc_combo_storm 23 9 9 1 21600 10 colors=7

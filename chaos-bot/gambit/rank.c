@@ -1229,7 +1229,9 @@ static int compareJudged(const Judge *x, const Judge *y) {
           (imax(0, f->apBroke) >= imax(0, t->apBroke) || !(t->apBroke > 0)) && (f->hold || lineWalk(f) <= WALK_EARN) &&
           // (run 474: and towered or not, never the flatter lost half a break's time sooner -- the tall case had it (runs 455/459); lost alike
           // past three breaks let the rest through: run 473 7 colours chain s23 15231, a carry lost at 159 put over one lost at 330, lost at 15892)
-          (t->o.dead || !(diesAt(t) < 1e299) || diesAt(t) - diesAt(f) < SOONER_OK))
+          // (run 504: this case at a quarter break, the tall case at half -- run 503 7 colours chain s23 15243, an entry lost at 253 put over
+          // one lost at 350 (97 frames, under half); run 497's quarter on both cost 8 colours)
+          (t->o.dead || !(diesAt(t) < 1e299) || diesAt(t) - diesAt(f) < rankSave / 4))
         return (cmpKey = __LINE__, (f == x ? -1 : 1));
     }
   }

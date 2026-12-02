@@ -1123,9 +1123,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
       const Judge *dig = bx > by ? x : y, *other = dig == x ? y : x;
       // (run 458: within half a break's time, was a whole one -- run 457 8 colours insane s21 19109-19155, digs lost 33-53 frames sooner
       // four decisions running, lost at 19464)
-      // (run 544: a quarter break at eight colours -- run 543's 8 colours put digs lost 33-37 frames sooner first by it: combo s21 15120 a break
-      // of 24 lost at 254 over a carry at 291, lost at 15702; insane s22 4981 198 over 231, lost at 5608; chain s22 7604 484 over 520)
-      if (lostOf(other) - lostOf(dig) < (decQ.b && decQ.b->colors >= 8 ? rankSave / 4 : SOONER_OK)) return (cmpKey = __LINE__, (dig == x ? -1 : 1));
+      if (lostOf(other) - lostOf(dig) < SOONER_OK) return (cmpKey = __LINE__, (dig == x ? -1 : 1));
     }
   }
   // (CHAOS, STOP TIME IS A MAX, NOT A SUM: a new award only replaces what is left (checkMatches.lua awardStopTime), so panels cleared
@@ -1426,7 +1424,11 @@ static int compareJudged(const Judge *x, const Judge *y) {
     if (bx != by) {
       const Judge *b = bx ? x : y, *o = bx ? y : x;
       double bb = lostAtOf(b->o.lostAt, 0), ob = lostAtOf(o->o.lostAt, o->hold);
-      if (!o->o.lives && bb >= rankSave && ob - bb < rankSave) return (cmpKey = __LINE__, (bx ? -1 : 1));
+      // (run 545: at eight colours it gives way to a board lost a quarter break later -- runs 542-544's vsBest= read this key the most (5, -, 6)
+      // on breaks lost 27-73 frames sooner: run 544 insane s21 20288-20661 breaks lost at 206, 234, 190 over lines lost at 245, 261, 262, lost
+      // at 20953; combo s22 8698 208 over 266, lost at 9261. Half (run 543): 5/8)
+      int give = decQ.b && decQ.b->colors >= 8 ? rankSave / 4 : rankSave;
+      if (!o->o.lives && bb >= rankSave && ob - bb < give) return (cmpKey = __LINE__, (bx ? -1 : 1));
     }
   }
   // (A PROMISE NEVER BEATS A LIFE: of two that do not live, one whose own board -- no next moves credited, the walk pressed on the

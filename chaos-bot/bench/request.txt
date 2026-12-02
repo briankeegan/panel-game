@@ -1852,6 +1852,9 @@
 # run 543 -- (result, 03:21-03:28 ET 12-02) break rule half give-way, 8c: 8 colours 5/8 -- under 6/8, OFF (4ce5952).
 # run 544 -- 8 colours only: bot 4ce5952 plus DIG THE BACKLOG at eight colours within a quarter break (was half) (rank.c; run 543 combo
 #   s21 15120, insane s22 4981, chain s22 7604). 8 colours s21-22
+# run 544 -- (result, 03:31-03:38 ET 12-02) dig the backlog within a quarter break, 8c: 8 colours 5/8 -- under 6/8, OFF (4ce5952).
+# run 545 -- 8 colours only: bot 4ce5952 plus A PROMISE NEVER BEATS A BREAK gives way at eight colours to a board lost a quarter break
+#   later (rank.c; run 544 vsBest= k1429 x6). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

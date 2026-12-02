@@ -1728,7 +1728,10 @@ static int compareJudged(const Judge *x, const Judge *y) {
         // the set-up first only within WALK_EARN actions of the other, or lost NEAR_GAIN frames later; run 4119, 849: a toward walked 20
         // actions over a hold lost on the same frame)
         int nearEnough = lineWalk(m) - lineWalk(h) <= WALK_EARN || (diesAt(m) - diesAt(h) >= NEAR_GAIN && !m->o.dead);
-        if (m->k.nseq && nearEnough && !wastesThree(m) && (!spendsReserve(m) || flattenFree(m)) && (!chaining || (chainReach(m) >= chainReach(h) && !cutsShort(m))))
+        // (run 594: at eight colours, nor a set-up lost half a break sooner (lostOf: the own board there) -- run 593 combo s21 1030, a set-up
+        // lost at 31 played over the hold lost at 115, under garbage, lost at 3200)
+        int mSooner = decQ.b && decQ.b->colors >= 8 && !h->o.dead && !h->o.lives && lostOf(h) < 1e299 && lostOf(m) >= 0 && lostOf(h) - lostOf(m) >= SOONER_OK;
+        if (m->k.nseq && nearEnough && !mSooner && !wastesThree(m) && (!spendsReserve(m) || flattenFree(m)) && (!chaining || (chainReach(m) >= chainReach(h) && !cutsShort(m))))
           return (cmpKey = __LINE__, (sx ? -1 : 1));
       }
       if (sx && sy && zipOver(x, y)) return (cmpKey = __LINE__, zipOver(x, y));

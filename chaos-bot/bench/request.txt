@@ -2009,6 +2009,9 @@
 #   four losses each another cause (insane s21 opening-spent, chain s22 starved, thicc s21, insane s22). Kept as a fix of its cause.
 # run 593 -- 8 colours only: run 592's bot (c368575) plus THE OPENER KEEPS ITS MATERIAL (30 panels) at eight colours until garbage first
 #   lands, the opener over or not (rank.c, decide.c; run 592 insane s21 met its first garbage with 21 panels). 8 colours s21-22
+# run 593 -- (result, 14:48-14:56 ET 12-02) the 30-panel floor until garbage lands: 8 colours 4/8 (bar 7/8). Current bot b81b280.
+# run 594 -- 8 colours only: current bot b81b280 plus the set-up before the hold never where it is lost half a break sooner at eight
+#   colours (rank.c; run 593 combo s21 1030: a set-up lost at 31 over the hold lost at 115). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

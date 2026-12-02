@@ -20,7 +20,7 @@ goal.")** This replaces "always keep a run in flight" and "push the next run imm
 
 **THE BAR IS 7/8 (the owner, 2026-12-02 09:55 ET: "The bar is 7 out of 8, not 6 out of 8"): a mode is done only at 7/8 on the current bot; 6/8 is
 not the bar. A change is kept when it is no worse than the kept bot (the kept bot's 6/8 is a comparison, never a pass).**
-**CURRENT (2026-12-02 10:56 ET): kept bot 4c7b65d (run 588, 8 colours 6/8: 2147d2f plus the opener ending once garbage is told of at 8 colours). -- 8 colours NOT done (best 6/8; needs 7/8). Every mode
+**CURRENT (2026-12-02 15:05 ET): bot b81b280, 8 colours 4/8 (run 593); the owner: build forward from the current bot, report the current, not the past. Bar 7/8. Every mode
 must reach 7/8 on this same current bot (the owner: "earlier bots dont count"), one mode per run ("only supposed to run one at a time").
 Now: 8 colours (s21-22) to 7/8, then the other modes in turn on the bot that gets there. Report vsBest= (losses.txt) to aim fixes.**
 
@@ -1524,3 +1524,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   tower first) -- from run 591 thicc s22's boards: a chain dug the middle at 454-690, the slabs rested on the towers, no break in reach.
 - run 592 (12-02 14:36-14:45 ET): no well before the garbage -- 4/8 (bar 7/8). Its target, thicc s22, survived; kept as the fix of
   its cause (owner: "If you know the problem, you can fix it"). run 593: + the 30-panel floor until garbage lands at 8c (insane s21 opening-spent).
+- run 594 (12-02 ~15:05 ET): current bot b81b280 + set-up before the hold never lost half a break sooner at 8c.

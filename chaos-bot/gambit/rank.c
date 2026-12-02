@@ -1345,12 +1345,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
     int dx = letsDown(x), dy = letsDown(y);
     // (never over a line that breaks garbage -- the line in progress, an entry: letting the garbage down stands in for a break, and that
     // line is one)
-    // (run 529: at eight colours, never where the line letting it down has its own board, no next moves credited, lost half a break
-    // sooner -- run 528 8 colours insane s22 10747, a level lost at 61 (promising 82) over the line in progress lost at 158, lost there)
-    if (dx != dy) { const Judge *d = dx ? x : y, *o = dx ? y : x;
-      int ownSooner = decQ.b && decQ.b->colors >= 8 && !o->o.dead && !o->o.lives && lostAtOf(o->o.lostAt, o->hold) < 1e299 &&
-                      lostAtOf(d->o.lostAt, d->hold) >= 0 && lostAtOf(o->o.lostAt, o->hold) - lostAtOf(d->o.lostAt, d->hold) >= SOONER_OK;
-      if (!(o->apBroke > 0) && !ownSooner && (lostOf(d) >= lostOf(o) || lostAlike(d, o))) return (cmpKey = __LINE__, (dx ? -1 : 1)); }
+    if (dx != dy) { const Judge *d = dx ? x : y, *o = dx ? y : x; if (!(o->apBroke > 0) && (lostOf(d) >= lostOf(o) || lostAlike(d, o))) return (cmpKey = __LINE__, (dx ? -1 : 1)); }
     // (and of two lost alike that break nothing, the one whose board at rest leaves the garbage nearer coming down onto the stack
     // (restOn, outcome.c restOf): a perch built up is a break put further off -- the garbage on two towers over a well, every break
     // walked to it a support at a time)

@@ -1426,3 +1426,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 526 (12-02 00:18-00:26 ET): no changing minds own board 8c -- 4/8, off. run 527: 8c only, survival last word on own boards at one break.
 - run 527 (12-02 00:29-00:44 ET): last word own boards 1 break 8c -- 5/8, off (best of 521-527). run 528: same at half a break.
 - run 528 (12-02 00:47-00:54 ET): last word half break 8c -- 4/8, off. run 529: 8c only, garbage-let-down own-board guard.
+- run 529 (12-02 00:57-01:04 ET): let-down own board 8c -- 2/8, off. run 530: 8c only, break search share 0.9 under garbage.

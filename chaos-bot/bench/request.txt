@@ -1802,6 +1802,9 @@
 # run 528 -- (result, 00:47-00:54 ET 12-02) last word own boards at half a break, 8c: 8 colours 4/8 -- OFF (7d16142).
 # run 529 -- 8 colours only: bot 7d16142 plus, at eight colours, THE GARBAGE LET DOWN never where the line letting it down has its own
 #   board lost half a break sooner (rank.c; run 528 insane s22 10747). 8 colours s21-22
+# run 529 -- (result, 00:57-01:04 ET 12-02) garbage-let-down own-board guard, 8c: 8 colours 2/8 -- OFF (7d16142).
+# run 530 -- 8 colours only: bot 7d16142 plus the break search's share under garbage at eight colours 0.9, was 0.75 (answer.c; most
+#   losses no-line). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

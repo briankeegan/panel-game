@@ -1858,6 +1858,10 @@
 # run 545 -- (result, 03:40-03:48 ET 12-02) break rule quarter give-way, 8c: 8 colours 3/8 -- OFF (4ce5952).
 # run 546 -- 8 colours only: bot 4ce5952 plus rule 5 (the list before outside it) never puts the hold over a line lost a quarter break
 #   later at eight colours (was a whole break) (rank.c; run 545 combo s22 5585-5630). 8 colours s21-22
+# run 546 -- (result, 03:50-03:57 ET 12-02) rule 5 hold guard at a quarter break, 8c: 8 colours 5/8 -- under 6/8, OFF (4ce5952).
+#   No sooner-dying picks; chain s21 lost at 1107 with vsBest=inv (the keys put a later line first, the sort did not).
+# run 547 -- 8 colours only: bot 4ce5952 plus THE KEYS' OWN WINNER at eight colours: the line played is never one an option lost later
+#   beats by compareJudged (decide.c; run 546 chain s21 739/773). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

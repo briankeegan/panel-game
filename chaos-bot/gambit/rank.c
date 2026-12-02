@@ -1869,10 +1869,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
     // one rule's last clear, after its entries and the three that breaks
     int sameBreak = decF.under && x->apBroke > 0 && y->apBroke > 0 && imax(0, x->apBroke) / W == imax(0, y->apBroke) / W;
     if (x->outside != y->outside && (sameBreak || (!(decF.under && x->apBroke > 0 && y->apBroke > 0) && !(decF.under && !x->spends && !y->spends))) &&
-        // (run 546: at eight colours a quarter break -- run 545 combo s22 5585-5630, the hold lost at 320-275 put over a survive outside the
-        // list lost 63 frames later four decisions running, lost at 5952)
-        !((x->hold || y->hold) && (lostOf(x) > lostOf(y) ? lostOf(x) - lostOf(y) : lostOf(y) - lostOf(x)) >= (decQ.b && decQ.b->colors >= 8 ? rankSave / 4 : rankSave)))
-      return (cmpKey = __LINE__, (x->outside ? 1 : -1));
+        !((x->hold || y->hold) && (lostOf(x) > lostOf(y) ? lostOf(x) - lostOf(y) : lostOf(y) - lostOf(x)) >= rankSave)) return (cmpKey = __LINE__, (x->outside ? 1 : -1));
   }
   // 5a. TWO THAT LIVE: the list before the material -- a board that lives either way throws the attack the list asks, not the cheaper
   // break (the owner: twice as aggressive)

@@ -1447,3 +1447,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 543 (12-02 03:21-03:28 ET): break rule half 8c -- 5/8, off. run 544: 8c only, dig the backlog at a quarter break.
 - run 544 (12-02 03:31-03:38 ET): dig backlog quarter 8c -- 5/8, off. run 545: 8c only, break rule quarter give-way on 4ce5952.
 - run 545 (12-02 03:40-03:48 ET): break rule quarter 8c -- 3/8, off. run 546: 8c only, rule 5 hold guard at a quarter break.
+- run 546 (12-02 03:50-03:57 ET): rule 5 quarter 8c -- 5/8, off. run 547: 8c only, the keys' own winner (sort intransitivity) in decide.c.

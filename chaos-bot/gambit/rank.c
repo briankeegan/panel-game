@@ -1238,12 +1238,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
           // one lost at 350 (97 frames, under half); run 497's quarter on both cost 8 colours)
           // (run 507: by the colours on the board -- a quarter break at six and seven, half at eight: run 504's quarter took 7 colours
           // 2/8 to 5/8 and cost 8 colours (506: 4/8; run 497's quarter on both cases 1/8). More colours, a flat board is worth more)
-          (t->o.dead || !(diesAt(t) < 1e299) || diesAt(t) - diesAt(f) < imax(rankSave / 4, rankSave * (decQ.b->colors - 6) / 4)) &&
-          // (run 524: at eight colours, and the same of the two own boards, no next moves credited either side -- run 523 combo s21 8679
-          // a ready line lost at 113 (promising 460) over a carry lost at 210, lost at 8689; chain s22 653 a clear lost at 166 (promising
-          // 434) over an extend lost at 256, lost at 1271)
-          !(decQ.b->colors >= 8 && !t->o.dead && !t->o.lives && lostAtOf(t->o.lostAt, t->hold) < 1e299 && lostAtOf(f->o.lostAt, f->hold) >= 0 &&
-            lostAtOf(t->o.lostAt, t->hold) - lostAtOf(f->o.lostAt, f->hold) >= rankSave / 2))
+          (t->o.dead || !(diesAt(t) < 1e299) || diesAt(t) - diesAt(f) < imax(rankSave / 4, rankSave * (decQ.b->colors - 6) / 4)))
         return (cmpKey = __LINE__, (f == x ? -1 : 1));
     }
   }
@@ -1711,7 +1706,11 @@ static int compareJudged(const Judge *x, const Judge *y) {
         // the set-up first only within WALK_EARN actions of the other, or lost NEAR_GAIN frames later; run 4119, 849: a toward walked 20
         // actions over a hold lost on the same frame)
         int nearEnough = lineWalk(m) - lineWalk(h) <= WALK_EARN || (diesAt(m) - diesAt(h) >= NEAR_GAIN && !m->o.dead);
-        if (m->k.nseq && nearEnough && !wastesThree(m) && (!spendsReserve(m) || flattenFree(m)) && (!chaining || (chainReach(m) >= chainReach(h) && !cutsShort(m))))
+        // (run 525: at eight colours, nor a set-up whose own board, no next moves credited, is lost half a break sooner than the other's --
+        // run 524 8 colours combo s22 5387, a set-up lost at 56 (promising 166) over a toward and the hold lost at 121, lost at 5950)
+        int ownSooner = decQ.b && decQ.b->colors >= 8 && !h->o.dead && !h->o.lives && lostAtOf(h->o.lostAt, h->hold) < 1e299 &&
+                        lostAtOf(m->o.lostAt, m->hold) >= 0 && lostAtOf(h->o.lostAt, h->hold) - lostAtOf(m->o.lostAt, m->hold) >= SOONER_OK;
+        if (m->k.nseq && nearEnough && !ownSooner && !wastesThree(m) && (!spendsReserve(m) || flattenFree(m)) && (!chaining || (chainReach(m) >= chainReach(h) && !cutsShort(m))))
           return (cmpKey = __LINE__, (sx ? -1 : 1));
       }
       if (sx && sy && zipOver(x, y)) return (cmpKey = __LINE__, zipOver(x, y));

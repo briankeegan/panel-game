@@ -1937,6 +1937,9 @@
 # run 569 -- (result, 07:34-07:42 ET 12-02) break dive from 10 queued at 8c: 8 colours 3/8 -- OFF (2147d2f).
 # run 570 -- 8 colours only: bot 2147d2f plus DIG THE BACKLOG within a quarter break at eight colours (rank.c; insane s22 21222 and
 #   k1126 in runs 562-569). 8 colours s21-22
+# run 570 -- (result, 07:44-07:51 ET 12-02) dig the backlog quarter on 2147d2f: 8 colours 3/8 -- OFF (2147d2f). chain s21 lost at 850,
+#   18 panels when the first garbage landed at 941 (opening spent).
+# run 571 -- 8 colours only: bot 2147d2f, no opener at eight colours -- the mode from the first decision (decide.c). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

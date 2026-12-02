@@ -1727,6 +1727,8 @@
 # run 497 -- 8 colours only: the flatness floor's sooner-loss guard at a quarter break (the others at half). 8 colours s21-22
 # run 497 -- (result, 19:17-19:25 ET 12-01) the flatness floor's guard at a quarter: 8 colours 1/8 -- OFF. The tower's guard tightened costs 8 colours.
 # run 498 -- 8 colours only: run 474's flatness-floor guard for every case off (the tall case's guard kept). 8 colours s21-22
+# run 498 -- (result, 19:28-19:36 ET 12-01) run 474's every-case tower guard off: 8 colours 6/8 (as with it) -- back on (7 colours needs it; 604fd44).
+# run 499 -- 8 colours only: SOONER_OK two thirds of a break (was half). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

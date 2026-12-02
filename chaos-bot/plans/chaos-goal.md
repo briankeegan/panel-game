@@ -1395,3 +1395,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 495 (12-01 18:55-19:03 ET): credit 3 rows -- 8c 4/8, off. run 496: 8c only, let-down guard (on 604fd44).
 - run 496 (12-01 19:05-19:14 ET): let-down guard -- 8c 3/8, off. run 497: 8c only, tower guard quarter.
 - run 497 (12-01 19:17-19:25 ET): tower guard quarter -- 8c 1/8, off. run 498: 8c only, run 474's all-case tower guard off.
+- run 498 (12-01 19:28-19:36 ET): tower all-case off -- 8c 6/8, back on. run 499: 8c only, SOONER_OK 2/3.

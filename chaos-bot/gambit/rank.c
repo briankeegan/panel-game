@@ -255,7 +255,8 @@ static int32_t rankSave;
 // (run 486: THE SOONER LOSS A KEY MAY TAKE -- a quarter of a break's time, as the rules above six colours have it (runs 200-227); runs
 // 455-479's guards took half, ~100 frames at level 10: run 485 BALL chain s33 12414-12449 put lines lost 36-71 frames sooner first)
 // (run 492: back to half, the test -- run 491 the final bot on 8 colours 1/8 (7/8 on run 461's bot, which had half))
-#define SOONER_OK (rankSave / 2)    // (and the frames one break takes after it: a full-width slab's row popped -- flash, face, a pop a cell)
+// (run 499: two thirds -- a quarter: 8 colours 1/8 twice (runs 491, 497 on the tower); a half: 6/8 (494, 498); the guards' slack the other way)
+#define SOONER_OK (rankSave * 2 / 3)    // (and the frames one break takes after it: a full-width slab's row popped -- flash, face, a pop a cell)
 static double lostAtOf(int32_t t, int hold) { return t == FOREVER ? 1e300 : t == NOT_ASKED ? (hold ? -1 : 1e299) : t; }
 // (THE WALK COUNTED IN THE LOSS: a line's loss less WALK_FRAMES for each action the cursor walks for it -- an action spent comes back a
 // window later, as the survival search counts it (search/outlive.c OUT_ACT) -- so a line across the board is the later loss only where
@@ -1224,8 +1225,10 @@ static int compareJudged(const Judge *x, const Judge *y) {
       // (run 459: half a break's time, was a whole one -- run 458 8 colours combo s22 4236-4465, holds lost 32-71 frames sooner put first, lost at 4775)
       int tallOk = tall && !t->o.dead && diesAt(t) < 1e299 ? diesAt(t) - diesAt(f) < SOONER_OK : tall;
       if (!f->o.dead && diesAt(f) >= rankSave && diesAt(f) < 1e299 && (tallOk || lostAlike(f, t) || lostOf(f) >= lostOf(t)) &&
-          (imax(0, f->apBroke) >= imax(0, t->apBroke) || !(t->apBroke > 0)) && (f->hold || lineWalk(f) <= WALK_EARN))
-          // (run 498: run 474's guard for every case off, the tall case's only (runs 455/459) -- run 497 with it at a quarter: 8 colours 1/8)
+          (imax(0, f->apBroke) >= imax(0, t->apBroke) || !(t->apBroke > 0)) && (f->hold || lineWalk(f) <= WALK_EARN) &&
+          // (run 474: and towered or not, never the flatter lost half a break's time sooner -- the tall case had it (runs 455/459); lost alike
+          // past three breaks let the rest through: run 473 7 colours chain s23 15231, a carry lost at 159 put over one lost at 330, lost at 15892)
+          (t->o.dead || !(diesAt(t) < 1e299) || diesAt(t) - diesAt(f) < SOONER_OK))
         return (cmpKey = __LINE__, (f == x ? -1 : 1));
     }
   }

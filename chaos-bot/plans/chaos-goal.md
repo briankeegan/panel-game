@@ -1392,3 +1392,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 492 (12-01 18:26-18:34 ET): guards half -- 8c 4/8, KEPT 4ef7559. run 493: 8c only, SURV_LAST 2 on again.
 - run 493 (12-01 18:36-18:44 ET): surv last word on -- 8c 4/8, off again. run 494: 8c only, OPEN_READY 3.
 - run 494 (12-01 18:46-18:53 ET): OPEN_READY 3 -- 8c 6/8, KEPT 604fd44. run 495: 8c only, credit back to 3 rows.
+- run 495 (12-01 18:55-19:03 ET): credit 3 rows -- 8c 4/8, off. run 496: 8c only, let-down guard (on 604fd44).

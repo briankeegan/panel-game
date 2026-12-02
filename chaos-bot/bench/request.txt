@@ -1808,6 +1808,9 @@
 # run 530 -- (result, 01:06-01:15 ET 12-02) break search share 0.9 under garbage, 8c: 8 colours 2/8 -- OFF (7d16142).
 # run 531 -- 8 colours only: bot 7d16142 plus SURVIVAL FIRST, THE LATER LOSS at eight colours goes by the own boards where they are half
 #   a break apart (rank.c; run 530 thicc s21 3716, chain s22 15704). 8 colours s21-22
+# run 531 -- (result, 01:17-01:26 ET 12-02) SURVIVAL FIRST by own boards at half a break, 8c: 8 colours 5/8 -- under 6/8, OFF (7d16142).
+# run 532 -- 8 colours only: bot 7d16142 plus 1'''s garbage-per-action between breaks gives way at eight colours to an own board lost half
+#   a break later (rank.c; run 531 thicc s21 19842, combo s22 2013). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

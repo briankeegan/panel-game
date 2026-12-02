@@ -1438,16 +1438,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
   if (!lx && walkTurns(x, y)) return (cmpKey = __LINE__, (diesAt(y) > diesAt(x) ? 1 : -1));
   // (SURVIVAL FIRST, THE LATER LOSS: neither lives and the two are not lost alike -- the one lost later first; the '1. (neither lives)
   // SURVIVAL FIRST' rule above, applied here after the exceptions to it)
-  if (!lx && !lostAlike(x, y) && !boughtWithPanels(x, y) && !goalNoSooner && lostOf(x) != lostOf(y)) {
-    // (run 531: at eight colours, where the own boards -- no walk charged, no next moves credited -- are half a break apart, the later
-    // own board: run 530 thicc s21 3716 an entry lost at 311 (promising 371) over a survive lost at 395 for its walk, lost at 4083;
-    // chain s22 15704 a survive lost at 202 over a nearest lost at 262, lost at 15922; runs 524 and 526 the same rule four times more)
-    double ox = lostAtOf(x->o.lostAt, x->hold), oy = lostAtOf(y->o.lostAt, y->hold);
-    if (decQ.b && decQ.b->colors >= 8 && !x->o.dead && !y->o.dead && ox >= 0 && oy >= 0 && ox < 1e299 && oy < 1e299 &&
-        (ox - oy >= SOONER_OK || oy - ox >= SOONER_OK))
-      return (cmpKey = __LINE__, (ox > oy ? -1 : 1));
-    return (cmpKey = __LINE__, (lostOf(y) > lostOf(x) ? 1 : -1));
-  }
+  if (!lx && !lostAlike(x, y) && !boughtWithPanels(x, y) && !goalNoSooner && lostOf(x) != lostOf(y)) return (cmpKey = __LINE__, (lostOf(y) > lostOf(x) ? 1 : -1));
   // (neither lives, lost alike, under garbage, the window short) OF TWO BREAKS, THE CHEAPER: the game allows 76 actions in 600 frames, a
   // block lands every 100-150 in factory and a break walks 15-25 -- once the window holds less than three breaks' walks, the break that
   // spends CHEAP_STEP actions fewer comes first, before the panels and the mode: the actions it keeps are the next break's (run 4604,
@@ -1748,6 +1739,13 @@ static int compareJudged(const Judge *x, const Judge *y) {
       // (THE DIG ZIPPED -- the owner: digging goes for the zipper: of two that break as much garbage, walking within ZIP_WALK actions of
       // each other, the one that leaves the colours more zippered -- fewer of a colour touching, more a swap apart: judge.c spreadOf)
       if (x->apBroke == y->apBroke && iabs(sx - sy) <= ZIP_WALK && x->o.j.spread != y->o.j.spread) return (cmpKey = __LINE__, (x->o.j.spread > y->o.j.spread ? -1 : 1));
+      // (run 532: at eight colours, nor the more garbage for each action over a break whose own board is lost half a break later -- as
+      // run 479's walk guard: run 531 thicc s21 19842 a break of 4 lost at 241 over one of 4 lost at 303 for its walk, lost at 19970;
+      // combo s22 2013 a break of 6 lost at 320 over one of 6 lost at 369, lost at 2603)
+      double ox = lostAtOf(x->o.lostAt, x->hold), oy = lostAtOf(y->o.lostAt, y->hold);
+      if (decQ.b && decQ.b->colors >= 8 && !x->o.dead && !y->o.dead && ox >= 0 && oy >= 0 && ox < 1e299 && oy < 1e299 &&
+          (ox - oy >= SOONER_OK || oy - ox >= SOONER_OK))
+        return (cmpKey = __LINE__, (ox > oy ? -1 : 1));
       int64_t px = (int64_t)x->apBroke * imax(1, sy), py = (int64_t)y->apBroke * imax(1, sx); if (px != py) return (cmpKey = __LINE__, (px > py ? -1 : 1));
     }
   }

@@ -1159,7 +1159,9 @@ jobs:
           began=$(gh api "repos/$repo/actions/runs/$GITHUB_RUN_ID" --jq .created_at)
           id=""
           for _ in $(seq 1 24); do
-            id=$(gh api "repos/$repo/actions/runs?event=workflow_dispatch&per_page=30" --jq ".workflow_runs[] | select(.created_at > \"$began\") | select(.display_title | startswith(\"live · $SERVER · $NEWNAME\")) | .id" | head -n 1)
+            # (no event= or status= filter: GitHub's filtered run lists lag and can leave a new run out for hours -- 2026-12-02 16:30, when
+            # the new bot got a slow runner, was never found, so it was never re-run and the lobby emptied)
+            id=$(gh api "repos/$repo/actions/runs?per_page=30" --jq ".workflow_runs[] | select(.created_at > \"$began\") | select(.display_title | startswith(\"live · $SERVER · $NEWNAME\")) | .id" | head -n 1)
             [ -n "$id" ] && break; sleep 5
           done
           [ -n "$id" ] || { echo "::error::the new bot's run did not appear: the old bots are left alone"; exit 1; }

@@ -367,9 +367,6 @@ static double lostOf(const Judge *x) {
   // frames sooner), without it 7/8 (502); 7 colours 7/8 with it (505), 5/8 without (504))
   if (extCounts(x) && !(decF.under && decQ.b && decQ.b->colors >= 8)) { double ext = lostAtOf(x->extLost, 0); if (ext > own) own = ext; }
   if (x->hold || own >= 1e299 || own < 0 || waitWalks(x)) return own;
-  // (run 520: no walk charge under garbage at eight colours -- a break there is walked further; runs 510-519's SURVIVAL FIRST picks (1441)
-  // put shorter walks lost 33-86 frames sooner first)
-  if (decF.under && decQ.b && decQ.b->colors >= 8) return own;
   int walk = lineWalk(x);
   double charge = (double)WALK_FRAMES * walk, delay = nextBreakDelay(walk);
   return own - (delay > charge ? delay : charge);

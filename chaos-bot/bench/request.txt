@@ -1773,6 +1773,8 @@
 # run 519 -- 8 colours only: the material floor under garbage at three rows, at eight colours only (run 448's, which starved 6-colour modes). 8 colours s21-22
 # run 519 -- (result, 23:04-23:11 ET 12-01) the material floor at eight colours: 8 colours 3/8 -- OFF (7d16142).
 # run 520 -- 8 colours only: lostOf without the walk charge under garbage at eight colours. 8 colours s21-22
+# run 520 -- (result, 23:13-23:21 ET 12-01) no walk charge at eight colours: 8 colours 4/8 -- OFF (7d16142).
+# run 521 -- 8 colours only: three search workers (was two), bot 7d16142 unchanged. 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

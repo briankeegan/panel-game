@@ -1517,3 +1517,6 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   board fresh -- no line carried -- so it matched the game's own play on 54 of 128; it measures what more search finds, not the game.)
   Next: calibrate 1x to the games' real budget, then find where a decision's time goes and get more search out of it.
 - run 591 (12-02 ~13:35 ET): 8c, bot 4c7b65d with three search workers -- the Actions test of whether more search wins games.
+- run 591 (12-02 13:27-13:36 ET): three search workers on 4c7b65d -- 4/8 (bar 7/8), off. Three workers now 3/8, 4/8, 4/8 on three bots:
+  more search threads do not win 8 colours games. Lost thicc s21 20088 and insane s21 21502 (98 frames from the end, queue 40-46),
+  thicc s22 2070 (early), insane s22 13129. Back to two workers.

@@ -1424,7 +1424,10 @@ static int compareJudged(const Judge *x, const Judge *y) {
     if (bx != by) {
       const Judge *b = bx ? x : y, *o = bx ? y : x;
       double bb = lostAtOf(b->o.lostAt, 0), ob = lostAtOf(o->o.lostAt, o->hold);
-      if (!o->o.lives && bb >= rankSave && ob - bb < rankSave) return (cmpKey = __LINE__, (bx ? -1 : 1));
+      // (run 552: at eight colours it gives way to a board lost half a break later (SOONER_OK) -- run 551's vsBest= read this key five
+      // times: insane s22 4652-4712 breaks lost at 289, 243, 229 over carries lost at 349, 293, 279, lost at 5292. Run 543 on 4ce5952: 5/8)
+      int give = decQ.b && decQ.b->colors >= 8 ? SOONER_OK : rankSave;
+      if (!o->o.lives && bb >= rankSave && ob - bb < give) return (cmpKey = __LINE__, (bx ? -1 : 1));
     }
   }
   // (A PROMISE NEVER BEATS A LIFE: of two that do not live, one whose own board -- no next moves credited, the walk pressed on the

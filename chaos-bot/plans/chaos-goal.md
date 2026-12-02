@@ -1452,3 +1452,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 548 (12-02 04:10-04:17 ET): 3 workers on 4ce5952 -- 4/8, off. run 549: 8c only, floor guard at a quarter break.
 - run 549 (12-02 04:19-04:27 ET): floor quarter 8c -- 4/8, off. run 550: 8c only, garbage-per-action gives way at a quarter break.
 - run 550 (12-02 04:29-04:37 ET): garbage-per-action quarter 8c -- 6/8, KEPT (bot 574d9be). run 551: keys' own winner on 574d9be.
+- run 551 (12-02 04:39-04:46 ET): keys' own winner on 574d9be -- 3/8, off. run 552: break rule half give-way on 574d9be.

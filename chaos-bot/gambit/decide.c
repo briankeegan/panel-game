@@ -2463,24 +2463,6 @@ static Played playOf(const Read *R, int n) {
   // (run 493: back to 2 for the test -- run 492's bot (guards at half) on 8 colours 4/8, run 461's (with it on) 7/8)
   #undef SURV_LAST
   #define SURV_LAST 0   // (run 494: off again -- run 493 with it on: 8 colours 4/8 as without; chaos mode better off (run 480))
-  // (run 551 -- run 547's on bot 574d9be: run 550's vsBest= read inv: three times (the keys putting a later line first, the sort not):
-  // thicc s22 10594 an extend lost at 228 over one at 264, lost at 10673; insane s22 21008/21034 186-212 over 215-239, lost at 21314)
-  // (run 547, THE KEYS' OWN WINNER: at eight colours, the line played is never one an option lost later on its own board beats by the
-  // order's own keys (compareJudged) -- the sort meets the keys pair by pair, and where they do not chain (a over b, b over c, c over a)
-  // the line it leaves first can lose to one below it: run 546's vsBest= read inv: there, chain s21 739/773 a carry lost at 226 and 192
-  // played though the keys put an extend lost at 250 and 218 before it, lost at 1107)
-  if (decQ.b && decQ.b->colors >= 8 && !R->up && !P.wait && n > 1 && !decWhy) {
-    const Judge *cur = 0;
-    for (int i = 0; i < n; i++) { const Judge *J = order[i]; if (P.line ? J == P.line : J->hold) { cur = J; break; } }
-    if (cur && !cur->o.lives) {
-      const Judge *pick = 0; double oc = lostAtOf(cur->o.lostAt, cur->hold); int32_t keep = cmpKey;
-      for (int i = 0; i < n; i++) { const Judge *J = order[i]; if (J == cur || J->o.dead || J->wait) continue;
-        double oj = J->o.lives ? 1e300 : lostAtOf(J->o.lostAt, J->hold);
-        if (oj > oc && (!pick || oj > (pick->o.lives ? 1e300 : lostAtOf(pick->o.lostAt, pick->hold))) && compareJudged(J, cur) < 0) pick = J; }
-      cmpKey = keep;
-      if (pick) { decWhy = __LINE__, P.line = pick->hold ? 0 : pick; P.top = pick; P.deferred = 0; }
-    }
-  }
   if (SURV_LAST > 0 && decF.under && !R->up && !P.wait && n > 1) {
     const Judge *best = 0, *cur = 0; int anyLives = 0;
     for (int i = 0; i < n; i++) { const Judge *J = order[i]; if (J->o.lives) anyLives = 1;

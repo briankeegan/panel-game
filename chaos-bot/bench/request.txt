@@ -1778,6 +1778,10 @@
 # run 521 -- (result, 23:24-23:33 ET 12-01) three search workers: 8 colours 3/8 -- OFF (7d16142).
 # run 522 -- 8 colours only: bot 7d16142 plus A PROMISE NEVER BEATS A BREAK gives way at eight colours to a board lost a quarter
 #   break later (rank.c; run 521 chain s22, combo s22 broke into losses 59-82 frames sooner). 8 colours s21-22
+# run 522 -- (result, 23:35-23:44 ET 12-01) break rule gives way at a quarter break: 8 colours 3/8 -- OFF (7d16142).
+# run 523 -- 8 colours only: bot 7d16142 plus, under garbage at eight colours, of two that do not live, the own board lost half a break
+#   later first, whatever either breaks (rank.c compareJudged head; run 522 chain s21, insane s21, combo s22 broke into losses 130-220
+#   frames sooner). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

@@ -1419,3 +1419,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 519 (12-01 23:04-23:11 ET): floor at 8c -- 3/8, off. run 520: 8c only, no walk charge in lostOf under garbage at 8 colours.
 - run 520 (12-01 23:13-23:21 ET): no walk charge 8c -- 4/8, off. run 521: 8c only, GC_GAMBIT_WORKERS 3.
 - run 521 (12-01 23:24-23:33 ET): 3 workers -- 3/8, off. run 522: 8c only, break rule gives way at a quarter break at 8c.
+- run 522 (12-01 23:35-23:44 ET): break rule quarter give-way 8c -- 3/8, off. run 523: 8c only, later own loss (half break) first under garbage at 8c.

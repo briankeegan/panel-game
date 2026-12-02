@@ -982,6 +982,15 @@ static int32_t chaosOpenQuiet;   // (decide.c: the opening -- before garbage fir
 static int32_t chaosOpenHigh;    // (decide.c: the opening above six colours with the stack seven rows or more)
 static int compareJudged(const Judge *x, const Judge *y) {
   int lx, ly; creditPair(x, y, &lx, &ly);
+  // (run 523, ABOVE SEVEN COLOURS, THE LATER LOSS BEFORE THE BIGGER BREAK: under garbage at eight colours, of two that do not live,
+  // neither dead, the one whose own board -- no next moves credited -- is lost half a break's time later (SOONER_OK) first, whatever
+  // either breaks: run 522 chain s21 6536 a break of 10 lost at 210 over a survive lost at 350; insane s21 12084 a break of 6 lost at 89
+  // over a break of 3 lost at 306; combo s22 17363 a break of 30 lost at 260 over one of 21 lost at 394 -- each game lost there)
+  if (decF.under && decQ.b && decQ.b->colors >= 8 && !lx && !ly && !x->o.lives && !y->o.lives && !x->o.dead && !y->o.dead) {
+    double ox = lostAtOf(x->o.lostAt, x->hold), oy = lostAtOf(y->o.lostAt, y->hold);
+    if (ox >= 0 && oy >= 0 && ox < 1e299 && oy < 1e299 && (ox - oy >= SOONER_OK || oy - ox >= SOONER_OK))
+      return (cmpKey = __LINE__, (ox > oy ? -1 : 1));
+  }
   // (run 87, CHAOS, SCARCE FUEL UNDER GARBAGE IS NOT SPENT ON ATTACK: under garbage with fewer than five rows of panels under it
   // (materialOn < 5 x W), of two lines that both live and break no garbage, the one clearing fewer panels first -- what is under the
   // garbage is the next break's material, and Training's garbage is scripted, so attack buys nothing. Only among living lines (run 49's
@@ -1420,10 +1429,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
     if (bx != by) {
       const Judge *b = bx ? x : y, *o = bx ? y : x;
       double bb = lostAtOf(b->o.lostAt, 0), ob = lostAtOf(o->o.lostAt, o->hold);
-      // (run 522: at eight colours it gives way to a board lost a quarter break later -- run 521 chain s22 7256/7710 and combo s22
-      // 4983 put breaks lost at 271/204/141 over lines lost at 330/286/205, and the game was lost there)
-      int give = decQ.b && decQ.b->colors >= 8 ? rankSave / 4 : rankSave;
-      if (!o->o.lives && bb >= rankSave && ob - bb < give) return (cmpKey = __LINE__, (bx ? -1 : 1));
+      if (!o->o.lives && bb >= rankSave && ob - bb < rankSave) return (cmpKey = __LINE__, (bx ? -1 : 1));
     }
   }
   // (A PROMISE NEVER BEATS A LIFE: of two that do not live, one whose own board -- no next moves credited, the walk pressed on the

@@ -1119,7 +1119,9 @@ static int compareJudged(const Judge *x, const Judge *y) {
       const Judge *dig = bx > by ? x : y, *other = dig == x ? y : x;
       // (run 458: within half a break's time, was a whole one -- run 457 8 colours insane s21 19109-19155, digs lost 33-53 frames sooner
       // four decisions running, lost at 19464)
-      if (lostOf(other) - lostOf(dig) < SOONER_OK) return (cmpKey = __LINE__, (dig == x ? -1 : 1));
+      // (run 515: on the boards' own losses (diesAt) as the other guards, not lostOf's walk-charged ones -- run 514 8 colours insane s22
+      // 16953, a dig lost at 174 put over one lost at 349, lost at 17205)
+      if (diesAt(other) - diesAt(dig) < SOONER_OK && lostOf(other) - lostOf(dig) < SOONER_OK) return (cmpKey = __LINE__, (dig == x ? -1 : 1));
     }
   }
   // (CHAOS, STOP TIME IS A MAX, NOT A SUM: a new award only replaces what is left (checkMatches.lua awardStopTime), so panels cleared

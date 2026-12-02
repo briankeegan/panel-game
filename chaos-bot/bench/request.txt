@@ -1723,6 +1723,8 @@
 # run 495 -- 8 colours only: the horizon credit off from three rows again (run 483's four off). 8 colours s21-22
 # run 495 -- (result, 18:55-19:03 ET 12-01) horizon credit from three rows: 8 colours 4/8 -- OFF (four rows stays; 604fd44).
 # run 496 -- 8 colours only: THE GARBAGE LET DOWN not for a line lost SOONER_OK sooner. 8 colours s21-22
+# run 496 -- (result, 19:05-19:14 ET 12-01) the garbage let down guarded: 8 colours 3/8 -- OFF (604fd44).
+# run 497 -- 8 colours only: the flatness floor's sooner-loss guard at a quarter break (the others at half). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

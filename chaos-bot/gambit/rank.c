@@ -1222,12 +1222,14 @@ static int compareJudged(const Judge *x, const Judge *y) {
       // run 452 8 colours insane s22 11231-11272, holds lost at 144, 130, 116, 103 put over lines lost at 386, 386, 381, 283, lost at 11799;
       // combo s21 11462 a hold at 136 over 344, lost at 11714)
       // (run 459: half a break's time, was a whole one -- run 458 8 colours combo s22 4236-4465, holds lost 32-71 frames sooner put first, lost at 4775)
-      int tallOk = tall && !t->o.dead && diesAt(t) < 1e299 ? diesAt(t) - diesAt(f) < SOONER_OK : tall;
+      // (run 497: the flatness floor's guard at a quarter break, the others at half -- run 494 8 colours insane s22 15748-15822, holds lost
+      // 44 frames sooner put first by the tower, lost at 16341)
+      int tallOk = tall && !t->o.dead && diesAt(t) < 1e299 ? diesAt(t) - diesAt(f) < (rankSave / 4) : tall;
       if (!f->o.dead && diesAt(f) >= rankSave && diesAt(f) < 1e299 && (tallOk || lostAlike(f, t) || lostOf(f) >= lostOf(t)) &&
           (imax(0, f->apBroke) >= imax(0, t->apBroke) || !(t->apBroke > 0)) && (f->hold || lineWalk(f) <= WALK_EARN) &&
           // (run 474: and towered or not, never the flatter lost half a break's time sooner -- the tall case had it (runs 455/459); lost alike
           // past three breaks let the rest through: run 473 7 colours chain s23 15231, a carry lost at 159 put over one lost at 330, lost at 15892)
-          (t->o.dead || !(diesAt(t) < 1e299) || diesAt(t) - diesAt(f) < SOONER_OK))
+          (t->o.dead || !(diesAt(t) < 1e299) || diesAt(t) - diesAt(f) < (rankSave / 4)))
         return (cmpKey = __LINE__, (f == x ? -1 : 1));
     }
   }
@@ -1334,10 +1336,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
     int dx = letsDown(x), dy = letsDown(y);
     // (never over a line that breaks garbage -- the line in progress, an entry: letting the garbage down stands in for a break, and that
     // line is one)
-    // (run 496: nor the one letting it down lost SOONER_OK before the other -- run 494 8 colours insane s22 16087, a level lost at 49 put
-    // over one lost at 142, lost at 16341)
-    if (dx != dy) { const Judge *d = dx ? x : y, *o = dx ? y : x; if (!(o->apBroke > 0) && (lostOf(d) >= lostOf(o) || lostAlike(d, o)) &&
-        !(!o->o.dead && diesAt(o) < 1e299 && diesAt(o) - diesAt(d) >= SOONER_OK)) return (cmpKey = __LINE__, (dx ? -1 : 1)); }
+    if (dx != dy) { const Judge *d = dx ? x : y, *o = dx ? y : x; if (!(o->apBroke > 0) && (lostOf(d) >= lostOf(o) || lostAlike(d, o))) return (cmpKey = __LINE__, (dx ? -1 : 1)); }
     // (and of two lost alike that break nothing, the one whose board at rest leaves the garbage nearer coming down onto the stack
     // (restOn, outcome.c restOf): a perch built up is a break put further off -- the garbage on two towers over a well, every break
     // walked to it a support at a time)

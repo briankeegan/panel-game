@@ -1748,6 +1748,8 @@
 # run 507 -- 8 colours only: the tower's every-case guard by the board's colours (a quarter at 6-7, half at 8). 8 colours s21-22
 # run 507 -- (result, 21:00-21:08 ET 12-01) the tower's guard by colours: 8 colours 4/8 (as 506) -- kept 67d00ff (7 colours unchanged by it). The promise is what costs 8.
 # run 508 -- 8 colours only: the next moves' promise not counted under garbage at eight colours (counted below). 8 colours s21-22
+# run 508 -- (result, 21:10-21:18 ET 12-01) the promise off under garbage at eight colours (lostOf): 8 colours 5/8 (4/8) -- KEPT 6ac3885.
+# run 509 -- 8 colours only: the same in diesAt (the guards' own reading). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

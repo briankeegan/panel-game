@@ -1405,3 +1405,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 505 (12-01 20:40-20:48 ET): promise back -- 7C 7/8, KEPT b6e1d8f. run 506: it on 8 colours again.
 - run 506 (12-01 20:50-20:58 ET): b6e1d8f -- 8c 4/8. run 507: 8c only, tower every-case guard by colours (1/4 at 6-7, 1/2 at 8).
 - run 507 (12-01 21:00-21:08 ET): tower guard by colours -- 8c 4/8, kept 67d00ff. run 508: 8c only, promise off under garbage at 8 colours.
+- run 508 (12-01 21:10-21:18 ET): promise off at 8 colours in lostOf -- 8c 5/8, KEPT 6ac3885. run 509: 8c only, same in diesAt.

@@ -284,7 +284,9 @@ static int extCounts(const Judge *x) {
 }
 static double diesAt(const Judge *x) {
   double own = lostAtOf(x->o.lostAt, x->hold);
-  if (extCounts(x)) { double ext = lostAtOf(x->extLost, 0); if (ext > own) own = ext; }
+  // (run 509: as lostOf (run 508) -- under garbage at eight colours the line's own loss only: the guards read diesAt, and run 508's 8 colours
+  // combo s22 4193 put a ready line lost at 144 over one lost at 377, the promise counted on its side)
+  if (extCounts(x) && !(decF.under && decQ.b && decQ.b->colors >= 8)) { double ext = lostAtOf(x->extLost, 0); if (ext > own) own = ext; }
   return own;
 }
 // (THE WALK NEVER TURNS A LIFE INTO A DEATH: two boards lost a break's time apart or more on the frame each is lost, the later of them,

@@ -1475,3 +1475,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 571 (12-02 07:53-08:01 ET): no opener 8c -- 5/8, off (no opening-spent losses). run 572: mode-among-living credit guard 8c.
 - run 572 (12-02 08:03-08:11 ET): mode credit guard 8c -- 4/8, off. run 573: creditPair revokes credit at half a break sooner, 8c.
 - run 573 (12-02 08:13-08:21 ET): credit revoke 8c -- 5/8, off. run 574: opener ends under 30 panels at 8c.
+- run 574 (12-02 08:23-08:31 ET): opener ends under 30 panels 8c -- 4/8, off. run 575: credit revoke at a quarter break, 8c.

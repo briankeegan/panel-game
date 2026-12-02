@@ -980,6 +980,15 @@ static void creditPair(const Judge *x, const Judge *y, int *lxo, int *lyo) {
     if (lx && !x->o.lives && !finishSafe(x) && !y->o.dead && diesAt(y) >= diesAt(x) && diesAt(y) < 1e299) lx = 0;
     if (ly && !y->o.lives && !finishSafe(y) && !x->o.dead && diesAt(x) >= diesAt(y) && diesAt(x) < 1e299) ly = 0;
   }
+  // (run 573: at eight colours no credit, the horizon's or the finish's safe board, for a line whose own board is lost half a break before
+  // the other's -- run 572 chain s21 5215, a carry lost at 238 counted safe put over one lost at 288 (1. lives before does not), lost at 5827)
+  // (run 575: a quarter break, was half (run 573: 5/8) -- run 574 insane s21 2466 a carry lost at 267 credited over one lost at 299, lost at
+  // 2895; thicc s22 9200 265 over 328, lost at 9351)
+  if (decQ.b && decQ.b->colors >= 8 && !x->o.dead && !y->o.dead) {
+    double ox = lostAtOf(x->o.lostAt, x->hold), oy = lostAtOf(y->o.lostAt, y->hold);
+    if (lx && !x->o.lives && ox >= 0 && (y->o.lives || (oy < 1e299 && oy - ox >= rankSave / 4))) lx = 0;
+    if (ly && !y->o.lives && oy >= 0 && (x->o.lives || (ox < 1e299 && ox - oy >= rankSave / 4))) ly = 0;
+  }
   *lxo = lx; *lyo = ly;
 }
 static int32_t chaosOpenQuiet;   // (decide.c: the opening -- before garbage first comes)

@@ -1950,6 +1950,9 @@
 # run 573 -- (result, 08:13-08:21 ET 12-02) creditPair revokes credit at half a break, 8c: 8 colours 5/8 -- under 6/8, OFF (2147d2f).
 #   chain s21 opening-spent again (18 panels at the first garbage).
 # run 574 -- 8 colours only: bot 2147d2f, the opener ends once the stack is under 30 panels at eight colours (decide.c). 8 colours s21-22
+# run 574 -- (result, 08:23-08:31 ET 12-02) opener ends under 30 panels at 8c: 8 colours 4/8 -- OFF (2147d2f). chain s21 survived.
+# run 575 -- 8 colours only: bot 2147d2f plus run 573's credit taken back at eight colours, at a quarter break (was half) (rank.c
+#   creditPair; run 574 insane s21 2466, thicc s22 9200). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

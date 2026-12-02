@@ -1222,14 +1222,10 @@ static int compareJudged(const Judge *x, const Judge *y) {
       // run 452 8 colours insane s22 11231-11272, holds lost at 144, 130, 116, 103 put over lines lost at 386, 386, 381, 283, lost at 11799;
       // combo s21 11462 a hold at 136 over 344, lost at 11714)
       // (run 459: half a break's time, was a whole one -- run 458 8 colours combo s22 4236-4465, holds lost 32-71 frames sooner put first, lost at 4775)
-      // (run 497: the flatness floor's guard at a quarter break, the others at half -- run 494 8 colours insane s22 15748-15822, holds lost
-      // 44 frames sooner put first by the tower, lost at 16341)
-      int tallOk = tall && !t->o.dead && diesAt(t) < 1e299 ? diesAt(t) - diesAt(f) < (rankSave / 4) : tall;
+      int tallOk = tall && !t->o.dead && diesAt(t) < 1e299 ? diesAt(t) - diesAt(f) < SOONER_OK : tall;
       if (!f->o.dead && diesAt(f) >= rankSave && diesAt(f) < 1e299 && (tallOk || lostAlike(f, t) || lostOf(f) >= lostOf(t)) &&
-          (imax(0, f->apBroke) >= imax(0, t->apBroke) || !(t->apBroke > 0)) && (f->hold || lineWalk(f) <= WALK_EARN) &&
-          // (run 474: and towered or not, never the flatter lost half a break's time sooner -- the tall case had it (runs 455/459); lost alike
-          // past three breaks let the rest through: run 473 7 colours chain s23 15231, a carry lost at 159 put over one lost at 330, lost at 15892)
-          (t->o.dead || !(diesAt(t) < 1e299) || diesAt(t) - diesAt(f) < (rankSave / 4)))
+          (imax(0, f->apBroke) >= imax(0, t->apBroke) || !(t->apBroke > 0)) && (f->hold || lineWalk(f) <= WALK_EARN))
+          // (run 498: run 474's guard for every case off, the tall case's only (runs 455/459) -- run 497 with it at a quarter: 8 colours 1/8)
         return (cmpKey = __LINE__, (f == x ? -1 : 1));
     }
   }

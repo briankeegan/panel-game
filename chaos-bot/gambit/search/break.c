@@ -235,11 +235,7 @@ static int garbageOn(const Board *b) { bitsOf(b, &scratchBits); return bitsLowes
 static int32_t panelsOn(const Board *b) { bitsOf(b, &scratchBits); return bitsPanels(&scratchBits); }
 // (the swaps to the nearest break alone, every board with none to walk to alike: NEAR_MISS)
 static int walkNear(const Board *b) { return imin(breakNear(b), NEAR_MISS); }
-// (run 601: at eight colours a board with no break to walk to is still placed by how short of one it is (nearOf: shortOf, NEAR_MISS and
-// over) -- walkNear's NEAR_MISS leaves every such board alike, and the beam then ranks them by evenness alone: the current bot's logs
-// (four lost games, every decision under garbage) show the search cut by its time with only a line toward a break in 35-40% of them,
-// its beam 5-12 swaps deep -- grown blind toward the break it never reached)
-static int32_t nearScore(const Board *b) { return -1000 * (b->colors >= 8 ? imin(nearOf(b), NEAR_NONE) : walkNear(b)) - uneven(b); }
+static int32_t nearScore(const Board *b) { return -1000 * walkNear(b) - uneven(b); }
 // How far a board is toward lining up with the converting row `want`: per column, its top panel below the lowest garbage of that colour,
 // and the one under it too
 static int32_t pairsOf(const Board *b, const int32_t *want) {

@@ -1538,3 +1538,5 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   searched out with nothing in another 20-25%; a break found in ~30%. Next: order the break search's beam so lines that bring panels to
   the garbage come first (a break found sooner in the same time), and keep the stack in contact with the garbage.
 - run 601 (12-02 ~17:20 ET): current bot 47a39d4 + the break beam guided by how short of a break a board is (no longer blind past NEAR_MISS) at 8c.
+- run 601 (12-02 17:15-17:23 ET): break beam guided past NEAR_MISS -- 2/8; the searches cut with no break barely moved (28-33%, was
+  35-40%): reverted. Current bot 47a39d4.

@@ -1832,6 +1832,10 @@
 #   line played before the latest-lost option) over its 32 reads: SURVIVAL FIRST, THE LATER LOSS (1441) 5, the list (1868) 5, 1788 4, 1184 4.
 # run 538 -- 8 colours only: bot 7d16142 plus run 531's SURVIVAL FIRST by own boards at eight colours, at a quarter break (was half: 5/8)
 #   (rank.c). Log vsBest= kept. 8 colours s21-22
+# run 538 -- (result, 02:32-02:40 ET 12-02) SURVIVAL FIRST by own boards at a quarter break, 8c: 8 colours 4/8 -- OFF (7d16142).
+#   Sooner-dying picks a quarter break or more: 5 (run 537: 17) -- the losses not from the picks.
+# run 539 -- 8 colours only: bot 7d16142 plus the mode's goals (1b) at eight colours never decide where the own boards are a quarter
+#   break apart (rank.c; run 537 vsBest= k1793 x4). Log vsBest= kept. 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

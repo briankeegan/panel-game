@@ -1438,18 +1438,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
   if (!lx && walkTurns(x, y)) return (cmpKey = __LINE__, (diesAt(y) > diesAt(x) ? 1 : -1));
   // (SURVIVAL FIRST, THE LATER LOSS: neither lives and the two are not lost alike -- the one lost later first; the '1. (neither lives)
   // SURVIVAL FIRST' rule above, applied here after the exceptions to it)
-  if (!lx && !lostAlike(x, y) && !boughtWithPanels(x, y) && !goalNoSooner && lostOf(x) != lostOf(y)) {
-    // (run 531: at eight colours, where the own boards -- no walk charged, no next moves credited -- are half a break apart, the later
-    // own board: run 530 thicc s21 3716 an entry lost at 311 (promising 371) over a survive lost at 395 for its walk, lost at 4083;
-    // chain s22 15704 a survive lost at 202 over a nearest lost at 262, lost at 15922; runs 524 and 526 the same rule four times more)
-    // (run 538: a quarter break, was half (run 531: 5/8) -- run 537's vsBest= read this key the most (5 of 32): combo s22 3883 an extend
-    // lost at 153 (promising 378) over a survive lost at 292, 4151 the hold at 301 over a survive at 346 (45 frames, under half), lost at 4402)
-    double ox = lostAtOf(x->o.lostAt, x->hold), oy = lostAtOf(y->o.lostAt, y->hold);
-    if (decQ.b && decQ.b->colors >= 8 && !x->o.dead && !y->o.dead && ox >= 0 && oy >= 0 && ox < 1e299 && oy < 1e299 &&
-        (ox - oy >= rankSave / 4 || oy - ox >= rankSave / 4))
-      return (cmpKey = __LINE__, (ox > oy ? -1 : 1));
-    return (cmpKey = __LINE__, (lostOf(y) > lostOf(x) ? 1 : -1));
-  }
+  if (!lx && !lostAlike(x, y) && !boughtWithPanels(x, y) && !goalNoSooner && lostOf(x) != lostOf(y)) return (cmpKey = __LINE__, (lostOf(y) > lostOf(x) ? 1 : -1));
   // (neither lives, lost alike, under garbage, the window short) OF TWO BREAKS, THE CHEAPER: the game allows 76 actions in 600 frames, a
   // block lands every 100-150 in factory and a break walks 15-25 -- once the window holds less than three breaks' walks, the break that
   // spends CHEAP_STEP actions fewer comes first, before the panels and the mode: the actions it keeps are the next break's (run 4604,
@@ -1793,8 +1782,14 @@ static int compareJudged(const Judge *x, const Judge *y) {
     // quarter break -- run 213 chain s21 3085-3112 (9 queued): the hold lost at 175, 162, 148 put over entries lost at 267, 213, 240 by the
     // goal, both counted safe, lost at 3444)
     int credOnly = !x->o.lives && !y->o.lives && hi - lo >= rankSave / 4;
-    if ((lx && !credOnly) || (!ruleNoEnemy && !(decQ.b->gameMode >= 3 && decF.under) && lo >= rankSave &&
-               hi - lo < rankSave / 4)) {
+    // (run 539: at eight colours, nor where the own boards -- no walk charged, no next moves credited -- are a quarter break apart: run 537's
+    // vsBest= read this key four times on picks lost 45-47 frames sooner: combo s22 4245 the hold lost at 207 over an extend lost at 254;
+    // insane s22 16595/16608 the hold at 155 and 142 over a survive at 200 and 187, lost at 16769)
+    double gox = lostAtOf(x->o.lostAt, x->hold), goy = lostAtOf(y->o.lostAt, y->hold);
+    int ownApart = decQ.b && decQ.b->colors >= 8 && !x->o.lives && !y->o.lives && !x->o.dead && !y->o.dead && gox >= 0 && goy >= 0 &&
+                   gox < 1e299 && goy < 1e299 && (gox - goy >= rankSave / 4 || goy - gox >= rankSave / 4);
+    if (!ownApart && ((lx && !credOnly) || (!ruleNoEnemy && !(decQ.b->gameMode >= 3 && decF.under) && lo >= rankSave &&
+               hi - lo < rankSave / 4))) {
       int gx = goalKeyUnder(x), gy = goalKeyUnder(y);
       if (gx != gy) return (cmpKey = __LINE__, (gx - gy));
       // (and of two that make the first entry, or two set-ups toward it, the fewer presses: the owner, the goal first and the shortest

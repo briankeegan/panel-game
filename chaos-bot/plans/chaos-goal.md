@@ -1435,3 +1435,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 535 (12-02 01:59-02:07 ET): break rule half 8c -- 4/8, off. run 536: 8c only, OUT_Q on own boards; log vsBest= (won= reads only the runner-up).
 - run 536 (12-02 02:11-02:18 ET): OUT_Q own boards 8c -- 2/8, off. run 537: 8c only, focus own-board guard; vsBest= into losses.txt.
 - run 537 (12-02 02:21-02:29 ET): focus own board 8c -- 2/8, off. vsBest: 1441 SURVIVAL FIRST top culprit. run 538: run 531's rule at a quarter break.
+- run 538 (12-02 02:32-02:40 ET): SURVIVAL FIRST own quarter 8c -- 4/8, off (sooner picks 17 -> 5). run 539: 8c only, 1b goals skip where own boards a quarter apart.

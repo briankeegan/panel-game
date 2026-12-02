@@ -2,7 +2,7 @@
 
 ## NOW -- the one goal, and the standing orders (the owner, 2026-11-27: "Set your goal so it's clear and you don't keep stopping")
 
-**CURRENT (2026-12-02 04:57 ET): kept bot 1334f9d (run 552, 8 colours 6/8: 574d9be plus the break rule giving way at half a break at 8 colours). Every mode
+**CURRENT (2026-12-02 05:37 ET): kept bot 5f7b570 (run 556, 8 colours 6/8: 1334f9d plus the flatness floor's guard at a quarter break at 8 colours). Every mode
 must reach 7/8 on this same current bot (the owner: "earlier bots dont count"), one mode per run ("only supposed to run one at a time").
 Now: 8 colours (s21-22) to 7/8, then the other modes in turn on the bot that gets there. Report vsBest= (losses.txt) to aim fixes.**
 
@@ -1457,3 +1457,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 553 (12-02 04:58-05:06 ET): lostAlike quarter-only 8c -- 1/8, off. run 554: lostAlike under garbage half a break at 8c.
 - run 554 (12-02 05:08-05:16 ET): lostAlike half 8c -- 3/8, off. run 555: combo-entry key gives way to half a break later at 8c.
 - run 555 (12-02 05:18-05:25 ET): combo-entry guard 8c -- 3/8, off. run 556: floor guard quarter on 1334f9d.
+- run 556 (12-02 05:28-05:36 ET): floor quarter on 1334f9d -- 6/8, KEPT (bot 5f7b570). run 557: opener keeps 30 panels for credited lines until garbage lands, 8c.

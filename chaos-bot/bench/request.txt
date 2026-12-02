@@ -1891,6 +1891,10 @@
 # run 555 -- (result, 05:18-05:25 ET 12-02) combo-entry key gives way, 8c: 8 colours 3/8 -- OFF (1334f9d).
 # run 556 -- 8 colours only: bot 1334f9d plus the flatness floor's sooner-loss guard a quarter break at eight colours too (rank.c; run
 #   555 chain s22 5045). 8 colours s21-22
+# run 556 -- (result, 05:28-05:36 ET 12-02) floor guard quarter on 1334f9d: 8 colours 6/8 -- KEPT (no worse): bot 5f7b570. Lost combo
+#   s21 21527 (73 frames from the end), thicc s21 2512 (opening spent: 21 panels at the first garbage). No sooner-dying picks.
+# run 557 -- 8 colours only: bot 5f7b570 plus, at eight colours until garbage first lands, THE OPENER KEEPS ITS MATERIAL (30 panels) for
+#   lines counted living by the horizon too (rank.c, decide.c; run 556 thicc s21 433-901). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

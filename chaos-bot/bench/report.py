@@ -252,7 +252,7 @@ def story(d, gtest, last=900, boards=10):
         seen.add(fr)
         kv = _kv(line)
         opts = ",".join(kv.get("opts", "").split(",")[:3])
-        out.append("  %6d " % fr + " ".join("%s=%s" % (k, kv.get(k, "-")) for k in keys) + " won=" + won_name(kv.get("won")) + " opts=" + opts)
+        out.append("  %6d " % fr + " ".join("%s=%s" % (k, kv.get(k, "-")) for k in keys) + " won=" + won_name(kv.get("won")) + (" vsBest=" + kv["vsBest"] if kv.get("vsBest") else "") + " opts=" + opts)
     # the whole game, not only its end: one line every ~300 frames before the last `last` (how the board got there)
     out.insert(0, "  -- the whole game, a decision every ~300 frames --")
     early, nxt = [], 0

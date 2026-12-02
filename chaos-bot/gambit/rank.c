@@ -936,11 +936,7 @@ static void creditPair(const Judge *x, const Judge *y, int *lxo, int *lyo) {
   // lives or is lost a break's time later, is a line that is lost -- death is never an option)
   // (run 210: above six colours, nor beside a board lost a quarter of a break's time later -- as lostAlike there. Run 208 8 colours chain
   // s21 2664: a carry_wait lost at 232 kept by the horizon credit over a convert lost at 319 (1. lives before does not), lost at 3201)
-  // (run 536: at eight colours on the own boards too, no next moves credited -- run 535 insane s22 1662, a carry credited living by
-  // the horizon lost at 313 put over a survive lost at 383 (1. lives before does not), lost at 2193)
-  #define OUT_Q(A, B) (!(A)->o.dead && ((A)->o.lives || diesAt(A) - diesAt(B) >= rankSave / 4 || \
-    (decQ.b && decQ.b->colors >= 8 && !(B)->o.lives && lostAtOf((A)->o.lostAt, (A)->hold) < 1e299 && lostAtOf((B)->o.lostAt, (B)->hold) >= 0 && \
-     lostAtOf((A)->o.lostAt, (A)->hold) - lostAtOf((B)->o.lostAt, (B)->hold) >= rankSave / 4)))
+  #define OUT_Q(A, B) (!(A)->o.dead && ((A)->o.lives || diesAt(A) - diesAt(B) >= rankSave / 4))
   if (lx && !x->o.lives && (outlives(y, x) || OUT_Q(y, x)) && !calmKept(x, y)) lx = 0;
   if (ly && !y->o.lives && (outlives(x, y) || OUT_Q(x, y)) && !calmKept(y, x)) ly = 0;
   // (nor, under garbage, the credit of a line that breaks nothing beside a break lost within a break's time of it: the break is the way
@@ -1662,7 +1658,12 @@ static int compareJudged(const Judge *x, const Judge *y) {
     // (run 477: nor the near one lost half a break's time (rankSave) sooner -- run 476 margin 4 chain s26 10493, an entry lost at 264
     // put over one lost at 341 by the focus, lost at 10809)
     if (bx != by && !(nr->apBroke > 0 && imax(0, nr->apBroke) < imax(0, fr->apBroke)) &&
-        !(!fr->o.dead && diesAt(fr) < 1e299 && diesAt(fr) - diesAt(nr) >= SOONER_OK)) return (cmpKey = __LINE__, (bx - by));
+        !(!fr->o.dead && diesAt(fr) < 1e299 && diesAt(fr) - diesAt(nr) >= SOONER_OK) &&
+        // (run 537: at eight colours, nor where the near one's own board, no next moves credited, is lost half a break sooner -- run 536
+        // chain s22 20596, an extend lost at 152 (promising 271) put over one lost at 200 (promising 245) by the focus, lost at 20818;
+        // the same key in runs 530, 533, 535)
+        !(decQ.b && decQ.b->colors >= 8 && !fr->o.dead && !fr->o.lives && lostAtOf(fr->o.lostAt, fr->hold) < 1e299 && lostAtOf(nr->o.lostAt, nr->hold) >= 0 &&
+          lostAtOf(fr->o.lostAt, fr->hold) - lostAtOf(nr->o.lostAt, nr->hold) >= SOONER_OK)) return (cmpKey = __LINE__, (bx - by));
   }
   // 1'0. THE LINE IN PROGRESS OVER ONE IT OUTLASTS AND OUTBREAKS (the owner: a move is wasted only where survival asks it): of two that
   // survive alike, the line the last decision was playing before another lost no later that breaks no more garbage -- every swap

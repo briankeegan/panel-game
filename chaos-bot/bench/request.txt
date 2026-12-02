@@ -1824,6 +1824,10 @@
 # run 536 -- 8 colours only: bot 7d16142 plus OUT_Q (the horizon credit taken back) at eight colours on the own boards too (rank.c; run 535
 #   insane s22 1662). Log only: vsBest= in each decision, the key putting the line played before the latest-lost option (won= reads
 #   only the runner-up, most often a copy of the line played; at level 10 rankSave is 94 frames). 8 colours s21-22
+# run 536 -- (result, 02:11-02:18 ET 12-02) OUT_Q on own boards, 8c: 8 colours 2/8 -- OFF (7d16142). vsBest= was logged but report.py
+#   kept no field it did not name: not seen.
+# run 537 -- 8 colours only: bot 7d16142 plus the focus (1'h) at eight colours never puts first a near line whose own board is lost half a
+#   break sooner (rank.c; run 536 chain s22 20596). Log: vsBest= kept (answer.c), now in losses.txt (report.py). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

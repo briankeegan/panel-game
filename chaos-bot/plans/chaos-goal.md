@@ -2,7 +2,7 @@
 
 ## NOW -- the one goal, and the standing orders (the owner, 2026-11-27: "Set your goal so it's clear and you don't keep stopping")
 
-**CURRENT (2026-12-02 06:06 ET): kept bot c24d032 (run 559, 8 colours 6/8: 5f7b570 with the break rule giving way at a quarter break at 8 colours). Every mode
+**CURRENT (2026-12-02 06:25 ET): kept bot 2147d2f (run 561, 8 colours 6/8: c24d032 plus rule 2's break first giving way at half a break with panels to spare at 8 colours). Every mode
 must reach 7/8 on this same current bot (the owner: "earlier bots dont count"), one mode per run ("only supposed to run one at a time").
 Now: 8 colours (s21-22) to 7/8, then the other modes in turn on the bot that gets there. Report vsBest= (losses.txt) to aim fixes.**
 
@@ -1462,3 +1462,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 558 (12-02 05:48-05:55 ET): chain-reach guard 8c -- 4/8, off. run 559: break rule quarter on 5f7b570.
 - run 559 (12-02 05:58-06:05 ET): break rule quarter on 5f7b570 -- 6/8, KEPT (bot c24d032). run 560: 8d nearer line guard on c24d032.
 - run 560 (12-02 06:07-06:14 ET): 8d guard 8c -- 0/8, off (greedy later loss late in the order hurts: also 553). run 561: rule 2 with panels gives way at half a break, 8c.
+- run 561 (12-02 06:16-06:24 ET): rule 2 half 8c -- 6/8, KEPT (bot 2147d2f). run 562: 1'b combo guard half a break, 8c.

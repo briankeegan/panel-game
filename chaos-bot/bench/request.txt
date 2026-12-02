@@ -1909,6 +1909,10 @@
 #   loss put before the tier and its keys at the end of the order is greed (as run 553: 1/8).
 # run 561 -- 8 colours only: bot c24d032 plus rule 2 (the break first) with panels to spare at eight colours gives way to a line lost half
 #   a break later (rank.c; run 560 combo s21 9375/9407). 8 colours s21-22
+# run 561 -- (result, 06:16-06:24 ET 12-02) rule 2 with panels gives way at half a break, 8c: 8 colours 6/8 -- KEPT (no worse): bot
+#   2147d2f. Lost thicc s21 20045, insane s21 11628; seed 22 4/4; no sooner-dying picks.
+# run 562 -- 8 colours only: bot 2147d2f plus 1'b (combos only where the mode asks) never over a combo lost half a break later at eight
+#   colours (rank.c; run 561 insane s21 11288). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

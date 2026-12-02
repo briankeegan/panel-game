@@ -2012,6 +2012,9 @@
 # run 593 -- (result, 14:48-14:56 ET 12-02) the 30-panel floor until garbage lands: 8 colours 4/8 (bar 7/8). Current bot b81b280.
 # run 594 -- 8 colours only: current bot b81b280 plus the set-up before the hold never where it is lost half a break sooner at eight
 #   colours (rank.c; run 593 combo s21 1030: a set-up lost at 31 over the hold lost at 115). 8 colours s21-22
+# run 594 -- (result, 14:58-15:06 ET 12-02) set-up guard: 8 colours 3/8 (bar 7/8). Current bot fb11a51.
+# run 595 -- 8 colours only: current bot fb11a51 plus the 30-panel floor until garbage lands for lines counted living by the horizon too
+#   (rank.c; run 594 chain s21 met its first garbage with 18 panels). 8 colours s21-22
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

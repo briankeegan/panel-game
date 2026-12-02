@@ -1094,7 +1094,10 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // (run 593: at eight colours until garbage first lands, the opener over or not -- run 588 ends the opener there once garbage is told
   // of, and with it this floor: run 592 insane s21, attacks fired at 343 and 508 with garbage told, the first garbage met with 21 panels
   // at 768 (opening-spent), lost at 5562)
-  if ((inOpener || (rankNotHit && decQ.b && decQ.b->colors >= 8)) && !decF.under && x->o.lives && y->o.lives && x->apBroke <= 0 && y->apBroke <= 0) {
+  // (run 595: and at eight colours of two counted living by the horizon too -- run 594 chain s21 met its first garbage with 18 panels at
+  // 959 (opening-spent) though the floor held for lines that live outright: the chains it fired there lived by the horizon alone)
+  if ((inOpener || (rankNotHit && decQ.b && decQ.b->colors >= 8)) && !decF.under && x->apBroke <= 0 && y->apBroke <= 0 &&
+      ((x->o.lives && y->o.lives) || (rankNotHit && decQ.b && decQ.b->colors >= 8 && lx && ly))) {
     int kx = panelsOn(decQ.b) - x->o.j.clearedPanels >= 30, ky = panelsOn(decQ.b) - y->o.j.clearedPanels >= 30;
     if (kx != ky) return (cmpKey = __LINE__, (kx ? -1 : 1));
   }

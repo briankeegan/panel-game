@@ -1506,3 +1506,9 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 588 (12-02 10:47-10:55 ET): opener ends when garbage told 8c -- 6/8 (bar 7/8), KEPT as no worse (bot 4c7b65d). run 589: 1'e flat guard half a break, 8c.
 - run 589 (12-02 10:57-11:05 ET): 1'e guard 8c -- 4/8 (bar 7/8), off. run 590: no openHigh at 8c on 4c7b65d.
 - run 590 (12-02 11:07-11:15 ET): no openHigh on 4c7b65d -- 3/8 (bar 7/8), off. run 591: rule 5 hold guard quarter on 4c7b65d.
+- 12-02 ~13:00 ET, THE REPLAY OF 26 LOST 8 COLOURS GAMES (runs 584-590, 3211 last boards, gambit test replay on profiles/chaos.words, mode 1
+  finish them, bot 4c7b65d; each board answered at 0.5x, 1x, 2x, 4x a decision's work): the search is what limits it. At 4x a line lost
+  47+ frames later on 456 boards (14%), at 2x on 222, at 0.5x 191 boards go 47+ sooner; a break found on 626 boards at 1x, +98 at 2x,
+  +252 at 4x (40% more boards with a break). A line that lives is almost never there at any work (13 boards). (The replay starts each
+  board fresh -- no line carried -- so it matched the game's own play on 54 of 128; it measures what more search finds, not the game.)
+  Next: calibrate 1x to the games' real budget, then find where a decision's time goes and get more search out of it.

@@ -1726,3 +1726,10 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   19477, combo s22 6523, insane s22 6593), off: current bot stays 8bdf0a2 (run 620, 6/8), sources restored.
 - RUNS 621-626 (12-03 01:45 ET): six single changes on 8bdf0a2 scored 4, 5, 5, 3, 5, 3 /8 (25/48, 52%) -- the bot's own rate at 8
   colours is about half a game in two, whatever is changed in the ranking; 6/8 (run 620) and 7/8 are the high tail of that.
+- SPEED (12-03 01:50 ET, runs 604-626, 184 games by runner): AMD EPYC 9V45 (4.3-4.4 GHz) 19/26 lived (73%); the Xeon 6975P-C by MHz
+  <3700 57%, 3700-3849 42%, 3850-3899 44%, >=3900 50% (about 47%). The MHz trend seen earlier does not hold; the faster core does.
+- run 627 (12-03 01:45 ET): current bot 8bdf0a2, built on a profile made on the runner (play.sh): a counting build answers 48 8-colour
+  boards from recent games (gambit/test/pgo8.txt.gz) at x1, x2, x4 a decision's work, llvm-profdata merges, libgambit.so is built
+  -fprofile-use; any step failing falls back to the plain build; the cpu line says pgo=1/0. gambit/build.sh measured the profiled
+  build 1.2x as fast with the same answers on fixed work (its note: a vanilla round with it scored 77/84 against 80-82 -- noise-sized).
+

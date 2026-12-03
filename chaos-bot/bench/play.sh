@@ -14,7 +14,27 @@ work="$(mktemp -d)"
 # the bot, built on this machine (its CPU), on the chaos engine
 gd="$work/gambit"
 mkdir -p "$gd/lua"
-(cd "$here/gambit" && clang -O3 -march=native -pthread -fPIC -shared -Wl,-z,nodelete -DPA_HEAP -w native.c host.c -lm -o "$gd/libgambit.so")
+# (run 627: BUILT ON A PROFILE MADE HERE -- the runners' speed shows in the rate: AMD EPYC 19/26 lived against ~47% on the Xeons, runs
+# 604-626 -- and gambit/build.sh's profile-guided build gives the same answers on fixed work 1.2x as fast. The profile is made on this
+# runner by this clang: a counting build answers 8-colour boards from recent games (gambit/test/pgo8.txt.gz, 48 boards) at x1, x2 and x4
+# a decision's work; any step failing falls back to the plain build. Logged on the cpu line as pgo=1 (boards answered/asked) or pgo=0)
+pgo=0 pgoNote=""
+if [ "${CHAOSBOT_PGO:-1}" = 1 ]; then
+  pp="$work/pgo"; mkdir -p "$pp/dir"
+  cp "$here/profiles/${CHAOSBOT_PROFILE:-chaos}.words" "$pp/dir/rules.words"
+  gunzip -c "$here/gambit/test/pgo8.txt.gz" > "$pp/boards.log"
+  PD="$(command -v llvm-profdata || command -v llvm-profdata-18 || true)"
+  if [ -n "$PD" ] &&
+     (cd "$here/gambit" && clang -O3 -march=native -pthread -DPA_HEAP -DGB_TEST -w -fprofile-generate="$pp" native.c host.c test/main.c -lm -lz -o "$pp/gen") &&
+     GC_GAMBIT_WORKERS=0 GC_REPLAY_FROM=1 timeout 600 "$pp/gen" "$pp/dir" replay "$pp/boards.log" 1 > "$pp/replay.txt" 2>&1 &&
+     "$PD" merge -o "$pp/gambit.profdata" "$pp"/*.profraw &&
+     (cd "$here/gambit" && clang -O3 -march=native -pthread -fPIC -shared -Wl,-z,nodelete -DPA_HEAP -w -fprofile-use="$pp/gambit.profdata" \
+        -Wno-profile-instr-out-of-date -Wno-profile-instr-unprofiled -Wno-backend-plugin native.c host.c -lm -o "$gd/libgambit.so"); then
+    pgo=1; pgoNote=" ($(grep -c ' x[0-9.]*: ' "$pp/replay.txt" || true) replies, $(grep -c 'does not load' "$pp/replay.txt" || true) not loaded)"
+  fi
+fi
+[ "$pgo" = 1 ] || (cd "$here/gambit" && clang -O3 -march=native -pthread -fPIC -shared -Wl,-z,nodelete -DPA_HEAP -w native.c host.c -lm -o "$gd/libgambit.so")
+[ -f "$out/cpu.txt" ] && printf '%s | pgo=%s%s\n' "$(head -1 "$out/cpu.txt")" "$pgo" "$pgoNote" > "$out/cpu.txt.new" && mv "$out/cpu.txt.new" "$out/cpu.txt" || true
 cp "$here/gambit/lua/GambitNative.lua" "$here/gambit/lua/board.lua" "$gd/lua/"
 cp "$here/profiles/${CHAOSBOT_PROFILE:-chaos}.words" "$gd/gambit.words"   # (profiles/<name>.words: chaos by default)
 

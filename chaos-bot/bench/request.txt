@@ -2112,6 +2112,9 @@
 # run 625 -- (result, 01:18-01:27 ET 12-03) 5/8, off -- current bot 8bdf0a2.
 # run 626 -- 8 colours only: current bot 8bdf0a2 + NO CANYON DUG A CLEAR AT A TIME (rank.c run 117's rule: once W or more empty cells
 #   stand under the garbage, a line digging a three's worth deeper goes after one that does not).
+# run 626 -- (result, 01:32-01:41 ET 12-03) 3/8, off -- current bot 8bdf0a2.
+# run 627 -- 8 colours only: current bot 8bdf0a2 BUILT ON A PROFILE MADE ON THE RUNNER (play.sh: profile-guided, 48 8-colour boards,
+#   plain build if any step fails) -- the AMD runners live 73% against ~47% on the Xeons; the same answers on fixed work, faster.
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

@@ -442,7 +442,10 @@ static int readBoard_(Read *R) {
   // through it, as any raise (runs 354-355, 452))
   #define QUIET_TOP 10
   if (taQuiet) taTo = imin(taTo, QUIET_TOP);
-  int taRaise = taQuiet && !opening && !refill && !R->topped && !R->taDying && !taOn && panelTop(decQ.b) < taTo;
+  // (run 686: and while a design is pressed too -- the design shifts up with the rows (cbShiftOf, cbShiftUp: "a raise only lifts the
+  // rows"). Run 685 Line Clear 5/8, every loss at the wall at 24-28 rows a minute: after each long chain the stack fell to 10-25
+  // panels (15:6 s36 6702: 12) and stood at ~30 on average; the raise came only between designs, 2-4 a 600 frames)
+  int taRaise = taQuiet && !opening && !refill && !R->topped && !R->taDying && panelTop(decQ.b) < taTo;
   if (taRaise) to = taTo;
   raiseRefill = refill; raiseOpening = opening; raiseTo = to;
   int32_t rowsUp = to - (opening ? fullTop(decQ.b) : panelTop(decQ.b));

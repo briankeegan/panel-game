@@ -2159,11 +2159,13 @@
 # run 640 -- chaos margin 4 (s25-26) on the current bot 852028f, unchanged: the next mode.
 # run 640 -- (result, 04:31-04:38 ET 12-03) 7/8 -- THE MARGIN 4 BAR MET on current bot 852028f.
 # run 641 -- chaos mode (s27-28) on the current bot 852028f, unchanged: the next mode.
-chain_garbage 27 9 9 1 21600 10 chaosmode=1
-combo_storm 27 9 9 1 21600 10 chaosmode=1
-thicc_combo_storm 27 9 9 1 21600 10 chaosmode=1
-insane_combo_storm 27 9 9 1 21600 10 chaosmode=1
-chain_garbage 28 9 9 1 21600 10 chaosmode=1
-combo_storm 28 9 9 1 21600 10 chaosmode=1
-thicc_combo_storm 28 9 9 1 21600 10 chaosmode=1
-insane_combo_storm 28 9 9 1 21600 10 chaosmode=1
+# run 641 -- (result, 04:41-04:48 ET 12-03) 7/8 -- THE CHAOS MODE BAR MET on current bot 852028f.
+# run 642 -- 1 HP (s29-30) on the current bot 852028f, unchanged: the next mode.
+chain_garbage 29 9 9 1 21600 10 mode=2
+combo_storm 29 9 9 1 21600 10 mode=2
+thicc_combo_storm 29 9 9 1 21600 10 mode=2
+insane_combo_storm 29 9 9 1 21600 10 mode=2
+chain_garbage 30 9 9 1 21600 10 mode=2
+combo_storm 30 9 9 1 21600 10 mode=2
+thicc_combo_storm 30 9 9 1 21600 10 mode=2
+insane_combo_storm 30 9 9 1 21600 10 mode=2

@@ -14,18 +14,22 @@ select.dash-select{font:inherit;padding:6px 8px;border-radius:8px;border:1px sol
   const base = fetch(SET === 'ranmaru' ? 'data-base.txt' : '../data-base.txt', { cache: 'no-store' }).then((r) => (r.ok ? r.text() : '')).then((t) => (/^https:\/\/[^\s<]+$/.test(t.trim()) ? t.trim().replace(/\/?$/, '/') : (SET === 'ranmaru' ? 'data/' : '../data/'))).catch(() => (SET === 'ranmaru' ? 'data/' : '../data/'))
     .then((b) => (SET === 'ranmaru' ? b : b + SET + '/'));
   const name = (id) => (id === 'games' || id === 'versions') ? id + '.json' : id + '.json.gz';
-  async function load(id) {
+  const seen = {};   // the text each file had when last read: a re-read that finds the same text changes nothing
+  async function load(id, again) {
     try {
-      // (no-store: a game finished a minute ago is on the page at the next load, not after a cache expires)
-      const url = (await base) + name(id), r = await fetch(url, { cache: 'no-store' });
+      // (no-store: a game finished a minute ago is on the page at the next load, not after a cache expires. A re-read asks with the file's
+      // ETag instead, no-cache: an unchanged file is a 304 and costs nothing)
+      const url = (await base) + name(id), r = await fetch(url, { cache: again ? 'no-cache' : 'no-store' });
+      if (again && !r.ok) return;   // (a failed re-read keeps what the page has)
       // a set with no games yet has no folder at all: its lists are empty, not an error (Ranmaru's data/ always exists)
       if (r.status === 404 && SET !== 'ranmaru' && (id === 'games' || id === 'versions')) { cache[id] = { status: 'ok', data: [] }; fns.forEach((f) => f()); return; }
       if (!r.ok) throw new Error(url + ' ' + r.status);
       let text;
       if (url.endsWith('.gz') && r.headers.get('content-encoding') !== 'gzip' && window.DecompressionStream) text = await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text();
       else text = await r.text();
-      cache[id] = { status: 'ok', data: JSON.parse(text) };
-    } catch (e) { console.error(e); cache[id] = { status: 'error', data: [] }; }
+      if (again && text === seen[id]) return;
+      seen[id] = text; cache[id] = { status: 'ok', data: JSON.parse(text) };
+    } catch (e) { console.error(e); if (again) return; cache[id] = { status: 'error', data: [] }; }
     fns.forEach((f) => f());
   }
   window.dash = {
@@ -34,7 +38,10 @@ select.dash-select{font:inherit;padding:6px 8px;border-radius:8px;border:1px sol
     setParams: (o) => { Object.assign(P, o); fns.forEach((f) => f()); },
     resetParams: () => { Object.assign(P, { ver: '', opp: '', minn: 10 }); fns.forEach((f) => f()); },
     data: (id) => { if (!cache[id]) { cache[id] = { status: 'loading', data: [] }; load(id); } return cache[id]; },
-    onData: (f) => { fns.push(f); f(); }, setLink() {}, refresh() {},
+    onData: (f) => { fns.push(f); f(); }, setLink() {},
+    // read the page's lists again (games, versions): the page redraws only when one of them changed
+    // (a list that failed to load is tried again too, as a fresh load: a page left empty by one failed read fills in when looked at again)
+    refresh: () => Promise.all(['games', 'versions'].filter((id) => cache[id] && cache[id].status !== 'loading').map((id) => load(id, cache[id].status === 'ok'))),
     dataBase: () => base,
     set: SET,
   };
@@ -3069,34 +3076,69 @@ function projectPlan(G, seq, cursor) {
     el.appendChild(b);
   });
   
-  // WHAT RANMARU IS DOING NOW: status/live-ranmaru.json on the bot-status branch (dashboard/live_now.sh), read through GitHub's API every
-  // 75 s while the tab is in view: 48 calls an hour, under the 60 GitHub allows a visitor (refused: it waits 10 minutes). Its "at" is refreshed every 5 minutes;
-  // older than 12, the bot is gone and the line is hidden. The opponent is named only where this page already names them.
+  // NEW GAMES WITHOUT A RELOAD: the lists are read again every 3 minutes while the tab is in view, and at once whenever the page comes
+  // back into view -- another tab, another app, another window (an unchanged file is a 304 from the data project, and the page redraws
+  // only when something changed). The live line below also asks
+  // for them a few times right after a game ends, as that game reaches the data (its publish takes a minute or three).
+  (function () {
+    let last = 0;
+    const again = () => { if (document.hidden) return; last = Date.now(); dash.refresh(); };
+    setInterval(again, 180000);
+    // (back in view: the tab, the app or the window; the three can fire together, so one read for them)
+    const back = () => { if (!document.hidden && Date.now() - last > 5000) again(); };
+    document.addEventListener('visibilitychange', back); window.addEventListener('focus', back); window.addEventListener('pageshow', (e) => { if (e.persisted) back(); });   // (pageshow: only a page restored from the back/forward cache, not the first load)
+    window.__gamesAgain = again;
+  })();
+
+  // WHAT RANMARU IS DOING NOW: status/live-ranmaru.json on the bot-status branch (dashboard/live_now.sh), read every 75 s while the tab is in
+  // view, and at once whenever the page comes back into view (another tab, app or window). Through GitHub's API (fresh; an unchanged file is a 304 and does not count against the
+  // 60 calls an hour GitHub allows a visitor); when GitHub refuses (that allowance can be shared by everyone behind one phone network),
+  // through raw.githubusercontent.com for 10 minutes instead (up to 5 minutes old, but it never stops). Its "at" is refreshed every
+  // 5 minutes; older than 12, the bot is gone and the line is hidden. The opponent is named only where this page already names them.
   (function () {
     if (document.documentElement.classList.contains('set-chaos')) return;
     const el = document.getElementById('gs-now'); if (!el) return;
-    const URL_ = 'https://api.github.com/repos/briankeegan/panel-game/contents/status/live-ranmaru.json?ref=bot-status';
-    let st = null, waitUntil = 0;
+    const API = 'https://api.github.com/repos/briankeegan/panel-game/contents/status/live-ranmaru.json?ref=bot-status';
+    const RAW = 'https://raw.githubusercontent.com/briankeegan/panel-game/bot-status/status/live-ranmaru.json';
+    let st = null, apiAfter = 0, busy = false;
     const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const mins = (s) => { const m = Math.floor(s / 60); return m < 1 ? 'just started' : m + ' min'; };
     function draw() {
       const now = Date.now() / 1000;
-      if (!st || !st.at || now - st.at > 720 || (st.state !== 'playing' && st.state !== 'lobby')) { el.hidden = true; return; }
-      el.hidden = false; el.classList.toggle('on', st.state === 'playing');
+      if (!st) { el.hidden = true; return; }   // (only before the first answer: a failed read is tried again in 15 s)
+      el.hidden = false;
+      // no word from the bot for 12 minutes (or a state it does not write): it is not in the lobby -- between bots, or down
+      if (!st.at || now - st.at > 720 || (st.state !== 'playing' && st.state !== 'lobby')) { el.classList.remove('on'); el.innerHTML = '<span class="gs-nd" aria-hidden="true"></span><span>Offline right now</span>'; return; }
+      el.classList.toggle('on', st.state === 'playing');
       el.innerHTML = '<span class="gs-nd" aria-hidden="true"></span><span>' + (st.state === 'playing'
         ? (st.opp ? 'Playing <b>' + esc(st.opp) + '</b> now' : 'Playing a game now') + ' · ' + mins(now - st.since)
         : 'In the lobby, waiting for a challenge') + '</span>';
     }
+    async function read() {
+      if (Date.now() >= apiAfter) {
+        try {
+          const r = await fetch(API, { cache: 'no-cache', headers: { Accept: 'application/vnd.github.raw+json' } });
+          if (r.ok) return await r.json();
+          if (r.status === 403 || r.status === 429) apiAfter = Date.now() + 600000;
+        } catch (e) { apiAfter = Date.now() + 120000; }
+      }
+      const r = await fetch(RAW, { cache: 'no-cache' });   // (the fallback)
+      return r.ok ? await r.json() : null;
+    }
     async function poll() {
-      if (document.hidden || Date.now() < waitUntil) return;
+      if (document.hidden || busy) return; busy = true;
       try {
-        const r = await fetch(URL_, { cache: 'no-cache', headers: { Accept: 'application/vnd.github.raw+json' } });
-        if (r.ok) st = await r.json(); else if (r.status === 403 || r.status === 429) waitUntil = Date.now() + 600000;
-      } catch (e) { /* offline or rate-limited: keep the last state, which ages out on its own */ }
-      draw();
+        const nx = await read();
+        // a game just ended: it reaches the data in a minute or three, so the lists are read again then
+        if (nx && st && st.state === 'playing' && nx.state !== 'playing' && window.__gamesAgain) [90, 180, 300].forEach((t) => setTimeout(window.__gamesAgain, t * 1000));
+        if (nx) st = nx;
+        else setTimeout(poll, 15000);   // no answer: try again soon rather than in 75 s
+      } catch (e) { setTimeout(poll, 15000); /* offline: keep the last state, which ages out on its own, and try again soon */ }
+      busy = false; draw();
     }
     poll(); setInterval(poll, 75000); setInterval(draw, 15000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
+    window.addEventListener('pageshow', poll); window.addEventListener('focus', poll);
   })();
 
   // section nav: smooth scroll without touching the URL (the hash carries the view), and the section in view lit up

@@ -1453,14 +1453,6 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // rule, both thicc games lived). On run 227's bot: run 602 thicc s22 lost early at 3009
   if (decQ.b->colors >= 8 && (lx || lostAlike(x, y)) && x->o.landAfter >= 0 && y->o.landAfter >= 0 && iabs(x->o.landAfter - y->o.landAfter) >= 2)
     return (cmpKey = __LINE__, (x->o.landAfter - y->o.landAfter));
-  // 1'k2. (run 630) AT EIGHT COLOURS, THE PIECE'S FOOTING: garbage told of and none on the board, of two that live or are lost alike,
-  // the one leaving two or more columns more under the soonest piece at their top first -- a piece rests on the tallest of its columns
-  // alone and only the panels that touch it make its break (outcome.c touchAfter). Run 629 chain s21: six rows landed at 946 on one
-  // column of 23 panels, no break offered after it, lost at 1133; first landings with a break offered survived 88/159 since run 600,
-  // without one 19/49
-  if (decQ.b->colors >= 8 && !decF.under && (lx || lostAlike(x, y)) && x->o.touchAfter >= 0 && y->o.touchAfter >= 0 &&
-      iabs(x->o.touchAfter - y->o.touchAfter) >= 2)
-    return (cmpKey = __LINE__, (y->o.touchAfter - x->o.touchAfter));
   // 1'j. (run 127, CHAOS) ABOVE SIX COLOURS UNDER GARBAGE, THE PANELS KEPT EVEN: of two that live or are lost alike and break the same
   // garbage, the one leaving its panel columns two rows or more more even (judge.c panelEvenOf: garbage never counted) first -- every
   // canyon of runs 115-126 was panel towers beside emptied columns with the garbage resting on the towers (run 126 thicc s6: columns 3-5

@@ -1756,3 +1756,6 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   chain s21: six rows landed at 946 on one column (col 1 at 7, the rest 4-6) over 23 panels, no break offered in any decision after, lost
   at 1133 (run 628, same seed, a break offered at the landing, lived). Runs 600-629: first landings with a break offered survived 88/159
   (55%), without one 19/49 (39%). (The time share is spent: it only matters where no break is found, and 0.40/0.55/0.75 scored 4/6/5.)
+- run 630 (12-03 02:26-02:35 ET): the piece's footing -- 3/8 (lost combo s21 9121, thicc s21 1880 early, insane s21 12730, thicc s22
+  15853 -- its first loss since run 620 -- and insane s22 3734 early), off: the rule decided only 15 decisions as the winning key
+  (k1463) in 6385. Current bot stays 2391f7f (run 628, 6/8), sources restored.

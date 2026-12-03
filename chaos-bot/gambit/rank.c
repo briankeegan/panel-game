@@ -141,7 +141,7 @@ static int judgeCand(const Read *R, const Cand *k0, Judge *J) {
   if (m.chain > MAXCHAIN) { dropAs(play, DROP_LIST); return 0; }
   // (TIME ATTACK: a line that makes the board's chain longer than it makes alone is within the list, whatever length the list asks --
   // a chain is taken there a link at a time, up to 13)
-  int lengthens = ruleNoEnemy && j && aloneChain < CB_TOP && j->whole.chain > imax(1, aloneChain);
+  int lengthens = (ruleNoEnemy || taQuiet) && j && aloneChain < CB_TOP && j->whole.chain > imax(1, aloneChain);
   J->lengthens = lengthens;
   // (IN FINISH THEM A COMBO IS A COMBO -- the owner: any combo, a 2x allowed: a combo of four or more that comes with a chain of two at most
   // meets the list by its combo)

@@ -2167,6 +2167,9 @@
 # run 644 -- BALL (s33-34) on the current bot 852028f, unchanged: the next mode.
 # run 644 -- (result, 05:11-05:20 ET 12-03) 8/8 -- THE BALL BAR MET on current bot 852028f.
 # run 645 -- Line Clear (15:3-6, s35-36) on the current bot 852028f, unchanged: the next mode (won, not survived).
+# run 645 -- (result, 05:22-05:27 ET 12-03) 0/8 -- every stage at the wall, 10-17 rows a minute, longest chain 2: no quiet-board play.
+# run 646 -- Line Clear (15:3-6, s35-36): bot 852028f + run 472's quiet-board time attack ported (nothing on the board, queued or told
+#   of, past the opening: time attack's list, raise to 10, the chain going and designer, the wall).
 challenge 35 9 9 1 21600 10 challenge=15:3
 challenge 35 9 9 1 21600 10 challenge=15:4
 challenge 35 9 9 1 21600 10 challenge=15:5

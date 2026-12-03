@@ -53,11 +53,11 @@ static int32_t refillAsked, refillReady, refillAlive;   // (the floor's raise: t
 static int32_t raiseWait; static Board *raiseWaitBoard;   // (the floor's raise put off to the frame the stack takes one, and that board)
 static int32_t opLineOn;
 #define TA_LINKS 13        // a design this long is built at once
-#define TA_DESIGN_MS 600   // the time searched on a design before it is built, at most -- a short start fired soon; the chain is
+#define TA_DESIGN_MS 300   // the time searched on a design before it is built, at most -- a short start fired soon; the chain is
                            // taken on while it falls
 #define TA_MAXSW 10        // the swaps a design may take
-#define TA_EXT_WIDTH 80    // the chain going's search: the lines a level keeps, and its swaps deep (the chain puzzles: 80 and 9 went
-#define TA_EXT_DEPTH 8     // furthest on the huge tower, 12 links where 40 and 6 reached 8 to 11)
+#define TA_EXT_WIDTH 100   // the chain going's search: the lines a level keeps, and its swaps deep (the chain puzzles: 80 and 9 went
+#define TA_EXT_DEPTH 6     // furthest on the huge tower, 12 links where 40 and 6 reached 8 to 11)
 #define TA_TOP 10          // the stack's top at which a design is built whatever it holds, and the raise's -- a chain is taken to 13 only
                            // with the panels for it: the chain going finds its next link 46% of the time at 8 links, 25% at 10
 #define TA_MARGIN 30       // the frames to spare when the trigger goes down
@@ -310,6 +310,13 @@ static int readBoard_(Read *R) {
     }
     R->list = L;
   }
+  // (run 646, run 472's bot ported -- A QUIET BOARD PLAYS TIME ATTACK: run 645 Line Clear 0/8, every stage at the two-minute wall at 10-17
+  // rows a minute (run 472's bot: 7/8 at 30-38), its longest chain 2 -- this bot, run 227's line, never had runs 340-472's quiet play.
+  // Quiet is nothing coming now: no garbage on the board, queued or told of, past the opening (runs 357-360). Run 353: a quiet board aims at
+  // long chains -- time attack's list in place of the stop-time list, which is for a board under garbage)
+  { int quiet = taQuiet && decQ.narr == 0 && decQ.b->ninc == 0 && !garbOnBoard() && !F->known[FACT_US_CONTACT];   // (taQuiet: the last decision's)
+    int ti = namedRule(0);
+    if (quiet && ti >= 0 && theTables.r[ti].list.n > 0) R->list = theTables.r[ti].list; }
   // (EIGHT AND UP -- the owner: 8x plus, 9s and 10s alike: in a list that asks combos and no chain, an entry of exactly eight asks eight
   // or more -- a two-column eight of 11 or 12 panels is the attack asked, never a combo outside the list taken out as a wasted three;
   // set 86 combo_storm 1, 261 of 277 eights taken out so)
@@ -353,6 +360,7 @@ static int readBoard_(Read *R) {
   // (garbage on the board: the search asks every entry to break it too; garbage on it or topped out, the deadline is a break's -- before
   // the board dies; the rule's `by` is an attack's)
   R->under = !theTables.underIgnore && F->known[FACT_US_CONTACT];
+  taQuiet = decQ.narr == 0 && decQ.b->ninc == 0 && !garbOnBoard() && !R->under && (decQ.b->clock >= OPENING_RAISE || F->known[FACT_US_CONTACT] || gambitHit);
   if (R->under) { for (int i = 0; i < R->guides.n; i++) R->guides.aim[i].brk = 1; R->end = 1; }
   decF.under = R->under;
   // (the owner: the reason is dying -- the rise tops the board out as surely as garbage lands on it, and the moves that keep it alive are
@@ -423,8 +431,12 @@ static int readBoard_(Read *R) {
   // (TIME ATTACK'S RAISE: no design being built and the stack under its top -- the owner: flatten, raise to the top, then the chain; no
   // garbage is coming, so the rows are raised as they are, never held to a break's readiness. The top is TA_TOP less each row the tallest
   // column stands over the shortest past TA_EVEN: an uneven stack raised to TA_TOP puts its tallest column where the rise ends it)
-  int32_t taTo = TA_TOP - imax(0, evenOf(decQ.b) - TA_EVEN);
-  int taRaise = ruleNoEnemy && !opening && !refill && !R->topped && !R->taDying && !taOn && panelTop(decQ.b) < taTo;
+  int32_t taTo = TA_TOP - imax(0, evenOf(decQ.b) - (TA_EVEN + 1));
+  // (run 646, run 472's: A QUIET BOARD RAISES -- up to QUIET_TOP rows; a block told of meanwhile stops the raise where the board lives
+  // through it, as any raise (runs 354-355, 452))
+  #define QUIET_TOP 10
+  if (!ruleNoEnemy && taQuiet) taTo = imin(taTo, QUIET_TOP);
+  int taRaise = (ruleNoEnemy || taQuiet) && !opening && !refill && !R->topped && !R->taDying && !taOn && panelTop(decQ.b) < taTo;
   if (taRaise) to = taTo;
   raiseRefill = refill; raiseOpening = opening; raiseTo = to;
   int32_t rowsUp = to - (opening ? fullTop(decQ.b) : panelTop(decQ.b));
@@ -1235,6 +1247,17 @@ static int ranked(const Read *R, const Found *S) {
 typedef struct { const Judge *top, *line; int32_t name, nlive, ncands, urgent, wait, deferred; } Played;
 // (the hold put in a line's place only where the board it leaves is lost no sooner, as the engine has it: the owner -- you can't choose to
 // die)
+// (run 646, run 472's -- THE GAME'S CLOCK: a match with a time limit (bench/play.sh GC_GAMBIT_TIME_LIMIT, in frames; unset or 0 none) sends
+// a chain's rows only when the chain ends, so within TA_WALL_FRAMES of the limit the chain going is no longer extended and the chain is let
+// end. Read on the stage's own clock, the stopwatch (runs 383, 427))
+#define TA_WALL_FRAMES 150
+char *getenv(const char *);
+static int32_t gameTimeLimit(void) {
+  static int32_t lim = -1;
+  if (lim < 0) { const char *e = getenv("GC_GAMBIT_TIME_LIMIT"); lim = 0; for (; e && *e >= '0' && *e <= '9'; e++) lim = lim * 10 + (*e - '0'); }
+  return lim;
+}
+static int taWallNear(const Board *b) { int32_t lim = gameTimeLimit(); return lim > 0 && b->stopWatch >= lim - TA_WALL_FRAMES; }
 static int taHoldNoSooner(const Judge *line, int n) {
   if (!line) return 1;
   for (int i = 0; i < n; i++) if (order[i]->k.play == PLAY_HOLD) return diesAt(order[i]) >= diesAt(line);
@@ -2228,7 +2251,10 @@ static Played playOf(const Read *R, int n) {
   taLog = 0; taxMs = -1;
   // (A CHAIN GOING, TIME ATTACK: the extension given the decision's time, and its longest line -- up to 13 -- played, every decision the
   // chain falls; the panel-game puzzles' way: a chain is taken a link at a time, a swap a link, in the time its own clears stop the rise)
-  if (ruleNoEnemy && !R->under && !R->topped && clockFrameOut && !clockFrameOut() && (cascadeLive(decQ.b) || decQ.b->chainCounter > 0)) {
+  // (run 646, run 472's: on a quiet board too, and never within TA_WALL_FRAMES of the game's time limit -- a chain's rows are sent when it
+  // ends: a chain taken on past a Challenge stage's wall sends none (run 270))
+  if ((ruleNoEnemy || taQuiet) && !R->under && !R->topped && clockFrameOut && !clockFrameOut() && (cascadeLive(decQ.b) || decQ.b->chainCounter > 0) &&
+      !taWallNear(decQ.b)) {
     double keepDue = clockDue, keepShare = clockShare; clockDue = 0; clockShare = 0;
     double left = C2.due ? C2.due - C2.margin - nowMs() : 100, ms = left * 0.8; if (ms < 2) ms = 2;
     readyStop();
@@ -2246,16 +2272,35 @@ static Played playOf(const Read *R, int n) {
         else taLog = -20 - lastDrop;
       }
     }
+    // (run 282: THE LINE BEGUN KEPT -- a new answer takes the place of the line the frame loop is pressing, so a line whose deciding swap is
+    // due after the next decision is planned again and again and never pressed: the line in progress (carried) that makes the chain at
+    // least as long, and lives as long, is played on in the new line's place)
+    if (taLog == 3 && P.line) {
+      const Judge *NL = P.line;
+      for (int i = 0; i < n; i++) { const Judge *J = order[i];
+        if (!J->carried || J == NL || J->o.dead || J->o.j.made.chain < NL->o.j.made.chain || J->o.j.made.chain <= 0) continue;
+        if (!(J->o.lives || diesAt(J) >= diesAt(NL))) continue;
+        decWhy = __LINE__, P.line = J; taLog = 4; break; }
+    }
+    // (run 442: and where the extension found nothing longer -- the line in progress that makes a chain is played on over the rank's line
+    // making a shorter one (or the hold, where it lives), living as long)
+    else if (taLog != 3) {
+      const Judge *NL = P.line; int32_t nc = NL ? NL->o.j.made.chain : 0;
+      for (int i = 0; i < n; i++) { const Judge *J = order[i];
+        if (!J->carried || J == NL || J->hold || J->o.dead || J->o.j.made.chain < 2 || J->o.j.made.chain <= nc) continue;
+        if (!(J->o.lives || (NL && diesAt(J) >= diesAt(NL)))) continue;
+        decWhy = __LINE__, P.line = J; taLog = 5; break; }
+    }
     clockDue = keepDue; clockShare = keepShare;
   }
-  else if (ruleNoEnemy && !R->under && !R->topped && clockFrameOut && !clockFrameOut() && !cascadeLive(decQ.b) && !R->pop) {
+  else if ((ruleNoEnemy || taQuiet) && !R->under && !R->topped && clockFrameOut && !clockFrameOut() && !cascadeLive(decQ.b) && !R->pop) {
     double keepDue = clockDue, keepShare = clockShare; clockDue = 0; clockShare = 0;
     static CbGrid G; cbOfBoard(decQ.b, &G);
     if (taHave) { int sft = cbShiftOf(&G, &taD); if (sft < 0) { taReset(); taLog = -1; } else cbShiftUp(&taD, &G, sft); }
     int nfull = 0; for (int r = 1; r <= G.rows; r++) nfull += cbFull(&G, r);
     // (flattened and raised first -- the owner's order: a design is searched only on a board with TA_FULL full rows; till then the board
     // is played as any is, levelled and raised)
-    if (!taOn && nfull < TA_FULL) { if (taHave) { taReset(); taLog = -4; } }
+    if (!taOn && nfull < 4) { if (taHave) { taReset(); taLog = -4; } }
     else if (!taOn) {
       double left = C2.due ? C2.due - C2.margin - nowMs() : 100, ms = left * 0.7; if (ms < 2) ms = 2;
       readyStop();
@@ -2267,7 +2312,7 @@ static Played playOf(const Read *R, int n) {
       int32_t v = cbDesignAll(&G, taHave ? &taD : 0, ms, &D, &tr, &links, &sw);
       taMs += ms;
       if (tr && v > 0 && (!taHave || v >= taVal)) { taD = D; taTr = tr; taLinks = links; taSwaps = sw; taVal = v; taHave = 1; }
-      if (taHave && (taLinks >= TA_LINKS || taMs >= TA_DESIGN_MS || panelTop(decQ.b) >= TA_TOP)) taOn = 1;
+      if (taHave && (taLinks >= TA_LINKS || taMs >= TA_DESIGN_MS / 2 || panelTop(decQ.b) >= TA_TOP)) taOn = 1;
       // (and while it is searched, the board is left as it is -- a swap played meanwhile changes the rows the design is of -- unless it
       // is dying or raised: a raise only lifts the rows)
       else if (taHave && !R->taDying && !R->up && taHoldNoSooner(P.line, n)) decWhy = __LINE__, P.line = 0;
@@ -2300,7 +2345,11 @@ static Played playOf(const Read *R, int n) {
   }
   // (AND NO WAITING WHERE THERE IS A WAY TO THE ACTION: where the move is the hold or a line in progress waiting for the board, the best
   // line on the way to the action (enRoute) is played instead -- lost no sooner than the hold, the next break's reserve kept)
-  if (!R->up && !P.wait && enOn && (!P.line || P.line->k.play == PLAY_CARRYWAIT)) {
+  // (run 271: near the wall the line that takes the falling chain on is held -- the chain let end, its rows sent -- where the board lives
+  // as long held)
+  int wallHold = (ruleNoEnemy || taQuiet) && taWallNear(decQ.b) && decQ.b->chainCounter > 0 && !R->taDying;
+  if (wallHold && P.line && taHoldNoSooner(P.line, n)) decWhy = __LINE__, P.line = 0;
+  if (!R->up && !P.wait && enOn && !wallHold && (!P.line || P.line->k.play == PLAY_CARRYWAIT)) {
     const Judge *H = 0; for (int i = 0; i < n && !H; i++) if (order[i]->hold) H = order[i];
     const Judge *T = P.top ? P.top : H;   // (the line it would take the place of: the order's first, the hold among them)
     for (int i = 0; i < n && H && T && !H->o.dead; i++) { const Judge *J = order[i];

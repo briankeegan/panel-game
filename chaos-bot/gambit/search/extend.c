@@ -6,6 +6,9 @@
 // swap in time (by).
 
 static int ruleNoEnemy;   // (time attack's rule in force: decide.c read)
+// (run 646: A QUIET BOARD PLAYS TIME ATTACK'S CHAIN (run 472's bot, ported) -- no garbage on the board, queued or told of, past the opening: the
+// chain going, the designer, a longer chain first in the extension's scores, by the board alone. decide.c sets it)
+static int taQuiet;
 #define CB_TOP 13   // the owner: a chain is taken to 13 -- the score table's last step -- and no further; the panels past it are the next chain's
 typedef struct {
   int32_t set, nseq, seq[MAXLINE];
@@ -147,14 +150,14 @@ static void extendIn(const Question *q, const ExtOpts *o, Ext *E) {
         double xn = nearList(o->aims, made);
         if (xn > 0 && (!E->nearest.set || xn > E->nearest.near || (xn == E->nearest.near && g.cells > E->nearest.cells)) && lineFits(kseq, k->nseq, 0)) { XFILL(E->nearest, -1); E->nearest.near = xn; }
         for (int ai = 0; ai < na; ai++)
-          if (meets(&o->aims->aim[ai], made) && (!per[ai].set || (ruleNoEnemy && g.chain != per[ai].chain ? g.chain > per[ai].chain : g.cells > per[ai].cells)) && lineFits(kseq, k->nseq, 0)) XFILL(per[ai], ai);
+          if (meets(&o->aims->aim[ai], made) && (!per[ai].set || ((ruleNoEnemy || taQuiet) && g.chain != per[ai].chain ? g.chain > per[ai].chain : g.cells > per[ai].cells)) && lineFits(kseq, k->nseq, 0)) XFILL(per[ai], ai);
         // (A 2x GOING TAKEN TO THREE -- the owner: at least a 3x over a 2x: the line that makes the chain three or more and breaks the most
         // garbage, whatever the list asks)
         if (g.chain >= 3 && (!E->three.set || g.broke > E->three.broke || (g.broke == E->three.broke && g.cells > E->three.cells)) && lineLives(kseq, k->nseq, 0)) XFILL(E->three, -1);
         // (THE CHAIN MADE LONGEST, a link at a time -- the owner: in time attack a chain is all there is; whatever the list asks, the
         // longest the cascade is taken to, up to 13 (CB_TOP), in the fewest swaps)
         // (and the opener's chain falling: the longest it is taken to, a line that lives -- the list and the floor are the chain's own then)
-        if ((ruleNoEnemy || o->longest) && base.ok && base.chain < CB_TOP && g.chain > base.chain && (!E->longest.set || imin(g.chain, CB_TOP) > imin(E->longest.chain, CB_TOP) ||
+        if ((ruleNoEnemy || taQuiet || o->longest) && base.ok && base.chain < CB_TOP && g.chain > base.chain && (!E->longest.set || imin(g.chain, CB_TOP) > imin(E->longest.chain, CB_TOP) ||
             (imin(g.chain, CB_TOP) == imin(E->longest.chain, CB_TOP) && k->nseq < E->longest.nseq))) {
           if (o->longest == 2 || (o->longest ? lineLives(kseq, k->nseq, 0) : lineFits(kseq, k->nseq, 0))) XFILL(E->longest, -1); else E->longCut++;
         }
@@ -172,7 +175,7 @@ static void extendIn(const Question *q, const ExtOpts *o, Ext *E) {
         }
       }
       #undef XFILL
-      k->h = connectedOf(ensureBoard(x, k->n)); k->set = ruleNoEnemy ? g.chain * 1000 + g.cells : g.cells;   // (set: its score -- what it sends; in time attack its chain first)
+      k->h = connectedOf(ensureBoard(x, k->n)); k->set = (ruleNoEnemy || taQuiet) ? g.chain * 1000 + g.cells : g.cells;   // (set: its score -- what it sends; in time attack its chain first)
       next[nk++] = *k;
     }
     // each board once, its best line: ranked by what it sends (in time attack its chain first), then how connected

@@ -1628,3 +1628,9 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 613 (12-02 21:58-22:07 ET): a three of colour 8 no wasted three -- 4/8 (lost thicc s21 12202, chain s22 7793, combo s22 21561,
   thicc s22 1040), off: current bot stays 3859509, sources restored. It acted (lines with a colour-8 three played in 76-207 decisions a
   game) but with no baseline count it shows no gain. Losses: 4/4 no-line; health (13 frames a game, never refilled) all spent in each.
+- THE CRISIS YARDSTICK (12-02 22:15 ET): one run's score is the coin (runs 604-613 swung 1/8-6/8 with the bot nearly unchanged). Over
+  ~800 decisions a run, topped under garbage at stop <= 30, the share with a clear offered (cands: clear, break_line, entry, nearest,
+  extend) held 0.73-0.78 in every run 604-613 -- the lived crises are the ones with a clear offered (mined: break found 62% lived, 16%
+  lost). A change is kept where it moves that share clearly (and the score does not fall apart); the bar stays 7/8.
+- run 614 (12-02 ~22:15 ET): current bot 3859509 + 1'h on (rank.c: of two alike breaking the same, more breaks a swap away, then more
+  matches a swap away -- readyOf, already computed for every line judged).

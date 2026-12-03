@@ -2072,6 +2072,9 @@
 # run 612 -- (result, 21:45-21:54 ET 12-02) 4/8, off (nothing seen acting) -- current bot 3859509.
 # run 613 -- 8 colours only: current bot 3859509 + A THREE OF COLOUR 8 IS NO WASTED THREE (judge.c threesOf, wastedThree -- the press
 #   guard refused it): alone it buys 60 frames of stop. s3= in the log counts them in the line played.
+# run 613 -- (result, 21:58-22:07 ET 12-02) 4/8, off -- current bot 3859509.
+# run 614 -- 8 colours only: current bot 3859509 + 1'h ON (rank.c, run 107: of two alike, the one leaving more breaks a swap away) --
+#   judged by the crisis yardstick (topped under garbage at stop <= 30: share of decisions with a clear offered, 0.73-0.78 in 604-613).
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

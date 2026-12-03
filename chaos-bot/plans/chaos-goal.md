@@ -24,7 +24,7 @@ goal.")** This replaces "always keep a run in flight" and "push the next run imm
 
 **THE BAR IS 7/8 (the owner, 2026-12-02 09:55 ET: "The bar is 7 out of 8, not 6 out of 8"): a mode is done only at 7/8 on the current bot; 6/8 is
 not the bar. A change is kept when it is no worse than the kept bot (the kept bot's 6/8 is a comparison, never a pass).**
-**CURRENT (2026-12-03 00:25 ET): bot 8bdf0a2 (run 227's bot + where the next piece lands + colours kept a swap apart under garbage + the stop not spent twice + the health left planned with once it drains + lost alike within a break's time at 8 colours), 8 colours 6/8 (run 620); built on a profile made on the runner since run 627 (same answers, faster: 5/8, all Xeon runners); the owner: build forward from the current bot, report the current, not the past. Bar 7/8. Every mode
+**CURRENT (2026-12-03 02:08 ET): bot 2391f7f (run 227's bot + where the next piece lands + colours kept a swap apart under garbage + the stop not spent twice + the health left planned with once it drains + lost alike within a break's time at 8 colours + the break search's share under garbage 0.55 above six colours), built on a profile made on the runner (run 627), 8 colours 6/8 (run 628; run 620 6/8 before it); the owner: build forward from the current bot, report the current, not the past. Bar 7/8. Every mode
 must reach 7/8 on this same current bot (the owner: "earlier bots dont count"), one mode per run ("only supposed to run one at a time").
 Now: 8 colours (s21-22) to 7/8, then the other modes in turn on the bot that gets there. Report vsBest= (losses.txt) to aim fixes.**
 
@@ -1740,4 +1740,7 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   0.75). The other way, 0.9, scored 2/8, 2/8, 3/8 (runs 103, 530, 577); in run 627, of 7559 decisions under garbage, 41% found no break
   and gave the break search 191 ms, the planner 59 (wall 277) -- the decisions where every line is lost and the planner's line buys
   the stop; a break found took 43 ms at the median, 159 at p90 (13% past two thirds of its time).
+- run 628 (12-03 01:56-02:06 ET): the break search's share under garbage 0.55 above six colours -- 6/8 (lost thicc s21 2276 early,
+  insane s21 6058; seed 22 4/4, insane s22 lived), KEPT (the bar's 6/8 met, the mechanism as planned): with no break found the planner
+  had 105 ms (59 in run 627), the break search 136 (191); a break found 50 ms. Runners: 3 AMD (2 lived), 5 Xeon (4 lived).
 

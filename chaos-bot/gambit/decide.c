@@ -494,11 +494,6 @@ static int readBoard_(Read *R) {
     // (the opening's raise a row a decision: the next decision looks again, and garbage told of meanwhile stops it where the board lives
     // through it -- set 86 large_garbage 2 finish: four rows raised at 192 in one go, a tall block told of at 209, the board lost at 744)
     if (opening && rows > 1) rows = 1;
-    // (and the opening's raise never takes the tallest column past OPEN_TOP rows (vanilla GameCreator 97d4a50f78 + 33e255e18d; run 311,
-    // ported again run 619) -- runs 604-618: garbage first landing on 36-42 panels lived 11 of 33 (6 lost early), on fewer 40 of 78 (4
-    // early); 617 insane s22 / 618: the first five-row slab on a stack seven or eight rows tall topped the board at once)
-    #define OPEN_TOP 6
-    if (opening && !ruleNoEnemy) rows = imin(rows, OPEN_TOP - panelTop(rq.b));
     if (rows <= 0) { R->up = R->low = 0; raiseWait = 0; } else to = fullTop(rq.b) + rows;
   }
   R->to = to;

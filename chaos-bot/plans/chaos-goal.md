@@ -1673,3 +1673,6 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   stack seven rows tall and topped it at once. The current bot (run 227's) has no opening cap; run 311's (vanilla's OPEN_TOP 6) was in
   the 308-313 line.
 - run 619 (12-02 23:19 ET): current bot 4f9d1d6 + run 311's opening raise cap (the opening's raise never past 6 rows, somebody across).
+- run 619 (12-02 23:19-23:28 ET): opening raise cap -- 4/8 (lost chain s21 11183, insane s21 17969, chain s22 11173, insane s22 8681),
+  off: no early loss, but the first garbage still came down on 37 panels in three games -- the passive rise, not the opening's raise,
+  stands the stack that tall by frame ~690; the cap barely acted. Current bot stays 4f9d1d6, sources restored.

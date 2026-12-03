@@ -1705,3 +1705,5 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   clear buys stop, so the clearing line is all but always lost later and the guard switched the rule off. Run 623 insane s22
   12775-13223: 36 panels to 18 under seven rows of garbage, nothing broken, lost 13064; run 621 chain s22: 49 to 7, lost 7508.
 
+- run 624 (12-03 01:06-01:15 ET): the panels kept without run 198's guard -- 3/8 (lost chain s21 21438, combo s21 3273 early,
+  chain s22 3955 early, combo s22 11035, insane s22 6419), off: current bot stays 8bdf0a2 (run 620, 6/8), sources restored.

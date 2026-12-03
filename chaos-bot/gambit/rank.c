@@ -1292,11 +1292,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // 257, five decisions in a row, 14 panels under seven rows of garbage, lost at 1601)
   if (!lx && decQ.b->colors > 6 && decF.under && !breakOffered && lostAlike(x, y) && !(x->apBroke > 0) && !(y->apBroke > 0) &&
       x->o.j.clearedPanels != y->o.j.clearedPanels &&
-      // (run 624: run 198's guard off -- a clear under garbage buys stop, so the line clearing more is all but always lost a few frames
-      // later and the guard turned the rule off wherever it applied; lost alike is within a break's time since run 620. Run 623 insane
-      // s22 12775-13223: 36 panels spent to 18 under seven rows of garbage, nothing broken, the queue let down onto it, lost at 13064;
-      // run 621 chain s22 6939-7528: 49 to 7, lost at 7508)
-      (1 || lostOf(x->o.j.clearedPanels < y->o.j.clearedPanels ? x : y) >= lostOf(x->o.j.clearedPanels < y->o.j.clearedPanels ? y : x)))
+      lostOf(x->o.j.clearedPanels < y->o.j.clearedPanels ? x : y) >= lostOf(x->o.j.clearedPanels < y->o.j.clearedPanels ? y : x))
     return (cmpKey = __LINE__, (x->o.j.clearedPanels < y->o.j.clearedPanels ? -1 : 1));
   // (survival as the board is lost: a line that meets the mode's first entry and is lost no sooner is never passed over for the walk the
   // order charges it -- the mode gives way to survival only)

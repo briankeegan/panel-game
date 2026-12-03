@@ -2165,11 +2165,13 @@
 # run 643 -- no stop time (s31-32) on the current bot 852028f, unchanged: the next mode.
 # run 643 -- (result, 05:01-05:09 ET 12-03) 7/8 -- THE NO STOP TIME BAR MET on current bot 852028f.
 # run 644 -- BALL (s33-34) on the current bot 852028f, unchanged: the next mode.
-chain_garbage 33 9 9 1 21600 10 mode=4
-combo_storm 33 9 9 1 21600 10 mode=4
-thicc_combo_storm 33 9 9 1 21600 10 mode=4
-insane_combo_storm 33 9 9 1 21600 10 mode=4
-chain_garbage 34 9 9 1 21600 10 mode=4
-combo_storm 34 9 9 1 21600 10 mode=4
-thicc_combo_storm 34 9 9 1 21600 10 mode=4
-insane_combo_storm 34 9 9 1 21600 10 mode=4
+# run 644 -- (result, 05:11-05:20 ET 12-03) 8/8 -- THE BALL BAR MET on current bot 852028f.
+# run 645 -- Line Clear (15:3-6, s35-36) on the current bot 852028f, unchanged: the next mode (won, not survived).
+challenge 35 9 9 1 21600 10 challenge=15:3
+challenge 35 9 9 1 21600 10 challenge=15:4
+challenge 35 9 9 1 21600 10 challenge=15:5
+challenge 35 9 9 1 21600 10 challenge=15:6
+challenge 36 9 9 1 21600 10 challenge=15:3
+challenge 36 9 9 1 21600 10 challenge=15:4
+challenge 36 9 9 1 21600 10 challenge=15:5
+challenge 36 9 9 1 21600 10 challenge=15:6

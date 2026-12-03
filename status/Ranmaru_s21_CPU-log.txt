@@ -1,15 +1,4 @@
-run 47026325818, as of 2026-12-03T03:46:03Z
-opponent topped out: clock 8700 stopWatch 8512 stop 43 pre-stop 276 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 8730 stopWatch 8542 stop 43 pre-stop 246 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 8760 stopWatch 8572 stop 43 pre-stop 216 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 8790 stopWatch 8602 stop 43 pre-stop 186 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 8820 stopWatch 8632 stop 43 pre-stop 156 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 8850 stopWatch 8662 stop 43 pre-stop 126 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 8880 stopWatch 8692 stop 43 pre-stop 96 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 8910 stopWatch 8722 stop 43 pre-stop 66 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 8940 stopWatch 8752 stop 43 pre-stop 36 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 8970 stopWatch 8782 stop 43 pre-stop 38 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 9000 stopWatch 8812 stop 90 pre-stop 166 shake 0 health 1, top rows r12=314265 r11=gggggg r10=143531
+run 47026325818, as of 2026-12-03T03:48:07Z
 opponent topped out: clock 9030 stopWatch 8842 stop 92 pre-stop 136 shake 0 health 1, top rows r12=314265 r11=gggggg r10=143531
 opponent topped out: clock 9060 stopWatch 8872 stop 92 pre-stop 106 shake 0 health 1, top rows r12=314265 r11=gggggg r10=143531
 opponent topped out: clock 9090 stopWatch 8902 stop 92 pre-stop 76 shake 0 health 1, top rows r12=314265 r11=gggggg r10=143531
@@ -149,13 +138,18 @@ match against id: 3184
 match over — bot won (pace: worst 0.29 frames off schedule); waiting for a rematch
 memory after match: rss 7349220 kB, threads 9, lua 43376 kB
 game about to start: both players are ready
+set over: the room is closed, back in the lobby
+game about to start: both players are ready
+match opponent: Spritz
+match start: building the match (seed nil, stage nil, opponent ?)
+match start: the match is built
+match start: the match is started
+match start: gambit: creating the link
+match start: gambit: the link is created
+match start: gambit: the link is starting the match
+match start: gambit: the link has started the match
+both ready — match starting
 --- publish (the last 30 lines) ---
-[publish] run 47026325818: 1 games added (s21, c4559764, 1 new replays)
-[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
-[publish] asked for the Cloudflare Pages copy
-[publish] published (attempt 1)
-live: {"state":"lobby","opp":null,"since":1796269144,"at":1796269144}
-live: {"state":"playing","opp":"Spritz","since":1796269148,"at":1796269148}
 [publish] 4 games finished so far; between two games of a set; the last publish 60 s ago
 [publish] publishing the games so far (4 finished)
 [publish] run 47026325818: 1 games added (s21, c4559764, 1 new replays)
@@ -180,3 +174,9 @@ live: {"state":"playing","opp":"Spritz","since":1796269461,"at":1796269461}
 [publish] published (attempt 1)
 [publish] 7 games finished so far; between two games of a set; the last publish 91 s ago
 [publish] publishing the games so far (7 finished)
+[publish] run 47026325818: 1 games added (s21, c4559764, 1 new replays)
+[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 1)
+live: {"state":"lobby","opp":null,"since":1796269568,"at":1796269568}
+live: {"state":"playing","opp":"Spritz","since":1796269683,"at":1796269683}

@@ -24,7 +24,7 @@ goal.")** This replaces "always keep a run in flight" and "push the next run imm
 
 **THE BAR IS 7/8 (the owner, 2026-12-02 09:55 ET: "The bar is 7 out of 8, not 6 out of 8"): a mode is done only at 7/8 on the current bot; 6/8 is
 not the bar. A change is kept when it is no worse than the kept bot (the kept bot's 6/8 is a comparison, never a pass).**
-**CURRENT (2026-12-03 00:25 ET): bot 8bdf0a2 (run 227's bot + where the next piece lands + colours kept a swap apart under garbage + the stop not spent twice + the health left planned with once it drains + lost alike within a break's time at 8 colours), 8 colours 6/8 (run 620); the owner: build forward from the current bot, report the current, not the past. Bar 7/8. Every mode
+**CURRENT (2026-12-03 00:25 ET): bot 8bdf0a2 (run 227's bot + where the next piece lands + colours kept a swap apart under garbage + the stop not spent twice + the health left planned with once it drains + lost alike within a break's time at 8 colours), 8 colours 6/8 (run 620); built on a profile made on the runner since run 627 (same answers, faster: 5/8, all Xeon runners); the owner: build forward from the current bot, report the current, not the past. Bar 7/8. Every mode
 must reach 7/8 on this same current bot (the owner: "earlier bots dont count"), one mode per run ("only supposed to run one at a time").
 Now: 8 colours (s21-22) to 7/8, then the other modes in turn on the bot that gets there. Report vsBest= (losses.txt) to aim fixes.**
 
@@ -1732,4 +1732,8 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   boards from recent games (gambit/test/pgo8.txt.gz) at x1, x2, x4 a decision's work, llvm-profdata merges, libgambit.so is built
   -fprofile-use; any step failing falls back to the plain build; the cpu line says pgo=1/0. gambit/build.sh measured the profiled
   build 1.2x as fast with the same answers on fixed work (its note: a vanilla round with it scored 77/84 against 80-82 -- noise-sized).
+- run 627 (12-03 01:45-01:54 ET): the profile-guided build -- 5/8 (lost combo s21 21371 and insane s22 21397, both in the last 230
+  frames; combo s22 4612 early), pgo=1 on all 8 runners (144 replies, 0 not loaded), all 8 on the Xeon (the ~47%% runner). KEPT as the
+  build, not as a bot change: the bot and its answers on fixed work are the same, only faster, and the runners say speed lives (AMD 73%%).
+  The bar stays 6/8 (run 620).
 

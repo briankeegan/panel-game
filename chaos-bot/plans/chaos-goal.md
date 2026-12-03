@@ -15,7 +15,7 @@ why I don't like local tests." -- "It says so in the goal.")** Every measurement
 Take your time and figure out what each time. Don't just like fucking rerun. It takes a lot of time and money. So really, please think
 about it carefully." -- "Focus on one mode at a time until it gets to 7 to 8, then move to the next one." -- "This should all be in your
 goal.")** This replaces "always keep a run in flight" and "push the next run immediately":
-- One mode at a time until it reaches 7/8, then the next. 8 colours (s21-22) 7/8 on bot 852028f (run 638); 7 colours (s23-24) 7/8 (run 639); now margin 4 (s25-26) on it.
+- One mode at a time until it reaches 7/8, then the next. 8 colours (s21-22) 7/8 on bot 852028f (run 638); 7 colours (s23-24) 7/8 (run 639); margin 4 (s25-26) 7/8 (run 640); now chaos mode (s27-28) on it.
 - A games run on Actions costs time and money. Push one only when the change has been worked out and checked first -- never as a
   guess, never to keep something in flight. No run is better than a random run.
 - The plan for 8 colours (runs 541-590 showed the picks are no longer what loses -- 0-3 sooner-dying picks a run): the losses are boards
@@ -24,9 +24,9 @@ goal.")** This replaces "always keep a run in flight" and "push the next run imm
 
 **THE BAR IS 7/8 (the owner, 2026-12-02 09:55 ET: "The bar is 7 out of 8, not 6 out of 8"): a mode is done only at 7/8 on the current bot; 6/8 is
 not the bar. A change is kept when it is no worse than the kept bot (the kept bot's 6/8 is a comparison, never a pass).**
-**CURRENT (2026-12-03 04:30 ET): bot 852028f (run 227's bot + where the next piece lands + colours kept a swap apart under garbage + the stop not spent twice + the health left planned with once it drains + lost alike within a break's time at 8 colours + the break search's share under garbage 0.55 above six colours + the health above a reserve of 10 planned with above six colours + no tower at eight colours, measured over the stack's middle, between living lines too at a row apart + the fallback after the hold only while the stop outlasts a three's), built on a profile made on the runner (run 627), **8 colours 7/8 (run 638) -- the 8-colour bar met on the current bot**; **7 colours 7/8 (run 639)**; now chaos margin 4 (s25-26) on it; the owner: build forward from the current bot, report the current, not the past. Bar 7/8. Every mode
+**CURRENT (2026-12-03 04:40 ET): bot 852028f (run 227's bot + where the next piece lands + colours kept a swap apart under garbage + the stop not spent twice + the health left planned with once it drains + lost alike within a break's time at 8 colours + the break search's share under garbage 0.55 above six colours + the health above a reserve of 10 planned with above six colours + no tower at eight colours, measured over the stack's middle, between living lines too at a row apart + the fallback after the hold only while the stop outlasts a three's), built on a profile made on the runner (run 627), **8 colours 7/8 (run 638) -- the 8-colour bar met on the current bot**; **7 colours 7/8 (run 639)**; **margin 4 7/8 (run 640)**; now chaos mode (s27-28) on it; the owner: build forward from the current bot, report the current, not the past. Bar 7/8. Every mode
 must reach 7/8 on this same current bot (the owner: "earlier bots dont count"), one mode per run ("only supposed to run one at a time").
-8 colours 7/8 (run 638), 7 colours 7/8 (run 639); now margin 4 (s25-26) to 7/8 on bot 852028f, then the other modes in turn on it. Report vsBest= (losses.txt) to aim fixes.**
+8 colours 7/8 (run 638), 7 colours 7/8 (run 639), margin 4 7/8 (run 640); now chaos mode (s27-28) to 7/8 on bot 852028f, then the other modes in turn on it. Report vsBest= (losses.txt) to aim fixes.**
 
 **EACH MODE HAS ITS OWN SEEDS (the owner, 2026-11-27 16:20 ET: "I just want to make sure that when you're doing 8-color, 7-color,
 chaos margin, etc., they're all on different seeds, because I don't want it to just be trained towards just the 8 different seeds";
@@ -49,7 +49,7 @@ modes are that good go back and get them all to 100%"; "Not just the colors... o
 |---|---|---|---|---|
 | 8 colours | 10 | 21-22 | 227 | **7/8 -- done**; **on the current bot 852028f 7/8 (run 638)**; for 8/8: **7/8 on run 313's bot** (314 off) |
 | 7 colours | 10 | 23-24 | 234 | **7/8 -- done**; **on the current bot 852028f 7/8 (run 639)**; on run 313's bot 5/8 (run 315); on the current bot 5/8 (run 333); **opening cap off 7/8 (run 334)** |
-| Chaos margin 4 | 10 | 25-26 | 236 | **8/8 -- done**; on run 313's bot 6/8 (run 316); on run 306's 7/8 (run 317); on run 318's 5/8 -- the same six-colour play as 306's |
+| Chaos margin 4 | 10 | 25-26 | 236 | **8/8 -- done**; **on the current bot 852028f 7/8 (run 640)**; on run 313's bot 6/8 (run 316); on run 306's 7/8 (run 317); on run 318's 5/8 -- the same six-colour play as 306's |
 | Chaos mode | 10 | 27-28 | 237 | **8/8 -- done**; on run 318's bot 4/8 (run 319); on run 282's 8/8 (run 320); on run 299's 7/8 (run 321) -- the dive costs it; dive from 15 waiting 5/8 (run 322); **dive from 25 waiting 8/8 (run 323)** |
 | 1 HP | 10 | 29-30 | 238 | **8/8 -- done**; on run 323's bot 7/8 (run 326) |
 | No stop time | 10 | 31-32 | 239 | **8/8 -- done**; on run 323's bot **8/8** (run 327) |
@@ -1817,3 +1817,5 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 639 (12-03 04:18-04:27 ET, Actions 47074639915): 7 colours (s23-24) on bot 852028f, unchanged -- **7/8, THE 7-COLOUR BAR MET**
   (lost only chain s23 11087: backlog, no line -- queue 21-23, 19 lines in its last minute clearing without breaking). Next: chaos margin 4
   (s25-26) on this same bot, unchanged (run 640).
+- run 640 (12-03 04:31-04:38 ET, Actions 47076506650): chaos margin 4 (s25-26) on bot 852028f, unchanged -- **7/8, THE MARGIN 4 BAR
+  MET** (lost only chain s26 4233: early, opening high, starved, no line). Next: chaos mode (s27-28) on this same bot, unchanged (run 641).

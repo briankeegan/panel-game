@@ -2242,6 +2242,13 @@
 #   2467 units a ms against the 1700 counted.
 # run 665 -- no change to the play: the question's hash (qh=: the board as asked and every field the decision reads) and the work at
 #   which the abort, the frame loop's deadline and the decision's own first stopped it (co=). The same 10 games.
+#   (result, 09:13-09:22 ET 12-03) 5/10 -- 8 colours 4/8 (lost chain s21 9149, combo s21 11273, thicc s22 16292, insane s22 5965;
+#   insane s21 twin 19497). Both twin pairs part the same way: ONE QUESTION (qh the same), nothing stopping it (co=0/0/0), the work
+#   done not the same -- chain s22 at 2568, 371646 against 355512 units, the same move, its answer taken a frame apart (vf 15/14) and
+#   the next question asked of another board; insane s21 at 1210, 626197 against 631017, carry against entry. The passes decide.c runs
+#   up to the move's own frame (15 places: !clockFrameOut()) end on native.c frameOut -- the wall clock's projection of that frame.
+# run 666 -- on the clock run on work, frameOut on work too: the frame before the move counted from the frame asked (vHard), less 20 ms;
+#   the game's own frame the guard of last resort. The same 10 games.
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

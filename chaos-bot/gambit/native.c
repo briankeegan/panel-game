@@ -160,9 +160,17 @@ static int32_t burstOf(void) { int32_t b = __atomic_load_n(&gameBurst, __ATOMIC_
 // a rescue, 1-4 frames late; at 3, runs 4600-4607 still 0-6 late, every one a rescue; and kept for the rest of the decision -- run 4612,
 // 7 late in endless, the line in progress and the hold judged after the rescue to the plain stop)
 #define RESCUE_FRAMES 6
+// (run 666: ON THE CLOCK RUN ON WORK, THE MOVE'S FRAME IN WORK TOO -- vHard, the start of the frame before the move counted from the frame
+// the question was asked, less VHARD_CLOSE_MS for the closing: the passes run up to the move's frame (decide.c: the contingencies, the
+// finishing combos, the timed waits, the next chain's design, a rescue) end at the same work on every runner. Run 665's chain s22 twins:
+// one question, the same move, 371646 against 355512 units done, its answer taken a frame apart, the games parted. The game's own frame
+// stays the guard of last resort)
+#define VHARD_CLOSE_MS 20
+static LOCAL double vHard;
 static int frameOut(void) {
   int32_t more = rescueOn ? RESCUE_FRAMES : 0;
   if (__atomic_load_n(&gameFrame, __ATOMIC_SEQ_CST) >= dueFrame - burstOf() - more) return 1;
+  if (clockVirt0 > 0 && vHard > 0) return nowMs() >= vHard - more * (1000.0 / 60);
   return clock_ms() + closeWorst() >= moveStartMs(dueFrame + 1 - burstOf() - more);
 }
 static void ringKeep(int32_t at, int32_t allow);
@@ -214,10 +222,11 @@ static void answerOne(FQuestion *q, Board *b, FAnswer *out) {
   #define WORK_CLOSE_MS 40
   static double workRate = -1;
   if (workRate < 0) { const char *e = getenv("GC_GAMBIT_WORK_RATE"); workRate = 0; for (; e && *e >= '0' && *e <= '9'; e++) workRate = workRate * 10 + (*e - '0'); }
-  clockVirt0 = 0;
+  clockVirt0 = 0; vHard = 0;
   if (workRate > 0 && q->lead - 1 - MARGIN_FRAMES > 0) {
     clockWorkMs = 1.0 / workRate; clockMono = 0; clockVirt0 = t0;
     due = t0 + (q->lead - 1 - MARGIN_FRAMES) * (1000.0 / 60) - WORK_CLOSE_MS;
+    vHard = t0 + (q->lead - 1 - MARGIN_FRAMES) * (1000.0 / 60) - VHARD_CLOSE_MS;   // (run 666)
   }
   if (!hostBoard) hostBoard = nb_new();
   cloneBoard(hostBoard, b);

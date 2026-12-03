@@ -6,7 +6,10 @@ Actions run ids); this rewrites the COPY only:
   - every commit hash (the 8-character one and the 40-character one) becomes an opaque 8-character token, the same token everywhere, so versions
     still group their games and a link `#ver=<token>` still works. A commit hash can be looked up on GitHub; a token cannot;
   - GitHub Actions run ids are dropped (games.json rows, runs.json, partial.json, redone.json);
-  - a version keeps its label, its commit message and its dates.
+  - a version keeps its label, its commit message and its dates;
+  - Ranmaru's games whose player privacy.py made anonymous ("Name not shared N", pv 0) are left out: no name, no replay, nothing to show.
+    The branch keeps them (the pipeline counts a run's games there). Not the chaos bot's: its server has no public replay folder, so every
+    opponent there is anonymous, and leaving them out would leave its page empty.
 Idempotent (a token is not rewritten). Run in the Cloudflare job, never on the gh-pages branch.
 """
 import gzip, hashlib, json, os, sys
@@ -35,14 +38,17 @@ def main(site):
     root = os.path.join(site, "data")
     # every set: data/ (Ranmaru) and each data/<set>/ beside it (the chaos bot's)
     for data in [root] + sorted(os.path.join(root, n) for n in os.listdir(root) if os.path.isdir(os.path.join(root, n))) if os.path.isdir(root) else []:
-        main_dir(data)
+        main_dir(data, drop_anon=(data == root))
 
 
-def main_dir(data):
+def main_dir(data, drop_anon=False):
     # games
     gp = os.path.join(data, "games.json")
     if os.path.exists(gp):
         g = json.load(open(gp))
+        if drop_anon:
+            n0 = len(g); g = [r for r in g if not (r.get("pv") == 0 or str(r.get("opp", "")).startswith("Name not shared"))]
+            print("public copy: %d anonymous games left out" % (n0 - len(g)))
         for r in g:
             if "sha" in r: r["sha"] = tok(r["sha"])
             r.pop("run", None)

@@ -2163,11 +2163,13 @@
 # run 642 -- 1 HP (s29-30) on the current bot 852028f, unchanged: the next mode.
 # run 642 -- (result, 04:51-04:58 ET 12-03) 7/8 -- THE 1 HP BAR MET on current bot 852028f.
 # run 643 -- no stop time (s31-32) on the current bot 852028f, unchanged: the next mode.
-chain_garbage 31 9 9 1 21600 10 mode=3
-combo_storm 31 9 9 1 21600 10 mode=3
-thicc_combo_storm 31 9 9 1 21600 10 mode=3
-insane_combo_storm 31 9 9 1 21600 10 mode=3
-chain_garbage 32 9 9 1 21600 10 mode=3
-combo_storm 32 9 9 1 21600 10 mode=3
-thicc_combo_storm 32 9 9 1 21600 10 mode=3
-insane_combo_storm 32 9 9 1 21600 10 mode=3
+# run 643 -- (result, 05:01-05:09 ET 12-03) 7/8 -- THE NO STOP TIME BAR MET on current bot 852028f.
+# run 644 -- BALL (s33-34) on the current bot 852028f, unchanged: the next mode.
+chain_garbage 33 9 9 1 21600 10 mode=4
+combo_storm 33 9 9 1 21600 10 mode=4
+thicc_combo_storm 33 9 9 1 21600 10 mode=4
+insane_combo_storm 33 9 9 1 21600 10 mode=4
+chain_garbage 34 9 9 1 21600 10 mode=4
+combo_storm 34 9 9 1 21600 10 mode=4
+thicc_combo_storm 34 9 9 1 21600 10 mode=4
+insane_combo_storm 34 9 9 1 21600 10 mode=4

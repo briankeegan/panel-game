@@ -2088,6 +2088,9 @@
 # run 618 -- 8 colours only: current bot 4f9d1d6 + HEALTH AS A POOL: the real pool planned with from 30 frames before it drains (topped,
 #   stop + pre-stop <= 30), and of two lines that live the one leaving more health first (outcome.c hpLeft, rank.c) -- spent only where
 #   nothing that keeps it lives.
+# run 618 -- (result, 23:08-23:16 ET 12-02) 3/8, off -- current bot 4f9d1d6.
+# run 619 -- 8 colours only: current bot 4f9d1d6 + THE OPENING RAISE CAP (run 311's, vanilla's: the opening's raise never takes the
+#   tallest column past 6 rows) -- garbage first landing on 36-42 panels lived 11/33 (6 early losses), on fewer 40/78 (4).
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

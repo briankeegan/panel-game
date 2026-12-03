@@ -2204,6 +2204,10 @@
 #   before the first slab every line at 8 colours is judged dying, and the opening's rule is between living lines: off, decide.c restored.
 # run 658 -- a79f1b2 + ABOVE SIX COLOURS, BETWEEN WAVES, THE NEXT WAVE'S MATERIAL KEPT (rank.c 4', neither lives, lost alike: garbage
 #   queued and none on the board, of two that break nothing the fewer panels cleared first). 8 colours (s21-22).
+# run 658 -- (result, 07:45-07:54 ET 12-03) 5/8 (lost chain s21 14067 no-line, chain s22 6224 starved, insane s22 21331 backlog); the
+#   key decided 1 decision -- between waves the later loss (SURVIVAL FIRST, THE LATER LOSS) decides first (97 decisions).
+# run 659 -- a79f1b2 + THE NEXT WAVE'S MATERIAL KEPT BEFORE THE LATER LOSS: above six colours, garbage queued and none on the board, of two
+#   lines that neither live nor break, lost within a break's time (rankSave), the fewer panels cleared first. 8 colours (s21-22).
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

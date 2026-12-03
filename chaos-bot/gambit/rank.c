@@ -1387,6 +1387,15 @@ static int compareJudged(const Judge *x, const Judge *y) {
   if (!lx && walkTurns(x, y)) return (cmpKey = __LINE__, (diesAt(y) > diesAt(x) ? 1 : -1));
   // (SURVIVAL FIRST, THE LATER LOSS: neither lives and the two are not lost alike -- the one lost later first; the '1. (neither lives)
   // SURVIVAL FIRST' rule above, applied here after the exceptions to it)
+  // (run 659: ABOVE SIX COLOURS, BETWEEN WAVES, THE NEXT WAVE'S MATERIAL KEPT -- garbage queued and none on the board, of two lines that
+  // neither live nor break, lost within a break's time of each other, the one clearing fewer panels first: what is left is what the
+  // queued slabs are broken with, and the later loss bought by clearing is the room it makes for them, no break with it. Run 657 insane
+  // s21 11047-11319: 15 queued, none on the board, chains clearing 12, 9, 6, 9, 9 put first by this rule took 56 panels to 35; 13-19
+  // under the slab after, lost at 12109. Run 658 had the key after it, among lines lost alike: it decided 1 decision, this rule 97)
+  if (!lx && !ly && decQ.b->colors > 6 && !decF.under && garbageComing() && !x->hold && !y->hold && !x->o.lives && !y->o.lives &&
+      !x->o.dead && !y->o.dead && x->apBroke <= 0 && y->apBroke <= 0 && x->o.j.clearedPanels != y->o.j.clearedPanels &&
+      (lostOf(x) > lostOf(y) ? lostOf(x) - lostOf(y) : lostOf(y) - lostOf(x)) < rankSave)
+    return (cmpKey = __LINE__, (x->o.j.clearedPanels < y->o.j.clearedPanels ? -1 : 1));
   if (!lx && !lostAlike(x, y) && !boughtWithPanels(x, y) && !goalNoSooner && lostOf(x) != lostOf(y)) return (cmpKey = __LINE__, (lostOf(y) > lostOf(x) ? 1 : -1));
   // (neither lives, lost alike, under garbage, the window short) OF TWO BREAKS, THE CHEAPER: the game allows 76 actions in 600 frames, a
   // block lands every 100-150 in factory and a break walks 15-25 -- once the window holds less than three breaks' walks, the break that
@@ -1796,13 +1805,6 @@ static int compareJudged(const Judge *x, const Judge *y) {
     }
     // 4. (neither lives) a break in reach once the next block lands
     if (x->readyNext != NOT_ASKED && y->readyNext != NOT_ASKED && x->readyNext != y->readyNext) return (cmpKey = __LINE__, (x->readyNext ? -1 : 1));
-    // 4'. (run 658, neither lives, lost alike) ABOVE SIX COLOURS, BETWEEN WAVES, THE NEXT WAVE'S MATERIAL KEPT: garbage queued and none on
-    // the board, of two lines that break nothing, the one clearing fewer panels first -- what is left is what the queued slabs are broken
-    // with, and a clear between waves buys only the stop that holds them up. Run 657 insane s21: 11047-11319, 15 queued, none on the board,
-    // chains clearing 12, 9, 6, 9, 9 took 56 panels to 35 before the slab dropped; 13-19 panels under it after, lost at 12109
-    if (decQ.b->colors > 6 && !decF.under && garbageComing() && !x->hold && !y->hold && x->apBroke <= 0 && y->apBroke <= 0 &&
-        x->o.j.clearedPanels != y->o.j.clearedPanels)
-      return (cmpKey = __LINE__, (x->o.j.clearedPanels < y->o.j.clearedPanels ? -1 : 1));
     // 5. (neither lives) within the list before outside it -- but not between two breaks under garbage: every mode defends itself while
     // it attacks, and of two breaks that both die the list's ask is not what decides -- the garbage they break (7b) and the material they
     // leave (6, 7a) do (run 441, big chain: a combo that breaks is outside a list of 8-chains, and was ranked below a plain three)

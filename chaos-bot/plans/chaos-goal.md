@@ -1643,3 +1643,6 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   nothing yet; the score over runs is the measure.
 - run 615 (12-02 22:28 ET): run 313's bot as it ran (gambit d0481f8, GC_GAMBIT_WORKERS 2) on today's harness -- as run 602 did run
   227's. If it holds its rate, it is the current bot.
+- run 615 (12-02 22:28-22:37 ET): run 313's bot as it ran -- 3/8 (lost chain s21 17840, thicc s21 6075, insane s21 4856 early, chain
+  s22 18649, insane s22 15647), off: its 35/48 of runs 308-313 does not hold on today's harness. Current bot stays 3859509 (sources and
+  play.sh's no workers restored).

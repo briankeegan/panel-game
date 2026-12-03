@@ -557,7 +557,7 @@ static uint32_t frand(void) { F.rnd = F.rnd * 1664525u + 1013904223u; return F.r
 static int calmGap(const Board *next) {
   // (run 646, run 472's: never on a quiet board (decide.c taQuiet) nor with nobody across -- the board's attack is what the time goes to
   // (runs 277, 363: Line Clear's stages walked their set-ups and designs a swap a gap apart once the hold lived))
-  if (ruleNoEnemy || taQuiet) return -1;
+  if (taQuiet) return -1;
   if (F.gap < 0 || !F.haveSwapEnd || !F.havePace || !F.lastHold || F.lastUrgent) return -1;
   if (next->chainCounter > 0 || cascadeLive(next)) return -1;
   int32_t stop = next->stopTime + next->preStopTime;

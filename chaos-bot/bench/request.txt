@@ -2280,11 +2280,14 @@
 # run 672 -- the sweep on bot 4db2103, unchanged: margin 4 (s25-26).
 #   (result, 10:37-10:46 ET 12-03) 6/8 -- lost insane s26 2042, combo s26 15440: both with the middle dug under edges holding garbage.
 # run 673 -- no tower at any colour count (rank.c, was above six colours): margin 4 (s25-26) again.
-chain_garbage 25 9 9 1 21600 10 margin=4
-combo_storm 25 9 9 1 21600 10 margin=4
-thicc_combo_storm 25 9 9 1 21600 10 margin=4
-insane_combo_storm 25 9 9 1 21600 10 margin=4
-chain_garbage 26 9 9 1 21600 10 margin=4
-combo_storm 26 9 9 1 21600 10 margin=4
-thicc_combo_storm 26 9 9 1 21600 10 margin=4
-insane_combo_storm 26 9 9 1 21600 10 margin=4
+#   (10:49 ET) CANCELLED -- the owner: no different rules for different modes.
+# run 674 -- NO RULES BY MODE: every colour-count gate, the margin-1 checks, the no-stop-time mode's gates, the time limit's read and
+#   the no-enemy switch removed. The sweep starts over: 8 colours (s21-22).
+chain_garbage 21 9 9 1 21600 10 colors=8
+combo_storm 21 9 9 1 21600 10 colors=8
+thicc_combo_storm 21 9 9 1 21600 10 colors=8
+insane_combo_storm 21 9 9 1 21600 10 colors=8
+chain_garbage 22 9 9 1 21600 10 colors=8
+combo_storm 22 9 9 1 21600 10 colors=8
+thicc_combo_storm 22 9 9 1 21600 10 colors=8
+insane_combo_storm 22 9 9 1 21600 10 colors=8

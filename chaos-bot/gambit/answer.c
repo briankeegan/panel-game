@@ -303,7 +303,7 @@ static int breakSearch(const Read *R, int32_t lineFrom, int32_t linePressed, dou
   // (run 628: above six colours under garbage, 0.55 -- the share the other way: 0.9 there scored 2/8, 2/8, 3/8 (runs 103, 530, 577), and
   // in run 627 the decisions under garbage whose break search found nothing (41%) gave it 191 ms and the planner 59, the decisions where
   // every line is lost and the planner's line is what buys the stop; a break found took 43 ms at the median, 159 at p90)
-  if (R->under && !fill && underShare == UNDER_SHARE && decQ.b && decQ.b->colors > 6) share = UNDER_SHARE_8C;
+  if (R->under && !fill && underShare == UNDER_SHARE && decQ.b) share = UNDER_SHARE_8C;
   *ms = 0; brCut = 0; brResumed = 0;
   // (no break search on a question due sooner than it could take: the answer would come late -- the searches' time is what it takes
   // first, and short of that, the judging's quarter: a board this near its end has a break one swap away or none (run 447, combo_storm-2

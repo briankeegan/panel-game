@@ -213,7 +213,7 @@ static int readBoard_(Read *R) {
   if (ri < 0) return 0;
   const Rule *rule = &theTables.r[ri];
   R->rule = ri;
-  ruleNoEnemy = asksNoEnemy(rule);
+  ruleNoEnemy = 0;   // (run 673: no rule by mode -- the profile's no-enemy switch no longer read)
   // (A GAME WITH GARBAGE IN IT: garbage on the board once this game, or on its way -- a stack topped by its own rise is none. The floor,
   // the searches' and the rank's, and the floor's raise are the next break's material; with no garbage ever, endless, they hold the stack
   // seven rows high at forty-seven frames a row)
@@ -254,7 +254,7 @@ static int readBoard_(Read *R) {
   // (run 155: the 8-colour aims off, the profile's own list kept -- run 110 brought them in on the narrow search (40 x 7), measured now
   // on the wide one (64 x 6))
   // (run 155 measured them off on the wide search: 2/8 -- back on)
-  if (decQ.b->colors > 6 && R->list.n > 0) {
+  if (1 && R->list.n > 0) {
     List L; memset(&L, 0, sizeof L);
     // (run 121: starving -- garbage on the board and under four rows' worth of panels -- each aim is met only by a line that breaks
     // garbage (facts.c: brk 1): a chain breaking nothing spends the panels the next break needs. Run 119 thicc s5, 40 -> 13 panels on
@@ -441,8 +441,8 @@ static int readBoard_(Read *R) {
   // (run 646, run 472's: A QUIET BOARD RAISES -- up to QUIET_TOP rows; a block told of meanwhile stops the raise where the board lives
   // through it, as any raise (runs 354-355, 452))
   #define QUIET_TOP 10
-  if (!ruleNoEnemy && taQuiet) taTo = imin(taTo, QUIET_TOP);
-  int taRaise = (ruleNoEnemy || taQuiet) && !opening && !refill && !R->topped && !R->taDying && !taOn && panelTop(decQ.b) < taTo;
+  if (taQuiet) taTo = imin(taTo, QUIET_TOP);
+  int taRaise = taQuiet && !opening && !refill && !R->topped && !R->taDying && !taOn && panelTop(decQ.b) < taTo;
   if (taRaise) to = taTo;
   raiseRefill = refill; raiseOpening = opening; raiseTo = to;
   int32_t rowsUp = to - (opening ? fullTop(decQ.b) : panelTop(decQ.b));
@@ -467,9 +467,9 @@ static int readBoard_(Read *R) {
   // wave is broken with. Run 161 combo s8 (and run 160, 5028): 63 -> 25 panels between waves (3574-4180, none on the board), then about
   // eight rows of slabs on three or four rows at ~4690, buried by 4975, lost at 4842)
   // (run 162: 2/8 -- off)
-  if (0 && !chaosOpenQuiet && decQ.b->colors > 6 && !F->known[FACT_US_CONTACT] && !R->under && panelTop(decQ.b) < LOW_ROWS) chaosOpenQuiet = 1;
+  if (0 && !chaosOpenQuiet && 1 && !F->known[FACT_US_CONTACT] && !R->under && panelTop(decQ.b) < LOW_ROWS) chaosOpenQuiet = 1;
   // (run 160: and the other side -- above six colours, the opening's stack at seven rows or more makes room: rank.c)
-  chaosOpenHigh = opening && decQ.b->colors > 6 && panelTop(decQ.b) >= LOW_ROWS + 1;
+  chaosOpenHigh = opening && 1 && panelTop(decQ.b) >= LOW_ROWS + 1;
   R->low = to && (opening || refill || taRaise) && rowsUp > 0 && chaosRaisable; R->up = R->low && !cascadeLive(decQ.b) && canRaiseNow;
   refillAsked = refillReady = refillAlive = 0; raiseWait = 0; opRaiseLog[4] = 0;
   // (THE FLOOR'S RAISE, TIMED: a board busy now -- a cascade, panels moving, the shake -- is one the engine would not raise; it is run on,
@@ -1107,7 +1107,7 @@ static int ranked(const Read *R, const Found *S) {
     if (decF.under && H && !H->o.dead && (H->o.lives || diesAt(H) >= rankSave)) n = cutAlways(order, n, stallsUnder, &stallCut, 30); }
   { const Judge *H = 0; for (int i = 0; i < n && !H; i++) if (order[i]->hold) H = order[i];
     overHold = 0;
-    if ((decF.under || garbageComing()) && !ruleNoEnemy && H && !H->o.dead && (H->o.lives || diesAt(H) >= rankSave)) {
+    if ((decF.under || garbageComing()) && H && !H->o.dead && (H->o.lives || diesAt(H) >= rankSave)) {
       overHold = H; overMat = R->keepOn && R->keep.t[KEEP_MATERIAL].op; overFloor = R->keep.t[KEEP_MATERIAL];
       n = cutAlways(order, n, overspends, &overCut, 31);
     } }
@@ -1266,7 +1266,8 @@ static int32_t gameTimeLimit(void) {
   if (lim < 0) { const char *e = getenv("GC_GAMBIT_TIME_LIMIT"); lim = 0; for (; e && *e >= '0' && *e <= '9'; e++) lim = lim * 10 + (*e - '0'); }
   return lim;
 }
-static int taWallNear(const Board *b) { int32_t lim = gameTimeLimit(); return lim > 0 && b->stopWatch >= lim - TA_WALL_FRAMES; }
+// (run 673: THE GAME'S TIME LIMIT NO LONGER READ -- the owner: no rules by mode; the match's limit is not on the board)
+static int taWallNear(const Board *b) { (void)b; (void)gameTimeLimit; return 0; }
 static int taHoldNoSooner(const Judge *line, int n) {
   if (!line) return 1;
   for (int i = 0; i < n; i++) if (order[i]->k.play == PLAY_HOLD) return diesAt(order[i]) >= diesAt(line);
@@ -1703,7 +1704,7 @@ static Played playOf(const Read *R, int n) {
   // breaking as much and pressing its last swap STOP_SPARE or more before the board left alone is lost, is handed on with its swaps at
   // those frames -- carried, the next decision judges it pressed no sooner)
   stopTimed = 0;
-  if (!comboTimed && !P.deferred && decQ.b->colors > 6 && decF.under && R->topped && P.line && n && !order[0]->o.lives && clockFrameOut &&
+  if (!comboTimed && !P.deferred && 1 && decF.under && R->topped && P.line && n && !order[0]->o.lives && clockFrameOut &&
       !clockFrameOut() && !cascadeLive(decQ.b) && holdLost >= 0) {
     static Judge Tm;
     double due = clockDue, share = clockShare; clockDue = 0; clockShare = 0;
@@ -2262,7 +2263,7 @@ static Played playOf(const Read *R, int n) {
   // chain falls; the panel-game puzzles' way: a chain is taken a link at a time, a swap a link, in the time its own clears stop the rise)
   // (run 646, run 472's: on a quiet board too, and never within TA_WALL_FRAMES of the game's time limit -- a chain's rows are sent when it
   // ends: a chain taken on past a Challenge stage's wall sends none (run 270))
-  if ((ruleNoEnemy || taQuiet) && !R->under && !R->topped && clockFrameOut && !clockFrameOut() && (cascadeLive(decQ.b) || decQ.b->chainCounter > 0) &&
+  if (taQuiet && !R->under && !R->topped && clockFrameOut && !clockFrameOut() && (cascadeLive(decQ.b) || decQ.b->chainCounter > 0) &&
       !taWallNear(decQ.b)) {
     double keepDue = clockDue, keepShare = clockShare; clockDue = 0; clockShare = 0;
     double left = C2.due ? C2.due - C2.margin - nowMs() : 100, ms = left * 0.8; if (ms < 2) ms = 2;
@@ -2302,7 +2303,7 @@ static Played playOf(const Read *R, int n) {
     }
     clockDue = keepDue; clockShare = keepShare;
   }
-  else if ((ruleNoEnemy || taQuiet) && !R->under && !R->topped && clockFrameOut && !clockFrameOut() && !cascadeLive(decQ.b) && !R->pop) {
+  else if (taQuiet && !R->under && !R->topped && clockFrameOut && !clockFrameOut() && !cascadeLive(decQ.b) && !R->pop) {
     double keepDue = clockDue, keepShare = clockShare; clockDue = 0; clockShare = 0;
     static CbGrid G; cbOfBoard(decQ.b, &G);
     if (taHave) { int sft = cbShiftOf(&G, &taD); if (sft < 0) { taReset(); taLog = -1; } else cbShiftUp(&taD, &G, sft); }
@@ -2356,7 +2357,7 @@ static Played playOf(const Read *R, int n) {
   // line on the way to the action (enRoute) is played instead -- lost no sooner than the hold, the next break's reserve kept)
   // (run 271: near the wall the line that takes the falling chain on is held -- the chain let end, its rows sent -- where the board lives
   // as long held)
-  int wallHold = (ruleNoEnemy || taQuiet) && taWallNear(decQ.b) && decQ.b->chainCounter > 0 && !R->taDying;
+  int wallHold = taQuiet && taWallNear(decQ.b) && decQ.b->chainCounter > 0 && !R->taDying;
   if (wallHold && P.line && taHoldNoSooner(P.line, n)) decWhy = __LINE__, P.line = 0;
   if (!R->up && !P.wait && enOn && !wallHold && (!P.line || P.line->k.play == PLAY_CARRYWAIT)) {
     const Judge *H = 0; for (int i = 0; i < n && !H; i++) if (order[i]->hold) H = order[i];
@@ -2392,7 +2393,7 @@ static Played playOf(const Read *R, int n) {
   // (run 652: from twenty-five waiting at any colour count, was from thirty-five at six colours -- run 651 training_random lost both garbage
   // level 11 games to the queue (17555, 16870): it passed 25 by ~3000-4500 frames and stood at 40-49 for the last 2000+, the board
   // never quiet long enough for it to drop; the level 10 survivors ended at 38-48 waiting)
-  int queueNear = decQ.b->marginTime == 1 && decQ.b->ninc >= CHAOS_QUEUE_LIMIT - 25;
+  int queueNear = decQ.b->ninc >= CHAOS_QUEUE_LIMIT - 25;
   if (P.line && (!R->under || queueNear) && !R->up && decQ.b->ninc > 0 && P.line->apBroke <= 0) {
     int32_t waiting = 0;
     for (int i = 0; i < decQ.b->ninc; i++) waiting += decQ.b->inc[i].height > 0 ? decQ.b->inc[i].height : 1;

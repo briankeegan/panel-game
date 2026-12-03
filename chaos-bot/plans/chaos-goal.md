@@ -1747,3 +1747,6 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   step on the trend (0.9: 2/8, 2/8, 3/8; 0.75: about 4-5/8; 0.55: 6/8); at 0.55 the decisions under garbage with no break found gave the
   break search 136 ms and the planner 105, those with a break found 50 and 186.
 
+- run 629 (12-03 02:09-02:18 ET): the break search's share 0.40 -- 4/8 (lost chain s21 945 and combo s21 2057 early, insane s21
+  20128, insane s22 8599), off: with no break found the planner had 127 ms, the break search 98. Current bot stays 2391f7f (0.55, run
+  628, 6/8), sources restored.

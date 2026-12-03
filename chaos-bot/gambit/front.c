@@ -45,6 +45,7 @@ typedef struct {
   int32_t nalt, alt[MAXLINE];  // the move in hand: the best line that lives and is no hold, its swaps (0: none)
   int32_t aim;                 // a hold's: where the best line that is no hold begins (answer.c), the cursor walked there (0: none)
   double ms, idleMs, closeMs;
+  int32_t vFrame;              // (run 663: the frame the answer is taken on, its work's time from the frame it was asked; 0: when it comes)
 } FAnswer;
 static void postQuestion(FQuestion *q);   // native.c
 static int takeAnswer(FAnswer *a);        // native.c: 1 when one was waiting

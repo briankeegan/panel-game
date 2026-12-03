@@ -2221,6 +2221,14 @@
 #   (g4 at 786, its 24th) and the game ran on 4-5 s with no input to the loss. A wait the clock run on work never ended.
 # run 662 -- + every reading of the work clock is work of its own (core/clock.h nowMs: 64 units) + THE STALL WATCH (host.c: a decision
 #   past 1 s of wall time logs where Gambit's thread is, STALL; the library kept beside the log). The same 10 games.
+#   (result, 08:35-08:42 ET 12-03) 2/10 (lived combo s21, insane s21 game 4; lost chain s21 6076, thicc s21 1365, chain s22 2606,
+#   combo s22 4757, thicc s22 16990, insane s22 9379, insane s21 twin 11552, chain s22 twin 8360): no more silent bot, but the readings
+#   were most of the work counted (1.7M units in 70 ms of wall time) -- decisions cut short. One STALL (g3, 1033 ms): the chain design's
+#   annealing (cbBest under opDesign), which plays no engine step: the work clock stood still while it ran -- run 661's hang. The twins
+#   parted on a question asked a frame apart (1193 against 1210 ms given): an answer is taken the frame it comes.
+# run 663 -- the clock readings 1 unit (was 64); the design's tries counted, 4 units each (search/chainbuild.c; cb= logs tries and wall
+#   ms); an answer taken on the frame its work says (native.c takeAnswer, vf=), the rate 1700 a ms so the runner has it by then.
+#   The same 10 games.
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

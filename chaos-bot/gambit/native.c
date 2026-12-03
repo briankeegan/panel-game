@@ -59,9 +59,13 @@ static void postQuestion(FQuestion *q) {
   hostSignal();
   hostUnlock();
 }
+// (run 663: AN ANSWER IS TAKEN ON THE FRAME ITS WORK SAYS -- with the clock run on work, the frame it was asked on and the work it did
+// at 2000 units a ms (vFrame), not the frame the runner had it ready by: the next question is asked on the same frame, of the same board,
+// with the same time, on every runner. Run 662's twins parted on a question asked a frame apart (1193 against 1210 ms given))
+static int ansReady(const FAnswer *a) { return a->vFrame <= 0 || F.now >= a->vFrame; }
 static int takeAnswer(FAnswer *a) {
   hostLock();
-  int got = ansN > 0;
+  int got = ansN > 0 && ansReady(&answers[ansHead]);
   if (got) { *a = answers[ansHead]; ansHead = (ansHead + 1) % ANSN; ansN--; }
   hostUnlock();
   return got;
@@ -69,7 +73,7 @@ static int takeAnswer(FAnswer *a) {
 static int answerWaiting(int32_t id) {
   hostLock();
   int has = 0;
-  for (int i = 0; i < ansN && !has; i++) has = answers[(ansHead + i) % ANSN].id == id;
+  for (int i = 0; i < ansN && !has; i++) has = answers[(ansHead + i) % ANSN].id == id && ansReady(&answers[(ansHead + i) % ANSN]);
   hostUnlock();
   return has;
 }
@@ -166,6 +170,7 @@ static void ringKeep(int32_t at, int32_t allow);
 static void answerOne(FQuestion *q, Board *b, FAnswer *out) {
   double t0 = clock_ms();
   hostStallArm();
+  cbItAll = 0; cbWallAll = 0;   // (run 663: the design's tries and their wall ms, the log's cb=)
   // (CHAOS: health is a permanent pool, drained only on frames topped out with no stop and nothing moving. Planned at gnPlanHealth
   // (1) the bot keeps clear of being topped out at all -- run 17 kept all 13 in every game it lived; planned with the real pool it spent
   // it, run 18 ending games at 1. But once topped out with no stop left, health 1 makes every line lost at once and the hold, which
@@ -227,6 +232,8 @@ static void answerOne(FQuestion *q, Board *b, FAnswer *out) {
   out->aim = A->aim;
   out->empty = A->empty; out->nalt = A->nalt; for (int i = 0; i < A->nalt; i++) out->alt[i] = A->alt[i];
   out->ms = clock_ms() - t0; out->closeMs = clockWentOut ? clock_ms() - clockWentOut : 0;
+  if (clockVirt0 > 0 && !clockAborted && !clockWentOut)
+    out->vFrame = imin(q->at - 1, q->at - q->lead + 1 + (int32_t)__builtin_ceil((double)clockMono * clockWorkMs / (1000.0 / 60)));   // (run 663)
   // the log line, its rule named and its wall time added
   static char line[sizeof logBuf + 128];
   const char *s = logBuf;
@@ -239,8 +246,8 @@ static void answerOne(FQuestion *q, Board *b, FAnswer *out) {
       s = at + 2; while (*s >= '0' && *s <= '9') s++;
     }
   }
-  snprintf(line + k, sizeof line - (unsigned long)k, "%s wallMs=%d out=%d heapMB=%d wk=%lld/%d", s, (int)(clock_ms() - t0), clockWentOut ? (int)(clock_ms() - clockWentOut) + 1 : 0, hostHeapMB(),
-           (long long)clockMono, (int)(due - t0));   // (run 660: the work done and the time given, for a clock run on work)
+  snprintf(line + k, sizeof line - (unsigned long)k, "%s wallMs=%d out=%d heapMB=%d wk=%lld/%d vf=%d cb=%lld/%.1f", s, (int)(clock_ms() - t0), clockWentOut ? (int)(clock_ms() - clockWentOut) + 1 : 0, hostHeapMB(),
+           (long long)clockMono, (int)(due - t0), out->vFrame ? out->vFrame - (q->at - q->lead) : -1, (long long)cbItAll, cbWallAll);   // (run 663: vf, the frames after its asking it is taken on)   // (run 660: the work done and the time given, for a clock run on work)
   flog(line);
   hostLogFlush();   // (the log written on Gambit's thread, between decisions: the game's frame never waits on the disk)
   clockVirt0 = 0;   // (run 661: between decisions, the wall clock)

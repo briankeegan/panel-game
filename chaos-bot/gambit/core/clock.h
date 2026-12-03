@@ -23,7 +23,7 @@ static LOCAL int64_t clockMono;   // (run 660: the decision's work, never set ba
 static double clockWorkMs; static LOCAL double clockVirt0;
 // (run 662: and each reading of it is work of its own, NOWMS_UNITS -- a loop that waits on the time and steps nothing (search/outlive.c
 // outLean: while nowMs() < until) never saw it move: run 661, every game's decisions stopped at their first such wait, 0/10)
-#define NOWMS_UNITS 64
+#define NOWMS_UNITS 1   // (run 663: 1 -- at 64 the readings were most of the work counted, 1.7M units in 70 ms of wall time, run 662 2/10)
 static double nowMs(void) {
   if (clockNowOf) return clockNowOf();
   if (clockVirt0 > 0) { clockMono += NOWMS_UNITS; return clockVirt0 + (double)clockMono * clockWorkMs; }

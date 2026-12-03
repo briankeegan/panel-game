@@ -124,6 +124,11 @@ static int cbOpen(const CbGrid *G, int r) { int any = 0; for (int c = 1; c <= W;
 static int cbRowOk(const CbGrid *G, int r) { return cbFull(G, r) || (cbPartial && cbOpen(G, r)); }
 static int cbSupported(const CbGrid *G) { for (int r = 2; r <= G->rows; r++) for (int c = 1; c <= W; c++) if (G->g[r][c] > 0 && G->g[r - 1][c] == 0) return 0; return 1; }
 static int cbStill(const CbGrid *G) { return cbStable(G) && (!cbPartial || cbSupported(G)); }
+// (run 663: THE DESIGN'S WORK COUNTED -- its annealing plays no engine step, so the clock run on work never moved while it ran: run 661's
+// decisions waited on it for ever (the design reads the time every 64 tries), run 662's for a second (g3, the stall watch: cbBest under
+// opDesign). Each try counted as CB_IT_UNITS of work; the tries a decision made and the wall ms they took logged (cb=) to set it by)
+#define CB_IT_UNITS 4
+static int64_t cbItAll; static double cbWallAll;
 static LOCAL uint32_t cbRand;
 static double cbExp(double x) { return x >= 0 ? 1 : 1 / (1 - x + x * x / 2 - x * x * x / 6); }   // (e^x for x <= 0, near enough to anneal by)
 static uint32_t cbNext(void) { cbRand ^= cbRand << 13; cbRand ^= cbRand >> 17; cbRand ^= cbRand << 5; return cbRand; }
@@ -187,9 +192,9 @@ static int32_t cbDesign(const CbGrid *G0, const CbGrid *start, double ms, CbGrid
   int32_t curV = cbStill(&cur) ? cbBest(&cur, &t0, &l0) - cbSwapCost * cbSwapsTo(G0, &cur) : -100000;
   { static LOCAL int32_t ord0[CB_MAXSWAPS + 1];
     if (curV > 0 && t0 && cbOrder(G0, &cur, t0, ord0, CB_MAXSWAPS + 1) > 0) { best = cur; bestV = curV; bestT = t0; bestL = l0; bestS = cbSwapsTo(G0, &cur); } }
-  double end = nowMs() + ms, temp = 400;
+  double end = nowMs() + ms, temp = 400, cbw0 = clock_ms();
   for (int it = 0; ; it++) {
-    if ((it & 63) == 0) { double now = nowMs(); if (now >= end) break; temp = 400 * (end - now) / ms + 5; }
+    if ((it & 63) == 0) { if (it) { clockCharge(64 * CB_IT_UNITS); cbItAll += 64; } double now = nowMs(); if (now >= end) { cbWallAll += clock_ms() - cbw0; break; } temp = 400 * (end - now) / ms + 5; }
     int r = full[cbNext() % (unsigned)nf], a = 1 + (int)(cbNext() % W), b = 1 + (int)(cbNext() % W);
     if (a == b || cur.g[r][a] == cur.g[r][b]) continue;
     cb8 t = cur.g[r][a]; cur.g[r][a] = cur.g[r][b]; cur.g[r][b] = t;
@@ -254,9 +259,9 @@ static int cbSeqDesign(const CbGrid *G0, double ms, int maxSw, int32_t *seq, int
     cur = cbSeqKeep; curV = vk;
     if (vk > bestV && tk) { best = cbSeqKeep; bestV = vk; bestT = tk; bestL = lk; }
   }
-  double end = nowMs() + ms, temp = 400;
+  double end = nowMs() + ms, temp = 400, cbw0 = clock_ms();
   for (int it = 0; ; it++) {
-    if ((it & 63) == 0) { double now = nowMs(); if (now >= end) break; temp = 400 * (end - now) / ms + 5; }
+    if ((it & 63) == 0) { if (it) { clockCharge(64 * CB_IT_UNITS); cbItAll += 64; } double now = nowMs(); if (now >= end) { cbWallAll += clock_ms() - cbw0; break; } temp = 400 * (end - now) / ms + 5; }
     nx = cur; cbSeqMutate(G0, &nx, maxSw);
     int32_t tt = 0, v; int ll = 0;
     v = cbSeqPlay(G0, &nx, &T) ? cbBest(&T, &tt, &ll) - cbSwapCost * nx.n : -100000;

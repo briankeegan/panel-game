@@ -668,7 +668,6 @@ static int allowAtNeed(int walk) {
 }
 // (GARBAGE ON ITS WAY: shown in the telegraph, or past it and queued on the board -- a one-row block waits there for the board's
 // panels to come to rest, pa.c shouldDropGarbage, and a storm's queue is never empty)
-static int32_t garbageSeen;   // (decide.c: garbage has been on the board or on its way this game -- declared here for 1'q)
 static int garbageComing(void) { return decQ.narr > 0 || (decQ.b && decQ.b->ninc > 0); }
 // (how far below a break's walk a line leaves the allowance -- a break too, read at the next block's landing: the garbage it breaks is
 // gone, the next block is the next break's, and a break that spends the window that one is pressed from saves the board only until it
@@ -1305,7 +1304,10 @@ static int compareJudged(const Judge *x, const Judge *y) {
   if (!lx && (decF.under || garbageComing()) && !x->o.dead && !y->o.dead && !(x->apBroke > 0) && !(y->apBroke > 0) &&
       x->o.towerAfter >= 0 && y->o.towerAfter >= 0 && x->o.towerAfter != y->o.towerAfter) {
     const Judge *lo = x->o.towerAfter < y->o.towerAfter ? x : y, *hi = lo == x ? y : x;
-    if (diesAt(lo) >= diesAt(hi)) return (cmpKey = __LINE__, (lo == x ? -1 : 1));
+    // (run 677: unless the taller outlives it by a quarter of a break's time, as the other rules from run 227 on -- was no sooner: run 676
+    // 8 colours combo s22 lost at 7783, column 1 at row 11 over a middle at 7 (6251), then columns 1-4 dug to row 5 under the slab with
+    // 5-6 at 8 (7574): the lines that dug lived a few frames longer each time)
+    if (diesAt(lo) + rankSave / 4 >= diesAt(hi)) return (cmpKey = __LINE__, (lo == x ? -1 : 1));
   }
   // (run 636: and of two that both live, two rows or more apart (run 637: a row -- at two it decided 2 decisions in run 636) -- the
   // tower is built while the board lives: run 634 chain s22 7591,
@@ -1484,16 +1486,8 @@ static int compareJudged(const Judge *x, const Judge *y) {
     for (int i = 0; i < decQ.b->ninc; i++) rows += decQ.b->inc[i].height > 0 ? decQ.b->inc[i].height : 1;
     if (rows > 0 && fullTop(decQ.b) + rows >= h - 1) return (cmpKey = __LINE__, (x->o.topAfter - y->o.topAfter));
   }
-  // 1'q. (run 676) BETWEEN WAVES, ROOM FOR THE NEXT ONE: nothing on the board, queued or told of, in a game garbage has come to (decide.c
-  // garbageSeen -- what the board has shown, no mode read), the stack's top within WAVE_ROWS of the top row: of two that both live or
-  // are lost alike, the one leaving the stack lower first -- the next wave is told only ~100 frames before it lands, too late to dig
-  // room. Runs 674-675 8 colours: 5 of the 8 losses had a wave told on 50+ panels, 4 of the 16 games that lived; run 675 chain s22
-  // (7810): quiet at stop 0 the rise took the stack 47 -> 59 panels (7175-7339), a four-row slab told at 7399 over columns at row 11,
-  // every option lost within 162-347 frames
-  #define WAVE_ROWS 4
-  if (!decF.under && !garbageComing() && garbageSeen && (lx || lostAlike(x, y)) && x->o.topAfter >= 0 && y->o.topAfter >= 0 &&
-      x->o.topAfter != y->o.topAfter && fullTop(decQ.b) + WAVE_ROWS >= (decQ.b->height ? decQ.b->height : 12))
-    return (cmpKey = __LINE__, (x->o.topAfter - y->o.topAfter));
+  // (run 676's 1'q, between waves room for the next one: decided no decision in run 676's eight games -- the line in progress (1.)
+  // decides those boards first -- removed)
   // 1'k. (run 603) AT EIGHT COLOURS, WHERE THE NEXT PIECE LANDS: a piece narrower than the board told of, of two that live or are lost
   // alike, the one leaving the columns it lands on two rows or more lower first -- a narrow piece rests on the tallest of its own columns,
   // and the pieces after it stack there (run 597 thicc s21/s22: three-wide pieces stacked on one side to the top; run 598 with this

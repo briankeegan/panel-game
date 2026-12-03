@@ -462,12 +462,7 @@ static int readBoard_(Read *R) {
   // before the first garbage: run 136 thicc s7, a carry clearing 12 at 498 with no garbage near, 45 -> 24 panels by the first slab, lost
   // at 2106; runs 58 and 114: eight rows kept is every line judged dying)
   // (run 137 kept it to seven rows above six colours: 4/8 against 6/8 -- back to six)
-  // (run 657: above six colours, kept PAST THE OPENING'S CLOCK UNTIL GARBAGE IS FIRST TOLD OF -- run 55's reason is the first slab, not
-  // frame 600: it lands at 677-956 in the training patterns. Run 656 chain s21: 48 panels at 472, chains of 3, 4, 4 and 6 fired from 508
-  // to 912 with nothing queued, 20 panels under the first slab at 938, 11 by 1207, lost at 1324; OPEN_KEEP bounds it where none comes)
-  #define OPEN_KEEP 1000
-  int openKeep = opening || (decQ.b->colors > 6 && !garbageGame && !gambitHit && !F->known[FACT_US_CONTACT] && !R->topped && decQ.b->clock < OPEN_KEEP);
-  chaosOpenQuiet = openKeep && panelTop(decQ.b) < LOW_ROWS;
+  chaosOpenQuiet = opening && panelTop(decQ.b) < LOW_ROWS;
   // (run 162: above six colours between waves too -- no garbage on the board, the stack under six rows: what is kept is what the next
   // wave is broken with. Run 161 combo s8 (and run 160, 5028): 63 -> 25 panels between waves (3574-4180, none on the board), then about
   // eight rows of slabs on three or four rows at ~4690, buried by 4975, lost at 4842)

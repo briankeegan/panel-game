@@ -1796,6 +1796,13 @@ static int compareJudged(const Judge *x, const Judge *y) {
     }
     // 4. (neither lives) a break in reach once the next block lands
     if (x->readyNext != NOT_ASKED && y->readyNext != NOT_ASKED && x->readyNext != y->readyNext) return (cmpKey = __LINE__, (x->readyNext ? -1 : 1));
+    // 4'. (run 658, neither lives, lost alike) ABOVE SIX COLOURS, BETWEEN WAVES, THE NEXT WAVE'S MATERIAL KEPT: garbage queued and none on
+    // the board, of two lines that break nothing, the one clearing fewer panels first -- what is left is what the queued slabs are broken
+    // with, and a clear between waves buys only the stop that holds them up. Run 657 insane s21: 11047-11319, 15 queued, none on the board,
+    // chains clearing 12, 9, 6, 9, 9 took 56 panels to 35 before the slab dropped; 13-19 panels under it after, lost at 12109
+    if (decQ.b->colors > 6 && !decF.under && garbageComing() && !x->hold && !y->hold && x->apBroke <= 0 && y->apBroke <= 0 &&
+        x->o.j.clearedPanels != y->o.j.clearedPanels)
+      return (cmpKey = __LINE__, (x->o.j.clearedPanels < y->o.j.clearedPanels ? -1 : 1));
     // 5. (neither lives) within the list before outside it -- but not between two breaks under garbage: every mode defends itself while
     // it attacks, and of two breaks that both die the list's ask is not what decides -- the garbage they break (7b) and the material they
     // leave (6, 7a) do (run 441, big chain: a combo that breaks is outside a list of 8-chains, and was ranked below a plain three)

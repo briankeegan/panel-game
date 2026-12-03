@@ -1805,3 +1805,9 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   waves (thicc s22 1036, 20 panels; combo s21 4062, 13 panels), no tower in either.
 - run 637 (12-03 03:53-04:02 ET): no tower between living lines at a row apart -- 6/8 (lost chain s22 7554, thicc s22 15954; insane s21
   lived again), KEPT as 6/8: current bot 1327781 (the change decided 1 decision outright: in effect run 636's bot again, 12/16 over both).
+- run 638 (12-03 ET): current bot 1327781 + THE FALLBACK AFTER THE HOLD ONLY WHILE THE STOP OUTLASTS A THREE'S AWARD (rank.c 1'', STOP_THREE
+  60): above six colours, under garbage (or garbage on its way) with neither line breaking, a line meeting a later entry of the list is
+  put after the hold only while 60 frames of stop or more are left -- a new award replaces what is left, so a clear pressed then buys
+  nothing; under it the three's stop is stop bought. Run 637: the hold won over a fallback (nearest, entry, lineup, clear) 270 times,
+  75 of them with under 60 frames of stop left; chain s22 6654-6667 held at stop 243-230 with no break offered (right), and the board
+  ran into stop 0 without the clears that would have renewed it.

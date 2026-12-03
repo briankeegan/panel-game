@@ -375,6 +375,7 @@ static Tier tierView(const Judge *J) {
 // nothing leaves the panels the hold does, and two such boards read at different frames differ only by what landed between.) Being offered is never a
 // reason to be played. (markIdle, before every sort of the order: idle lines rank after the hold, tierView)
 static int clears(const Judge *J) { return J->apCombo > 0 || J->apChain > 0 || J->apBroke > 0; }
+#define STOP_THREE 60   // (run 638: the stop a three alone awards above six colours, run 616's notes)
 // THE IDEAS A LINE LEAVES (search/ideas.c, several ideas at once): the board it ends on, the attacks one swap from fired there -- asked
 // the first time a key compares them, and kept with the line
 // (only with no garbage on the board -- under it the list's entries are breaks, and one a swap away is the break search's to find --
@@ -1630,7 +1631,10 @@ static int compareJudged(const Judge *x, const Judge *y) {
     // (of two that break nothing: a fallback after a line that fires none -- the mode's list before the walk; then the fewer actions)
     if (!bx) {
       int fx = fallbackOf(x), fy = fallbackOf(y);
-      if (fx != fy) return (cmpKey = __LINE__, (fx ? 1 : -1));
+      // (run 638: above six colours, only while the stop left is a three's award or more -- a new award replaces what is left, so a clear
+      // pressed then buys nothing, but under it a clear's stop is stop bought: run 637, the hold put before a fallback 270 times, 75 of
+      // them with under 60 frames of stop left)
+      if (fx != fy && !(decQ.b->colors > 6 && imax(decQ.b->stopTime + decQ.b->preStopTime, decQ.b->shakeTime) < STOP_THREE)) return (cmpKey = __LINE__, (fx ? 1 : -1));
       // (and a swap toward an eight, lost no sooner and the reserve kept, before the wait -- set up between moves: rank.c nearerEight)
       int ex = nearerEight(x, y), ey = nearerEight(y, x);
       if (ex != ey) return (cmpKey = __LINE__, (ex ? -1 : 1));

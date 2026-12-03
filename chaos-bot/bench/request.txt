@@ -2149,6 +2149,10 @@
 # run 636 -- (result, 03:42-03:51 ET 12-03) 6/8, KEPT -- current bot ab5b4b3.
 # run 637 -- 8 colours only: current bot ab5b4b3 + no tower between living lines at a row apart (was two: it decided 2 decisions in
 #   run 636; the key where neither lives already orders by any difference).
+# run 637 -- (result, 03:53-04:02 ET 12-03) 6/8, KEPT -- current bot 1327781.
+# run 638 -- 8 colours only: current bot 1327781 + the fallback after the hold under garbage only while 60 frames of stop or more are
+#   left (rank.c 1'') -- a new award replaces the stop left, so a clear then buys nothing; under it a three's stop is stop bought (run
+#   637: the hold put before a fallback 270 times, 75 with under 60 frames left).
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

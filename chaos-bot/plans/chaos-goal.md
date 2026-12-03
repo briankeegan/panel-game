@@ -1792,3 +1792,5 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   as a spend in the material key (neither lives: after a line that keeps more, unless it buys a break's time), whether or not the board
   is already under the profile's floor. Run 634 chain s22 7449-7591: garbage told 129 frames out, a chain extended to x7 took the panels
   43 to 29; seven rows landed on 29, 16 hold-only decisions after, lost at 7906.
+- run 635 (12-03 03:32-03:41 ET): a clear under 36 panels a spend -- 3/8 (lost chain s21 9391, insane s21 10021, chain s22 19101, combo
+  s22 12127, insane s22 11594), off; the key won 62 decisions. Current bot stays ddb7207 (run 634, 6/8), sources restored.

@@ -375,13 +375,6 @@ static Tier tierView(const Judge *J) {
 // nothing leaves the panels the hold does, and two such boards read at different frames differ only by what landed between.) Being offered is never a
 // reason to be played. (markIdle, before every sort of the order: idle lines rank after the hold, tierView)
 static int clears(const Judge *J) { return J->apCombo > 0 || J->apChain > 0 || J->apBroke > 0; }
-// (run 635: ABOVE SIX COLOURS, A CLEAR THAT TAKES THE BOARD UNDER KEEP_8C PANELS: breaking no garbage, its board once its chain has landed
-// (outcome.c matSettled) under the six rows a break is built from -- a spend wherever the board stands now)
-#define KEEP_8C 36
-static int spendsLow(const Judge *J) {
-  return decQ.b && decQ.b->colors > 6 && !J->hold && !J->o.dead && (J->apCombo > 0 || J->apChain > 0) && !(J->apBroke > 0) &&
-         J->o.matSettled >= 0 && J->o.matSettled < KEEP_8C;
-}
 // THE IDEAS A LINE LEAVES (search/ideas.c, several ideas at once): the board it ends on, the attacks one swap from fired there -- asked
 // the first time a key compares them, and kept with the line
 // (only with no garbage on the board -- under it the list's entries are breaks, and one a swap away is the break search's to find --
@@ -1268,16 +1261,12 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // more -- the panels it spends to stall are the next break's; it is played only where every line that keeps them is lost within one
   // (and only where the line that keeps them leaves more of them: a board the garbage lands on loses its panels under the lowest garbage
   // held or not, and a hold that leaves no more of them keeps nothing -- outcome.c matLeft)
-  // (run 635: and above six colours, a clear that breaks nothing and leaves fewer than KEEP_8C panels once landed spends too, the board
-  // above the floor or not -- run 634 chain s22 7449-7591: garbage told 129 frames out, a chain run to x7 took the panels 43 to 29, the
-  // seven rows landed on them, no break after it, lost at 7906)
-  int spX = x->spends || spendsLow(x), spY = y->spends || spendsLow(y);
-  if (!lx && (decF.under || garbageComing()) && spX != spY) {
-    const Judge *o = spX ? y : x, *sp = spX ? x : y;
+  if (!lx && (decF.under || garbageComing()) && x->spends != y->spends) {
+    const Judge *o = x->spends ? y : x, *sp = x->spends ? x : y;
     // (and only where the spend buys less than a break's time more: one that keeps the board alive a break's time longer buys the next
     // break's chance -- death is never an option)
     if (diesAt(o) >= rankSave && o->o.matLeft >= 0 && sp->o.matLeft >= 0 && o->o.matLeft > sp->o.matLeft && diesAt(sp) - diesAt(o) < rankSave)
-      return (cmpKey = __LINE__, (spX ? 1 : -1));
+      return (cmpKey = __LINE__, (x->spends ? 1 : -1));
   }
   // 1. (neither lives, garbage on the board, no break offered) THE GARBAGE LET DOWN (letsDown): a line that lets the garbage down onto
   // more of the stack before the hold and before a line that does not, where the two survive alike or it is lost later: with no break

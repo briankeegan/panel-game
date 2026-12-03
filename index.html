@@ -1492,9 +1492,11 @@ html.set-chaos #sec-brain, html.set-chaos .gs-nav a[href="#sec-brain"] { display
       const recTxt = (p) => 'won ' + p.beat + ' of ' + p.n + (p.n === 1 ? ' game' : ' games');
       const gameTxt = (gm) => (gm.res === 'L' ? 'beat Ranmaru' : gm.res === 'W' ? 'lost to Ranmaru' : gm.res === 'D' ? 'drew with Ranmaru' : 'game cut short');
       // a board: the players of the games `keep` lets through, each category's top `topN`, into `box`; `since`: say versions since each played
+      const anonGame = (g) => g.pv === 0 || /^Name not shared\b/.test(g.opp || '');
       const board = (box, keep, topN, since, noneTxt, boxKey) => {
         const players = Array.from(byOpp, ([, all]) => {
-          const a = all.filter(keep); if (!a.length) return null;
+          // (a player privacy.py made anonymous, "Name not shared N", is left out: no replay, and no name to put on a board)
+          const a = all.filter((g) => keep(g) && !anonGame(g)); if (!a.length) return null;
           const names = d3.rollup(a, (v) => v.length, (g) => g.opp); const opp = Array.from(names).sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]))[0][0];
           const n = a.length, beat = a.filter((g) => g.res === 'L').length, timed = a.filter((g) => g.secs != null), landed = a.filter((g) => g.land != null);
           const lastOrder = d3.max(all, (g) => (vBy.get(g.sha) || {}).order ?? -1);
@@ -1555,7 +1557,7 @@ html.set-chaos #sec-brain, html.set-chaos .gs-nav a[href="#sec-brain"] { display
       $('lb').classList.toggle('compact', !lbAll);
       board($('lb'), inPeriod, 3, lbPeriod === 'all', lbPeriod === 'all' ? 'No one yet' : 'No one yet ' + (lbPeriod === 'week' ? 'this week' : 'last week'), lbPeriod);
       const lk = $('pod-last'); lk.replaceChildren();
-      const lastLoss = d3.greatest(lvGames.filter((g) => g.res === 'L'), (g) => g.at || g.date);   // full time when a game has one, so two losses on the same day sort correctly
+      const lastLoss = d3.greatest(lvGames.filter((g) => g.res === 'L' && !anonGame(g)), (g) => g.at || g.date);   // full time when a game has one, so two losses on the same day sort correctly
       if (lastLoss) {
         const info = document.createElement('span'); info.style.minWidth = '0';
         const who = document.createElement('b'); who.className = 'pod-kn'; who.textContent = lastLoss.opp;

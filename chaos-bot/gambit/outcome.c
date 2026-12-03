@@ -222,7 +222,9 @@ static Outcome outcomeOf(const int32_t *seq, int n, int settled, int waitAt, int
             for (int r = 1; r < eb->nrows; r++) { const int32_t *f = eb->p[r][c].f; if (f[COLOR] && !f[ISGARBAGE]) h[c] = r; }
             s[c - 1] = h[c]; if (h[c] > top) top = h[c]; }
           for (int i = 1; i < W; i++) for (int k = i; k > 0 && s[k - 1] > s[k]; k--) { int32_t t = s[k]; s[k] = s[k - 1]; s[k - 1] = t; }
-          o.towerAfter = top - s[(W - 1) / 2]; } }
+          // (run 680: over the LOWEST column, the spread of the tops -- run 679 8 colours insane s22 7018-7159: column 4 dug from row 7 to
+          // row 2, a four-wide slab perched over the canyon, read as 2 over the median; lost at 7960 with column 1 at 11 over a dug board)
+          o.towerAfter = top - s[0]; } }
       // (and once the board has settled: a chain still falling at the line's end spends panels after it -- the opener's chains, r1412)
       if (eb && eb->chainCounter > 0) { int sn = settleOf(judgeCtx, o.j.endNode); const Board *sb = liveNode(judgeCtx, sn) ? ensureBoard(judgeCtx, sn) : 0; o.matSettled = sb ? materialOn(sb) : o.matLeft; }
       else o.matSettled = o.matLeft;

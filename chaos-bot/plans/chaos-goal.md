@@ -1689,3 +1689,5 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   combo s22 6975), off: current bot stays 8bdf0a2 (run 620, 6/8), sources restored.
 - run 622 (12-03 00:34 ET): current bot 8bdf0a2 + the plan kept over a line credited a quarter break later at 8 colours (run 202's
   clause off; run 216's own-board clause stays).
+- run 622 (12-03 00:36-00:43 ET): the plan kept over a credited quarter break -- 5/8 (lost chain s21 1904 early, combo s22 4936 early,
+  insane s22 16047), off: current bot stays 8bdf0a2 (run 620, 6/8), sources restored.

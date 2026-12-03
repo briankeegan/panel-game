@@ -2183,6 +2183,8 @@
 # run 650 -- queue limit (qlimit=1, s37-38) on the current bot 802810f, unchanged: the next mode.
 # run 650 -- (result, 06:07-06:17 ET 12-03) 8/8 -- THE QUEUE LIMIT BAR MET on current bot 802810f.
 # run 651 -- training_random (s39-40, garbage level/speed 8-11) on the current bot 802810f, unchanged: the next mode.
+# run 651 -- (result, 06:19-06:28 ET 12-03) 6/8 -- lost both garbage level 11 games to the queue (40-49 waiting for 2000+ frames).
+# run 652 -- training_random: bot 802810f + the queue let drop from 25 waiting at any colour count (was 35 at six colours).
 training_random 39 8 8 1 21600 10
 training_random 39 9 9 1 21600 10
 training_random 39 10 10 1 21600 10

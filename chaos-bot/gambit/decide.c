@@ -2389,7 +2389,10 @@ static Played playOf(const Read *R, int n) {
   // (run 166: above six colours from twenty-five waiting, not thirty-five -- the late 8-colour losses carry 20-35 waiting for thousands of
   // frames (run 165 insane s8: 21-35 from 12000 to the loss at 20355); only a quiet board drops, and from 25 the slabs held back come down
   // at once. Run 142 lowered the ranking rule (the top row kept empty) instead: 2/8)
-  int queueNear = decQ.b->marginTime == 1 && decQ.b->ninc >= CHAOS_QUEUE_LIMIT - (decQ.b->colors > 6 ? 25 : QUEUE_ROOM);
+  // (run 652: from twenty-five waiting at any colour count, was from thirty-five at six colours -- run 651 training_random lost both garbage
+  // level 11 games to the queue (17555, 16870): it passed 25 by ~3000-4500 frames and stood at 40-49 for the last 2000+, the board
+  // never quiet long enough for it to drop; the level 10 survivors ended at 38-48 waiting)
+  int queueNear = decQ.b->marginTime == 1 && decQ.b->ninc >= CHAOS_QUEUE_LIMIT - 25;
   if (P.line && (!R->under || queueNear) && !R->up && decQ.b->ninc > 0 && P.line->apBroke <= 0) {
     int32_t waiting = 0;
     for (int i = 0; i < decQ.b->ninc; i++) waiting += decQ.b->inc[i].height > 0 ? decQ.b->inc[i].height : 1;

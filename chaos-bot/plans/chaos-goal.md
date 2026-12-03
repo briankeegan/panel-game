@@ -1794,3 +1794,7 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   43 to 29; seven rows landed on 29, 16 hold-only decisions after, lost at 7906.
 - run 635 (12-03 03:32-03:41 ET): a clear under 36 panels a spend -- 3/8 (lost chain s21 9391, insane s21 10021, chain s22 19101, combo
   s22 12127, insane s22 11594), off; the key won 62 decisions. Current bot stays ddb7207 (run 634, 6/8), sources restored.
+- run 636 (12-03 ET): current bot ddb7207 + NO TOWER between lines that both live too: garbage on the board or on its way, neither
+  breaking any, the one leaving its tallest column two rows or more lower over the stack's middle first. The kept rule (633-634) acts
+  only where neither lives (145-162 decisions a run); the towers are built while the board lives -- run 634 chain s22 7591, column 6 five
+  panels over the garbage below, the next slab perched on it, lost at 7906.

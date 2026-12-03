@@ -2143,6 +2143,9 @@
 # run 635 -- 8 colours only: current bot ddb7207 + THE BREAK'S MATERIAL KEPT ABOVE THE FLOOR TOO: above six colours a clear that breaks
 #   nothing and leaves under 36 panels once landed is a spend (rank.c spendsLow), the board above the profile's floor or not -- run 634
 #   chain s22: garbage told 129 frames out, a chain to x7 took the panels 43 to 29, seven rows landed on them, lost at 7906.
+# run 635 -- (result, 03:32-03:41 ET 12-03) 3/8, off -- current bot stays ddb7207.
+# run 636 -- 8 colours only: current bot ddb7207 + no tower between lines that both live too (two rows or more apart, garbage on the
+#   board or on its way, neither breaking) -- run 634 chain s22: the tower stood over the garbage while the board lived, lost at 7906.
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

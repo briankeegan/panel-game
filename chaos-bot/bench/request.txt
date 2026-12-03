@@ -2179,11 +2179,13 @@
 # run 648 -- (result, 05:50-05:55 ET 12-03) 6/8, KEPT -- current bot bc8e075 (15:6 lost both, 28.7/30.2 a minute; it asks 80 lines).
 # run 649 -- Line Clear: bot bc8e075 + the raise's top lowered only past TA_EVEN + 2 rows of unevenness (was + 1): 15:6 stood 6-7 uneven,
 #   its raise top under the stack, 32-35 panels on average, s36 ended starved.
-challenge 35 9 9 1 21600 10 challenge=15:3
-challenge 35 9 9 1 21600 10 challenge=15:4
-challenge 35 9 9 1 21600 10 challenge=15:5
-challenge 35 9 9 1 21600 10 challenge=15:6
-challenge 36 9 9 1 21600 10 challenge=15:3
-challenge 36 9 9 1 21600 10 challenge=15:4
-challenge 36 9 9 1 21600 10 challenge=15:5
-challenge 36 9 9 1 21600 10 challenge=15:6
+# run 649 -- (result, 06:01-06:06 ET 12-03) 7/8 -- THE LINE CLEAR BAR MET, KEPT -- current bot 802810f.
+# run 650 -- queue limit (qlimit=1, s37-38) on the current bot 802810f, unchanged: the next mode.
+chain_garbage 37 9 9 1 21600 10 qlimit=1
+combo_storm 37 9 9 1 21600 10 qlimit=1
+thicc_combo_storm 37 9 9 1 21600 10 qlimit=1
+insane_combo_storm 37 9 9 1 21600 10 qlimit=1
+chain_garbage 38 9 9 1 21600 10 qlimit=1
+combo_storm 38 9 9 1 21600 10 qlimit=1
+thicc_combo_storm 38 9 9 1 21600 10 qlimit=1
+insane_combo_storm 38 9 9 1 21600 10 qlimit=1

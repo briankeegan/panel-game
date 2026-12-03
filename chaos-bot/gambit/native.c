@@ -17,6 +17,7 @@ double hostNowMs(void);
 void hostThreadStats(double *out); void hostPopulate(void);
 void hostLock(void), hostUnlock(void), hostWait(void), hostSignal(void);
 int hostThread(void *(*fn)(void *));
+void hostStallArm(void), hostStallDisarm(void); int hostStallCheck(char *out, int n);   // (run 662: the stall watch, host.c)
 int hostWorkers(void *(*fn)(void *), int most);
 int hostIdleThread(void *(*fn)(void *), const char *name);
 int hostOpenLog(const char *path);
@@ -164,6 +165,7 @@ static void ringKeep(int32_t at, int32_t allow);
 #define HEALTH_RESERVE 10   // (run 632: the health never planned with above six colours -- run 631 at 7: 5/8)
 static void answerOne(FQuestion *q, Board *b, FAnswer *out) {
   double t0 = clock_ms();
+  hostStallArm();
   // (CHAOS: health is a permanent pool, drained only on frames topped out with no stop and nothing moving. Planned at gnPlanHealth
   // (1) the bot keeps clear of being topped out at all -- run 17 kept all 13 in every game it lived; planned with the real pool it spent
   // it, run 18 ending games at 1. But once topped out with no stop left, health 1 makes every line lost at once and the hold, which
@@ -242,6 +244,7 @@ static void answerOne(FQuestion *q, Board *b, FAnswer *out) {
   flog(line);
   hostLogFlush();   // (the log written on Gambit's thread, between decisions: the game's frame never waits on the disk)
   clockVirt0 = 0;   // (run 661: between decisions, the wall clock)
+  hostStallDisarm();
   // (a life not kept: the last decision's board, then this one -- GAMBITK)
   if (A->dumpBoard == 3) { hostLock(); int last = (ringHead - 1 + RINGN) % RINGN; if (ringCount && ring[last]) dumpBoard("GAMBITK", ringAt[last], ring[last], ringArr[last], ringNarr[last], ringAllow[last]); hostUnlock(); }
   if (A->dumpBoard) dumpBoard(A->dumpBoard == 2 ? "GAMBITT" : A->dumpBoard == 3 ? "GAMBITK" : A->dumpBoard == 4 ? "GAMBITO" : "GAMBITB", q->at, hostBoard, hostQ.arr, hostQ.narr, q->allowance);
@@ -520,6 +523,7 @@ int gn_frame(int limit, int window, int nages, int oppHas, int oppOut, int oppTo
   // (every frame: the break search going on beside the decisions has the frame's work)
   onGrant(0);
   double t3 = clock_ms();
+  { static char sl[2048]; if (hostStallCheck(sl, sizeof sl)) flog(sl); }   // (run 662: a decision stalled -- where)
   // (a frame loop over a frame's time: where it went)
   if (t3 - t0 > 8) { char l[200]; snprintf(l, sizeof l, "SLOWLOOP clock %d: %.1f ms (arrivals %.1f, frame %.1f, after %.1f)", clock, t3 - t0, t1 - t0, t2 - t1, t3 - t2); flog(l); }
   // (the stats now and then, and when the game is lost: a client may be stopped at any frame)

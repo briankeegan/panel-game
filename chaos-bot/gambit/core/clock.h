@@ -21,7 +21,14 @@ static LOCAL int64_t clockMono;   // (run 660: the decision's work, never set ba
 // every runner -- run 660, insane s21 twice: one decision, 516 ms each, 820762 against 818282 units done, a break line more found in
 // one, two games after it. 0: the wall clock)
 static double clockWorkMs; static LOCAL double clockVirt0;
-static double nowMs(void) { return clockNowOf ? clockNowOf() : clockVirt0 > 0 ? clockVirt0 + (double)clockMono * clockWorkMs : clock_ms(); }
+// (run 662: and each reading of it is work of its own, NOWMS_UNITS -- a loop that waits on the time and steps nothing (search/outlive.c
+// outLean: while nowMs() < until) never saw it move: run 661, every game's decisions stopped at their first such wait, 0/10)
+#define NOWMS_UNITS 64
+static double nowMs(void) {
+  if (clockNowOf) return clockNowOf();
+  if (clockVirt0 > 0) { clockMono += NOWMS_UNITS; return clockVirt0 + (double)clockMono * clockWorkMs; }
+  return clock_ms();
+}
 // A decision begun: its deadline (0: none).
 static LOCAL double clockWentOut;   // when the decision first ran out of time (0: not yet), for the host to time its closing work
 static void clockStart(double due) { clockDue = due; clockShare = 0; clockWork = 0; clockMono = 0; clockAborted = 0; clockWentOut = 0; }

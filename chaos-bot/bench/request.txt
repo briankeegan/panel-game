@@ -2217,6 +2217,10 @@
 #   decision, 516 ms given each, 820762 against 818282 units done, a break line more found in one.
 # run 661 -- + THE CLOCK RUN ON WORK (core/clock.h nowMs, native.c answerOne, play.sh GC_GAMBIT_WORK_RATE 2000): a decision's time is
 #   its question's lead in frames and its own work at 2000 units a ms. 8 colours (s21-22) + insane s21 and chain s22 twice again.
+#   (result, 08:19-08:22 ET 12-03) 0/10, every game early (826-3365): the bot stopped answering -- each game's log ends on a decision
+#   (g4 at 786, its 24th) and the game ran on 4-5 s with no input to the loss. A wait the clock run on work never ended.
+# run 662 -- + every reading of the work clock is work of its own (core/clock.h nowMs: 64 units) + THE STALL WATCH (host.c: a decision
+#   past 1 s of wall time logs where Gambit's thread is, STALL; the library kept beside the log). The same 10 games.
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

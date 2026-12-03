@@ -34,6 +34,8 @@ if [ "${CHAOSBOT_PGO:-1}" = 1 ]; then
   fi
 fi
 [ "$pgo" = 1 ] || (cd "$here/gambit" && clang -O3 -march=native -pthread -fPIC -shared -Wl,-z,nodelete -DPA_HEAP -w native.c host.c -lm -o "$gd/libgambit.so")
+# (run 662: the library kept beside the log -- a STALL line's offsets are read against its symbols, nm)
+cp "$gd/libgambit.so" "$out/" 2>/dev/null || true
 [ -f "$out/cpu.txt" ] && printf '%s | pgo=%s%s\n' "$(head -1 "$out/cpu.txt")" "$pgo" "$pgoNote" > "$out/cpu.txt.new" && mv "$out/cpu.txt.new" "$out/cpu.txt" || true
 cp "$here/gambit/lua/GambitNative.lua" "$here/gambit/lua/board.lua" "$gd/lua/"
 cp "$here/profiles/${CHAOSBOT_PROFILE:-chaos}.words" "$gd/gambit.words"   # (profiles/<name>.words: chaos by default)

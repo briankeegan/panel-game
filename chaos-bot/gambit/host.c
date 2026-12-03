@@ -217,3 +217,39 @@ void hostLog(const char *s) {
   pthread_mutex_lock(&logMu); fputs(s, logFile); fputc('\n', logFile); fflush(logFile); pthread_mutex_unlock(&logMu);
   pthread_mutex_unlock(&logFlushMu);
 }
+
+// (run 662: THE STALL WATCH -- a decision past STALL_MS of wall time has Gambit's thread asked where it is (SIGUSR1, its stack's return
+// addresses kept by the handler), and the frame loop logs them as offsets into the library (STALL lines; the library is kept beside the
+// log, bench/play.sh, for nm). Run 661: four of ten games' decisions stopped for seconds, no line saying where.)
+#include <signal.h>
+#include <execinfo.h>
+#include <dlfcn.h>
+#define STALL_MS 1000
+#define STALL_DEPTH 48
+static pthread_t stallThread; static double stallT0; static int stallArmed, stallFired, stallN, stallReady;
+static void *stallPcs[STALL_DEPTH];
+static double stallNow(void) { struct timespec ts; clock_gettime(CLOCK_MONOTONIC, &ts); return ts.tv_sec * 1000.0 + ts.tv_nsec / 1e6; }
+static void stallHandler(int sig) { (void)sig; stallN = backtrace(stallPcs, STALL_DEPTH); __atomic_store_n(&stallReady, 1, __ATOMIC_RELEASE); }
+void hostStallArm(void) {
+  static int installed;
+  if (!installed) { installed = 1; void *warm[2]; backtrace(warm, 2); struct sigaction sa; memset(&sa, 0, sizeof sa); sa.sa_handler = stallHandler; sigaction(SIGUSR1, &sa, 0); }
+  stallThread = pthread_self(); stallT0 = stallNow(); stallFired = 0;
+  __atomic_store_n(&stallArmed, 1, __ATOMIC_RELEASE);
+}
+void hostStallDisarm(void) { __atomic_store_n(&stallArmed, 0, __ATOMIC_RELEASE); }
+// (the frame loop's, every frame: 1 and a line in `out` when there is one to log)
+int hostStallCheck(char *out, int n) {
+  if (__atomic_load_n(&stallReady, __ATOMIC_ACQUIRE)) {
+    __atomic_store_n(&stallReady, 0, __ATOMIC_RELEASE);
+    int k = snprintf(out, n, "STALL %.0f ms:", stallNow() - stallT0);
+    for (int i = 0; i < stallN && k < n - 40; i++) {
+      Dl_info d; memset(&d, 0, sizeof d);
+      if (dladdr(stallPcs[i], &d) && d.dli_fbase) k += snprintf(out + k, n - k, " %s+0x%lx", d.dli_fname && strstr(d.dli_fname, "gambit") ? "g" : "o",
+                                                         (unsigned long)((char *)stallPcs[i] - (char *)d.dli_fbase));
+      else k += snprintf(out + k, n - k, " ?%p", stallPcs[i]);
+    }
+    return 1;
+  }
+  if (__atomic_load_n(&stallArmed, __ATOMIC_ACQUIRE) && !stallFired && stallNow() - stallT0 > STALL_MS) { stallFired = 1; pthread_kill(stallThread, SIGUSR1); }
+  return 0;
+}

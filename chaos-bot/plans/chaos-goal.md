@@ -1750,3 +1750,9 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 629 (12-03 02:09-02:18 ET): the break search's share 0.40 -- 4/8 (lost chain s21 945 and combo s21 2057 early, insane s21
   20128, insane s22 8599), off: with no break found the planner had 127 ms, the break search 98. Current bot stays 2391f7f (0.55, run
   628, 6/8), sources restored.
+- run 630 (12-03 ET): current bot 2391f7f + THE PIECE'S FOOTING (rank.c 1'k2, outcome.c touchAfter): at eight colours, garbage told of
+  and none on the board, of two that live or are lost alike, the line leaving two or more columns more at the top of the columns the
+  soonest piece lands on first -- a piece rests on its tallest columns alone and only the panels touching it make its break. Run 629
+  chain s21: six rows landed at 946 on one column (col 1 at 7, the rest 4-6) over 23 panels, no break offered in any decision after, lost
+  at 1133 (run 628, same seed, a break offered at the landing, lived). Runs 600-629: first landings with a break offered survived 88/159
+  (55%), without one 19/49 (39%). (The time share is spent: it only matters where no break is found, and 0.40/0.55/0.75 scored 4/6/5.)

@@ -1665,3 +1665,6 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   stop + pre-stop <= 30: a line set up then can land in the health left, where at the drain's first frame only a swap or two can), and,
   so it is not spent for nothing (run 18: planned with the real pool everywhere, it was spent), of two lines that live the one leaving
   more health first (outcome.c hpLeft, rank.c's first key).
+- run 618 (12-02 23:08-23:16 ET): health as a pool -- 3/8 (lost combo s21 14085, insane s21 5853 early, chain s22 11070, thicc s22 11617,
+  insane s22 18618), off: the health key decided one decision in the run; the wider window is what changed the play. Current bot stays
+  4f9d1d6 (run 617), sources restored.

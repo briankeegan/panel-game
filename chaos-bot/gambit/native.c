@@ -172,11 +172,7 @@ static void answerOne(FQuestion *q, Board *b, FAnswer *out) {
   // (run 617: on again -- every lost game since spent its 13 frames at once at the end, holding: all lines lost at plan health 1, the
   // hold winning the tie, where a line that clears within the health actually left could still land (run 614 chain s21, 11499-11512:
   // stop 0, every option lost in 1-6 frames, a three of 3s three swaps away))
-  // (run 618: and from HEALTH_NEAR frames before it drains -- topped, its stop and pre-stop that near their end: a line set up now can
-  // land in the health left, where at the drain's first frame only lines a swap or two long can (run 617); rank.c keeps the pool
-  // unspent wherever a line that does not spend it lives)
-  #define HEALTH_NEAR 30
-  int healthDraining = b->topRow && b->stopTime + b->preStopTime <= HEALTH_NEAR;
+  int healthDraining = b->topRow && b->stopTime == 0 && b->preStopTime == 0;
   if (gnPlanHealth && !healthDraining) { b->health = imin(b->health, gnPlanHealth); b->maxHealth = imin(b->maxHealth, gnPlanHealth); }
   dueFrame = q->at - 1; clockFrameOut = frameOut; rescueOn = 0;
   // (the searches' deadline is the frame loop's own: the start of the frame the decision is cut at -- the one before its move, sooner by

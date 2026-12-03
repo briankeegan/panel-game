@@ -1651,3 +1651,9 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   press guard; apart each acted (613: 76-207 decisions a game) without a score.
 - run 616 (12-02 22:40-22:49 ET): colour 8 whole -- 4/8 (lost combo s21 9038, insane s21 12681, combo s22 7453, thicc s22 3643 early),
   off: lines with a colour-8 three played in 18-169 decisions a game, the score as either half's. Current bot stays 3859509.
+- THE 13 FRAMES THROWN AWAY: every loss spends all 13 health frames at once at its end (healthLostTop 13), the bot holding: it plans at
+  health 1 (profiles' setup, gnPlanHealth -- run 17: kept clear of being topped out at all), so once topped with no stop every line is
+  lost in a frame and the hold wins the tie (run 614 chain s21 11499-11512: stop 0, options lost in 1-6 frames, while a three of 3s lay
+  three swaps away). native.c's healthDraining -- plan with the real pool once it drains -- was made for this (runs 17-18) and switched
+  off at run 33 for a verdict bug since fixed.
+- run 617 (12-02 22:52 ET): current bot 3859509 + healthDraining on (topped, stop 0, pre-stop 0: the search plans with the health left).

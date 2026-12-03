@@ -169,7 +169,10 @@ static void answerOne(FQuestion *q, Board *b, FAnswer *out) {
   // spends health every frame, wins the tie (run 17 insane s1: holds to the loss). There, the real health is planned with, so the search
   // finds the lines that keep the board moving and dig out)
   // (run 33: off -- made when every topped line was judged lost (settles never ended); re-tested against the working verdict)
-  int healthDraining = 0 && b->topRow && b->stopTime == 0 && b->preStopTime == 0;
+  // (run 617: on again -- every lost game since spent its 13 frames at once at the end, holding: all lines lost at plan health 1, the
+  // hold winning the tie, where a line that clears within the health actually left could still land (run 614 chain s21, 11499-11512:
+  // stop 0, every option lost in 1-6 frames, a three of 3s three swaps away))
+  int healthDraining = b->topRow && b->stopTime == 0 && b->preStopTime == 0;
   if (gnPlanHealth && !healthDraining) { b->health = imin(b->health, gnPlanHealth); b->maxHealth = imin(b->maxHealth, gnPlanHealth); }
   dueFrame = q->at - 1; clockFrameOut = frameOut; rescueOn = 0;
   // (the searches' deadline is the frame loop's own: the start of the frame the decision is cut at -- the one before its move, sooner by

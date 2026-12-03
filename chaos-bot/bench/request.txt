@@ -2115,6 +2115,9 @@
 # run 626 -- (result, 01:32-01:41 ET 12-03) 3/8, off -- current bot 8bdf0a2.
 # run 627 -- 8 colours only: current bot 8bdf0a2 BUILT ON A PROFILE MADE ON THE RUNNER (play.sh: profile-guided, 48 8-colour boards,
 #   plain build if any step fails) -- the AMD runners live 73% against ~47% on the Xeons; the same answers on fixed work, faster.
+# run 627 -- (result, 01:45-01:54 ET 12-03) 5/8, kept as the build (pgo=1 on all 8) -- current bot 8bdf0a2.
+# run 628 -- 8 colours only: current bot 8bdf0a2 (profile build) + THE BREAK SEARCH'S SHARE UNDER GARBAGE 0.55 above six colours (was
+#   0.75; 0.9 scored 2/8, 2/8, 3/8) -- the planner's time where no break is found, 59 ms of 277 in run 627.
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

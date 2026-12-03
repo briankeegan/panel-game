@@ -1736,4 +1736,8 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   frames; combo s22 4612 early), pgo=1 on all 8 runners (144 replies, 0 not loaded), all 8 on the Xeon (the ~47%% runner). KEPT as the
   build, not as a bot change: the bot and its answers on fixed work are the same, only faster, and the runners say speed lives (AMD 73%%).
   The bar stays 6/8 (run 620).
+- run 628 (12-03 01:56 ET): current bot 8bdf0a2 (profile build) + the break search's share under garbage 0.55 above six colours (was
+  0.75). The other way, 0.9, scored 2/8, 2/8, 3/8 (runs 103, 530, 577); in run 627, of 7559 decisions under garbage, 41% found no break
+  and gave the break search 191 ms, the planner 59 (wall 277) -- the decisions where every line is lost and the planner's line buys
+  the stop; a break found took 43 ms at the median, 159 at p90 (13% past two thirds of its time).
 

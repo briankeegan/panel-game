@@ -1766,3 +1766,9 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   first-landing panels, holes), but every loss ends spending all 13 health frames at once, holding, with every line judged lost at plan
   health 1 -- the health it dies with is health it never planned with. Run 18 (all 13 planned with) scored 7/8 but ended survivors at
   1-7; the reserve keeps 7 out of the plan.
+- run 631 (12-03 02:44-02:53 ET): the health above a reserve of 7 -- 5/8 (lost thicc s21 3020 early, insane s21 19617, combo s22 5791
+  early), off. It acted in every game: the 5 frames it could plan with were spent by frame 1470-7626 in each, then it played at plan 1
+  on 8; four of the five survivors ended at 8 (healthLostTop 5), none spending more (the bots before ended survivors at 1-5). Current bot
+  stays 2391f7f (run 628, 6/8).
+- run 632 (12-03 ET): current bot 2391f7f + the health above a reserve of 10 -- at 13 the search plans with 3: the allowance is spent as
+  soon as it is given (run 631), so a smaller one -- a top-out of a frame or two on the way to a break, 10 kept for the end.

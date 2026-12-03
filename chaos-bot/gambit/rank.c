@@ -1834,6 +1834,13 @@ static int compareJudged(const Judge *x, const Judge *y) {
     const Judge *nr = t8x < t8y ? x : y, *fr = nr == x ? y : x;
     if (nr->o.lives || (!fr->o.lives && diesAt(nr) >= diesAt(fr))) return (cmpKey = __LINE__, (t8x - t8y));
   }
+  // (run 607, CHAOS, ABOVE SIX COLOURS, UNDER GARBAGE THE COLOURS KEPT A SWAP APART: of two that both live or are lost alike, the one leaving
+  // the colours more zipped by four or more (judge.c spreadOf: pairs of a colour a swap from a match less pairs touching) first --
+  // the Actions logs (840 games of 8 colours): the losses come where no break is in reach, and under garbage at under 100 frames of room
+  // the loss within 1800 frames is 9-10% at a spread of 0 or less against 6% at 6 or more; the decisions before a loss averaged 3, the rest 4.5)
+  if (decQ.b->colors > 6 && decF.under && lx == ly && (lx || lostAlike(x, y)) && !x->o.dead && !y->o.dead &&
+      iabs(x->o.j.spread - y->o.j.spread) >= 4)
+    return (cmpKey = __LINE__, (x->o.j.spread > y->o.j.spread ? -1 : 1));
   // 7e. THE FINISH'S STACK (the owner: zip and flatten for the eights -- multiple combos of eight, quickly, under pressure): in finish
   // them, of two lines every key above leaves equal, the one leaving more crossed seams ready (judge.c seamsOf: one swap finishing two
   // colours at once), then the flatter by FLAT_ROWS or more, then the more zipped (judge.c spreadOf) -- under garbage too, where no eight

@@ -2051,6 +2051,9 @@
 # run 605 -- (result, 19:37-19:45 ET 12-02) fuel raise at 4W: 2/8, off; the raise was never pressed (the game takes none there).
 # run 606 -- 8 colours only: current bot 168f23f + A BREAK KEPT IN REACH above six colours (vanilla 7f4d709234+16a84cc3b5; decide.c,
 #   rank.c) -- the mined logs: at <20 frames of room a break was found in 62% of moments lived, 16% of moments lost.
+# run 606 -- (result, 19:50-19:58 ET 12-02) a break kept in reach: 2/8, off; crisis boards still had no break (its own logs).
+# run 607 -- 8 colours only: current bot 168f23f + UNDER GARBAGE THE COLOURS KEPT A SWAP APART above six colours (rank.c: spread by 4+
+#   among lines alike) -- mined logs: hazard 9-10% at spread <=0 vs 6% at 6+ (tight room); spread before losses 3 vs 4.5.
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

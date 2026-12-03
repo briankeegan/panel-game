@@ -542,9 +542,11 @@ static void walkKeys(Keys *k, int32_t at, const Board *b) { if (tightAt(allowanc
 // ---------------------------------------------------------------- pacing
 // How soon an answer can be had, in frames: half again the slowest of the last few.
 static int soon(void) {
+  // (run 660: in frames of the game's own 60 a second, and each answer counted at a reaction's frames, its most -- what an answer took
+  // and how long the runner's frames were are the runner's, and with them the frame each question was asked for differed run to run)
   double worst = 300;
-  if (F.nthinking) { worst = 0; for (int i = 0; i < F.nthinking; i++) if (F.thinking[i] > worst) worst = F.thinking[i]; }
-  return imax(6, imin(600, (int)__builtin_ceil(worst / F.msPerFrame * 1.5)));
+  if (F.nthinking) worst = (F.reaction + 1) * (1000.0 / 60);
+  return imax(6, imin(600, (int)__builtin_ceil(worst / (1000.0 / 60) * 1.5)));
 }
 static int aheadOf(void) { return imax(F.ahead, soon()); }
 static uint32_t frand(void) { F.rnd = F.rnd * 1664525u + 1013904223u; return F.rnd >> 8; }
@@ -1329,7 +1331,11 @@ static void frontNew(int reaction, int ahead, int gap, int jitter) {
   F.nextId = nextId ? nextId : 1;
   F.reaction = reaction; F.ahead = ahead; F.gap = gap; F.jitter = jitter;
   F.msPerFrame = 1000.0 / 60; F.limit = 1 << 20; F.window = 600;   // chaos: no input allowance (plans/chaos-goal.md §6)
-  F.rnd = (uint32_t)fNow();
+  // (run 660: THE PAUSE'S DRAW SEEDED THE SAME EVERY GAME -- seeded off the wall clock, the jitter after a calm swap (calmGap: the
+  // profile's gap and 0-16 frames) was drawn differently every run, and every game played differently from its first calm swap: runs
+  // 638 and 655, one bot, one board, the same zip at 263 and 267, two games after it. The owner: the bot's moves are its own choice,
+  // the same on every run)
+  F.rnd = 0x9E3779B9u;
   memset(wasGarbage, 0, sizeof wasGarbage);
   swapRingN = 0; for (int i = 0; i < SWAPRING; i++) swapRingAt[i] = NUL;
 }

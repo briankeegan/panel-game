@@ -12,13 +12,14 @@ double clock_ms(void) __attribute__((import_module("env"), import_name("clock_ms
 // thread's job keeps its own share -- decide.c readyJob)
 static double clockDue = 0; static LOCAL double clockShare = 0;   // the decision's deadline and the share in force (ms since the epoch; 0: none)
 static LOCAL int64_t clockWork;
+static LOCAL int64_t clockMono;   // (run 660: the decision's work, never set back by a job's own count -- logged against its wall time)
 static LOCAL int32_t clockAborted;
 // (the time a decision reads: the host's, or a replay's, which runs on the work done -- test/decide_check.c)
 static double (*clockNowOf)(void);
 static double nowMs(void) { return clockNowOf ? clockNowOf() : clock_ms(); }
 // A decision begun: its deadline (0: none).
 static LOCAL double clockWentOut;   // when the decision first ran out of time (0: not yet), for the host to time its closing work
-static void clockStart(double due) { clockDue = due; clockShare = 0; clockWork = 0; clockAborted = 0; clockWentOut = 0; }
+static void clockStart(double due) { clockDue = due; clockShare = 0; clockWork = 0; clockMono = 0; clockAborted = 0; clockWentOut = 0; }
 // A SEARCH'S SHARE: within the decision's deadline, a search may stop sooner -- at `by`. Shares nest, a share never past the one it is
 // taken in (0: none); the old one comes back after.
 static double clockShareBegin(double by) { double old = clockShare; clockShare = old && (!by || old < by) ? old : by; return old; }
@@ -51,7 +52,7 @@ static int clockOut(void) {
   if (clockDue && t >= clockDue && !clockWentOut) clockWentOut = t;
   return (clockShare && t >= clockShare) || (clockDue && t >= clockDue);
 }
-static void clockCharge(int64_t units) { clockWork += units > 0 ? units : 1; }
+static void clockCharge(int64_t units) { clockWork += units > 0 ? units : 1; clockMono += units > 0 ? units : 1; }
 EXPORT(gb_clock_start) void gb_clock_start(double due) { clockStart(due); }
 EXPORT(gb_clock_work) int gb_clock_work(void) { return (int)clockWork; }
 #endif

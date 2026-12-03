@@ -226,7 +226,8 @@ static void answerOne(FQuestion *q, Board *b, FAnswer *out) {
       s = at + 2; while (*s >= '0' && *s <= '9') s++;
     }
   }
-  snprintf(line + k, sizeof line - (unsigned long)k, "%s wallMs=%d out=%d heapMB=%d", s, (int)(clock_ms() - t0), clockWentOut ? (int)(clock_ms() - clockWentOut) + 1 : 0, hostHeapMB());
+  snprintf(line + k, sizeof line - (unsigned long)k, "%s wallMs=%d out=%d heapMB=%d wk=%lld/%d", s, (int)(clock_ms() - t0), clockWentOut ? (int)(clock_ms() - clockWentOut) + 1 : 0, hostHeapMB(),
+           (long long)clockMono, (int)(due - t0));   // (run 660: the work done and the time given, for a clock run on work)
   flog(line);
   hostLogFlush();   // (the log written on Gambit's thread, between decisions: the game's frame never waits on the disk)
   // (a life not kept: the last decision's board, then this one -- GAMBITK)
@@ -433,7 +434,7 @@ void gn_match(void) {
   statsOut();
   lastClock = NUL;
   frontNew(gnReaction, gnAhead, gnGap, gnJitter);
-  gb_switch_game((uint32_t)clock_ms());
+  gb_switch_game(0x9E3779B9u);   // (run 660: the same seed every game -- front.c frontNew)
   // (the frame clock and the closing times are this game's: the last game's slowest closings would cut this one's decisions short)
   nclose = 0; frameCounter = 0;
   __atomic_store_n(&gameFrame, 0, __ATOMIC_SEQ_CST); __atomic_store_n(&gameBurst, 0, __ATOMIC_SEQ_CST); dueFrame = 0;

@@ -2208,6 +2208,10 @@
 #   key decided 1 decision -- between waves the later loss (SURVIVAL FIRST, THE LATER LOSS) decides first (97 decisions).
 # run 659 -- a79f1b2 + THE NEXT WAVE'S MATERIAL KEPT BEFORE THE LATER LOSS: above six colours, garbage queued and none on the board, of two
 #   lines that neither live nor break, lost within a break's time (rankSave), the fewer panels cleared first. 8 colours (s21-22).
+# run 659 -- (result, 07:56-08:05 ET 12-03) 8/8 -- THE 8-COLOUR BAR MET on bot 219bb95; the key decided 66 decisions (0-26 a game).
+# run 660 -- 219bb95 + THE BOT'S OWN DRAWS THE SAME EVERY RUN: the pause after a calm swap seeded the same every game (front.c, was the
+#   wall clock), the question's lead in the game's frames (front.c soon), the work of each decision logged (wk=). 8 colours (s21-22),
+#   and insane s21 and chain s22 played twice more: the same game on two runners, move for move, if the bot is its own.
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8
@@ -2216,3 +2220,5 @@ chain_garbage 22 9 9 1 21600 10 colors=8
 combo_storm 22 9 9 1 21600 10 colors=8
 thicc_combo_storm 22 9 9 1 21600 10 colors=8
 insane_combo_storm 22 9 9 1 21600 10 colors=8
+insane_combo_storm 21 9 9 1 21600 10 colors=8
+chain_garbage 22 9 9 1 21600 10 colors=8

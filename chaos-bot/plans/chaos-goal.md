@@ -1716,3 +1716,9 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 625 (12-03 01:18-01:27 ET): no holding out the end -- 5/8 (lost chain s21 7573, thicc s21 2932 early, insane s22 12225),
   off: the rule decided 8 decisions in the run (k1377) -- the holds near the end are put first by keys before it. Current bot stays
   8bdf0a2 (run 620, 6/8), sources restored.
+- run 626 (12-03 01:32 ET): current bot 8bdf0a2 + NO CANYON DUG A CLEAR AT A TIME: run 117's rule (of two lines breaking nothing under
+  garbage at 8 colours, the one digging W more empty cells under it goes after, unless it outlives by a quarter break) never saw a
+  canyon dug in clears of 3-7; once W or more empty cells stand under the garbage (gapOf), a three's worth deeper is the dig. Run 625
+  chain s21 ~7000-7470: 33 panels to 23, columns 1-4 emptied from row 3 to 9 under three rows of garbage resting on column 0 alone,
+  lost at 7573; runs 619 insane s22 and 622 insane s22 lost over the same well between towers.
+

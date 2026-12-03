@@ -2109,6 +2109,9 @@
 # run 624 -- (result, 01:06-01:15 ET 12-03) 3/8, off -- current bot 8bdf0a2.
 # run 625 -- 8 colours only: current bot 8bdf0a2 + NO HOLDING OUT THE END (rank.c: the hold's board lost inside a break's time, a
 #   line that moves lost no sooner on its own board goes first -- the walk charge alone had put the hold first).
+# run 625 -- (result, 01:18-01:27 ET 12-03) 5/8, off -- current bot 8bdf0a2.
+# run 626 -- 8 colours only: current bot 8bdf0a2 + NO CANYON DUG A CLEAR AT A TIME (rank.c run 117's rule: once W or more empty cells
+#   stand under the garbage, a line digging a three's worth deeper goes after one that does not).
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

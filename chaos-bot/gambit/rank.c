@@ -1796,6 +1796,15 @@ static int compareJudged(const Judge *x, const Judge *y) {
     }
     // 4. (neither lives) a break in reach once the next block lands
     if (x->readyNext != NOT_ASKED && y->readyNext != NOT_ASKED && x->readyNext != y->readyNext) return (cmpKey = __LINE__, (x->readyNext ? -1 : 1));
+    // 4'. (run 656, neither lives, lost alike) ABOVE SIX COLOURS, UNDER A THREE'S STOP, A CLEAR BEFORE THE HOLD -- run 638's rule (1'')
+    // for any clear, in the list or outside it: garbage on the board or on its way and the stop left under what a three awards, a clear
+    // that breaks nothing is stop bought, where the hold buys nothing. Run 655 insane s21 9282-9324: the hold put over a clear outside
+    // the list by 5. four decisions running, 15 queued, the stop run from 98 to 56; lost at 9351
+    if (decQ.b->colors > 6 && x->hold != y->hold && (decF.under || garbageComing()) &&
+        imax(decQ.b->stopTime + decQ.b->preStopTime, decQ.b->shakeTime) < STOP_THREE) {
+      const Judge *m = x->hold ? y : x;
+      if (clears(m) && !(m->apBroke > 0)) return (cmpKey = __LINE__, (x->hold ? 1 : -1));
+    }
     // 5. (neither lives) within the list before outside it -- but not between two breaks under garbage: every mode defends itself while
     // it attacks, and of two breaks that both die the list's ask is not what decides -- the garbage they break (7b) and the material they
     // leave (6, 7a) do (run 441, big chain: a combo that breaks is outside a list of 8-chains, and was ranked below a plain three)

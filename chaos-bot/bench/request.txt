@@ -2192,6 +2192,10 @@
 # run 654 -- Challenge Mode (Impossible 11:5-8, s41-42) on the current bot a79f1b2, unchanged: the last mode.
 # run 654 -- (result, 06:52-06:58 ET 12-03) 8/8 -- THE CHALLENGE BAR MET on current bot a79f1b2: every mode has reached 7/8 in turn.
 # run 655 -- THE SWEEP on a79f1b2, unchanged: 8 colours (s21-22) first -- it reached 7/8 on 852028f (run 638), before runs 646-653.
+# run 655 -- (result, 06:59-07:08 ET 12-03) 6/8 -- under the bar (lost chain s21 12866 no-line, insane s21 9351). The 8-colour play is
+#   852028f's (runs 646-653 act on quiet boards and queues of 25, neither met at 8 colours); 655 and 638 part at frame ~263 by search timing.
+# run 656 -- a79f1b2 + ABOVE SIX COLOURS, UNDER A THREE'S STOP, A CLEAR BEFORE THE HOLD (rank.c 4', neither lives, lost alike): run 638's
+#   rule for any clear, in the list or outside it. 8 colours (s21-22).
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

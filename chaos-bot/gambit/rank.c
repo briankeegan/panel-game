@@ -1179,7 +1179,14 @@ static int compareJudged(const Judge *x, const Judge *y) {
         // insane s22 7060-7100 (11 queued): a carry lost at 213, 195, 173 (promising 369, 351, 329) kept over entries lost at 304, 286, 225
         // (promising 349, 331, 347), lost at 7635)
         !(1 && !c->o.lives && !o->o.lives && !o->o.dead &&
-          lostAtOf(o->o.lostAt, o->hold) - lostAtOf(c->o.lostAt, c->hold) >= rankSave / 4))
+          lostAtOf(o->o.lostAt, o->hold) - lostAtOf(c->o.lostAt, c->hold) >= rankSave / 4) &&
+        // (run 679: nor over a line that leaves a lower tower, neither breaking, the garbage on the board or on its way, lost no more than
+        // a quarter of a break's time sooner -- the tower rule below, which the plan kept went ahead of. Run 678 8 colours 3/8: insane s22
+        // lost at 12262, column 1 at row 9 over the rest at 4-6 holding the slab (11375-11870); insane s21 lost at 16223, columns 1-2 at
+        // row 8 over 3-6 at 4-6 under a four-row slab (15834); thicc s22 lost at 20249, the edges at 8 over a middle at 5 (19350): in the
+        // last 3000 frames the plan kept and the line in progress decided 37-74 decisions a game, the tower rule none in the top eight)
+        !((decF.under || garbageComing()) && !c->o.lives && !o->o.lives && !(c->apBroke > 0) && !(o->apBroke > 0) &&
+          o->o.towerAfter >= 0 && c->o.towerAfter >= 0 && o->o.towerAfter < c->o.towerAfter && diesAt(o) + rankSave / 4 >= diesAt(c)))
       return (cmpKey = __LINE__, (x->carried ? -1 : 1));
   }
   // 1. READY WHEN IT LANDS (the owner: just be ready -- the stack raised, the garbage on its way): with garbage on its way and none on the

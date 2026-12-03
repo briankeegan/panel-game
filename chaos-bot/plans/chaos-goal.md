@@ -1691,3 +1691,7 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   clause off; run 216's own-board clause stays).
 - run 622 (12-03 00:36-00:43 ET): the plan kept over a credited quarter break -- 5/8 (lost chain s21 1904 early, combo s22 4936 early,
   insane s22 16047), off: current bot stays 8bdf0a2 (run 620, 6/8), sources restored.
+- run 623 (12-03 00:51 ET): current bot 8bdf0a2 + two search workers (GC_GAMBIT_WORKERS 2) -- the losses since run 604 are every line lost
+  in the stop left (76 of 76 health 0; 67 of them with 16+ panels, no clear found in time), the search is wall-clock bound, the faster
+  runners live more (>=3850 MHz 53% vs 45%), two of the four cpus sit idle; the 308-313 line ran with two workers (35/48), the current
+  line (run 227's) never has since run 602.

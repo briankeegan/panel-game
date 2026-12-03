@@ -2100,6 +2100,9 @@
 # run 621 -- (result, 00:25-00:32 ET 12-03) 4/8, off -- current bot 8bdf0a2.
 # run 622 -- 8 colours only: current bot 8bdf0a2 + THE PLAN KEPT over a line credited a quarter break later (run 202's clause off; run
 #   216's own-board clause kept) -- as lostAlike since run 620.
+# run 622 -- (result, 00:36-00:43 ET 12-03) 5/8, off -- current bot 8bdf0a2.
+# run 623 -- 8 colours only: current bot 8bdf0a2 + TWO SEARCH WORKERS (GC_GAMBIT_WORKERS 2, play.sh) on the runners' two idle cpus --
+#   the losses are no line found in the stop left, the search is wall-clock bound, and the faster runners live more (53% vs 45%).
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

@@ -1646,3 +1646,6 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 615 (12-02 22:28-22:37 ET): run 313's bot as it ran -- 3/8 (lost chain s21 17840, thicc s21 6075, insane s21 4856 early, chain
   s22 18649, insane s22 15647), off: its 35/48 of runs 308-313 does not hold on today's harness. Current bot stays 3859509 (sources and
   play.sh's no workers restored).
+- run 616 (12-02 22:40 ET): current bot 3859509 + colour 8 whole -- run 612's finders (k <= 8) and run 613's three of colour 8 no wasted
+  three, together: the only three that buys stop alone (60 frames) both seen by the bot's own finders and let through the judge and the
+  press guard; apart each acted (613: 76-207 decisions a game) without a score.

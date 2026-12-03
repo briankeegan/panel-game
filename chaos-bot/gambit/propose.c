@@ -451,7 +451,7 @@ static int twinRowFixAll(const int32_t *row, const uint8_t *ok, int cx, int32_t 
 }
 static int twinThree(int32_t g[][W + 2], int top) {
   for (int r = 1; r <= top; r++) for (int c = 1; c <= W; c++) {
-    int32_t k = g[r][c]; if (!(k > 0 && k < 8)) continue;
+    int32_t k = g[r][c]; if (!(k > 0 && k <= 8)) continue;
     if (c + 2 <= W && g[r][c + 1] == k && g[r][c + 2] == k) return 1;
     if (r + 2 <= top && g[r + 1][c] == k && g[r + 2][c] == k) return 1;
   }
@@ -459,7 +459,7 @@ static int twinThree(int32_t g[][W + 2], int top) {
 }
 // (a three through cell (r, c) -- along its row or its column: what a swap there makes, the board's own threes elsewhere left out)
 static int twinThreeAt(int32_t g[][W + 2], int top, int r, int c) {
-  int32_t k = g[r][c]; if (!(k > 0 && k < 8)) return 0;
+  int32_t k = g[r][c]; if (!(k > 0 && k <= 8)) return 0;
   int n = 1; for (int x = c - 1; x >= 1 && g[r][x] == k; x--) n++; for (int x = c + 1; x <= W && g[r][x] == k; x++) n++;
   if (n >= 3) return 1;
   n = 1; for (int y = r - 1; y >= 1 && g[y][c] == k; y--) n++; for (int y = r + 1; y <= top && g[y][c] == k; y++) n++;
@@ -538,7 +538,7 @@ static int twinScan(Board *b, int32_t g[][W + 2], uint8_t ok[][W + 2], int *topO
   for (int r = 1; r <= H; r++) for (int c = 1; c <= W; c++) {
     g[r][c] = cellAt(b, r, c);
     int32_t s = b->p[r][c].f[STATE];
-    if (g[r][c] > 0 && g[r][c] < 8 && (s == MATCHED || s == POPPING || s == POPPED)) g[r][c] = TWIN_GONE;
+    if (g[r][c] > 0 && g[r][c] <= 8 && (s == MATCHED || s == POPPING || s == POPPED)) g[r][c] = TWIN_GONE;
     if (g[r][c] != 0) top = r;
   }
   if (top > b->topCurRow) top = b->topCurRow;
@@ -546,19 +546,19 @@ static int twinScan(Board *b, int32_t g[][W + 2], uint8_t ok[][W + 2], int *topO
   uint32_t any[MAXROWS + 2];
   // (and each row's cells that can be sorted, by colour: a trigger row needs one of each colour it asks, three where an arm asks two
   // more -- the swaps only move colours between such cells, so a row short of them sorts into no trigger, and is not asked)
-  uint8_t has[MAXROWS + 2][8];
-  for (int r = 1; r <= top; r++) { any[r] = 0; for (int k = 0; k < 8; k++) has[r][k] = 0;
-    for (int c = 1; c <= W; c++) { ok[r][c] = g[r][c] > 0 && g[r][c] < 8 && b->p[r][c].f[STATE] == NORMAL && (r == 1 || (g[r - 1][c] != 0 && b->p[r - 1][c].f[STATE] == NORMAL)); any[r] += ok[r][c]; if (ok[r][c]) has[r][g[r][c]]++; } }
+  uint8_t has[MAXROWS + 2][9];
+  for (int r = 1; r <= top; r++) { any[r] = 0; for (int k = 0; k < 9; k++) has[r][k] = 0;
+    for (int c = 1; c <= W; c++) { ok[r][c] = g[r][c] > 0 && g[r][c] <= 8 && b->p[r][c].f[STATE] == NORMAL && (r == 1 || (g[r - 1][c] != 0 && b->p[r - 1][c].f[STATE] == NORMAL)); any[r] += ok[r][c]; if (ok[r][c]) has[r][g[r][c]]++; } }
   if (rows) { *rows = 0; for (int r = 1; r <= top; r++) *rows += any[r] == W; }
   int nb = 0;
   // (a side row's cost depends on the column, the two colours and which of them it holds -- not on the trigger row or the runs' lengths:
   // asked once a column, kept by colour pair and row; -2 not asked yet)
-  static LOCAL signed char sideCost[8][8][MAXROWS + 2][4];
+  static LOCAL signed char sideCost[9][9][MAXROWS + 2][4];
   for (int c = 1; c < W; c++) {
   memset(sideCost, -2, sizeof sideCost);
   for (int r = 1; r <= top; r++) {
     if (!any[r]) continue;
-    for (int32_t X = 1; X < 8; X++) for (int32_t Y = 1; Y < 8; Y++) for (int hx = 0; hx <= 2; hx += 2) for (int hy = 0; hy <= 2; hy += 2) {
+    for (int32_t X = 1; X <= 8; X++) for (int32_t Y = 1; Y <= 8; Y++) for (int hx = 0; hx <= 2; hx += 2) for (int hy = 0; hy <= 2; hy += 2) {
       if (X == Y || (hx && c - 2 < 1) || (hy && c + 3 > W)) continue;
       if (has[r][X] < 1 + hx || has[r][Y] < 1 + hy) continue;
       RowFix trig; int tc = trigFix(g[r], ok[r], c, X, Y, hx, hy, &trig);
@@ -619,7 +619,7 @@ static int twinSort(const Board *b, int32_t g[][W + 2], uint8_t ok[][W + 2], int
 }
 // (a three the swap at (r, l) makes: 1 along the row, 2 down a column, 0 none)
 static int twinThreeKind(int32_t h[][W + 2], int top, int r, int l) {
-  for (int c = l; c <= l + 1; c++) { int32_t k = h[r][c]; if (!(k > 0 && k < 8)) continue;
+  for (int c = l; c <= l + 1; c++) { int32_t k = h[r][c]; if (!(k > 0 && k <= 8)) continue;
     int n = 1; for (int x = c - 1; x >= 1 && h[r][x] == k; x--) n++; for (int x = c + 1; x <= W && h[r][x] == k; x++) n++;
     if (n >= 3) return 1;
     n = 1; for (int y = r - 1; y >= 1 && h[y][c] == k; y--) n++; for (int y = r + 1; y <= top && h[y][c] == k; y++) n++;
@@ -943,7 +943,7 @@ static int wayLines(Cand *out, int n, int cap) {
 static int32_t zipOffered;   // (the zips this decision offered: the log's)
 static int32_t zipSpread(int32_t g[][W + 2], int top) {
   int32_t staged = 0, touching = 0;
-  #define ZC(r, c) ((r) >= 1 && (r) <= top && (c) >= 1 && (c) <= W && g[r][c] > 0 && g[r][c] < 8 ? g[r][c] : 0)
+  #define ZC(r, c) ((r) >= 1 && (r) <= top && (c) >= 1 && (c) <= W && g[r][c] > 0 && g[r][c] <= 8 ? g[r][c] : 0)
   for (int r = 1; r <= top; r++) for (int c = 1; c <= W; c++) {
     int32_t v = ZC(r, c); if (!v) continue;
     if (ZC(r + 1, c) == v) touching++;
@@ -1040,7 +1040,7 @@ static int zipLines(const Read *R, Cand *out, int n, int cap) {
     int32_t v = cellAt(b, r, c); const int32_t *f = b->p[r][c].f;
     g[r][c] = f[STATE] == NORMAL ? v : -1;
     if (v != 0) top = r;
-    ok[r][c] = v > 0 && v < 8 && f[STATE] == NORMAL && (r == 1 || (cellAt(b, r - 1, c) != 0 && b->p[r - 1][c].f[STATE] == NORMAL));
+    ok[r][c] = v > 0 && v <= 8 && f[STATE] == NORMAL && (r == 1 || (cellAt(b, r - 1, c) != 0 && b->p[r - 1][c].f[STATE] == NORMAL));
   }
   if (top > (b->height ? b->height : 12) - ZIP_ROOM) return n;   // (a stack this high is lowered, not sorted)
   if (top > b->topCurRow) top = b->topCurRow;
@@ -1094,7 +1094,7 @@ static int cutLines(const Read *R, Cand *out, int n, int cap) {
     const int32_t *f = P(b, r, c)->f;
     int clearing = f[STATE] == MATCHED || f[STATE] == POPPING || f[STATE] == POPPED;
     int falls = f[STATE] == FALLING || f[STATE] == HOVERING || (SETB(f[CHAINING]) && f[STATE] != NORMAL) || (!clearing && popsUnder[r][c] > 0);
-    if (f[ISGARBAGE] || f[COLOR] <= 0 || f[COLOR] >= 8 || clearing || !falls) continue;
+    if (f[ISGARBAGE] || f[COLOR] <= 0 || f[COLOR] > 8 || clearing || !falls) continue;
     int land = r - popsUnder[r][c];
     while (land > 1) { const int32_t *u = P(b, land - 1, c)->f; if (u[COLOR] != 0 && !moving[land - 1][c] && !(u[STATE] == MATCHED || u[STATE] == POPPING || u[STATE] == POPPED)) break; land--; }
     static const int dr[6] = { 0, 0, 0, 0, -1, -2 }, dc[6] = { -2, -1, 1, 2, 0, 0 };

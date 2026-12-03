@@ -2269,13 +2269,14 @@
 # run 669 -- THE WALL CLOCK AGAIN (play.sh GC_GAMBIT_WORK_RATE 0: every path of the work clock off): 8 colours on the work clock
 #   6,4,4,4,3,3 of 8 (663-668) against 8 and 6 on the wall (659-660). Kept: the pause's seed and the question's lead (run 660), the
 #   design's seed off the work (664), the stall watch. The same 10 games.
-chain_garbage 21 9 9 1 21600 10 colors=8
-combo_storm 21 9 9 1 21600 10 colors=8
-thicc_combo_storm 21 9 9 1 21600 10 colors=8
-insane_combo_storm 21 9 9 1 21600 10 colors=8
-chain_garbage 22 9 9 1 21600 10 colors=8
-combo_storm 22 9 9 1 21600 10 colors=8
-thicc_combo_storm 22 9 9 1 21600 10 colors=8
-insane_combo_storm 22 9 9 1 21600 10 colors=8
-insane_combo_storm 21 9 9 1 21600 10 colors=8
-chain_garbage 22 9 9 1 21600 10 colors=8
+#   (result, 10:00-10:10 ET 12-03) 10/10 -- 8 COLOURS 8/8 on bot be5fe41 (the wall clock; 219bb95 + the free determinism), both
+#   twins lived, 0 late, no stall.
+# run 670 -- the sweep on bot be5fe41, unchanged: 7 colours (s23-24).
+chain_garbage 23 9 9 1 21600 10 colors=7
+combo_storm 23 9 9 1 21600 10 colors=7
+thicc_combo_storm 23 9 9 1 21600 10 colors=7
+insane_combo_storm 23 9 9 1 21600 10 colors=7
+chain_garbage 24 9 9 1 21600 10 colors=7
+combo_storm 24 9 9 1 21600 10 colors=7
+thicc_combo_storm 24 9 9 1 21600 10 colors=7
+insane_combo_storm 24 9 9 1 21600 10 colors=7

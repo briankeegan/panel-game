@@ -2173,6 +2173,9 @@
 # run 646 -- (result, 05:34-05:39 ET 12-03) 6/8, KEPT -- current bot a762dc9 (15:6 lost both seeds at the wall, 25.5/26.7 a minute).
 # run 647 -- Line Clear: bot a762dc9 + the material floor in every game from the start (run 399's) -- was only once garbage had come,
 #   so a stage that never sees any kept no panels for its chains (15:6 on 18-33 panels, designs of 1 link).
+# run 647 -- (result, 05:43-05:48 ET 12-03) 6/8, KEPT -- current bot 3496975 (15:6 s35 at 36.6 a minute lost to the wall: its last chain's
+#   rows landed after it; 15:6 s36 slow at 22.2).
+# run 648 -- Line Clear: bot 3496975 + TA_WALL_FRAMES 300, was 150 -- the chain going stops in time for its rows to land before the wall.
 challenge 35 9 9 1 21600 10 challenge=15:3
 challenge 35 9 9 1 21600 10 challenge=15:4
 challenge 35 9 9 1 21600 10 challenge=15:5

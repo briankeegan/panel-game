@@ -1253,7 +1253,10 @@ typedef struct { const Judge *top, *line; int32_t name, nlive, ncands, urgent, w
 // (run 646, run 472's -- THE GAME'S CLOCK: a match with a time limit (bench/play.sh GC_GAMBIT_TIME_LIMIT, in frames; unset or 0 none) sends
 // a chain's rows only when the chain ends, so within TA_WALL_FRAMES of the limit the chain going is no longer extended and the chain is let
 // end. Read on the stage's own clock, the stopwatch (runs 383, 427))
-#define TA_WALL_FRAMES 150
+// (run 648: 300, was 150 -- run 647 Line Clear 15:6 s35 sent 36.6 rows a minute (34.4 won it in run 472) and lost: its last chain, begun ~500
+// frames before the wall, was extended to 11 links until ~175 before it and ended ~70 before it -- its rows land 60 frames after the chain
+// ends (GARBAGE_DELAY_LAND_TIME), so they came after the wall. At 300 the chain going stops in time for the links set to fall and land)
+#define TA_WALL_FRAMES 300
 char *getenv(const char *);
 static int32_t gameTimeLimit(void) {
   static int32_t lim = -1;

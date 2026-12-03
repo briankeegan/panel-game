@@ -1561,3 +1561,8 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 605 (12-02 19:37-19:45 ET): fuel raise at 4W -- 2/8, off. The raise was never pressed (raises 0; offered in 0 decisions: fuel=2:1
   never) -- the game takes no manual raise on these boards (chaosRaisable: something moving, the top row, the raise lock), so the
   starved board is not refilled by raising; panels must be kept, not spent.
+- **WHAT DECIDES A LOSS (mined, 840 games):** losers match survivors at the same frame (panels, queue, room ~105 frames) until ~300
+  frames before the loss -- the bot always plays at ~100 frames of room, and a loss is a crisis it has no break for: at <20 frames of
+  room, break found 62% (lived) vs 16% (lost), search cut 15% vs 9% -- no break existed in reach, not a short search. 5% a 1800 frames
+  compounds to ~50% a game. The lever: a break kept in reach before the crisis.
+- run 606 (12-02 ~20:00 ET): current bot 168f23f + a break kept in reach above six colours (vanilla 7f4d709234+16a84cc3b5).

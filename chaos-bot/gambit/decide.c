@@ -864,7 +864,9 @@ static int ranked(const Read *R, const Found *S) {
   readyShare(0); readyFresh = 0; readyKnownOnly = 0;
   sortJudged(order, n);
   // (none lives: each is asked too whether a break is in reach once the next block lands -- the order puts those first)
-  if (!(n && order[0]->o.lives)) {
+  // (run 606, vanilla 7f4d709234 (runs 302/309): above six colours, with garbage on the board or on its way, each is asked too -- the Actions
+  // logs (972 games of 8 colours): at under 20 frames of room, a break was found in 62% of the moments lived through and 16% of the lost)
+  if (!(n && order[0]->o.lives) || (decQ.b->colors > 6 && (decF.under || garbageComing()))) {
     int own = 0; for (int i = 0; i < n; i++) own += !EXTRA(order[i]);
     for (int i = 0; i < n; i++) if (!EXTRA(order[i])) { readyShare(own--); readyNextFor(order[i]); }
     readyShare(0); sortJudged(order, n);

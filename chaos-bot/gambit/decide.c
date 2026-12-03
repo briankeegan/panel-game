@@ -423,9 +423,15 @@ static int readBoard_(Read *R) {
   // (TIME ATTACK'S RAISE: no design being built and the stack under its top -- the owner: flatten, raise to the top, then the chain; no
   // garbage is coming, so the rows are raised as they are, never held to a break's readiness. The top is TA_TOP less each row the tallest
   // column stands over the shortest past TA_EVEN: an uneven stack raised to TA_TOP puts its tallest column where the rise ends it)
-  int32_t taTo = TA_TOP - imax(0, evenOf(decQ.b) - TA_EVEN);
+  // (run 281: above six colours the top lowered only past TA_EVEN + 1 rows of unevenness -- seven colours flatten slowly, and runs 277-280's
+  // 15:6 stood on ~30 panels: the chain going takes a falling chain on with the panels there are; run 258 took the lowering off whole)
+  int32_t taTo = TA_TOP - imax(0, evenOf(decQ.b) - (decQ.b->colors > 6 ? TA_EVEN + 1 : TA_EVEN));
   int taRaise = ruleNoEnemy && !opening && !refill && !R->topped && !R->taDying && !taOn && panelTop(decQ.b) < taTo;
   if (taRaise) to = taTo;
+  // (run 253: and with nobody across the opening raises to time attack's top too, not to the chaos ceiling, which keeps room for blocks
+  // that cannot come there -- run 247 tried it on run 241's bot (the design never built then): rows a minute up, one stage fewer. Now the
+  // design is searched and built (runs 251-252): Line Clear 15:6 at 28-29 rows a minute where about 32 are asked)
+  if (ruleNoEnemy && opening && !R->topped && taTo > to) to = taTo;
   raiseRefill = refill; raiseOpening = opening; raiseTo = to;
   int32_t rowsUp = to - (opening ? fullTop(decQ.b) : panelTop(decQ.b));
   if (chaosFuelRaise) { to = panelTop(decQ.b) + 1; rowsUp = 1; }   // (one row at a time: the next decision asks again)
@@ -494,6 +500,11 @@ static int readBoard_(Read *R) {
     // (the opening's raise a row a decision: the next decision looks again, and garbage told of meanwhile stops it where the board lives
     // through it -- set 86 large_garbage 2 finish: four rows raised at 192 in one go, a tall block told of at 209, the board lost at 744)
     if (opening && rows > 1) rows = 1;
+    // (and the opening's raise never takes the tallest column past OPEN_TOP rows (vanilla GameCreator 97d4a50f78 + 33e255e18d, ported run
+    // 311) -- garbage is coming in every game with somebody across: run 310 8 colours lost insane s21 at 4115 and s22 at 2762, both early;
+    // vanilla: a start whose column stood seven rows raised to nine, blocks landing on it at 455, lost by 900. Time attack keeps its own top)
+    #define OPEN_TOP 6
+    if (opening && !ruleNoEnemy) rows = imin(rows, OPEN_TOP - panelTop(rq.b));
     if (rows <= 0) { R->up = R->low = 0; raiseWait = 0; } else to = fullTop(rq.b) + rows;
   }
   R->to = to;
@@ -573,9 +584,6 @@ static double saveRoomMs(void) { return C2.due ? C2.due - C2.margin - nowMs() : 
 #define COMBO_WAIT 30   // (the frames between the waits tried)
 #define COMBO_WAIT_MAX 120
 static int32_t comboTimed;   // (the frames waited for a combo this decision, 0 none: the log's timed=)
-#define STOP_WAIT 20       // (run 608: the frames between the waits tried for a line timed for its stop, topped out)
-#define STOP_WAIT_MAX 100
-static int32_t stopTimed;   // (the frames a line timed for its stop is pressed later this decision, 0 none: the log's stimed=)
 #define CUT8_LINES 4   // (the combos so tried a decision)
 #define CUT8_MS 4      // (the judging's time for each eight tried with one swap more: decide.c, the eight without its chain)
 #define CONT_MS 6      // (the survival search's time for each)
@@ -1235,6 +1243,16 @@ static int ranked(const Read *R, const Found *S) {
 typedef struct { const Judge *top, *line; int32_t name, nlive, ncands, urgent, wait, deferred; } Played;
 // (the hold put in a line's place only where the board it leaves is lost no sooner, as the engine has it: the owner -- you can't choose to
 // die)
+#define TA_WALL 7200          // a Challenge stage's wall: two minutes of the stopwatch
+#define TA_WALL_FRAMES 150    // the frames before it from which a falling chain is let end: a link or two, and the rows' way across --
+                              // a chain's slab leaves the telegraph once finalized and 91 frames past its first link, and lands 60 later
+                              // (GarbageQueue.lua STAGING_DURATION, GARBAGE_DELAY_LAND_TIME; run 271: 150, was 120)
+char *getenv(const char *);
+static int taWallNear(const Board *b) {
+  static int stage = -1;
+  if (stage < 0) { const char *e = getenv("CHAOSBOT_CHALLENGE"); stage = e && *e ? 1 : 0; }
+  return stage && b->stopWatch >= TA_WALL - TA_WALL_FRAMES;
+}
 static int taHoldNoSooner(const Judge *line, int n) {
   if (!line) return 1;
   for (int i = 0; i < n; i++) if (order[i]->k.play == PLAY_HOLD) return diesAt(order[i]) >= diesAt(line);
@@ -1627,7 +1645,9 @@ static Played playOf(const Read *R, int n) {
   // is gone -- a line that saves it is played now)
   int holdLives = 0;
   for (int i = 0; i < n; i++) if (order[i]->hold && !order[i]->o.dead) { holdLost = lostOf(order[i]); holdLives = !!order[i]->o.lives; }
-  if (P.line && holdLives && P.line->apNats >= 2 && P.line->apAts[1] - P.line->apAts[0] > 2 * rankReact && holdLost > P.line->apAts[1] &&
+  // (run 280: never with nobody across above six colours -- the stage is against the clock, and the decisions held so (held=timing) were
+  // 1-13 a 7-colour Line Clear in runs 271-279, each a swap pressed a decision later than it could be)
+  if (P.line && holdLives && !(ruleNoEnemy && decQ.b->colors > 6) && P.line->apNats >= 2 && P.line->apAts[1] - P.line->apAts[0] > 2 * rankReact && holdLost > P.line->apAts[1] &&
       firstClear(&decQ, P.line->k.seq, P.line->k.nseq, 0) != 0 && !clockOut()) {
     const Judge *L = P.line;
     Outcome d = outcomeOf(L->k.seq, L->k.nseq, L->settled, 0, L->apAts[1] - rankReact);
@@ -1662,44 +1682,6 @@ static Played playOf(const Read *R, int n) {
       }
     }
     clockDue = due; clockShare = share;
-  }
-  // (run 608, CHAOS: THE STOP NOT SPENT TWICE -- the owner's combo timed for its stop, topped out above six colours under garbage: there
-  // the board lives on stop time alone (75-89% of the decisions after 1500 in the mined 8-colour games), and a clear's stop is not added
-  // to what is left -- the larger stands (Stack:awardStopTime): 38% of the stop earned topped was lost under what was left, as much in the
-  // games survived as in those lost. Each of the best COMBO_TIMED lines that buy stop (a combo of four or more, or a chain) is judged
-  // pressed later, STOP_WAIT frames on and on; the latest whose board then stands longer than the line on top's pressed now, making and
-  // breaking as much and pressing its last swap STOP_SPARE or more before the board left alone is lost, is handed on with its swaps at
-  // those frames -- carried, the next decision judges it pressed no sooner)
-  stopTimed = 0;
-  if (!comboTimed && !P.deferred && decQ.b->colors > 6 && decF.under && R->topped && P.line && n && !order[0]->o.lives && clockFrameOut &&
-      !clockFrameOut() && !cascadeLive(decQ.b) && holdLost >= 0) {
-    static Judge Tm;
-    double due = clockDue, share = clockShare; clockDue = 0; clockShare = 0;
-    double topLost = diesAt(P.line), bestDl = -1;
-    int32_t spare = rankSave / 2;
-    int tried = 0;
-    for (int i = 0; i < n && tried < COMBO_TIMED && !clockFrameOut(); i++) {
-      const Judge *J = order[i];
-      if (J->hold || J->wait || J->o.dead || J->o.lives || J->k.nseq < 1 || !(J->apCombo >= 4 || J->apChainAll >= 2)) continue;
-      if (J->apNats > 0 && J->apAts[0] > STOP_WAIT) continue;   // (already pressed later)
-      tried++;
-      for (int w = STOP_WAIT; w <= STOP_WAIT_MAX && !clockFrameOut(); w += STOP_WAIT) {
-        if (w + spare >= holdLost) break;
-        double sh = clockShareBegin(nowMs() + CUT8_MS);
-        Outcome d = outcomeOf(J->k.seq, J->k.nseq, J->settled, 0, w);
-        clockShareEnd(sh);
-        if (d.late || d.dead || d.j.nats != J->k.nseq || d.j.fire < 0) break;
-        if (holdLost - d.j.fire < spare) break;
-        double dl = d.lives ? 1e9 : d.lostAt == NOT_ASKED ? -1 : lostAtOf(d.lostAt, 0);
-        if (d.j.made.combo < J->apCombo || imax(d.j.made.chain, d.j.chainAll) < imax(J->apChain, J->apChainAll) || d.j.made.broke < J->apBroke) break;
-        if (dl >= topLost && dl > diesAt(J) && dl > bestDl) {
-          Tm = *J; Tm.o = d; Tm.apNats = d.j.nats; for (int q = 0; q < d.j.nats; q++) Tm.apAts[q] = d.j.ats[q];
-          Tm.apFire = d.j.fire; Tm.apDone = d.j.done; bestDl = dl; stopTimed = w;
-        }
-      }
-    }
-    clockDue = due; clockShare = share;
-    if (stopTimed) { decWhy = __LINE__, P.line = &Tm; }
   }
   // (THE SECOND HAND -- the owner: set up between moves, never at the cost of the board's life: where the decision is the hold, the next
   // swap toward the eight kept as the target (propose.c twinNextSwap), judged on the engine, is pressed instead -- only where it lives
@@ -2228,7 +2210,12 @@ static Played playOf(const Read *R, int n) {
   taLog = 0; taxMs = -1;
   // (A CHAIN GOING, TIME ATTACK: the extension given the decision's time, and its longest line -- up to 13 -- played, every decision the
   // chain falls; the panel-game puzzles' way: a chain is taken a link at a time, a swap a link, in the time its own clears stop the rise)
-  if (ruleNoEnemy && !R->under && !R->topped && clockFrameOut && !clockFrameOut() && (cascadeLive(decQ.b) || decQ.b->chainCounter > 0)) {
+  // (run 270: A STAGE'S WALL -- a Challenge stage (CHAOSBOT_CHALLENGE, the launcher's) ends at two minutes of the stopwatch (Match.lua
+  // timeLimit 120), and a chain's rows are sent when it ends: a chain taken on past the wall sends none of them. Run 269 Line Clear 15:6
+  // s35 counted 64 rows (60 asked) with a 5-chain begun at 7095 still going at the wall. Within TA_WALL_FRAMES of it the chain going is
+  // no longer extended, so the chain ends and its rows land)
+  if (ruleNoEnemy && !R->under && !R->topped && clockFrameOut && !clockFrameOut() && (cascadeLive(decQ.b) || decQ.b->chainCounter > 0) &&
+      !taWallNear(decQ.b)) {
     double keepDue = clockDue, keepShare = clockShare; clockDue = 0; clockShare = 0;
     double left = C2.due ? C2.due - C2.margin - nowMs() : 100, ms = left * 0.8; if (ms < 2) ms = 2;
     readyStop();
@@ -2246,6 +2233,17 @@ static Played playOf(const Read *R, int n) {
         else taLog = -20 - lastDrop;
       }
     }
+    // (run 282: THE LINE BEGUN KEPT -- a new answer takes the place of the line the frame loop is pressing (front.c), so a line whose
+    // deciding swap is due after the next decision is planned again and again and never pressed: run 281's 15:6 s35 played the chain going
+    // five decisions running at 1981-2093 and 391-475, each time a 2-chain foreseen in 1-3 swaps and none made. So the line in progress
+    // (carried) that makes the chain at least as long, and lives as long, is played on in the new line's place)
+    if (taLog == 3 && P.line) {
+      const Judge *NL = P.line;
+      for (int i = 0; i < n; i++) { const Judge *J = order[i];
+        if (!J->carried || J == NL || J->o.dead || J->o.j.made.chain < NL->o.j.made.chain || J->o.j.made.chain <= 0) continue;
+        if (!(J->o.lives || diesAt(J) >= diesAt(NL))) continue;
+        decWhy = __LINE__, P.line = J; taLog = 4; break; }
+    }
     clockDue = keepDue; clockShare = keepShare;
   }
   else if (ruleNoEnemy && !R->under && !R->topped && clockFrameOut && !clockFrameOut() && !cascadeLive(decQ.b) && !R->pop) {
@@ -2255,7 +2253,9 @@ static Played playOf(const Read *R, int n) {
     int nfull = 0; for (int r = 1; r <= G.rows; r++) nfull += cbFull(&G, r);
     // (flattened and raised first -- the owner's order: a design is searched only on a board with TA_FULL full rows; till then the board
     // is played as any is, levelled and raised)
-    if (!taOn && nfull < TA_FULL) { if (taHave) { taReset(); taLog = -4; } }
+    // (run 251: above six colours from 4 full rows, not 6 -- run 250 Line Clear 15:5 (7 colours): the design never built in 312 decisions,
+    // 190 of them never searched, the chains only those taken on as they fell; 23-28 rows a minute where 26-32 were asked)
+    if (!taOn && nfull < (decQ.b->colors > 6 ? 4 : TA_FULL)) { if (taHave) { taReset(); taLog = -4; } }
     else if (!taOn) {
       double left = C2.due ? C2.due - C2.margin - nowMs() : 100, ms = left * 0.7; if (ms < 2) ms = 2;
       readyStop();
@@ -2267,7 +2267,9 @@ static Played playOf(const Read *R, int n) {
       int32_t v = cbDesignAll(&G, taHave ? &taD : 0, ms, &D, &tr, &links, &sw);
       taMs += ms;
       if (tr && v > 0 && (!taHave || v >= taVal)) { taD = D; taTr = tr; taLinks = links; taSwaps = sw; taVal = v; taHave = 1; }
-      if (taHave && (taLinks >= TA_LINKS || taMs >= TA_DESIGN_MS || panelTop(decQ.b) >= TA_TOP)) taOn = 1;
+      // (run 252: above six colours built after half the search -- searched from 4 full rows now (run 251), the design was let go 18 times in
+      // run 251 Line Clear 15:6 s35 (the board no longer held it) and never built, 67 decisions searching; 15:5 s36 built it 11 times and won)
+      if (taHave && (taLinks >= TA_LINKS || taMs >= (decQ.b->colors > 6 ? TA_DESIGN_MS / 2 : TA_DESIGN_MS) || panelTop(decQ.b) >= TA_TOP)) taOn = 1;
       // (and while it is searched, the board is left as it is -- a swap played meanwhile changes the rows the design is of -- unless it
       // is dying or raised: a raise only lifts the rows)
       else if (taHave && !R->taDying && !R->up && taHoldNoSooner(P.line, n)) decWhy = __LINE__, P.line = 0;
@@ -2298,9 +2300,15 @@ static Played playOf(const Read *R, int n) {
     }
     clockDue = keepDue; clockShare = keepShare;
   }
+  // (and the rank's own line that takes the falling chain on, near the wall, held -- the chain let end, its rows sent -- where the board
+  // lives as long held)
+  // (run 271: any line, not only one the judge counts as lengthening it -- run 270 15:6 s36's 2-chain fired at 7047 was taken to 6 by
+  // 7224 through lines carried on and set-ups; and no line put in the hold's place on the way to the action, below)
+  int wallHold = ruleNoEnemy && taWallNear(decQ.b) && decQ.b->chainCounter > 0 && !R->taDying;
+  if (wallHold && P.line && taHoldNoSooner(P.line, n)) decWhy = __LINE__, P.line = 0;
   // (AND NO WAITING WHERE THERE IS A WAY TO THE ACTION: where the move is the hold or a line in progress waiting for the board, the best
   // line on the way to the action (enRoute) is played instead -- lost no sooner than the hold, the next break's reserve kept)
-  if (!R->up && !P.wait && enOn && (!P.line || P.line->k.play == PLAY_CARRYWAIT)) {
+  if (!R->up && !P.wait && enOn && !wallHold && (!P.line || P.line->k.play == PLAY_CARRYWAIT)) {
     const Judge *H = 0; for (int i = 0; i < n && !H; i++) if (order[i]->hold) H = order[i];
     const Judge *T = P.top ? P.top : H;   // (the line it would take the place of: the order's first, the hold among them)
     for (int i = 0; i < n && H && T && !H->o.dead; i++) { const Judge *J = order[i];
@@ -2331,7 +2339,9 @@ static Played playOf(const Read *R, int n) {
   // (run 166: above six colours from twenty-five waiting, not thirty-five -- the late 8-colour losses carry 20-35 waiting for thousands of
   // frames (run 165 insane s8: 21-35 from 12000 to the loss at 20355); only a quiet board drops, and from 25 the slabs held back come down
   // at once. Run 142 lowered the ranking rule (the top row kept empty) instead: 2/8)
-  int queueNear = decQ.b->marginTime == 1 && decQ.b->ninc >= CHAOS_QUEUE_LIMIT - (decQ.b->colors > 6 ? 25 : QUEUE_ROOM);
+  // (run 234: above six colours from fifteen waiting -- run 232 7 colours thicc s24 17000-19013: 26-32 waiting for a thousand frames with
+  // 14-20 panels on the board, the breaks three cells each, lost at 19013; what drops and is broken is the panels the board was short of)
+  int queueNear = decQ.b->marginTime == 1 && decQ.b->ninc >= CHAOS_QUEUE_LIMIT - (decQ.b->colors > 6 ? 35 : QUEUE_ROOM);
   if (P.line && (!R->under || queueNear) && !R->up && decQ.b->ninc > 0 && P.line->apBroke <= 0) {
     int32_t waiting = 0;
     for (int i = 0; i < decQ.b->ninc; i++) waiting += decQ.b->inc[i].height > 0 ? decQ.b->inc[i].height : 1;

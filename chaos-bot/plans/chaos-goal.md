@@ -1636,3 +1636,10 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   matches a swap away -- readyOf, already computed for every line judged).
 - run 614 (12-02 22:10-22:19 ET): 1'h on -- 5/8 (lost chain s21 11324, chain s22 8547, combo s22 7746); crisis yardstick 0.76 (604-613
   0.73-0.78): unmoved, though 1'h decided 281 of 7,754 decisions. Off: current bot stays 3859509, sources restored.
+- WHERE THE RATE WAS HIGHER (12-02 22:45 ET, history.txt): runs 308-313 (run 306's bot to run 313's, d0481f8 -- run 227's bot + two
+  search workers, vanilla's break-search dive, flatness floor, opening raise cap, ready-when-it-lands) survived 35/48 at 8 colours (6,5,6,
+  6,5,7); the bots since run 602 (run 227's, no workers, + additions) 53/104 -- z ~2.6. The crisis yardstick does not follow the score
+  (611 0.73 at 1/8, 613 0.78 at 4/8) and near misses (topped, stop 0) come as often in won games as lost: per-decision measures read
+  nothing yet; the score over runs is the measure.
+- run 615 (12-02 ~22:50 ET): run 313's bot as it ran (gambit d0481f8, GC_GAMBIT_WORKERS 2) on today's harness -- as run 602 did run
+  227's. If it holds its rate, it is the current bot.

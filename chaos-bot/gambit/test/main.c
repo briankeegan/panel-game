@@ -119,26 +119,6 @@ static int speed(const char *dir) {
   printf("speed: %d decisions in the wall clock's time, %lld frames stepped a decision\n", nq, nq ? work / nq : 0);
   return 0;
 }
-// THE SPEED ON A GAME'S BOARDS (test DIR speedlog LOG MODE): a lost game's last boards (GAMBITL) answered each in the wall clock's
-// REPLAY_MS, as a game gives it -- the engine's work done a decision (frames stepped): what the replay's x1.0 (REPLAY_WORK) is beside
-static int speedLog(const char *dir, const char *log, int mode) {
-  char path[4096]; static char line[1 << 17], rec[4096];
-  snprintf(path, sizeof path, "%s/rules.words", dir);
-  if (!loadWords(path)) return 1;
-  FILE *f = fopen(log, "r");
-  if (!f) return 2;
-  long long work = 0; int nq = 0;
-  while (fgets(line, sizeof line, f)) {
-    const char *b = strstr(line, "GAMBITL ");
-    if (!b) continue;
-    int narr, n = loadLine(b, &narr);
-    if (n < 0 || gb_replay(n, narr, mode, 0, rec, sizeof rec) < 0) continue;
-    work += gb_clock_work(); nq++;
-  }
-  fclose(f);
-  printf("speedlog: %d decisions in the wall clock's time, %lld frames stepped a decision (replay x1.0 = %d)\n", nq, nq ? work / nq : 0, REPLAY_WORK);
-  return 0;
-}
 // THE OPENING PLANNED (test DIR opening, its own process: no other thread has run on the boards' pools): the first boards of the
 // games, each grown 300 ms -- a plan found on every one, on every thread there is
 static int opening(const char *dir) {
@@ -175,15 +155,13 @@ static int replayLoss(const char *dir, const char *log, int mode) {
   FILE *f = fopen(log, "r");
   if (!f) return 2;
   static const int mult[4] = { 1, 2, 4, 8 };
-  // (GC_REPLAY_WORK: the x1.0 decision's work, REPLAY_WORK by default; GC_REPLAY_FROM: the first of the four answered, 0 = x0.5)
-  int64_t base = getenv("GC_REPLAY_WORK") ? atoll(getenv("GC_REPLAY_WORK")) : REPLAY_WORK; int from = getenv("GC_REPLAY_FROM") ? atoi(getenv("GC_REPLAY_FROM")) : 0;
   while (fgets(line, sizeof line, f)) {
     const char *b = strstr(line, "GAMBITL ");
     if (!b) continue;
     int at = atoi(b + 8);
-    for (int m = from; m < 4; m++) {
+    for (int m = 0; m < 4; m++) {
       int narr, n = loadLine(b, &narr);
-      if (n < 0 || gb_replay(n, narr, mode, base * mult[m] / 2, rec, sizeof rec) < 0) { printf("%d x%.1f: does not load\n", at, mult[m] / 2.0); break; }
+      if (n < 0 || gb_replay(n, narr, mode, (int64_t)REPLAY_WORK * mult[m] / 2, rec, sizeof rec) < 0) { printf("%d x%.1f: does not load\n", at, mult[m] / 2.0); break; }
       printf("%d x%.1f: %s\n", at, mult[m] / 2.0, rec);
     }
   }
@@ -466,7 +444,6 @@ int main(int argc, char **argv) {
   const char *dir = argc > 1 ? argv[1] : "test";
   if (argc > 4 && !strcmp(argv[2], "board")) return drawBoard(argv[3], atoi(argv[4]));
   if (argc > 4 && !strcmp(argv[2], "replay")) return replayLoss(dir, argv[3], atoi(argv[4]));
-  if (argc > 4 && !strcmp(argv[2], "speedlog")) return speedLog(dir, argv[3], atoi(argv[4]));
   if (argc > 2 && !strcmp(argv[2], "speed")) return speed(dir);
   if (argc > 2 && !strcmp(argv[2], "opening")) return opening(dir);
   if (argc > 2 && !strcmp(argv[2], "wait")) return waitWindow(dir);

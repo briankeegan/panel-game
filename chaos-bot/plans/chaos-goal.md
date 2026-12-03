@@ -24,7 +24,7 @@ goal.")** This replaces "always keep a run in flight" and "push the next run imm
 
 **THE BAR IS 7/8 (the owner, 2026-12-02 09:55 ET: "The bar is 7 out of 8, not 6 out of 8"): a mode is done only at 7/8 on the current bot; 6/8 is
 not the bar. A change is kept when it is no worse than the kept bot (the kept bot's 6/8 is a comparison, never a pass).**
-**CURRENT (2026-12-02 23:05 ET): bot 4f9d1d6 (run 227's bot + where the next piece lands + colours kept a swap apart under garbage + the stop not spent twice + the health left planned with once it drains), 8 colours 5/8 (run 617); the owner: build forward from the current bot, report the current, not the past. Bar 7/8. Every mode
+**CURRENT (2026-12-03 00:25 ET): bot 8bdf0a2 (run 227's bot + where the next piece lands + colours kept a swap apart under garbage + the stop not spent twice + the health left planned with once it drains + lost alike within a break's time at 8 colours), 8 colours 6/8 (run 620); the owner: build forward from the current bot, report the current, not the past. Bar 7/8. Every mode
 must reach 7/8 on this same current bot (the owner: "earlier bots dont count"), one mode per run ("only supposed to run one at a time").
 Now: 8 colours (s21-22) to 7/8, then the other modes in turn on the bot that gets there. Report vsBest= (losses.txt) to aim fixes.**
 
@@ -1681,3 +1681,5 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   lost alike (rank.c lostAlike) before the keys after it -- breaks, material -- decide.
 - run 620 (12-03 00:13 ET): current bot 4f9d1d6 + lostAlike's quarter break under garbage above six colours (run 200, kept on 5/8 vs 4/8)
   off: alike within a break's time as at six colours.
+- run 620 (12-03 00:14-00:22 ET): lost alike within a break's time -- 6/8 (lost chain s22 16191, combo s22 12681; seed 21 4/4), KEPT:
+  current bot 8bdf0a2. Five of the six that lived spent 8-11 health frames and came back (run 617's health planning at work).

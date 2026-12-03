@@ -94,7 +94,7 @@ static int32_t connectedOf(const Board *b) {
   int R = gridLen(b), n = 0;
   for (int r = 1; r < R - 1; r++) for (int c = 1; c <= W; c++) {
     int32_t k = cellAt(b, r, c);
-    if (!(k > 0 && k <= 8)) continue;
+    if (!(k > 0 && k < 8)) continue;
     if (c < W && cellAt(b, r, c + 1) == k) n += 1;
     if (r + 1 < R && cellAt(b, r + 1, c) == k) n += 2;
   }

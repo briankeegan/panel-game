@@ -1649,3 +1649,5 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 616 (12-02 22:40 ET): current bot 3859509 + colour 8 whole -- run 612's finders (k <= 8) and run 613's three of colour 8 no wasted
   three, together: the only three that buys stop alone (60 frames) both seen by the bot's own finders and let through the judge and the
   press guard; apart each acted (613: 76-207 decisions a game) without a score.
+- run 616 (12-02 22:40-22:49 ET): colour 8 whole -- 4/8 (lost combo s21 9038, insane s21 12681, combo s22 7453, thicc s22 3643 early),
+  off: lines with a colour-8 three played in 18-169 decisions a game, the score as either half's. Current bot stays 3859509.

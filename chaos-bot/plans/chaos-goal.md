@@ -1698,3 +1698,10 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 623 (12-03 00:50-00:58 ET): two search workers -- 5/8 (lost thicc s21 20460, insane s21 8736, insane s22 13064; chain 2/2,
   combo 2/2), off: the workers ran the break search in every decision (brAt=1), the chain_garbage losses gone, insane both lost.
   Current bot stays 8bdf0a2 (run 620, 6/8), play.sh's no workers restored.
+- (12-03 01:00 ET) the run-623 result commit touched request.txt (a result comment) and started a run of the unchanged bot by mistake;
+  cancelled at once (run 47046659069, 2 of 8 game logs kept, no report) -- not a measurement. Result comments go in with the next run.
+- run 624 (12-03 01:06 ET): current bot 8bdf0a2 + THE PANELS KEPT without run 198's guard: of two lines lost alike (a break's time, run
+  620) under garbage at 8 colours, no break offered, neither breaking, the one clearing fewer panels first even when lost sooner -- a
+  clear buys stop, so the clearing line is all but always lost later and the guard switched the rule off. Run 623 insane s22
+  12775-13223: 36 panels to 18 under seven rows of garbage, nothing broken, lost 13064; run 621 chain s22: 49 to 7, lost 7508.
+

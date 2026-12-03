@@ -1685,3 +1685,5 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   current bot 8bdf0a2. Five of the six that lived spent 8-11 health frames and came back (run 617's health planning at work).
 - run 621 (12-03 00:23 ET): current bot 8bdf0a2 + rule 1b (the mode's goals) within a break's time at 8 colours too (run 201's quarter
   break off), as lostAlike since run 620.
+- run 621 (12-03 00:25-00:32 ET): rule 1b within a break's time -- 4/8 (lost combo s21 3602 early, insane s21 10204, chain s22 7508,
+  combo s22 6975), off: current bot stays 8bdf0a2 (run 620, 6/8), sources restored.

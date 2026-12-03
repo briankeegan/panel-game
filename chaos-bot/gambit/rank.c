@@ -1707,9 +1707,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
     // goal, both counted safe, lost at 3444)
     int credOnly = decQ.b->colors > 6 && !x->o.lives && !y->o.lives && hi - lo >= rankSave / 4;
     if ((lx && !credOnly) || (!ruleNoEnemy && !(decQ.b->gameMode >= 3 && decF.under) && lo >= rankSave &&
-               // (run 621: within a break's time at 8 colours too -- as lostAlike since run 620 (6/8); run 201's quarter break was kept on
-               // a 5/8 like run 200's)
-               hi - lo < rankSave)) {
+               hi - lo < (decQ.b->colors > 6 ? rankSave / 4 : rankSave))) {
       int gx = goalKeyUnder(x), gy = goalKeyUnder(y);
       if (gx != gy) return (cmpKey = __LINE__, (gx - gy));
       // (and of two that make the first entry, or two set-ups toward it, the fewer presses: the owner, the goal first and the shortest

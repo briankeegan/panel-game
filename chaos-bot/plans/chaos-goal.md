@@ -1787,3 +1787,8 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   backlog: the queue 21-33), its boards the same shape (633 10873: column 6 five panels over garbage, the next slab perched on it).
 - run 634 (12-03 03:19-03:28 ET): the tower over the stack's middle -- 6/8 (lost insane s21 18371 backlog, its seventh running; chain s22
   7906 starved, panels to 11, 16 hold-only decisions), KEPT as 6/8: current bot ddb7207. The rule won 162 decisions.
+- run 635 (12-03 ET): current bot ddb7207 + THE BREAK'S MATERIAL KEPT ABOVE THE FLOOR TOO (rank.c spendsLow, KEEP_8C 36): above six
+  colours, with garbage on the board or on its way, a clear that breaks nothing and leaves under 36 panels once its chain lands counts
+  as a spend in the material key (neither lives: after a line that keeps more, unless it buys a break's time), whether or not the board
+  is already under the profile's floor. Run 634 chain s22 7449-7591: garbage told 129 frames out, a chain extended to x7 took the panels
+  43 to 29; seven rows landed on 29, 16 hold-only decisions after, lost at 7906.

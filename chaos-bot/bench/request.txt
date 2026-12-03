@@ -2139,6 +2139,10 @@
 # run 633 -- (result, 03:07-03:16 ET 12-03) 6/8, KEPT -- current bot 49d03b4.
 # run 634 -- 8 colours only: current bot 49d03b4 + the tower measured over the stack's middle (the lower median column), not the taller
 #   neighbour -- run 633 chain s21 3839: the edges at 8 and 9 over a middle dug to 2-4, the garbage on the edge column, lost at 3861.
+# run 634 -- (result, 03:19-03:28 ET 12-03) 6/8, KEPT -- current bot ddb7207.
+# run 635 -- 8 colours only: current bot ddb7207 + THE BREAK'S MATERIAL KEPT ABOVE THE FLOOR TOO: above six colours a clear that breaks
+#   nothing and leaves under 36 panels once landed is a spend (rank.c spendsLow), the board above the profile's floor or not -- run 634
+#   chain s22: garbage told 129 frames out, a chain to x7 took the panels 43 to 29, seven rows landed on them, lost at 7906.
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

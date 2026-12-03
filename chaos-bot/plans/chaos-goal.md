@@ -24,7 +24,7 @@ goal.")** This replaces "always keep a run in flight" and "push the next run imm
 
 **THE BAR IS 7/8 (the owner, 2026-12-02 09:55 ET: "The bar is 7 out of 8, not 6 out of 8"): a mode is done only at 7/8 on the current bot; 6/8 is
 not the bar. A change is kept when it is no worse than the kept bot (the kept bot's 6/8 is a comparison, never a pass).**
-**CURRENT (2026-12-02 18:35 ET): bot 168f23f (run 227's bot + where the next piece lands), 8 colours 5/8 (run 603); the owner: build forward from the current bot, report the current, not the past. Bar 7/8. Every mode
+**CURRENT (2026-12-02 20:25 ET): bot 679d8a7 (run 227's bot + where the next piece lands + colours kept a swap apart under garbage), 8 colours 5/8 (run 607); the owner: build forward from the current bot, report the current, not the past. Bar 7/8. Every mode
 must reach 7/8 on this same current bot (the owner: "earlier bots dont count"), one mode per run ("only supposed to run one at a time").
 Now: 8 colours (s21-22) to 7/8, then the other modes in turn on the bot that gets there. Report vsBest= (losses.txt) to aim fixes.**
 
@@ -1572,3 +1572,6 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   (68% vs 50%) and finds less (22% vs 47%) -- the board is poorer in breaks, not the search shorter; its colours less spread (spreadOf
   3 vs 4.5). Over 840 games: under garbage at tight room, hazard 9-10% at spread <=0, 6% at 6+.
 - run 607 (12-02 20:14 ET): current bot 168f23f + under garbage the colours kept a swap apart at 8c (rank.c).
+- run 607 (12-02 20:14-20:22 ET): colours kept a swap apart under garbage at 8c -- 5/8 (lost chain s21 12578, thicc s22 14997, insane s22
+  17603 -- all late), kept (no worse than the current bot's 5/8): current bot 679d8a7. Its logs: spread under garbage 4.12 (runs 604-606:
+  3.86-4.43) -- the rule seldom decides; crisis decisions found a break 45% (604 50%, 605 31%, 606 33%).

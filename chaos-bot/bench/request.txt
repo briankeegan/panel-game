@@ -2235,6 +2235,13 @@
 #   board and 12544 tries each, a 6-chain designed in one, none in the other. A try: 1.53 us of wall time (6.1M tries), ~3.5 units at
 #   the runners' 2318 a ms -- 4 kept.
 # run 664 -- the design seeded off the decision's own work (clockMono), not the clock's reading. The same 10 games.
+#   (result, 09:00-09:08 ET 12-03) 5/10 -- 8 colours 4/8 (lost combo s21 11273, thicc s21 10074, combo s22 16329; insane s21 12553,
+#   its twin 4161), 0 late. THE CHAIN s22 TWINS PLAYED THE SAME GAME: 1226 decisions, every move the same, both lived. The insane s21
+#   twins the same 73 decisions, then 1738: the same break line found in both, judged in one and never in the other, the judging's
+#   time the same -- what stopped it unknown. 28 of 9391 answers came after the frame they were held for (0.3%); the runners ran
+#   2467 units a ms against the 1700 counted.
+# run 665 -- no change to the play: the question's hash (qh=: the board as asked and every field the decision reads) and the work at
+#   which the abort, the frame loop's deadline and the decision's own first stopped it (co=). The same 10 games.
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

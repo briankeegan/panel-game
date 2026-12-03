@@ -31,7 +31,10 @@ static double nowMs(void) {
 }
 // A decision begun: its deadline (0: none).
 static LOCAL double clockWentOut;   // when the decision first ran out of time (0: not yet), for the host to time its closing work
-static void clockStart(double due) { clockDue = due; clockShare = 0; clockWork = 0; clockMono = 0; clockAborted = 0; clockWentOut = 0; }
+// (run 665: the work at which the decision was first stopped by the host's abort, by the frame loop's deadline, by its own deadline --
+// 0 never: the log's co=, to find what parts two runs of one question)
+static LOCAL int64_t clockOutAbort, clockOutFrame, clockOutDue;
+static void clockStart(double due) { clockDue = due; clockShare = 0; clockWork = 0; clockMono = 0; clockAborted = 0; clockWentOut = 0; clockOutAbort = clockOutFrame = clockOutDue = 0; }
 // A SEARCH'S SHARE: within the decision's deadline, a search may stop sooner -- at `by`. Shares nest, a share never past the one it is
 // taken in (0: none); the old one comes back after.
 static double clockShareBegin(double by) { double old = clockShare; clockShare = old && (!by || old < by) ? old : by; return old; }
@@ -56,12 +59,13 @@ static int clockOut(void) {
 #else
   // (natively the host's abort is an atomic load, asked every step: a question the frame loop dropped stops at once, and the one asked
   // after it waits behind nothing)
-  if (abort_poll() == 1) { clockAborted = 1; return 1; }
+  if (abort_poll() == 1) { clockAborted = 1; if (!clockOutAbort) clockOutAbort = clockMono + 1; return 1; }
 #endif
-  if (clockFrameOut && clockFrameOut()) { if (!clockWentOut) clockWentOut = nowMs(); return 1; }
+  if (clockFrameOut && clockFrameOut()) { if (!clockWentOut) clockWentOut = nowMs(); if (!clockOutFrame) clockOutFrame = clockMono + 1; return 1; }
   if (!clockDue && !clockShare) return 0;
   double t = nowMs();
   if (clockDue && t >= clockDue && !clockWentOut) clockWentOut = t;
+  if (clockDue && t >= clockDue && !clockOutDue) clockOutDue = clockMono + 1;
   return (clockShare && t >= clockShare) || (clockDue && t >= clockDue);
 }
 static void clockCharge(int64_t units) { clockWork += units > 0 ? units : 1; clockMono += units > 0 ? units : 1; }

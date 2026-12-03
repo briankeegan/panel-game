@@ -167,8 +167,21 @@ static int frameOut(void) {
 }
 static void ringKeep(int32_t at, int32_t allow);
 #define HEALTH_RESERVE 10   // (run 632: the health never planned with above six colours -- run 631 at 7: 5/8)
+// (run 665: THE QUESTION'S HASH -- the board as asked (dumpBoard's bytes) and every field the decision reads but its id and wall times:
+// the log's qh=, two runs' decisions on one question told apart from two questions)
+static uint32_t qhOf(const FQuestion *q, const Board *b) {
+  uint32_t h = 2166136261u;
+  #define QH(p, n) do { const unsigned char *u_ = (const unsigned char *)(p); for (unsigned long i_ = 0; i_ < (unsigned long)(n); i_++) { h ^= u_[i_]; h *= 16777619u; } } while (0)
+  QH(&q->at, (const char *)&q->nages - (const char *)&q->at);
+  QH(&q->nages, sizeof q->nages); QH(q->ages, (unsigned long)imax(0, imin(q->nages, 512)) * sizeof q->ages[0]); QH(&q->window, sizeof q->window); QH(&q->noRaise, sizeof q->noRaise);
+  QH(q->arr, (unsigned long)imax(0, imin(q->narr, MAXARRIVALS)) * sizeof q->arr[0]);
+  QH(b, BOARD_HEAD); QH(b->inc, (unsigned long)b->ninc * sizeof(Incoming)); QH(b->p, (unsigned long)b->nrows * sizeof(Panel) * (W + 1));
+  #undef QH
+  return h;
+}
 static void answerOne(FQuestion *q, Board *b, FAnswer *out) {
   double t0 = clock_ms();
+  uint32_t qh = qhOf(q, b);
   hostStallArm();
   cbItAll = 0; cbWallAll = 0;   // (run 663: the design's tries and their wall ms, the log's cb=)
   // (CHAOS: health is a permanent pool, drained only on frames topped out with no stop and nothing moving. Planned at gnPlanHealth
@@ -246,8 +259,8 @@ static void answerOne(FQuestion *q, Board *b, FAnswer *out) {
       s = at + 2; while (*s >= '0' && *s <= '9') s++;
     }
   }
-  snprintf(line + k, sizeof line - (unsigned long)k, "%s wallMs=%d out=%d heapMB=%d wk=%lld/%d vf=%d cb=%lld/%.1f", s, (int)(clock_ms() - t0), clockWentOut ? (int)(clock_ms() - clockWentOut) + 1 : 0, hostHeapMB(),
-           (long long)clockMono, (int)(due - t0), out->vFrame ? out->vFrame - (q->at - q->lead) : -1, (long long)cbItAll, cbWallAll);   // (run 663: vf, the frames after its asking it is taken on)   // (run 660: the work done and the time given, for a clock run on work)
+  snprintf(line + k, sizeof line - (unsigned long)k, "%s wallMs=%d out=%d heapMB=%d wk=%lld/%d vf=%d cb=%lld/%.1f qh=%08x co=%lld/%lld/%lld", s, (int)(clock_ms() - t0), clockWentOut ? (int)(clock_ms() - clockWentOut) + 1 : 0, hostHeapMB(),
+           (long long)clockMono, (int)(due - t0), out->vFrame ? out->vFrame - (q->at - q->lead) : -1, (long long)cbItAll, cbWallAll, qh, (long long)clockOutAbort, (long long)clockOutFrame, (long long)clockOutDue);   // (run 663: vf, the frames after its asking it is taken on)   // (run 660: the work done and the time given, for a clock run on work)
   flog(line);
   hostLogFlush();   // (the log written on Gambit's thread, between decisions: the game's frame never waits on the disk)
   clockVirt0 = 0;   // (run 661: between decisions, the wall clock)

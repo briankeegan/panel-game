@@ -24,7 +24,7 @@ goal.")** This replaces "always keep a run in flight" and "push the next run imm
 
 **THE BAR IS 7/8 (the owner, 2026-12-02 09:55 ET: "The bar is 7 out of 8, not 6 out of 8"): a mode is done only at 7/8 on the current bot; 6/8 is
 not the bar. A change is kept when it is no worse than the kept bot (the kept bot's 6/8 is a comparison, never a pass).**
-**CURRENT (2026-12-03 03:18 ET): bot 49d03b4 (run 227's bot + where the next piece lands + colours kept a swap apart under garbage + the stop not spent twice + the health left planned with once it drains + lost alike within a break's time at 8 colours + the break search's share under garbage 0.55 above six colours + the health above a reserve of 10 planned with above six colours + no tower at eight colours), built on a profile made on the runner (run 627), 8 colours 6/8 (run 633; runs 632, 628, 620 6/8 before it); the owner: build forward from the current bot, report the current, not the past. Bar 7/8. Every mode
+**CURRENT (2026-12-03 03:30 ET): bot ddb7207 (run 227's bot + where the next piece lands + colours kept a swap apart under garbage + the stop not spent twice + the health left planned with once it drains + lost alike within a break's time at 8 colours + the break search's share under garbage 0.55 above six colours + the health above a reserve of 10 planned with above six colours + no tower at eight colours, measured over the stack's middle), built on a profile made on the runner (run 627), 8 colours 6/8 (run 634; runs 633, 632, 628, 620 6/8 before it); the owner: build forward from the current bot, report the current, not the past. Bar 7/8. Every mode
 must reach 7/8 on this same current bot (the owner: "earlier bots dont count"), one mode per run ("only supposed to run one at a time").
 Now: 8 colours (s21-22) to 7/8, then the other modes in turn on the bot that gets there. Report vsBest= (losses.txt) to aim fixes.**
 
@@ -1785,3 +1785,5 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   the six (was over its taller neighbour). Run 633 chain s21 3839-4041: columns 1 and 6 at 8 and 9 over a middle dug to 2-4, the
   garbage on column 6 -- a tower the neighbour measure read as 1 -- lost at 3861. Insane s21 has lost six runs running (628-633,
   backlog: the queue 21-33), its boards the same shape (633 10873: column 6 five panels over garbage, the next slab perched on it).
+- run 634 (12-03 03:19-03:28 ET): the tower over the stack's middle -- 6/8 (lost insane s21 18371 backlog, its seventh running; chain s22
+  7906 starved, panels to 11, 16 hold-only decisions), KEPT as 6/8: current bot ddb7207. The rule won 162 decisions.

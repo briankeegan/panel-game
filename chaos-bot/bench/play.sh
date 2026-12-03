@@ -56,6 +56,9 @@ export GC_GAMBIT_DIR="$gd" GC_GAMBIT_WORDS="$gd/gambit.words" GC_GAMBIT_LOG="$ou
 # are the search finding no line in the stop left, and a runner's speed shows in the rate (>=3850 MHz 53% vs 45%))
 # (run 623: 5/8 -- off, none again)
 export GC_GAMBIT_WORKERS="${GC_GAMBIT_WORKERS:-0}"
+# (run 661: THE CLOCK RUN ON WORK -- a decision's time counted in its own work, 2000 units a ms (native.c answerOne, core/clock.h): the
+# same board given the same frames plays the same line on every runner. Run 660's runners did 1900-2700 a ms (Xeon 6975P-C, median 2200))
+export GC_GAMBIT_WORK_RATE="${GC_GAMBIT_WORK_RATE:-2000}"
 # THE MATCH'S TIME LIMIT in frames, as the game has it (Match.lua timeLimit: 120 s in a Challenge stage), for the bot to read as the
 # game's clock (decide.c gameTimeLimit, run 382); none in a game without one
 # (run 385: 7250 -- the stage ends at frame 7243-7252 on the frame count the bot reads (run 383's results), not 7200)

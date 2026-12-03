@@ -12,11 +12,16 @@ double clock_ms(void) __attribute__((import_module("env"), import_name("clock_ms
 // thread's job keeps its own share -- decide.c readyJob)
 static double clockDue = 0; static LOCAL double clockShare = 0;   // the decision's deadline and the share in force (ms since the epoch; 0: none)
 static LOCAL int64_t clockWork;
-static LOCAL int64_t clockMono;   // (run 660: the decision's work, never set back by a job's own count -- logged against its wall time)
 static LOCAL int32_t clockAborted;
 // (the time a decision reads: the host's, or a replay's, which runs on the work done -- test/decide_check.c)
 static double (*clockNowOf)(void);
-static double nowMs(void) { return clockNowOf ? clockNowOf() : clock_ms(); }
+static LOCAL int64_t clockMono;   // (run 660: the decision's work, never set back by a job's own count -- logged against its wall time)
+// (run 661: THE CLOCK RUN ON WORK -- a host that sets clockWorkMs runs a decision's time on its own work: clockVirt0, when it began,
+// and a unit of work standing for clockWorkMs ms. The same board given the same frames does the same work and plays the same line on
+// every runner -- run 660, insane s21 twice: one decision, 516 ms each, 820762 against 818282 units done, a break line more found in
+// one, two games after it. 0: the wall clock)
+static double clockWorkMs; static LOCAL double clockVirt0;
+static double nowMs(void) { return clockNowOf ? clockNowOf() : clockVirt0 > 0 ? clockVirt0 + (double)clockMono * clockWorkMs : clock_ms(); }
 // A decision begun: its deadline (0: none).
 static LOCAL double clockWentOut;   // when the decision first ran out of time (0: not yet), for the host to time its closing work
 static void clockStart(double due) { clockDue = due; clockShare = 0; clockWork = 0; clockMono = 0; clockAborted = 0; clockWentOut = 0; }

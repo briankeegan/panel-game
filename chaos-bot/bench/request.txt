@@ -2212,6 +2212,11 @@
 # run 660 -- 219bb95 + THE BOT'S OWN DRAWS THE SAME EVERY RUN: the pause after a calm swap seeded the same every game (front.c, was the
 #   wall clock), the question's lead in the game's frames (front.c soon), the work of each decision logged (wk=). 8 colours (s21-22),
 #   and insane s21 and chain s22 played twice more: the same game on two runners, move for move, if the bot is its own.
+# run 660 -- (result, 08:06-08:15 ET 12-03) 6/8 (lost combo s21 15125, insane s22 15884); the twins: insane s21 lived (game 4) and
+#   lost at 21362 (game 9), chain s22 lived both -- move for move to 689 and 860 (was 263), then parted on the search's work: one
+#   decision, 516 ms given each, 820762 against 818282 units done, a break line more found in one.
+# run 661 -- + THE CLOCK RUN ON WORK (core/clock.h nowMs, native.c answerOne, play.sh GC_GAMBIT_WORK_RATE 2000): a decision's time is
+#   its question's lead in frames and its own work at 2000 units a ms. 8 colours (s21-22) + insane s21 and chain s22 twice again.
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

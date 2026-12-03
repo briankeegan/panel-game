@@ -188,6 +188,17 @@ static void answerOne(FQuestion *q, Board *b, FAnswer *out) {
   // (the searches' deadline is the frame loop's own: the start of the frame the decision is cut at -- the one before its move, sooner by
   // the burst -- less its closing work)
   double due = moveStartMs(dueFrame - burstOf()) - closeWorst();
+  // (run 661: THE CLOCK RUN ON WORK, where GC_GAMBIT_WORK_RATE names the work a ms stands for (core/clock.h nowMs): the time given is
+  // the question's lead in the game's frames, less the margin and WORK_CLOSE_MS for the closing work -- the same on every runner; the
+  // frame loop's own deadline (frameOut) stays the guard. Run 660's runners: 1900-2700 units a ms (Xeon 6975P-C), 1400-2000 (8573C))
+  #define WORK_CLOSE_MS 40
+  static double workRate = -1;
+  if (workRate < 0) { const char *e = getenv("GC_GAMBIT_WORK_RATE"); workRate = 0; for (; e && *e >= '0' && *e <= '9'; e++) workRate = workRate * 10 + (*e - '0'); }
+  clockVirt0 = 0;
+  if (workRate > 0 && q->lead - 1 - MARGIN_FRAMES > 0) {
+    clockWorkMs = 1.0 / workRate; clockMono = 0; clockVirt0 = t0;
+    due = t0 + (q->lead - 1 - MARGIN_FRAMES) * (1000.0 / 60) - WORK_CLOSE_MS;
+  }
   if (!hostBoard) hostBoard = nb_new();
   cloneBoard(hostBoard, b);
   memset(&hostQ, 0, sizeof hostQ);
@@ -230,6 +241,7 @@ static void answerOne(FQuestion *q, Board *b, FAnswer *out) {
            (long long)clockMono, (int)(due - t0));   // (run 660: the work done and the time given, for a clock run on work)
   flog(line);
   hostLogFlush();   // (the log written on Gambit's thread, between decisions: the game's frame never waits on the disk)
+  clockVirt0 = 0;   // (run 661: between decisions, the wall clock)
   // (a life not kept: the last decision's board, then this one -- GAMBITK)
   if (A->dumpBoard == 3) { hostLock(); int last = (ringHead - 1 + RINGN) % RINGN; if (ringCount && ring[last]) dumpBoard("GAMBITK", ringAt[last], ring[last], ringArr[last], ringNarr[last], ringAllow[last]); hostUnlock(); }
   if (A->dumpBoard) dumpBoard(A->dumpBoard == 2 ? "GAMBITT" : A->dumpBoard == 3 ? "GAMBITK" : A->dumpBoard == 4 ? "GAMBITO" : "GAMBITB", q->at, hostBoard, hostQ.arr, hostQ.narr, q->allowance);

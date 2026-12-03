@@ -1695,3 +1695,6 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   in the stop left (76 of 76 health 0; 67 of them with 16+ panels, no clear found in time), the search is wall-clock bound, the faster
   runners live more (>=3850 MHz 53% vs 45%), two of the four cpus sit idle; the 308-313 line ran with two workers (35/48), the current
   line (run 227's) never has since run 602.
+- run 623 (12-03 00:50-00:58 ET): two search workers -- 5/8 (lost thicc s21 20460, insane s21 8736, insane s22 13064; chain 2/2,
+  combo 2/2), off: the workers ran the break search in every decision (brAt=1), the chain_garbage losses gone, insane both lost.
+  Current bot stays 8bdf0a2 (run 620, 6/8), play.sh's no workers restored.

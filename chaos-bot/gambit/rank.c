@@ -1308,7 +1308,11 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // (run 673: AT ANY COLOUR COUNT -- run 672 margin 4 (six colours) 6/8: insane s26 lost at 2042 after columns 3-5 were dug to the floor
   // under a three-row slab on the edges (970); combo s26 lost at 15440, the middle dug to row 4 under edges at 9 (9466), the left
   // columns at 10 over the right at 7-8 at the end (15554))
-  if (!lx && (decF.under || garbageComing()) && !x->o.dead && !y->o.dead && !(x->apBroke > 0) && !(y->apBroke > 0) &&
+  // (run 681: and of two that both break, the lower tower breaking no less -- run 680 8 colours insane s21 lost at 8292: column 5 dug
+  // from row 5 to 2 under the slab (7294), column 4 from 5 to 3 (7698), column 2-3 (8049), each dug by breaks the rule never compared)
+  if (!lx && (decF.under || garbageComing()) && !x->o.dead && !y->o.dead &&
+      ((!(x->apBroke > 0) && !(y->apBroke > 0)) ||
+       (x->apBroke > 0 && y->apBroke > 0 && (x->o.towerAfter < y->o.towerAfter ? x->apBroke >= y->apBroke : y->apBroke >= x->apBroke))) &&
       x->o.towerAfter >= 0 && y->o.towerAfter >= 0 && x->o.towerAfter != y->o.towerAfter) {
     const Judge *lo = x->o.towerAfter < y->o.towerAfter ? x : y, *hi = lo == x ? y : x;
     // (run 677: unless the taller outlives it by a quarter of a break's time, as the other rules from run 227 on -- was no sooner: run 676

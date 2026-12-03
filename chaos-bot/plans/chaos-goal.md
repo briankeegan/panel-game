@@ -1668,3 +1668,8 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 618 (12-02 23:08-23:16 ET): health as a pool -- 3/8 (lost combo s21 14085, insane s21 5853 early, chain s22 11070, thicc s22 11617,
   insane s22 18618), off: the health key decided one decision in the run; the wider window is what changed the play. Current bot stays
   4f9d1d6 (run 617), sources restored.
+- EARLY LOSSES AND THE OPENING (12-02 23:15 ET, runs 604-618 logs): the board's panels when garbage first lands -- under 36: 78 games,
+  51% lived, 4 lost early (before 5000); 36-42: 33 games, 33% lived, 6 lost early. 617 insane s22: the first five-row slab came down on a
+  stack seven rows tall and topped it at once. The current bot (run 227's) has no opening cap; run 311's (vanilla's OPEN_TOP 6) was in
+  the 308-313 line.
+- run 619 (12-02 23:19 ET): current bot 4f9d1d6 + run 311's opening raise cap (the opening's raise never past 6 rows, somebody across).

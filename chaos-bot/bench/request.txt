@@ -2278,6 +2278,8 @@
 #   leaving its tallest column less far over the stack's middle. 7 colours (s23-24) again.
 #   (result, 10:27-10:36 ET 12-03) 7/8 -- THE 7-COLOUR BAR MET on bot 4db2103; lost combo s23 at 13780 only.
 # run 672 -- the sweep on bot 4db2103, unchanged: margin 4 (s25-26).
+#   (result, 10:37-10:46 ET 12-03) 6/8 -- lost insane s26 2042, combo s26 15440: both with the middle dug under edges holding garbage.
+# run 673 -- no tower at any colour count (rank.c, was above six colours): margin 4 (s25-26) again.
 chain_garbage 25 9 9 1 21600 10 margin=4
 combo_storm 25 9 9 1 21600 10 margin=4
 thicc_combo_storm 25 9 9 1 21600 10 margin=4

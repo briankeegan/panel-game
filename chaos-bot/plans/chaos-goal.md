@@ -1588,3 +1588,12 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   it credited) and outcomeOf's putOff (a drop put off is taken off the loss) takes back the frames a topped board stays held.
 - run 609 (12-02 ~21:15 ET): current bot 3859509 + the stop's wait compared on the judge's own losses (d.j.lostAt vs the line's j.lostAt
   and the top line's), with the test that turned it down logged (stimed=-1..-6).
+- run 609 (12-02 21:10-21:18 ET): the stop's wait on the judge's own losses -- 5/8 (lost chain s21 20623, insane s21 14390, insane s22
+  5815), off: current bot stays 3859509 (6/8). The wait was handed on 4 times in ~8,200 decisions. Its reasons: of ~130 decisions a game
+  that reached it, half the board left alone was too near its loss, a quarter had no line buying stop -- it was reached near the crisis
+  only: `!order[0]->o.lives` shut it out where the stop is high (there the lines live and have no loss to compare). The measure is the
+  line's dropAt (the frame its stop runs out once it is over), not its loss.
+- run 610 (12-02 ~21:30 ET): current bot 3859509 + the stop's wait by dropAt: topped under garbage at 8c with health left and more than
+  a wait and STOP_SPARE of stop, each of the best three lines buying stop (never one breaking less than the top line) judged pressed
+  20-100 frames later; taken where it leaves 10+ frames more stop than pressed now and than the top line, lives where either lives
+  (else is lost no sooner), makes and breaks as much, and its last swap comes rankSave/2 before the stop left now runs out.

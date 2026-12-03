@@ -2060,6 +2060,9 @@
 # run 608 -- (result, 20:59-21:06 ET 12-02) 6/8, kept -- current bot 3859509; the wait was handed on in 6 of ~8,200 decisions.
 # run 609 -- 8 colours only: current bot 3859509 + the stop's wait held loss against loss as the judge found them (not diesAt, not
 #   less putOff), and the log says which test turned it down (stimed=-1..-6).
+# run 609 -- (result, 21:10-21:18 ET 12-02) 5/8, off (the wait handed on 4 times: reached near the crisis only) -- current bot 3859509.
+# run 610 -- 8 colours only: current bot 3859509 + the stop's wait held line against line by the stop it leaves (dropAt), reached
+#   where the lines live too; never with no health left (lost when the shake ends). stimed=-1..-7 says what turned it down.
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

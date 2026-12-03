@@ -1602,3 +1602,10 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   92% of topped decisions with 65+ frames of stop have something falling (cascadeLive) -- under garbage the board is seldom still.
 - run 611 (12-02 ~21:35 ET): current bot 3859509 + the run 610 wait without the `!cascadeLive` gate (the judge runs the board through
   the wait; a link the wait loses fails "makes as much").
+- run 611 (12-02 21:30-21:38 ET): the run 610 wait while things fall -- 1/8, off. Reached ~140 times a game, handed on 39 times in 8
+  games; turned down mostly for no line buying stop (-1), the line late or lost once waited (-3), or too long for the stop left (-4).
+  Decision wall time unchanged (median 245-254 ms runs 607-611). Back to current bot 3859509 (gambit sources restored).
+- WHAT RUNS 608-611 SAY: 15/32 (47%) over four runs in which the wait acted <40 times a run and stop efficiency stayed 0.65-0.67 --
+  the mined per-game survival of 8c is 49%; each run's score is the coin, not the change. 7/8 needs the per-game rate near 85%+, a
+  change that moves what it targets in its own logs. The stop's timing (the larger of two stops stands) is real but the judge finds
+  few lines that wait well: after a wait under garbage most are late, lost or too long. Off.

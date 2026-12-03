@@ -575,7 +575,6 @@ static double saveRoomMs(void) { return C2.due ? C2.due - C2.margin - nowMs() : 
 static int32_t comboTimed;   // (the frames waited for a combo this decision, 0 none: the log's timed=)
 #define STOP_WAIT 20       // (run 608: the frames between the waits tried for a line timed for its stop, topped out)
 #define STOP_WAIT_MAX 100
-#define STOP_GAIN 10      // (run 610: the stop left after a line timed for its stop more than pressed now, at least)
 static int32_t stopTimed;   // (the frames a line timed for its stop is pressed later this decision, 0 none: the log's stimed=)
 #define CUT8_LINES 4   // (the combos so tried a decision)
 #define CUT8_MS 4      // (the judging's time for each eight tried with one swap more: decide.c, the eight without its chain)
@@ -1671,50 +1670,37 @@ static Played playOf(const Read *R, int n) {
   // pressed later, STOP_WAIT frames on and on; the latest whose board then stands longer than the line on top's pressed now, making and
   // breaking as much and pressing its last swap STOP_SPARE or more before the board left alone is lost, is handed on with its swaps at
   // those frames -- carried, the next decision judges it pressed no sooner)
-  // (run 610: THE STOP THE LINE LEAVES -- held line against line by its dropAt (judge.c: the frame its stop runs out once it is over),
-  // not by its loss: where the stop is high the lines live, and two that live have no loss to tell apart (run 609: the wait was reached
-  // near the crisis only). A wait is taken where the line pressed later leaves STOP_GAIN frames more stop than pressed now and than the
-  // line on top, lives where either lives (else is lost no sooner), makes and breaks as much, and presses its last swap STOP_SPARE
-  // before the stop left now runs out -- the clock of a topped board, the health past it kept to spare. Never with no health left: the
-  // board is then lost when its shake ends, whatever its stop. The log's stimed= is the frames waited, or minus the last test turned
-  // down: 1 no line that buys stop, 2 too little stop left, 3 late or lost, 4 its last swap too near the stop's end, 5 makes or breaks
-  // less, 6 no more stop left after it, 7 lives or lasts less)
   stopTimed = 0;
-  { const Board *sb = decQ.b; int32_t spare = rankSave / 2, stopLeft = sb->stopTime + sb->preStopTime;
-  if (!comboTimed && !P.deferred && sb->colors > 6 && decF.under && R->topped && sb->health > 0 && P.line && n && clockFrameOut &&
-      !clockFrameOut() && stopLeft > STOP_WAIT + spare) {   // (run 611: while things fall too -- the judge runs the board through the wait)
+  if (!comboTimed && !P.deferred && decQ.b->colors > 6 && decF.under && R->topped && P.line && n && !order[0]->o.lives && clockFrameOut &&
+      !clockFrameOut() && !cascadeLive(decQ.b) && holdLost >= 0) {
     static Judge Tm;
     double due = clockDue, share = clockShare; clockDue = 0; clockShare = 0;
-    const Judge *T = P.line;
-    double topLost = lostAtOf(T->o.j.lostAt, 0);
-    int32_t topDrop = T->o.dead ? 0 : T->o.j.dropAt, bestDrop = -1, why = 1;
+    double topLost = diesAt(P.line), bestDl = -1;
+    int32_t spare = rankSave / 2;
     int tried = 0;
     for (int i = 0; i < n && tried < COMBO_TIMED && !clockFrameOut(); i++) {
       const Judge *J = order[i];
-      if (J->hold || J->wait || J->o.dead || J->k.nseq < 1 || !(J->apCombo >= 4 || J->apChainAll >= 2)) continue;
+      if (J->hold || J->wait || J->o.dead || J->o.lives || J->k.nseq < 1 || !(J->apCombo >= 4 || J->apChainAll >= 2)) continue;
       if (J->apNats > 0 && J->apAts[0] > STOP_WAIT) continue;   // (already pressed later)
-      if (J != T && imax(0, J->apBroke) < imax(0, T->apBroke)) continue;   // (never a break on top put off for a line breaking less)
       tried++;
-      double own = lostAtOf(J->o.j.lostAt, 0);
       for (int w = STOP_WAIT; w <= STOP_WAIT_MAX && !clockFrameOut(); w += STOP_WAIT) {
-        if (w + spare >= stopLeft) { why = imax(why, 2); break; }
+        if (w + spare >= holdLost) break;
         double sh = clockShareBegin(nowMs() + CUT8_MS);
         Outcome d = outcomeOf(J->k.seq, J->k.nseq, J->settled, 0, w);
         clockShareEnd(sh);
-        if (d.late || d.dead || d.j.nats != J->k.nseq || d.j.fire < 0) { why = imax(why, 3); break; }
-        if (d.j.fire + spare > stopLeft) { why = imax(why, 4); break; }
-        if (d.j.made.combo < J->apCombo || imax(d.j.made.chain, d.j.chainAll) < imax(J->apChain, J->apChainAll) || d.j.made.broke < J->apBroke) { why = imax(why, 5); break; }
-        if ((J->o.lives || T->o.lives) && !d.lives) { why = imax(why, 7); break; }
-        if (!d.lives && (lostAtOf(d.j.lostAt, 0) < own || lostAtOf(d.j.lostAt, 0) < topLost)) { why = imax(why, 7); break; }
-        if (d.j.dropAt >= J->o.j.dropAt + STOP_GAIN && d.j.dropAt >= topDrop + STOP_GAIN && d.j.dropAt > bestDrop) {
+        if (d.late || d.dead || d.j.nats != J->k.nseq || d.j.fire < 0) break;
+        if (holdLost - d.j.fire < spare) break;
+        double dl = d.lives ? 1e9 : d.lostAt == NOT_ASKED ? -1 : lostAtOf(d.lostAt, 0);
+        if (d.j.made.combo < J->apCombo || imax(d.j.made.chain, d.j.chainAll) < imax(J->apChain, J->apChainAll) || d.j.made.broke < J->apBroke) break;
+        if (dl >= topLost && dl > diesAt(J) && dl > bestDl) {
           Tm = *J; Tm.o = d; Tm.apNats = d.j.nats; for (int q = 0; q < d.j.nats; q++) Tm.apAts[q] = d.j.ats[q];
-          Tm.apFire = d.j.fire; Tm.apDone = d.j.done; bestDrop = d.j.dropAt; stopTimed = w;
-        } else why = imax(why, 6);
+          Tm.apFire = d.j.fire; Tm.apDone = d.j.done; bestDl = dl; stopTimed = w;
+        }
       }
     }
     clockDue = due; clockShare = share;
-    if (stopTimed) { decWhy = __LINE__, P.line = &Tm; } else stopTimed = -why;
-  } }
+    if (stopTimed) { decWhy = __LINE__, P.line = &Tm; }
+  }
   // (THE SECOND HAND -- the owner: set up between moves, never at the cost of the board's life: where the decision is the hold, the next
   // swap toward the eight kept as the target (propose.c twinNextSwap), judged on the engine, is pressed instead -- only where it lives
   // as the hold does or is lost no sooner, breaks the board's chain no shorter, wastes no three and keeps the window's reserve)

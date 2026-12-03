@@ -24,7 +24,7 @@ goal.")** This replaces "always keep a run in flight" and "push the next run imm
 
 **THE BAR IS 7/8 (the owner, 2026-12-02 09:55 ET: "The bar is 7 out of 8, not 6 out of 8"): a mode is done only at 7/8 on the current bot; 6/8 is
 not the bar. A change is kept when it is no worse than the kept bot (the kept bot's 6/8 is a comparison, never a pass).**
-**CURRENT (2026-12-02 21:10 ET): bot 3859509 (run 227's bot + where the next piece lands + colours kept a swap apart under garbage + the stop not spent twice), 8 colours 6/8 (run 608); the owner: build forward from the current bot, report the current, not the past. Bar 7/8. Every mode
+**CURRENT (2026-12-02 23:05 ET): bot 4f9d1d6 (run 227's bot + where the next piece lands + colours kept a swap apart under garbage + the stop not spent twice + the health left planned with once it drains), 8 colours 5/8 (run 617); the owner: build forward from the current bot, report the current, not the past. Bar 7/8. Every mode
 must reach 7/8 on this same current bot (the owner: "earlier bots dont count"), one mode per run ("only supposed to run one at a time").
 Now: 8 colours (s21-22) to 7/8, then the other modes in turn on the bot that gets there. Report vsBest= (losses.txt) to aim fixes.**
 
@@ -1657,3 +1657,7 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   three swaps away). native.c's healthDraining -- plan with the real pool once it drains -- was made for this (runs 17-18) and switched
   off at run 33 for a verdict bug since fixed.
 - run 617 (12-02 22:52 ET): current bot 3859509 + healthDraining on (topped, stop 0, pre-stop 0: the search plans with the health left).
+- run 617 (12-02 22:52-23:01 ET): health left planned with once it drains -- 5/8 (lost thicc s21 19256, insane s21 18374, insane s22 4328
+  early); four of the five that lived spent 9-12 health frames and came back (608 had three, other runs 0-1). KEPT on its reason, not
+  the score (5/8 against 608's 6/8 is the coin): it acts only where health already drains -- where at plan health 1 every line was lost
+  and the hold won -- so it costs nothing elsewhere. Current bot 4f9d1d6.

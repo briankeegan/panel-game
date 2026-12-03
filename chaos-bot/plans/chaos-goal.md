@@ -2,6 +2,22 @@
 
 ## NOW -- the one goal, and the standing orders (the owner, 2026-11-27: "Set your goal so it's clear and you don't keep stopping")
 
+**THE PROCESS -- DO NOT GET SIDETRACKED (the owner, 2026-12-03 12:15-12:20 ET: "You need to focus on one mode at a time though... or
+this will take forever... look up best process for this sorta thing" -- "Make it so. Add to your goal so you stop getting side
+tracked").** Two loops, as Stockfish's fishtest screens a change with a short test before the long confirmation:
+1. THE FOCUS LOOP -- one mode: the worst mode under 7/8 at the last gate. Each run plays THAT MODE'S OWN 8 GAMES ONLY (~10 min), with
+   ONE change reasoned from its losses in that run's own report and logs. Repeat until it reaches 7/8. Nothing else in between: no
+   other mode, no infra work, no determinism work, no reruns.
+2. THE GATE -- all 88 games (every mode, bench/request.txt's full list) once, on the bot that just brought the focus mode to 7/8
+   (~50 min). Every mode at 7/8 in the gate: THE GOAL IS MET. Any mode under: the worst of them is the next focus (fixed forward on
+   that bot; the gate's numbers name it).
+- Never run the full 88 as the inner loop; never run a focus run of a mode already at 7/8.
+- NO RULES BY MODE (the owner, 2026-12-03 10:55 ET: "You can't have different rules for different modes"; run 336's order): no colour
+  count, margin, game mode, chaos mode, time limit, profile or no-enemy gates -- only what the board shows. A fix that is only right
+  in one mode is wrong; the gate catches it.
+- After every run: record it (this file's CURRENT line and notes, bench/history.txt), report to the owner with ET times, then the
+  next run of the same loop.
+
 **NEVER STOP TO ASK QUESTIONS (the owner, 2026-12-03: "Never stop to ask qs....all answers are in the goal").** Decide from this file;
 a project hook (.claude/settings.json) blocks AskUserQuestion. Infra choices too: the goal already says infra solutions are wanted
 (not internals), and the data to aim fixes is in the Actions runs' own artifacts.
@@ -15,7 +31,7 @@ why I don't like local tests." -- "It says so in the goal.")** Every measurement
 Take your time and figure out what each time. Don't just like fucking rerun. It takes a lot of time and money. So really, please think
 about it carefully." -- "Focus on one mode at a time until it gets to 7 to 8, then move to the next one." -- "This should all be in your
 goal.")** This replaces "always keep a run in flight" and "push the next run immediately":
-- One mode at a time until it reaches 7/8, then the next. 8 colours (s21-22) 7/8 on bot 852028f (run 638); 7 colours (s23-24) 7/8 (run 639); margin 4 (s25-26) 7/8 (run 640); chaos mode (s27-28) 7/8 (run 641); 1 HP (s29-30) 7/8 (run 642); no stop time (s31-32) 7/8 (run 643); BALL (s33-34) 8/8 (run 644); now Line Clear (s35-36) on it.
+- (superseded by THE PROCESS above: the focus loop and the gate) One mode at a time until it reaches 7/8, then the next. 8 colours (s21-22) 7/8 on bot 852028f (run 638); 7 colours (s23-24) 7/8 (run 639); margin 4 (s25-26) 7/8 (run 640); chaos mode (s27-28) 7/8 (run 641); 1 HP (s29-30) 7/8 (run 642); no stop time (s31-32) 7/8 (run 643); BALL (s33-34) 8/8 (run 644); now Line Clear (s35-36) on it.
 - A games run on Actions costs time and money. Push one only when the change has been worked out and checked first -- never as a
   guess, never to keep something in flight. No run is better than a random run.
 - The plan for 8 colours (runs 541-590 showed the picks are no longer what loses -- 0-3 sooner-dying picks a run): the losses are boards

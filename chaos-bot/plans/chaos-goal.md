@@ -12,6 +12,8 @@ tracked").** Two loops, as Stockfish's fishtest screens a change with a short te
    (~50 min). Every mode at 7/8 in the gate: THE GOAL IS MET. Any mode under: the worst of them is the next focus (fixed forward on
    that bot; the gate's numbers name it).
 - Never run the full 88 as the inner loop; never run a focus run of a mode already at 7/8.
+- NO COMPLAINING ABOUT RUNS SWINGING (the owner, 2026-12-03 13:15 ET: "stop complaining about the runs swinging. That's your problem.
+  No one has ever had a real problem with it. It's fine."): a run's result is the result. Read the losses, make the bot stronger.
 - NO RULES BY MODE (the owner, 2026-12-03 10:55 ET: "You can't have different rules for different modes"; run 336's order): no colour
   count, margin, game mode, chaos mode, time limit, profile or no-enemy gates -- only what the board shows. A fix that is only right
   in one mode is wrong; the gate catches it.

@@ -308,7 +308,7 @@ static void cbJob(int32_t i) {
 }
 static int32_t cbDesignAll(const CbGrid *G, const CbGrid *start, double ms, CbGrid *out, int32_t *tr, int *links, int *swaps) {
   cbJG = *G; cbJHasStart = start != 0; if (start) cbJStart = *start; cbJMs = ms;
-  int n = 1 + imin(pool.nworkers, CB_JOBS - 1);
+  int n = jobsOff ? 1 : 1 + imin(pool.nworkers, CB_JOBS - 1);
   for (int i = 0; i < CB_JOBS; i++) cbJV[i] = -1000000;
   if (n > 1 && !poolBusy) {
     if (!cbJobCtx) cbJobCtx = ctxOf(0);

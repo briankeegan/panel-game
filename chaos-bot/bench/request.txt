@@ -2249,6 +2249,14 @@
 #   up to the move's own frame (15 places: !clockFrameOut()) end on native.c frameOut -- the wall clock's projection of that frame.
 # run 666 -- on the clock run on work, frameOut on work too: the frame before the move counted from the frame asked (vHard), less 20 ms;
 #   the game's own frame the guard of last resort. The same 10 games.
+#   (result, 09:25-09:34 ET 12-03) 5/10 -- 8 colours 4/8 (lost chain s21 12409, thicc s21 12726, insane s21 14534, chain s22 7978).
+#   THE RUNNERS ARE NOT ALIKE: units a ms p10/median -- Xeon 6975P-C 2300/2750, EPYC 9V45 2000-2150/2500-2600, EPYC 9V74 1590/1880,
+#   Platinum 8370C 1110-1170/1330 (both of its games lost; 2 of 3 answers after the frame they were held for). The chain s22 twins
+#   parted at their second question: the opening's answer held for 63 came at 65 on the 8370C (200 ms for 233571 units). The insane
+#   s21 twins: one question at 779, 7 units apart -- the clock's times taken from each runner's own wall time, its rounding its own.
+# run 667 -- no change to the play: two workers on the clock run on work, with no jobs (core/clock.h jobsOff) and no search between
+#   decisions -- they play the decision's own batches of steps, charged as taken: the same search, sooner; and its times from a fixed
+#   origin (native.c VIRT0). The same 10 games.
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

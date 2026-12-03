@@ -230,7 +230,7 @@ static void opKids(int32_t p) {
 // every path's set-ups scored: on the workers beside this thread where the pool is free, else here one after another
 static void opKidsAll(int n) {
   for (int p = 0; p < n; p++) opJGot[p] = 0;
-  if (pool.nworkers > 0 && !poolBusy) {
+  if (pool.nworkers > 0 && !jobsOff && !poolBusy) {
     if (!opJobCtx) opJobCtx = ctxOf(0);
     __atomic_store_n(&jobStop, 0, __ATOMIC_SEQ_CST);
     if (startJobs(opJobCtx, opKids, n)) { opOnPool++; finishPhase(opJobCtx); pool.job = 0; __atomic_store_n(&poolBusy, 0, __ATOMIC_RELEASE); return; }

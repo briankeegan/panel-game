@@ -135,7 +135,7 @@ static void searchPrep(const Read *R, Found *S) {
     for (int i = 0; i < R->list.n && S->xAims.n < MAXAIMS; i++) S->xAims.aim[S->xAims.n++] = R->list.aim[i];
     if (S->xAims.n < MAXAIMS) { Aim brk; memset(&brk, 0, sizeof brk); brk.brk = 1; S->xAims.aim[S->xAims.n++] = brk; }
   }
-  if (pool.nworkers < 3 || !C2.due || poolBusy) return;
+  if (pool.nworkers < 3 || jobsOff || !C2.due || poolBusy) return;
   extBeside = !GP->extendOff && ((cascadeLive(board) || R->pop) || wantsChain(&R->guides));
   extMsBeside = leftMs();
   // (UNDER GARBAGE WITH NO BREAK FOUND, THE PLANNER STAYS ON THIS THREAD: the decision before found none, and a worker given the planner's

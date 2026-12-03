@@ -21,6 +21,11 @@ static LOCAL int64_t clockMono;   // (run 660: the decision's work, never set ba
 // every runner -- run 660, insane s21 twice: one decision, 516 ms each, 820762 against 818282 units done, a break line more found in
 // one, two games after it. 0: the wall clock)
 static double clockWorkMs; static LOCAL double clockVirt0;
+// (run 667: ON THE CLOCK RUN ON WORK, NO JOBS -- a job (search.h startJobs: the break search beside the decision, the survival search,
+// the readiness, the design's other seeds, the opening's kids) and the search between decisions run on their threads' wall clocks, so
+// what they hand back is a runner's. The workers play the decision's own batches only (core/nodes.h stepBatch), charged as taken: the
+// same search, sooner)
+static int32_t jobsOff;
 // (run 662: and each reading of it is work of its own, NOWMS_UNITS -- a loop that waits on the time and steps nothing (search/outlive.c
 // outLean: while nowMs() < until) never saw it move: run 661, every game's decisions stopped at their first such wait, 0/10)
 #define NOWMS_UNITS 1   // (run 663: 1 -- at 64 the readings were most of the work counted, 1.7M units in 70 ms of wall time, run 662 2/10)

@@ -224,9 +224,12 @@ static void answerOne(FQuestion *q, Board *b, FAnswer *out) {
   if (workRate < 0) { const char *e = getenv("GC_GAMBIT_WORK_RATE"); workRate = 0; for (; e && *e >= '0' && *e <= '9'; e++) workRate = workRate * 10 + (*e - '0'); }
   clockVirt0 = 0; vHard = 0;
   if (workRate > 0 && q->lead - 1 - MARGIN_FRAMES > 0) {
-    clockWorkMs = 1.0 / workRate; clockMono = 0; clockVirt0 = t0;
-    due = t0 + (q->lead - 1 - MARGIN_FRAMES) * (1000.0 / 60) - WORK_CLOSE_MS;
-    vHard = t0 + (q->lead - 1 - MARGIN_FRAMES) * (1000.0 / 60) - VHARD_CLOSE_MS;   // (run 666)
+    // (run 667: from a fixed origin, VIRT0, not the wall time it began: its times' rounding the same on every runner -- run 666's insane
+    // s21 twins, one question, 7 units apart)
+    #define VIRT0 1048576.0
+    clockWorkMs = 1.0 / workRate; clockMono = 0; clockVirt0 = VIRT0;
+    due = VIRT0 + (q->lead - 1 - MARGIN_FRAMES) * (1000.0 / 60) - WORK_CLOSE_MS;
+    vHard = VIRT0 + (q->lead - 1 - MARGIN_FRAMES) * (1000.0 / 60) - VHARD_CLOSE_MS;   // (run 666)
   }
   if (!hostBoard) hostBoard = nb_new();
   cloneBoard(hostBoard, b);
@@ -239,11 +242,11 @@ static void answerOne(FQuestion *q, Board *b, FAnswer *out) {
   cdAsk = q->noRaise;
   hostMoveOff = q->moveOff;
   answerQuestion(q->id, q->at, q->topped, q->oppHas, q->oppOut, q->oppHas, q->oppTop, q->oppHas, q->oppStop, 1, q->allowance, q->lineFrom, q->linePressed,
-                 !q->noRaise && canRaiseOn(hostBoard) && raisePresses(q, hostBoard), due, t0, 0);
+                 !q->noRaise && canRaiseOn(hostBoard) && raisePresses(q, hostBoard), due, clockVirt0 > 0 ? clockVirt0 : t0, 0);
   // (the closing work: from the moment it ran out of time to its answer -- not a decision whose lines were all judged again past the
   // clock up to the move's own frame (decide.c rescue): that is the frame's time used on purpose, and counted as closing work it took
   // every decision of the next CLOSEN its whole time -- set 89 endless 4: one rescue of 236 ms, 97 decisions starved, the board lost)
-  if (clockWentOut && rescues == rescued0) { closeMs[nclose < CLOSEN ? nclose++ : (int)(frameCounter++ % CLOSEN)] = clock_ms() - clockWentOut; }
+  if (clockWentOut && rescues == rescued0 && clockVirt0 <= 0) { closeMs[nclose < CLOSEN ? nclose++ : (int)(frameCounter++ % CLOSEN)] = clock_ms() - clockWentOut; }
   Answer *A = &theAnswer;
   memset(out, 0, sizeof *out);
   out->id = q->id; out->epoch = q->epoch; out->at = q->at; out->kind = A->d.kind; out->move = A->d.move;
@@ -253,7 +256,7 @@ static void answerOne(FQuestion *q, Board *b, FAnswer *out) {
   out->lineKept = A->lineKept; out->holdLives = A->holdLives; out->brk = A->brk; out->urgent = A->urgent; out->idleMs = A->idleMs;
   out->aim = A->aim;
   out->empty = A->empty; out->nalt = A->nalt; for (int i = 0; i < A->nalt; i++) out->alt[i] = A->alt[i];
-  out->ms = clock_ms() - t0; out->closeMs = clockWentOut ? clock_ms() - clockWentOut : 0;
+  out->ms = clock_ms() - t0; out->closeMs = clockWentOut && clockVirt0 <= 0 ? clock_ms() - clockWentOut : 0;
   if (clockVirt0 > 0 && !clockAborted && !clockWentOut)
     out->vFrame = imin(q->at - 1, q->at - q->lead + 1 + (int32_t)__builtin_ceil((double)clockMono * clockWorkMs / (1000.0 / 60)));   // (run 663)
   // the log line, its rule named and its wall time added
@@ -269,7 +272,7 @@ static void answerOne(FQuestion *q, Board *b, FAnswer *out) {
     }
   }
   snprintf(line + k, sizeof line - (unsigned long)k, "%s wallMs=%d out=%d heapMB=%d wk=%lld/%d vf=%d cb=%lld/%.1f qh=%08x co=%lld/%lld/%lld", s, (int)(clock_ms() - t0), clockWentOut ? (int)(clock_ms() - clockWentOut) + 1 : 0, hostHeapMB(),
-           (long long)clockMono, (int)(due - t0), out->vFrame ? out->vFrame - (q->at - q->lead) : -1, (long long)cbItAll, cbWallAll, qh, (long long)clockOutAbort, (long long)clockOutFrame, (long long)clockOutDue);   // (run 663: vf, the frames after its asking it is taken on)   // (run 660: the work done and the time given, for a clock run on work)
+           (long long)clockMono, (int)(due - (clockVirt0 > 0 ? clockVirt0 : t0)), out->vFrame ? out->vFrame - (q->at - q->lead) : -1, (long long)cbItAll, cbWallAll, qh, (long long)clockOutAbort, (long long)clockOutFrame, (long long)clockOutDue);   // (run 663: vf, the frames after its asking it is taken on)   // (run 660: the work done and the time given, for a clock run on work)
   flog(line);
   hostLogFlush();   // (the log written on Gambit's thread, between decisions: the game's frame never waits on the disk)
   clockVirt0 = 0;   // (run 661: between decisions, the wall clock)
@@ -440,7 +443,8 @@ int gn_setup(int reaction, int swapGap, int cursor, int ahead, int gap, int jitt
     while (__atomic_load_n(&pool.nworkers, __ATOMIC_SEQ_CST) < n) {}
     // (and the break search between decisions, threads of their own beside the pool, where there are workers' CPUs for them: the wider
     // beam's on a second where there are four)
-    int want = n >= 4 ? 2 : n > 0 ? 1 : 0;
+    { const char *e = getenv("GC_GAMBIT_WORK_RATE"); jobsOff = e && *e >= '1' && *e <= '9'; }   // (run 667: no jobs on the work clock)
+    int want = jobsOff ? 0 : n >= 4 ? 2 : n > 0 ? 1 : 0;
     // (one begun at a time: each reads what it is to run from the host as it starts -- host.c idleFn)
     for (int k = 0; k < want; k++) if (hostIdleThread(onThreadMain, "gbetween") == 0) { onThreads++; while (__atomic_load_n(&onNext, __ATOMIC_SEQ_CST) < onThreads) {} }
     if (onThreads > 0) onThreadOn = 1;

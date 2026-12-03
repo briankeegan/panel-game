@@ -57,7 +57,10 @@ export GC_GAMBIT_DIR="$gd" GC_GAMBIT_WORDS="$gd/gambit.words" GC_GAMBIT_LOG="$ou
 # (run 623: two workers on the current bot (run 227's line + additions) -- not tried on this line since run 602; the 8-colour losses
 # are the search finding no line in the stop left, and a runner's speed shows in the rate (>=3850 MHz 53% vs 45%))
 # (run 623: 5/8 -- off, none again)
-export GC_GAMBIT_WORKERS="${GC_GAMBIT_WORKERS:-0}"
+# (run 667: two again, on the clock run on work -- no jobs there (core/clock.h jobsOff): they play the decision's own batches of steps,
+# charged as taken, so the search is the one a lone thread makes, sooner. Run 666: the 8370C ran 1110-1330 units a ms, 2 of 3 answers
+# after the frame they were held for, the 9V74 1590-1880; the 6975P-C 2300-2750)
+export GC_GAMBIT_WORKERS="${GC_GAMBIT_WORKERS:-2}"
 # (run 661: THE CLOCK RUN ON WORK -- a decision's time counted in its own work, 2000 units a ms (native.c answerOne, core/clock.h): the
 # same board given the same frames plays the same line on every runner. Run 660's runners did 1900-2700 a ms (Xeon 6975P-C, median 2200))
 # (run 663: 1700 -- an answer is taken on the frame its work says (native.c takeAnswer), so the runner must have it by then: run 660's

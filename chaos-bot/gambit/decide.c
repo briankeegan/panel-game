@@ -2563,7 +2563,7 @@ static void carryReady(const Judge *H, int32_t qid) {
 // decision itself runs as it would with no workers.
 static Ctx *jobCtx;   // (the phase's own: the jobs make nodes only on their threads' contexts)
 static void readySpread(int n) {
-  if (pool.nworkers <= 0 || !readyPendN || leftMs() <= 0) return;
+  if (pool.nworkers <= 0 || jobsOff || !readyPendN || leftMs() <= 0) return;
   uint8_t queued[READYPEND] = { 0 };
   int nj = 0;
   for (int i = n - 1; i >= 0 && nj < READYPEND; i--) {

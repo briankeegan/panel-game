@@ -2196,6 +2196,10 @@
 #   852028f's (runs 646-653 act on quiet boards and queues of 25, neither met at 8 colours); 655 and 638 part at frame ~263 by search timing.
 # run 656 -- a79f1b2 + ABOVE SIX COLOURS, UNDER A THREE'S STOP, A CLEAR BEFORE THE HOLD (rank.c 4', neither lives, lost alike): run 638's
 #   rule for any clear, in the list or outside it. 8 colours (s21-22).
+# run 656 -- (result, 07:20-07:29 ET 12-03) 4/8 (lost chain s21 1324 opening-spent, combo s21 6731, thicc s21 3263 early, insane s22
+#   4797 early starved); the key decided 4 decisions, in two survivors -- off, rank.c back to a79f1b2's.
+# run 657 -- a79f1b2 + THE OPENING KEEPS ITS PANELS UNTIL GARBAGE IS FIRST TOLD OF, above six colours (decide.c chaosOpenQuiet, to
+#   OPEN_KEEP 1000 frames; was the opening's clock, 600). 8 colours (s21-22).
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

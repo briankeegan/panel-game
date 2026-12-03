@@ -1553,8 +1553,8 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   s22 59%, combo s21 58%, combo s22 64%, insane s21 36%, insane s22 42%, thicc s21 47%, thicc s22 41%. No game is a sure loss and none a sure
   win: every bot since run 540 plays each game at about even odds. 7/8 needs ~88% a game. Rank rules moved single games, never the rate --
   the gap is the bot's strength under garbage at 8 colours (no break found), not a game to fix.
-- **THE ACTIONS LOGS MINED (12-03 ~01:00 ET, infra: scratchpad mine2.py stores every 8c game's decision series from the runs' own
+- **THE ACTIONS LOGS MINED (12-02 ~19:30 ET, infra: scratchpad mine2.py stores every 8c game's decision series from the runs' own
   artifacts -- 122 runs, 972 games):** under garbage, at the same room (dies=), the loss within 1800 frames is 16% with <24 panels against
   5% with 36+ (dies<100); with <30 panels, decisions that hold/wait run 32% hazard against 8% for a break. Running out of panels kills,
   not the stack's height. The fuel raise (decide.c, materialOn < 2W) came in 1% of decisions under garbage: report "raises 0".
-- run 605 (12-03 ~01:05 ET): current bot 168f23f + the fuel raise at 4W of material above six colours.
+- run 605 (12-02 19:37 ET): current bot 168f23f + the fuel raise at 4W of material above six colours.

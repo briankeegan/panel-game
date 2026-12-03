@@ -24,7 +24,7 @@ goal.")** This replaces "always keep a run in flight" and "push the next run imm
 
 **THE BAR IS 7/8 (the owner, 2026-12-02 09:55 ET: "The bar is 7 out of 8, not 6 out of 8"): a mode is done only at 7/8 on the current bot; 6/8 is
 not the bar. A change is kept when it is no worse than the kept bot (the kept bot's 6/8 is a comparison, never a pass).**
-**CURRENT (2026-12-02 20:25 ET): bot 679d8a7 (run 227's bot + where the next piece lands + colours kept a swap apart under garbage), 8 colours 5/8 (run 607); the owner: build forward from the current bot, report the current, not the past. Bar 7/8. Every mode
+**CURRENT (2026-12-02 21:10 ET): bot 3859509 (run 227's bot + where the next piece lands + colours kept a swap apart under garbage + the stop not spent twice), 8 colours 6/8 (run 608); the owner: build forward from the current bot, report the current, not the past. Bar 7/8. Every mode
 must reach 7/8 on this same current bot (the owner: "earlier bots dont count"), one mode per run ("only supposed to run one at a time").
 Now: 8 colours (s21-22) to 7/8, then the other modes in turn on the bot that gets there. Report vsBest= (losses.txt) to aim fixes.**
 
@@ -1582,3 +1582,9 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 608 (12-02 ~21:00 ET): current bot 679d8a7 + THE STOP NOT SPENT TWICE at 8c (decide.c): topped under garbage, the best three lines
   that buy stop are judged pressed 20-100 frames later; the one whose board then lasts longest (making and breaking as much, its last
   swap pressed rankSave/2 or more before the hold is lost) is handed on timed, as finish them's combo timed for its stop.
+- run 608 (12-02 20:59-21:06 ET): the stop not spent twice at 8c -- 6/8 (lost thicc s22 3400, insane s22 10346), kept: current bot
+  3859509. Its logs: the line timed for its stop was handed on in 6 of ~8,200 decisions; stop efficiency topped 0.65 (runs 604-607
+  0.65-0.66) -- the rule did not yet act. Why: it held the delayed line's own loss against diesAt (the line's loss with the moves after
+  it credited) and outcomeOf's putOff (a drop put off is taken off the loss) takes back the frames a topped board stays held.
+- run 609 (12-02 ~21:15 ET): current bot 3859509 + the stop's wait compared on the judge's own losses (d.j.lostAt vs the line's j.lostAt
+  and the top line's), with the test that turned it down logged (stimed=-1..-6).

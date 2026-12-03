@@ -2057,6 +2057,9 @@
 # run 607 -- (result, 20:14-20:22 ET 12-02) 5/8, kept (neutral) -- current bot 679d8a7.
 # run 608 -- 8 colours only: current bot 679d8a7 + THE STOP NOT SPENT TWICE above six colours (decide.c: topped under garbage, a line
 #   that buys stop judged pressed later and handed on timed) -- mined logs: 38% of the stop earned topped is lost under what was left.
+# run 608 -- (result, 20:59-21:06 ET 12-02) 6/8, kept -- current bot 3859509; the wait was handed on in 6 of ~8,200 decisions.
+# run 609 -- 8 colours only: current bot 3859509 + the stop's wait held loss against loss as the judge found them (not diesAt, not
+#   less putOff), and the log says which test turned it down (stimed=-1..-6).
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

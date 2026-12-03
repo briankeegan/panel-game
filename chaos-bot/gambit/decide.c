@@ -1670,36 +1670,42 @@ static Played playOf(const Read *R, int n) {
   // pressed later, STOP_WAIT frames on and on; the latest whose board then stands longer than the line on top's pressed now, making and
   // breaking as much and pressing its last swap STOP_SPARE or more before the board left alone is lost, is handed on with its swaps at
   // those frames -- carried, the next decision judges it pressed no sooner)
+  // (run 609: each loss held against the other as the judge found it, d.j.lostAt beside the line's own j.lostAt -- not diesAt, which
+  // credits the moves after the line, nor the loss less putOff (outcome.c), which takes back the frames a topped board stays held: the
+  // frames a stop not spent twice buys are those frames. The log's stimed= is the frames waited, or, where none was, minus the last
+  // test turned down: 1 no line that buys stop, 2 the board left alone too near its loss, 3 late or lost, 4 its last swap too near the
+  // loss, 5 makes or breaks less, 6 lasts no longer)
   stopTimed = 0;
   if (!comboTimed && !P.deferred && decQ.b->colors > 6 && decF.under && R->topped && P.line && n && !order[0]->o.lives && clockFrameOut &&
       !clockFrameOut() && !cascadeLive(decQ.b) && holdLost >= 0) {
     static Judge Tm;
     double due = clockDue, share = clockShare; clockDue = 0; clockShare = 0;
-    double topLost = diesAt(P.line), bestDl = -1;
-    int32_t spare = rankSave / 2;
+    double topLost = lostAtOf(P.line->o.j.lostAt, 0), bestDl = -1;
+    int32_t spare = rankSave / 2, why = 1;
     int tried = 0;
     for (int i = 0; i < n && tried < COMBO_TIMED && !clockFrameOut(); i++) {
       const Judge *J = order[i];
       if (J->hold || J->wait || J->o.dead || J->o.lives || J->k.nseq < 1 || !(J->apCombo >= 4 || J->apChainAll >= 2)) continue;
       if (J->apNats > 0 && J->apAts[0] > STOP_WAIT) continue;   // (already pressed later)
       tried++;
+      double own = lostAtOf(J->o.j.lostAt, 0);
       for (int w = STOP_WAIT; w <= STOP_WAIT_MAX && !clockFrameOut(); w += STOP_WAIT) {
-        if (w + spare >= holdLost) break;
+        if (w + spare >= holdLost) { why = imax(why, 2); break; }
         double sh = clockShareBegin(nowMs() + CUT8_MS);
         Outcome d = outcomeOf(J->k.seq, J->k.nseq, J->settled, 0, w);
         clockShareEnd(sh);
-        if (d.late || d.dead || d.j.nats != J->k.nseq || d.j.fire < 0) break;
-        if (holdLost - d.j.fire < spare) break;
-        double dl = d.lives ? 1e9 : d.lostAt == NOT_ASKED ? -1 : lostAtOf(d.lostAt, 0);
-        if (d.j.made.combo < J->apCombo || imax(d.j.made.chain, d.j.chainAll) < imax(J->apChain, J->apChainAll) || d.j.made.broke < J->apBroke) break;
-        if (dl >= topLost && dl > diesAt(J) && dl > bestDl) {
+        if (d.late || d.dead || d.j.nats != J->k.nseq || d.j.fire < 0) { why = imax(why, 3); break; }
+        if (holdLost - d.j.fire < spare) { why = imax(why, 4); break; }
+        if (d.j.made.combo < J->apCombo || imax(d.j.made.chain, d.j.chainAll) < imax(J->apChain, J->apChainAll) || d.j.made.broke < J->apBroke) { why = imax(why, 5); break; }
+        double dl = d.lives ? 1e9 : lostAtOf(d.j.lostAt, 0);
+        if (dl >= topLost && dl > own && dl > bestDl) {
           Tm = *J; Tm.o = d; Tm.apNats = d.j.nats; for (int q = 0; q < d.j.nats; q++) Tm.apAts[q] = d.j.ats[q];
           Tm.apFire = d.j.fire; Tm.apDone = d.j.done; bestDl = dl; stopTimed = w;
-        }
+        } else why = imax(why, 6);
       }
     }
     clockDue = due; clockShare = share;
-    if (stopTimed) { decWhy = __LINE__, P.line = &Tm; }
+    if (stopTimed) { decWhy = __LINE__, P.line = &Tm; } else stopTimed = -why;
   }
   // (THE SECOND HAND -- the owner: set up between moves, never at the cost of the board's life: where the decision is the hold, the next
   // swap toward the eight kept as the target (propose.c twinNextSwap), judged on the engine, is pressed instead -- only where it lives

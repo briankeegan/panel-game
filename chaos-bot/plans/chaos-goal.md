@@ -24,7 +24,7 @@ goal.")** This replaces "always keep a run in flight" and "push the next run imm
 
 **THE BAR IS 7/8 (the owner, 2026-12-02 09:55 ET: "The bar is 7 out of 8, not 6 out of 8"): a mode is done only at 7/8 on the current bot; 6/8 is
 not the bar. A change is kept when it is no worse than the kept bot (the kept bot's 6/8 is a comparison, never a pass).**
-**CURRENT (2026-12-03 03:06 ET): bot c55a1ac (run 227's bot + where the next piece lands + colours kept a swap apart under garbage + the stop not spent twice + the health left planned with once it drains + lost alike within a break's time at 8 colours + the break search's share under garbage 0.55 above six colours + the health above a reserve of 10 planned with above six colours), built on a profile made on the runner (run 627), 8 colours 6/8 (run 632; runs 628 and 620 6/8 before it); the owner: build forward from the current bot, report the current, not the past. Bar 7/8. Every mode
+**CURRENT (2026-12-03 03:18 ET): bot 49d03b4 (run 227's bot + where the next piece lands + colours kept a swap apart under garbage + the stop not spent twice + the health left planned with once it drains + lost alike within a break's time at 8 colours + the break search's share under garbage 0.55 above six colours + the health above a reserve of 10 planned with above six colours + no tower at eight colours), built on a profile made on the runner (run 627), 8 colours 6/8 (run 633; runs 632, 628, 620 6/8 before it); the owner: build forward from the current bot, report the current, not the past. Bar 7/8. Every mode
 must reach 7/8 on this same current bot (the owner: "earlier bots dont count"), one mode per run ("only supposed to run one at a time").
 Now: 8 colours (s21-22) to 7/8, then the other modes in turn on the bot that gets there. Report vsBest= (losses.txt) to aim fixes.**
 
@@ -1779,3 +1779,5 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   far over the taller of its neighbours first, where it is lost no sooner. Run 632 combo s21 2822-3082: column 1 twelve high, the rest
   about seven, three-wide garbage perched on it; 220 frames of stop spent on holds and set-ups all lost on the same frame, then topped on
   the tower and lost at 3245. The same perch in run 629 chain s21 (946, six rows on one column) and run 630 insane s21 (12629).
+- run 633 (12-03 03:07-03:16 ET): no tower -- 6/8 (lost chain s21 3861 early, insane s21 11142; insane s22 lived again), KEPT as 6/8:
+  current bot 49d03b4. The rule was the winning key in 145 decisions (k1296). Survivors ended at 2, 11, 11, 2, 11, 11 health.

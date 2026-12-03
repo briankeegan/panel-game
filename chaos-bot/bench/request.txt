@@ -2118,6 +2118,9 @@
 # run 627 -- (result, 01:45-01:54 ET 12-03) 5/8, kept as the build (pgo=1 on all 8) -- current bot 8bdf0a2.
 # run 628 -- 8 colours only: current bot 8bdf0a2 (profile build) + THE BREAK SEARCH'S SHARE UNDER GARBAGE 0.55 above six colours (was
 #   0.75; 0.9 scored 2/8, 2/8, 3/8) -- the planner's time where no break is found, 59 ms of 277 in run 627.
+# run 628 -- (result, 01:56-02:06 ET 12-03) 6/8, KEPT -- current bot 2391f7f.
+# run 629 -- 8 colours only: current bot 2391f7f + the break search's share under garbage 0.40 above six colours (was 0.55) -- the
+#   next step on the trend (0.9 ~2/8, 0.75 ~4-5/8, 0.55 6/8); at 0.55 a decision with no break found still gave it 136 ms to the planner's 105.
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

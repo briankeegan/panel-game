@@ -1743,4 +1743,7 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 628 (12-03 01:56-02:06 ET): the break search's share under garbage 0.55 above six colours -- 6/8 (lost thicc s21 2276 early,
   insane s21 6058; seed 22 4/4, insane s22 lived), KEPT (the bar's 6/8 met, the mechanism as planned): with no break found the planner
   had 105 ms (59 in run 627), the break search 136 (191); a break found 50 ms. Runners: 3 AMD (2 lived), 5 Xeon (4 lived).
+- run 629 (12-03 02:09 ET): current bot 2391f7f + the break search's share under garbage 0.40 above six colours (was 0.55) -- the next
+  step on the trend (0.9: 2/8, 2/8, 3/8; 0.75: about 4-5/8; 0.55: 6/8); at 0.55 the decisions under garbage with no break found gave the
+  break search 136 ms and the planner 105, those with a break found 50 and 186.
 

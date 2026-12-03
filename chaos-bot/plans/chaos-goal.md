@@ -24,7 +24,7 @@ goal.")** This replaces "always keep a run in flight" and "push the next run imm
 
 **THE BAR IS 7/8 (the owner, 2026-12-02 09:55 ET: "The bar is 7 out of 8, not 6 out of 8"): a mode is done only at 7/8 on the current bot; 6/8 is
 not the bar. A change is kept when it is no worse than the kept bot (the kept bot's 6/8 is a comparison, never a pass).**
-**CURRENT (2026-12-03 05:50 ET): bot 852028f (run 227's bot + where the next piece lands + colours kept a swap apart under garbage + the stop not spent twice + the health left planned with once it drains + lost alike within a break's time at 8 colours + the break search's share under garbage 0.55 above six colours + the health above a reserve of 10 planned with above six colours + no tower at eight colours, measured over the stack's middle, between living lines too at a row apart + the fallback after the hold only while the stop outlasts a three's), built on a profile made on the runner (run 627), **8 colours 7/8 (run 638) -- the 8-colour bar met on the current bot**; **7 colours 7/8 (run 639)**; **margin 4 7/8 (run 640)**; **chaos mode 7/8 (run 641)**; **1 HP 7/8 (run 642)**; **no stop time 7/8 (run 643)**; **BALL 8/8 (run 644)**; Line Clear 0/8 (run 645: this line never had the quiet board's chain play) -- run 646: run 472's quiet-board time attack ported onto it; the owner: build forward from the current bot, report the current, not the past. Bar 7/8. Every mode
+**CURRENT (2026-12-03 05:44 ET): bot a762dc9 (run 227's bot + where the next piece lands + colours kept a swap apart under garbage + the stop not spent twice + the health left planned with once it drains + lost alike within a break's time at 8 colours + the break search's share under garbage 0.55 above six colours + the health above a reserve of 10 planned with above six colours + no tower at eight colours, measured over the stack's middle, between living lines too at a row apart + the fallback after the hold only while the stop outlasts a three's), built on a profile made on the runner (run 627), **8 colours 7/8 (run 638) -- the 8-colour bar met on the current bot**; **7 colours 7/8 (run 639)**; **margin 4 7/8 (run 640)**; **chaos mode 7/8 (run 641)**; **1 HP 7/8 (run 642)**; **no stop time 7/8 (run 643)**; **BALL 8/8 (run 644)**; Line Clear 0/8 on 852028f (run 645); **bot a762dc9 = 852028f + run 472's quiet-board time attack: Line Clear 6/8 (run 646)** -- the modes above were measured on 852028f and are re-run on the bot that finishes Line Clear; the owner: build forward from the current bot, report the current, not the past. Bar 7/8. Every mode
 must reach 7/8 on this same current bot (the owner: "earlier bots dont count"), one mode per run ("only supposed to run one at a time").
 8 colours 7/8 (run 638), 7 colours 7/8 (run 639), margin 4 7/8 (run 640), chaos mode 7/8 (run 641), 1 HP 7/8 (run 642), no stop time 7/8 (run 643), BALL 8/8 (run 644); now Line Clear (15:3-6, s35-36) to 7/8 on bot 852028f, then the other modes in turn on it. Report vsBest= (losses.txt) to aim fixes.**
 
@@ -54,7 +54,7 @@ modes are that good go back and get them all to 100%"; "Not just the colors... o
 | 1 HP | 10 | 29-30 | 238 | **8/8 -- done**; **on the current bot 852028f 7/8 (run 642)**; on run 323's bot 7/8 (run 326) |
 | No stop time | 10 | 31-32 | 239 | **8/8 -- done**; **on the current bot 852028f 7/8 (run 643)**; on run 323's bot **8/8** (run 327) |
 | BALL | 10 | 33-34 | 241 | **8/8 -- done**; **on the current bot 852028f 8/8 (run 644)**; on run 323's bot 7/8 (run 328) |
-| Line Clear (15:3-6) | stage's | 35-36 | 282 | **8/8 -- done**; on the current bot 852028f **0/8 (run 645)**; on run 323's bot 5/8 (run 329); floor off there 5/8 (run 330); no workers in a Challenge stage 6/8 (run 331) |
+| Line Clear (15:3-6) | stage's | 35-36 | 282 | **8/8 -- done**; on bot 852028f **0/8 (run 645)**; quiet-board time attack ported (a762dc9) **6/8 (run 646)**; on run 323's bot 5/8 (run 329); floor off there 5/8 (run 330); no workers in a Challenge stage 6/8 (run 331) |
 | Queue limit (qlimit=1) | 10 | 37-38 | 283 | **8/8 -- done**; on run 331's bot 7/8 (run 332) |
 | training_random | 10 | 39-40 | 306 | **8/8 -- done** (garbage level/speed 8-11 a seed); on run 323's bot 5/8 (run 324); dive from 15 not with chaos garbage 4/8 (run 325) |
 | Challenge Mode (Impossible 11:5-8) | stage's | 41-42 | 307 | **8/8 -- done** |
@@ -1835,3 +1835,10 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   attack's), the quiet raise to QUIET_TOP 10, the chain going (100 x 6) and the designer (from 4 full rows, built after half of 300 ms)
   on a quiet board, the line begun kept (runs 282, 442), the wall (TA_WALL_FRAMES 150 on GC_GAMBIT_TIME_LIMIT), the extension's longer
   chain first (extend.c), lengthens (rank.c), no calm gap (front.c). Line Clear (s35-36).
+- run 646 (12-03 05:34-05:39 ET, Actions 47087371166): quiet-board time attack -- **Line Clear 6/8** (0/8 before):
+  15:3-5 won both seeds (3590-7146 frames, 27-42 rows a minute, chains to 13); lost both 15:6 (7 colours) at the wall, 25.5 and 26.7 a
+  minute where ~33 is asked. KEPT: bot a762dc9. Both 15:6 stalled for 1200-3600 frames on 18-33 panels, the designs built at 1 link
+  (run 472's 15:6, with the material floor from the start: 7 links on 48 panels by 1125).
+- run 647 (12-03 ET): bot a762dc9 + THE MATERIAL FLOOR IN EVERY GAME FROM THE START (run 399's): the floor (and below it, no clear that
+  breaks nothing) was on only once garbage had come -- a Line Clear stage never sees any, so nothing kept the panels its chains are made
+  of. Line Clear (s35-36).

@@ -219,7 +219,10 @@ static int readBoard_(Read *R) {
   // seven rows high at forty-seven frames a row)
   if (F->known[FACT_US_CONTACT] || decQ.narr > 0 || decQ.b->ninc > 0) garbageSeen = 1;
   int garbageGame = garbageSeen;
-  R->keep = rule->keep.on ? rule->keep : theTables.keep; R->keepOn = R->keep.on && garbageGame;
+  // (run 647, run 399's: THE MATERIAL FLOOR IN EVERY GAME FROM THE START -- was only once garbage had come: in a game none comes to,
+  // nothing kept the panels the next chain is made of. Run 646 Line Clear lost both 15:6 stages at the wall (25.5, 26.7 rows a minute,
+  // ~33 asked), 18-33 panels on the board for 1200-3600 frames, its designs built at 1 link (run 472's bot, with the floor: 7 links on 48))
+  R->keep = rule->keep.on ? rule->keep : theTables.keep; R->keepOn = R->keep.on;
   floorKeep = R->keep; floorKeepOn = R->keepOn; floorOf = decisionFloor;
   R->list = rule->list; R->end = rule->end;
   // (run 97, CHAOS, THE COMBO SIZE BY THE PANELS: a four buys about 23 frames of freeze and stop a panel, an eight about 15 (40 x
@@ -352,7 +355,7 @@ static int readBoard_(Read *R) {
   // spends the panels the board digs out with; one already begun is the line in progress, never dropped for the frame: rank.c judgeCand)
   if (oi >= 0 && ri == oi && decF.next != NOT_ASKED && decF.next > 0 && (R->by == NOT_ASKED || decF.next < R->by)) R->by = decF.next;
   // (below the material floor a step that clears and breaks nothing is out, as the judge drops it)
-  R->belowFloor = garbageGame && R->keepOn && R->keep.t[KEEP_MATERIAL].op && !test(F->v[FACT_US_MATERIAL], R->keep.t[KEEP_MATERIAL]);
+  R->belowFloor = R->keepOn && R->keep.t[KEEP_MATERIAL].op && !test(F->v[FACT_US_MATERIAL], R->keep.t[KEEP_MATERIAL]);
   theList = R->list; listOn = 1; decF.belowFloor = R->belowFloor;
   // (an eight is set up ahead wherever some mode asks one -- outcome.c twinAfter, rank.c 7d)
   twinWanted = 0;

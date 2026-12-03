@@ -2084,6 +2084,10 @@
 # run 616 -- (result, 22:40-22:49 ET 12-02) 4/8, off -- current bot 3859509.
 # run 617 -- 8 colours only: current bot 3859509 + THE HEALTH LEFT PLANNED WITH ONCE IT DRAINS (native.c healthDraining on: topped, no
 #   stop, no pre-stop -- the search plans with the real pool, not health 1, where every line was lost and the hold won the tie).
+# run 617 -- (result, 22:52-23:01 ET 12-02) 5/8, KEPT -- current bot 4f9d1d6.
+# run 618 -- 8 colours only: current bot 4f9d1d6 + HEALTH AS A POOL: the real pool planned with from 30 frames before it drains (topped,
+#   stop + pre-stop <= 30), and of two lines that live the one leaving more health first (outcome.c hpLeft, rank.c) -- spent only where
+#   nothing that keeps it lives.
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

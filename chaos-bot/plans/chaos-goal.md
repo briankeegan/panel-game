@@ -1661,3 +1661,7 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   early); four of the five that lived spent 9-12 health frames and came back (608 had three, other runs 0-1). KEPT on its reason, not
   the score (5/8 against 608's 6/8 is the coin): it acts only where health already drains -- where at plan health 1 every line was lost
   and the hold won -- so it costs nothing elsewhere. Current bot 4f9d1d6.
+- run 618 (12-02 23:08 ET): current bot 4f9d1d6 + health as a pool: the real pool planned with from 30 frames before it drains (topped,
+  stop + pre-stop <= 30: a line set up then can land in the health left, where at the drain's first frame only a swap or two can), and,
+  so it is not spent for nothing (run 18: planned with the real pool everywhere, it was spent), of two lines that live the one leaving
+  more health first (outcome.c hpLeft, rank.c's first key).

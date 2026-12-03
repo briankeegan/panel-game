@@ -37,6 +37,8 @@ typedef struct {
   int32_t putOff;      // the frames the line puts the queue's drop off, beyond the board left alone (holdQueueAt): taken out of lostAt
   int32_t topAfter;    // (CHAOS) the stack's top, garbage and all, on the board the line leaves (fullTop); -1 not asked
   int32_t landAfter;   // (run 603) the top, garbage and all, of the columns the next narrow piece told of lands on, on the board the line leaves; -1 none
+  int32_t hpLeft;      // (run 618, CHAOS) the health the board the line leaves has, as planned (native.c: the real pool where the stack is
+                       // topped near its stop's end, else the plan's 1); -1 not asked
   Judged j;
 } Outcome;
 
@@ -179,7 +181,7 @@ static Outcome outcomeOf(const int32_t *seq, int n, int settled, int waitAt, int
   if (outNBOn) { jo.notBefore = carryNB; jo.nNotBefore = imin(carryNBn, n); }
   jo.rooted = outRooted; jo.winWait = outWinWait;
   Outcome o;
-  memset(&o, 0, sizeof o);
+  memset(&o, 0, sizeof o); o.hpLeft = -1;
   judge(&decQ, seq, n, &jo, &o.j);
   o.late = o.j.late;
   o.dead = 1; o.lostAt = o.j.lostAt; o.lives = 0; o.ready = NOT_ASKED;
@@ -200,10 +202,10 @@ static Outcome outcomeOf(const int32_t *seq, int n, int settled, int waitAt, int
     o.fits = fitsList(&theList, o.j.made, &o.j, 1) && imax(o.j.made.chain, o.j.chainAll) <= MAXCHAIN;
     // (a break: whether the board it leaves still has a break to build -- the material the next one needs)
     o.nextBuild = -1;
-    o.panelsLeft = -1; o.nearAfter = -1; o.twinAfter = -1; o.lifeLeft = -1; o.floorKept = -1; o.matLeft = -1; o.matSettled = -1; o.groups = -1; o.topAfter = -1; o.landAfter = -1;
+    o.panelsLeft = -1; o.nearAfter = -1; o.twinAfter = -1; o.lifeLeft = -1; o.floorKept = -1; o.matLeft = -1; o.matSettled = -1; o.groups = -1; o.topAfter = -1; o.landAfter = -1; o.hpLeft = -1;
     if (!waitTo) {
       const Board *eb = ensureBoard(judgeCtx, o.j.endNode);
-      if (eb) { o.panelsLeft = panelsOn(eb); o.lifeLeft = lifeOf(o.panelsLeft); o.floorKept = floorOf ? floorOf(eb) : -1; o.matLeft = materialOn(eb); o.groups = groupsOn(eb); o.topAfter = fullTop(eb);
+      if (eb) { o.panelsLeft = panelsOn(eb); o.lifeLeft = lifeOf(o.panelsLeft); o.floorKept = floorOf ? floorOf(eb) : -1; o.matLeft = materialOn(eb); o.groups = groupsOn(eb); o.topAfter = fullTop(eb); o.hpLeft = eb->health;
         // (THE LANDING COLUMNS, run 603: the soonest piece told of narrower than the board lands at its spawn column -- the top of those
         // columns on the board the line leaves)
         int32_t w = 0, at = 1 << 30;
@@ -329,7 +331,7 @@ static int32_t readyNextOf(const int32_t *seq, int n, int settled, int32_t *extL
   if (clockOut()) return NOT_ASKED;
   JudgeOpts jo = { settled, decQ.tight, decF.next, 1, 1, -1, 0, 1 };
   Outcome o;
-  memset(&o, 0, sizeof o);
+  memset(&o, 0, sizeof o); o.hpLeft = -1;
   judge(&decQ, seq, n, &jo, &o.j);
   if (o.j.late) return NOT_ASKED;
   o.ready = !o.j.dead && o.j.ready == 1;
@@ -353,7 +355,7 @@ static int lineFits(const int32_t *seq, int n, int settled) {
   if (clockOut()) return 0;
   JudgeOpts jo = { settled, decQ.tight, NOT_ASKED, 0, 0, -1, 0, 0 };
   Outcome o;
-  memset(&o, 0, sizeof o);
+  memset(&o, 0, sizeof o); o.hpLeft = -1;
   judge(&decQ, seq, n, &jo, &o.j);
   Made m = o.j.made;
   o.fits = !o.j.dead && fitsList(&theList, m, &o.j, 1) && imax(m.chain, o.j.chainAll) <= MAXCHAIN &&
@@ -372,7 +374,7 @@ static int lineLives(const int32_t *seq, int n, int settled) {
   if (clockOut()) return 0;
   JudgeOpts jo = { settled, decQ.tight, NOT_ASKED, 0, 0, -1, 0, 0 };
   Outcome o;
-  memset(&o, 0, sizeof o);
+  memset(&o, 0, sizeof o); o.hpLeft = -1;
   judge(&decQ, seq, n, &jo, &o.j);
   o.fits = !o.j.dead && imax(o.j.made.chain, o.j.chainAll) <= MAXCHAIN;
   if (o.j.late) return 0;

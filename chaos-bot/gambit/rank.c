@@ -965,6 +965,12 @@ static int32_t chaosOpenQuiet;   // (decide.c: the opening -- before garbage fir
 static int32_t chaosOpenHigh;    // (decide.c: the opening above six colours with the stack seven rows or more)
 static int compareJudged(const Judge *x, const Judge *y) {
   int lx, ly; creditPair(x, y, &lx, &ly);
+  // (run 618, CHAOS, THE HEALTH NOT SPENT WHERE IT NEED NOT BE: health is one pool a game, never refilled. Where the stack is topped near
+  // its stop's end the search plans with the real pool (native.c), so a line that lets the stop run out and spends health before its
+  // clear lives as one that clears in time does -- of two that both live, the one leaving more health first, so the pool is spent only
+  // where nothing that keeps it lives)
+  if (lx && ly && x->o.lives && y->o.lives && x->o.hpLeft >= 0 && y->o.hpLeft >= 0 && x->o.hpLeft != y->o.hpLeft)
+    return (cmpKey = __LINE__, (x->o.hpLeft > y->o.hpLeft ? -1 : 1));
   // (run 87, CHAOS, SCARCE FUEL UNDER GARBAGE IS NOT SPENT ON ATTACK: under garbage with fewer than five rows of panels under it
   // (materialOn < 5 x W), of two lines that both live and break no garbage, the one clearing fewer panels first -- what is under the
   // garbage is the next break's material, and Training's garbage is scripted, so attack buys nothing. Only among living lines (run 49's

@@ -2188,11 +2188,13 @@
 # run 652 -- (result, 06:29-06:39 ET 12-03) 6/8, KEPT -- current bot 748d89b (level 11 lost later, 18495/19796; boards topped, health 1).
 # run 653 -- training_random: bot 748d89b + the draining health planned with only while the queue is short of its last 25 -- a topped
 #   board drops nothing, so health spent topped walks the queue to fifty (run 306's bot: all eight at health 13).
-training_random 39 8 8 1 21600 10
-training_random 39 9 9 1 21600 10
-training_random 39 10 10 1 21600 10
-training_random 39 11 11 1 21600 10
-training_random 40 8 8 1 21600 10
-training_random 40 9 9 1 21600 10
-training_random 40 10 10 1 21600 10
-training_random 40 11 11 1 21600 10
+# run 653 -- (result, 06:42-06:51 ET 12-03) 7/8 -- THE TRAINING_RANDOM BAR MET, KEPT -- current bot a79f1b2.
+# run 654 -- Challenge Mode (Impossible 11:5-8, s41-42) on the current bot a79f1b2, unchanged: the last mode.
+challenge 41 9 9 1 21600 10 challenge=11:5
+challenge 41 9 9 1 21600 10 challenge=11:6
+challenge 41 9 9 1 21600 10 challenge=11:7
+challenge 41 9 9 1 21600 10 challenge=11:8
+challenge 42 9 9 1 21600 10 challenge=11:5
+challenge 42 9 9 1 21600 10 challenge=11:6
+challenge 42 9 9 1 21600 10 challenge=11:7
+challenge 42 9 9 1 21600 10 challenge=11:8

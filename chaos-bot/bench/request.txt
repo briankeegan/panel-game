@@ -2146,6 +2146,9 @@
 # run 635 -- (result, 03:32-03:41 ET 12-03) 3/8, off -- current bot stays ddb7207.
 # run 636 -- 8 colours only: current bot ddb7207 + no tower between lines that both live too (two rows or more apart, garbage on the
 #   board or on its way, neither breaking) -- run 634 chain s22: the tower stood over the garbage while the board lived, lost at 7906.
+# run 636 -- (result, 03:42-03:51 ET 12-03) 6/8, KEPT -- current bot ab5b4b3.
+# run 637 -- 8 colours only: current bot ab5b4b3 + no tower between living lines at a row apart (was two: it decided 2 decisions in
+#   run 636; the key where neither lives already orders by any difference).
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

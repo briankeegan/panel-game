@@ -1296,10 +1296,11 @@ static int compareJudged(const Judge *x, const Judge *y) {
     const Judge *lo = x->o.towerAfter < y->o.towerAfter ? x : y, *hi = lo == x ? y : x;
     if (diesAt(lo) >= diesAt(hi)) return (cmpKey = __LINE__, (lo == x ? -1 : 1));
   }
-  // (run 636: and of two that both live, two rows or more apart -- the tower is built while the board lives: run 634 chain s22 7591,
+  // (run 636: and of two that both live, two rows or more apart (run 637: a row -- at two it decided 2 decisions in run 636) -- the
+  // tower is built while the board lives: run 634 chain s22 7591,
   // column 6 five panels over the garbage below, the next four rows perched on it, lost at 7906)
   if (lx && ly && decQ.b->colors >= 8 && (decF.under || garbageComing()) && !(x->apBroke > 0) && !(y->apBroke > 0) &&
-      x->o.towerAfter >= 0 && y->o.towerAfter >= 0 && iabs(x->o.towerAfter - y->o.towerAfter) >= 2)
+      x->o.towerAfter >= 0 && y->o.towerAfter >= 0 && iabs(x->o.towerAfter - y->o.towerAfter) >= 1)
     return (cmpKey = __LINE__, (x->o.towerAfter - y->o.towerAfter));
   // 1. (run 167, CHAOS) ABOVE SIX COLOURS UNDER GARBAGE, NO BREAK OFFERED, THE PANELS KEPT: of two lost alike that break nothing, the
   // one clearing fewer panels first -- the panels a clear spends under garbage are the next break's. Run 166 thicc s8: four rows of

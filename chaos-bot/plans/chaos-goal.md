@@ -1800,3 +1800,6 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   panels over the garbage below, the next slab perched on it, lost at 7906.
 - run 636 (12-03 03:42-03:51 ET): no tower between living lines too -- 6/8 (lost combo s21 3934 early, 29 hold-only decisions; thicc
   s22 1304 early; insane s21 lived, its first since run 627), KEPT as 6/8: current bot ab5b4b3. The living key won 2 decisions outright.
+- run 637 (12-03 ET): current bot ab5b4b3 + no tower between living lines at a row apart (was two rows -- 2 decisions decided in run
+  636; the key where neither lives orders by any difference and decided 145-162). Run 636's losses were both under nine-row opening
+  waves (thicc s22 1036, 20 panels; combo s21 4062, 13 panels), no tower in either.

@@ -932,6 +932,15 @@ static void creditPair(const Judge *x, const Judge *y, int *lxo, int *lyo) {
   #define OUT_Q(A, B) (1 && !(A)->o.dead && ((A)->o.lives || diesAt(A) - diesAt(B) >= rankSave / 4))
   if (lx && !x->o.lives && (outlives(y, x) || OUT_Q(y, x)) && !calmKept(x, y)) lx = 0;
   if (ly && !y->o.lives && (outlives(x, y) || OUT_Q(x, y)) && !calmKept(y, x)) ly = 0;
+  // (run 684: nor beside a lower tower lost no more than a quarter of a break's time sooner, the garbage on the board or on its way,
+  // neither breaking or both, the lower breaking no less -- the tower rule then decides between two that are lost. Run 683 8 colours
+  // insane s22: columns 3-5 dug from row 10 to 6 with column 6 at the top (14944), an eight-piece wave on it, lost at 16143 -- in the
+  // last 3000 frames the line in progress kept by the horizon's credit decided 36 decisions, 158 of 171 such in the game on the credit)
+  #define TOWER_LOW(A, B) ((decF.under || garbageComing()) && !(A)->o.dead && !(A)->o.lives && (A)->o.towerAfter >= 0 && (B)->o.towerAfter >= 0 && \
+    (A)->o.towerAfter < (B)->o.towerAfter && diesAt(A) + rankSave / 4 >= diesAt(B) && \
+    ((!((A)->apBroke > 0) && !((B)->apBroke > 0)) || ((A)->apBroke > 0 && (B)->apBroke > 0 && (A)->apBroke >= (B)->apBroke)))
+  if (lx && !x->o.lives && TOWER_LOW(y, x) && !calmKept(x, y)) lx = 0;
+  if (ly && !y->o.lives && TOWER_LOW(x, y) && !calmKept(y, x)) ly = 0;
   // (nor, under garbage, the credit of a line that breaks nothing beside a break lost within a break's time of it: the break is the way
   // out the board has, the horizon is a promise -- r1363, 14839: a 4x stall in progress lost at 296 kept over a break lost at 282, and no
   // break offered again; r1362, 16120)

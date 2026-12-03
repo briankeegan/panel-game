@@ -410,7 +410,10 @@ static int readBoard_(Read *R) {
     // (run 38: "no garbage break and fewer than two threes" never passed on the boards that lose -- 3-5 threes scattered over
     // 7-16 panels; never raised in runs 37-38. Fuel under garbage is the panels under it, the next break's material: under two rows'
     // worth (2 x W) is low. With no garbage, fewer than two threes)
-    int fuelLow = garbageOn(decQ.b) ? materialOn(decQ.b) < 2 * W : groupsOn(decQ.b) < 2;
+    // (run 605: above six colours, under four rows' worth (4 x W) is low -- the Actions runs' own logs (122 runs, 972 games of 8 colours,
+    // runs to 604): under garbage, the loss within 1800 frames is 10-13% with 12-23 panels under it and 4-5% with 30 or more, at the same
+    // room; under 2 x W came in 1% of the decisions under garbage, so the raise never came)
+    int fuelLow = garbageOn(decQ.b) ? materialOn(decQ.b) < (decQ.b->colors > 6 ? 4 : 2) * W : groupsOn(decQ.b) < 2;
     int32_t rowFrames = 16 * caRiseFrames(decQ.b->speed), roomRows = decQ.b->height - fullTop(decQ.b) - 1;
     decFuelLow = fuelLow ? (rowFrames > 0 && roomRows * rowFrames >= levelBreak ? 2 : 1) : 0;   // (logged: fuel=1 low, 2 low with room)
     if (fuelLow && rowFrames > 0 && roomRows * rowFrames >= levelBreak) { refill = 1; chaosFuelRaise = 1; }

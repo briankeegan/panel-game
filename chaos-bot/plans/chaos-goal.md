@@ -1571,4 +1571,4 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - **THE BUILD-UP (runs 604-606 logs, 60-140 frames of room):** before a loss the break search runs longer (160 vs 127 ms), is cut more
   (68% vs 50%) and finds less (22% vs 47%) -- the board is poorer in breaks, not the search shorter; its colours less spread (spreadOf
   3 vs 4.5). Over 840 games: under garbage at tight room, hazard 9-10% at spread <=0, 6% at 6+.
-- run 607 (12-02 ~20:30 ET): current bot 168f23f + under garbage the colours kept a swap apart at 8c (rank.c).
+- run 607 (12-02 20:14 ET): current bot 168f23f + under garbage the colours kept a swap apart at 8c (rank.c).

@@ -60,12 +60,17 @@ export GC_GAMBIT_DIR="$gd" GC_GAMBIT_WORDS="$gd/gambit.words" GC_GAMBIT_LOG="$ou
 # (run 667: two again, on the clock run on work -- no jobs there (core/clock.h jobsOff): they play the decision's own batches of steps,
 # charged as taken, so the search is the one a lone thread makes, sooner. Run 666: the 8370C ran 1110-1330 units a ms, 2 of 3 answers
 # after the frame they were held for, the 9V74 1590-1880; the 6975P-C 2300-2750)
-export GC_GAMBIT_WORKERS="${GC_GAMBIT_WORKERS:-2}"
+# (run 668: none again -- run 667 with two: the 6975P-C did 1900-2035 units a ms (2750 alone, run 666), 13-19% of answers after their
+# held frame; three threads of Gambit's beside the game's on four cpus wait on each other)
+export GC_GAMBIT_WORKERS="${GC_GAMBIT_WORKERS:-0}"
 # (run 661: THE CLOCK RUN ON WORK -- a decision's time counted in its own work, 2000 units a ms (native.c answerOne, core/clock.h): the
 # same board given the same frames plays the same line on every runner. Run 660's runners did 1900-2700 a ms (Xeon 6975P-C, median 2200))
 # (run 663: 1700 -- an answer is taken on the frame its work says (native.c takeAnswer), so the runner must have it by then: run 660's
 # slowest tenth of decisions ran 1900 a ms, the 8573C 1400-2000)
-export GC_GAMBIT_WORK_RATE="${GC_GAMBIT_WORK_RATE:-1700}"
+# (run 668: 2300 -- the 6975P-C's slowest tenth (run 666): at 1700 the search had 38% less than the usual runner gives, 8 colours
+# 6,4,4,4,3 of 8 on the work clock (runs 663-667) against 8 and 6 on the wall (659-660); a slower runner's late answers shift only
+# their own decisions' frames)
+export GC_GAMBIT_WORK_RATE="${GC_GAMBIT_WORK_RATE:-2300}"
 # THE MATCH'S TIME LIMIT in frames, as the game has it (Match.lua timeLimit: 120 s in a Challenge stage), for the bot to read as the
 # game's clock (decide.c gameTimeLimit, run 382); none in a game without one
 # (run 385: 7250 -- the stage ends at frame 7243-7252 on the frame count the bot reads (run 383's results), not 7200)

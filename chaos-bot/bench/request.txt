@@ -2257,6 +2257,12 @@
 # run 667 -- no change to the play: two workers on the clock run on work, with no jobs (core/clock.h jobsOff) and no search between
 #   decisions -- they play the decision's own batches of steps, charged as taken: the same search, sooner; and its times from a fixed
 #   origin (native.c VIRT0). The same 10 games.
+#   (result, 09:38-09:47 ET 12-03) 3/10 -- 8 colours 3/8 (lost chain s21 14754, insane s21 20541, combo s22 9021, thicc s22 5877,
+#   insane s22 7688; insane s21 twin 5487). The workers made Gambit slower: every runner a 6975P-C, 1900-2035 units a ms (2750 alone),
+#   13-19% of answers after their held frame; both twin pairs parted on one (the answer held for 415 taken at 416). On the work clock
+#   8 colours has been 6, 4, 4, 4, 3 of 8 (runs 663-667), on the wall clock 8 and 6 (659-660): at 1700 a ms the search has 38% less
+#   than the usual runner gives it.
+# run 668 -- no workers again; the work clock at 2300 units a ms (the 6975P-C's slowest tenth). The same 10 games.
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

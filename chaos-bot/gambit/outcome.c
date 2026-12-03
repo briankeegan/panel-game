@@ -37,6 +37,7 @@ typedef struct {
   int32_t putOff;      // the frames the line puts the queue's drop off, beyond the board left alone (holdQueueAt): taken out of lostAt
   int32_t topAfter;    // (CHAOS) the stack's top, garbage and all, on the board the line leaves (fullTop); -1 not asked
   int32_t landAfter;   // (run 603) the top, garbage and all, of the columns the next narrow piece told of lands on, on the board the line leaves; -1 none
+  int32_t towerAfter;  // (run 633) how far the tallest column of panels stands over its taller neighbour, on the board the line leaves; -1 none
   Judged j;
 } Outcome;
 
@@ -200,7 +201,7 @@ static Outcome outcomeOf(const int32_t *seq, int n, int settled, int waitAt, int
     o.fits = fitsList(&theList, o.j.made, &o.j, 1) && imax(o.j.made.chain, o.j.chainAll) <= MAXCHAIN;
     // (a break: whether the board it leaves still has a break to build -- the material the next one needs)
     o.nextBuild = -1;
-    o.panelsLeft = -1; o.nearAfter = -1; o.twinAfter = -1; o.lifeLeft = -1; o.floorKept = -1; o.matLeft = -1; o.matSettled = -1; o.groups = -1; o.topAfter = -1; o.landAfter = -1;
+    o.panelsLeft = -1; o.nearAfter = -1; o.twinAfter = -1; o.lifeLeft = -1; o.floorKept = -1; o.matLeft = -1; o.matSettled = -1; o.groups = -1; o.topAfter = -1; o.landAfter = -1; o.towerAfter = -1;
     if (!waitTo) {
       const Board *eb = ensureBoard(judgeCtx, o.j.endNode);
       if (eb) { o.panelsLeft = panelsOn(eb); o.lifeLeft = lifeOf(o.panelsLeft); o.floorKept = floorOf ? floorOf(eb) : -1; o.matLeft = materialOn(eb); o.groups = groupsOn(eb); o.topAfter = fullTop(eb);
@@ -212,7 +213,14 @@ static Outcome outcomeOf(const int32_t *seq, int n, int settled, int waitAt, int
           if (c0 >= 1) for (int r = 1; r < eb->nrows; r++) for (int c = c0; c < c0 + w && c <= W; c++) {
             const int32_t *f = eb->p[r][c].f; int falling = f[ISGARBAGE] && f[STATE] == FALLING;
             if ((f[COLOR] || f[ISGARBAGE]) && !falling && r > top) top = r; }
-          if (c0 >= 1) o.landAfter = top; } }
+          if (c0 >= 1) o.landAfter = top; }
+        // (THE TOWER, run 633: each column's top panel -- garbage not counted, it is what a tower holds up -- and the most any column
+        // stands over the taller of its neighbours)
+        { int32_t h[W + 2], most = 0;
+          for (int c = 1; c <= W; c++) { h[c] = 0;
+            for (int r = 1; r < eb->nrows; r++) { const int32_t *f = eb->p[r][c].f; if (f[COLOR] && !f[ISGARBAGE]) h[c] = r; } }
+          for (int c = 1; c <= W; c++) { int32_t nb = imax(c > 1 ? h[c - 1] : 0, c < W ? h[c + 1] : 0); if (h[c] - nb > most) most = h[c] - nb; }
+          o.towerAfter = most; } }
       // (and once the board has settled: a chain still falling at the line's end spends panels after it -- the opener's chains, r1412)
       if (eb && eb->chainCounter > 0) { int sn = settleOf(judgeCtx, o.j.endNode); const Board *sb = liveNode(judgeCtx, sn) ? ensureBoard(judgeCtx, sn) : 0; o.matSettled = sb ? materialOn(sb) : o.matLeft; }
       else o.matSettled = o.matLeft;

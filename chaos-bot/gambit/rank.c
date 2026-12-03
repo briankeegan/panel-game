@@ -1285,6 +1285,16 @@ static int compareJudged(const Judge *x, const Judge *y) {
       if (rx >= 0 && ry >= 0 && rx != ry) return (cmpKey = __LINE__, (rx < ry ? -1 : 1));
     }
   }
+  // 1. (run 633) AT EIGHT COLOURS, NO TOWER: garbage on the board or on its way, of two that do not live and break none of it, the one
+  // leaving its tallest column of panels standing less far over its neighbours first, where it is lost no sooner (outcome.c towerAfter)
+  // -- a column standing over the stack perches the garbage on itself alone and reaches the top first. Run 632 combo s21 2822-3082:
+  // column 1 twelve high over the rest at seven, three-wide garbage on it, 220 frames of stop spent on holds and set-ups lost alike,
+  // then topped on it, lost at 3245 (and run 629 chain s21 946, run 630 insane s21 12629: the garbage on one column)
+  if (!lx && decQ.b->colors >= 8 && (decF.under || garbageComing()) && !x->o.dead && !y->o.dead && !(x->apBroke > 0) && !(y->apBroke > 0) &&
+      x->o.towerAfter >= 0 && y->o.towerAfter >= 0 && x->o.towerAfter != y->o.towerAfter) {
+    const Judge *lo = x->o.towerAfter < y->o.towerAfter ? x : y, *hi = lo == x ? y : x;
+    if (diesAt(lo) >= diesAt(hi)) return (cmpKey = __LINE__, (lo == x ? -1 : 1));
+  }
   // 1. (run 167, CHAOS) ABOVE SIX COLOURS UNDER GARBAGE, NO BREAK OFFERED, THE PANELS KEPT: of two lost alike that break nothing, the
   // one clearing fewer panels first -- the panels a clear spends under garbage are the next break's. Run 166 thicc s8: four rows of
   // full-width garbage on 41 panels, no break offered, levels spent them to 31 (5296-5566) and the next slab buried it, lost at 5395

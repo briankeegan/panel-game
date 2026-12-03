@@ -2132,6 +2132,10 @@
 # run 631 -- (result, 02:44-02:53 ET 12-03) 5/8, off -- current bot stays 2391f7f.
 # run 632 -- 8 colours only: current bot 2391f7f + the health above a reserve of 10 (was 7 in run 631): at 13 planned with 3 -- run 631
 #   spent all 5 it could plan with in every game by frame 1470-7626, and four of its five survivors ended at the reserve, 8.
+# run 632 -- (result, 02:55-03:05 ET 12-03) 6/8, KEPT -- current bot c55a1ac.
+# run 633 -- 8 colours only: current bot c55a1ac + NO TOWER (rank.c, outcome.c towerAfter): garbage on the board or on its way, of two
+#   lines that do not live and break none, the one leaving its tallest column standing less far over its neighbours first, lost no sooner
+#   -- run 632 combo s21: column 1 twelve high over seven, the garbage perched on it, 220 frames of stop spent, lost at 3245.
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

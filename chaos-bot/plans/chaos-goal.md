@@ -1774,3 +1774,8 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   soon as it is given (run 631), so a smaller one -- a top-out of a frame or two on the way to a break, 10 kept for the end.
 - run 632 (12-03 02:55-03:05 ET): the health above a reserve of 10 -- 6/8 (lost combo s21 3245 early, insane s21 13267; insane s22 lived,
   its first since run 628), KEPT as 628 was at 6/8: current bot c55a1ac. Survivors ended at 11, 2, 11, 11, 2, 4 health.
+- run 633 (12-03 ET): current bot c55a1ac + NO TOWER (rank.c, after the garbage let down; outcome.c towerAfter): at eight colours, garbage
+  on the board or on its way, of two lines that do not live and break none, the one leaving its tallest column of panels standing less
+  far over the taller of its neighbours first, where it is lost no sooner. Run 632 combo s21 2822-3082: column 1 twelve high, the rest
+  about seven, three-wide garbage perched on it; 220 frames of stop spent on holds and set-ups all lost on the same frame, then topped on
+  the tower and lost at 3245. The same perch in run 629 chain s21 (946, six rows on one column) and run 630 insane s21 (12629).

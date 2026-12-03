@@ -1292,7 +1292,10 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // -- a column standing over the stack perches the garbage on itself alone and reaches the top first. Run 632 combo s21 2822-3082:
   // column 1 twelve high over the rest at seven, three-wide garbage on it, 220 frames of stop spent on holds and set-ups lost alike,
   // then topped on it, lost at 3245 (and run 629 chain s21 946, run 630 insane s21 12629: the garbage on one column)
-  if (!lx && decQ.b->colors >= 8 && (decF.under || garbageComing()) && !x->o.dead && !y->o.dead && !(x->apBroke > 0) && !(y->apBroke > 0) &&
+  // (run 671: ABOVE SIX COLOURS, was eight -- run 670 7 colours 4/8: chain s23 lost at 7169 with columns 2-4 dug out from row 7 to 10, the
+  // edges standing, a two-row slab perched on them over the hollow (7212-7345); chain s24 lost at 7758 the same, columns 2-5 hollow under
+  // the slab (7649). Run 639's 7/8 at seven colours had the rule at eight only)
+  if (!lx && decQ.b->colors > 6 && (decF.under || garbageComing()) && !x->o.dead && !y->o.dead && !(x->apBroke > 0) && !(y->apBroke > 0) &&
       x->o.towerAfter >= 0 && y->o.towerAfter >= 0 && x->o.towerAfter != y->o.towerAfter) {
     const Judge *lo = x->o.towerAfter < y->o.towerAfter ? x : y, *hi = lo == x ? y : x;
     if (diesAt(lo) >= diesAt(hi)) return (cmpKey = __LINE__, (lo == x ? -1 : 1));
@@ -1300,7 +1303,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // (run 636: and of two that both live, two rows or more apart (run 637: a row -- at two it decided 2 decisions in run 636) -- the
   // tower is built while the board lives: run 634 chain s22 7591,
   // column 6 five panels over the garbage below, the next four rows perched on it, lost at 7906)
-  if (lx && ly && decQ.b->colors >= 8 && (decF.under || garbageComing()) && !(x->apBroke > 0) && !(y->apBroke > 0) &&
+  if (lx && ly && decQ.b->colors > 6 && (decF.under || garbageComing()) && !(x->apBroke > 0) && !(y->apBroke > 0) &&
       x->o.towerAfter >= 0 && y->o.towerAfter >= 0 && iabs(x->o.towerAfter - y->o.towerAfter) >= 1)
     return (cmpKey = __LINE__, (x->o.towerAfter - y->o.towerAfter));
   // 1. (run 167, CHAOS) ABOVE SIX COLOURS UNDER GARBAGE, NO BREAK OFFERED, THE PANELS KEPT: of two lost alike that break nothing, the

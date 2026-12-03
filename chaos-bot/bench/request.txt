@@ -2272,6 +2272,10 @@
 #   (result, 10:00-10:10 ET 12-03) 10/10 -- 8 COLOURS 8/8 on bot be5fe41 (the wall clock; 219bb95 + the free determinism), both
 #   twins lived, 0 late, no stall.
 # run 670 -- the sweep on bot be5fe41, unchanged: 7 colours (s23-24).
+#   (result, 10:11-10:21 ET 12-03) 4/8 -- lost chain s23 7169, combo s23 7188, chain s24 7758, insane s24 20721: the chain losses
+#   with garbage perched on edge columns over a dug middle, the combo/insane losses starved under narrow pieces.
+# run 671 -- no tower above six colours (rank.c, runs 633/636, was eight only): of two lines under garbage or with it coming, the one
+#   leaving its tallest column less far over the stack's middle. 7 colours (s23-24) again.
 chain_garbage 23 9 9 1 21600 10 colors=7
 combo_storm 23 9 9 1 21600 10 colors=7
 thicc_combo_storm 23 9 9 1 21600 10 colors=7

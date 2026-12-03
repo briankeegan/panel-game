@@ -1609,3 +1609,10 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   the mined per-game survival of 8c is 49%; each run's score is the coin, not the change. 7/8 needs the per-game rate near 85%+, a
   change that moves what it targets in its own logs. The stop's timing (the larger of two stops stands) is real but the judge finds
   few lines that wait well: after a wait under garbage most are late, lost or too long. Off.
+- COLOUR 8 (found 12-02 ~21:55 ET): the engine's colour 8 is the shock id (ca.c checkMatches: each colour-8 panel in a match +20
+  frames of stop; three of them alone 60 frames, where any other three earns none) and the generator deals colours 1..ncolors -- at 8
+  colours one panel in eight is colour 8, matched like any colour (canMatch: not 0, not 9). The bot's own finders took colours 1-7:
+  propose.c (the eight's scan twinScan/twinThree/twinThreeAt/twinThreeKind and its tables, the zip finder, the falling-link finder,
+  ZC), search/plan.c connectedOf, search/ideas.c, outcome.c groupsOn -- at 8 colours blind to an eighth of the board (only the engine
+  searches and the judge saw it). The only mode with that eighth: 8 colours.
+- run 612 (12-02 ~22:00 ET): current bot 3859509 + colour 8 a colour in every finder (k <= 8, its tables 9 wide).

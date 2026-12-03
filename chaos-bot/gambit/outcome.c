@@ -152,9 +152,9 @@ static int32_t groupsOn(const Board *b) {
   for (int r = 0; r < b->nrows; r++) for (int c = 1; c <= W; c++) {
     const int32_t *f = b->p[r][c].f;
     if (f[ISGARBAGE] || f[ID] <= 0 || f[COLOR] <= 0) continue;
-    if (f[COLOR] >= 130) any++; else if (f[COLOR] < 8) n[f[COLOR]]++;
+    if (f[COLOR] >= 130) any++; else if (f[COLOR] <= 8) n[f[COLOR]]++;
   }
-  int32_t g = any / 3; for (int k = 1; k < 8; k++) g += n[k] / 3;
+  int32_t g = any / 3; for (int k = 1; k <= 8; k++) g += n[k] / 3;
   return g;
 }
 static Outcome outcome(const int32_t *seq, int n, int settled) { return outcomeOf(seq, n, settled, 0, 0); }

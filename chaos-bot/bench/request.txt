@@ -2065,6 +2065,10 @@
 #   where the lines live too; never with no health left (lost when the shake ends). stimed=-1..-7 says what turned it down.
 # run 610 -- (result, 21:20-21:28 ET 12-02) 3/8, off (the wait reached ~20 times a game: 92% of high-stop boards have something falling).
 # run 611 -- 8 colours only: current bot 3859509 + the run 610 wait, reached while things fall too (no cascadeLive gate).
+# run 611 -- (result, 21:30-21:38 ET 12-02) 1/8, off -- back to current bot 3859509 (runs 608-611: 15/32, the coin; the wait barely acted).
+# run 612 -- 8 colours only: current bot 3859509 + COLOUR 8 IS A COLOUR: the bot's own finders (propose.c eight/zip/link finders, plan.c
+#   connectedness, ideas.c, outcome.c groupsOn) took colours 1-7 only -- colour 8 (the shock id: matched, +20 stop a panel, a three of
+#   it 60 frames) is dealt as the eighth colour at 8 colours, one panel in eight, matched by the engine like any colour.
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

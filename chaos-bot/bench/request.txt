@@ -2304,6 +2304,8 @@
 # run 681 -- FOCUS 8 colours: the tower rule between two breaks too, the lower tower breaking no less (rank.c).
 #   (result, 15:48-16:13 ET 12-03) 5/8 -- lost thicc s21 19823, combo s22 11186, insane s22 10510. Kept.
 # run 682 -- FOCUS 8 colours: the plan kept gives way to a lower tower between two breaks too, the lower breaking no less (rank.c).
+#   (result, 16:16-16:49 ET 12-03) 4/8 -- lost combo s21 11643, chain s22 5749, combo s22 3025, insane s22 18424. Off.
+# run 683 -- FOCUS 8 colours, on run 681's bot: under garbage a life breaking nothing gives way to a break standing 3 breaks' time (rank.c).
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

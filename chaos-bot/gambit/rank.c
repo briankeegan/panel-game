@@ -1148,7 +1148,10 @@ static int compareJudged(const Judge *x, const Judge *y) {
     // (NOR A LIFE BOUGHT WITH THE NEXT BREAK'S PANELS: under garbage, a line that lives by clearing panels below the floor and breaking
     // nothing lives on stop time, and the panels it spends are the next break's -- the break beside it that keeps the board NEAR_LOSS
     // breaks' time is played first: the garbage broken is the board kept)
-    int bought = decF.under && l->o.lives && !l->hold && !(l->apBroke > 0) && l->spends && !o->hold && !o->o.dead && o->apBroke > 0 &&
+    // (run 683: and a line that lives breaking nothing at all, clearing or waiting -- run 681 8 colours insane s22 8587-8691: a wait in
+    // progress living, breaking nothing, kept eight decisions over entries breaking 6, the stop drained 45 to 0 and 7 more queued; lost
+    // at 8704, then the board at 10510. Run 682 chain s22 the same at 3875-3927)
+    int bought = decF.under && l->o.lives && !l->hold && !(l->apBroke > 0) && !o->hold && !o->o.dead && o->apBroke > 0 &&
                  diesAt(o) >= NEAR_LOSS * rankSave && diesAt(o) < 1e299;
     if (bought) return (cmpKey = __LINE__, (lx ? 1 : -1));
     // (run 102, CHAOS: but never a dying plan kept over a line that lives and breaks as much garbage -- under garbage the break that
@@ -1185,10 +1188,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
         // lost at 12262, column 1 at row 9 over the rest at 4-6 holding the slab (11375-11870); insane s21 lost at 16223, columns 1-2 at
         // row 8 over 3-6 at 4-6 under a four-row slab (15834); thicc s22 lost at 20249, the edges at 8 over a middle at 5 (19350): in the
         // last 3000 frames the plan kept and the line in progress decided 37-74 decisions a game, the tower rule none in the top eight)
-        // (run 682: between two breaks too, the lower breaking no less, as the tower rule from run 681 -- run 681 8 colours insane s22
-        // 8766-8912: lines in progress breaking 6 kept while columns 2-5 were dug from row 10 to 2 under a slab on the edges, lost at 10510)
-        !((decF.under || garbageComing()) && !c->o.lives && !o->o.lives &&
-          ((!(c->apBroke > 0) && !(o->apBroke > 0)) || (c->apBroke > 0 && o->apBroke > 0 && o->apBroke >= c->apBroke)) &&
+        !((decF.under || garbageComing()) && !c->o.lives && !o->o.lives && !(c->apBroke > 0) && !(o->apBroke > 0) &&
           o->o.towerAfter >= 0 && c->o.towerAfter >= 0 && o->o.towerAfter < c->o.towerAfter && diesAt(o) + rankSave / 4 >= diesAt(c)))
       return (cmpKey = __LINE__, (x->carried ? -1 : 1));
   }

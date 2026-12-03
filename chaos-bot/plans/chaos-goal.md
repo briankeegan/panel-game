@@ -1625,3 +1625,6 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   the press.
 - run 613 (12-02 ~22:05 ET): current bot 3859509 + a three of colour 8 is no wasted three (ca.c records each clear's colour-8 count,
   sMetal; threesOf and wastedThree pass it); the log's s3= counts them in the line played.
+- run 613 (12-02 21:58-22:07 ET): a three of colour 8 no wasted three -- 4/8 (lost thicc s21 12202, chain s22 7793, combo s22 21561,
+  thicc s22 1040), off: current bot stays 3859509, sources restored. It acted (lines with a colour-8 three played in 76-207 decisions a
+  game) but with no baseline count it shows no gain. Losses: 4/4 no-line; health (13 frames a game, never refilled) all spent in each.

@@ -41,7 +41,6 @@ typedef struct {
   int32_t chainOpen;            // that chain still falling as the line ends: a link the decisions after can add to it
   int32_t brokeLink;            // the garbage broken by a link of a chain, beyond the board left alone: its panels chain, and the chain lives while it pops
   int32_t singles[MAXCOMBOS], nsingles;   // sizes of 4 or more the line clears as a clear of its own, no link of a chain
-  int32_t shock3;               // (run 613) the line's clears of three of colour 8 (60 frames of stop each, alone): the log's s3=
   int32_t threes;               // WASTED THREES: the line's clears of three that break nothing and begin no chain, beyond the board left alone's
   int32_t blocks;               // THE BLOCKS THE LINE THROWS, every attack its own (rules.c blocksOf): each clear of four or more a combo's
                                 // pieces, each chain a slab a link past the first -- a line that fires two ideas throws both -- beyond what
@@ -144,7 +143,7 @@ static int garbageCells(const Board *b) { int n = 0; for (int r = 1; r < b->nrow
 #define THREE_SETTLE 400
 static int wastedThree(Board *g, Board *a) {
   static LOCAL int32_t was[MAXROWS * W * 2], got[MAXROWS * W * 2];
-  int nw = 0, ng = 0, touch = 0, first = -1; static LOCAL int32_t gotC[MAXROWS * W * 2];
+  int nw = 0, ng = 0, touch = 0, first = -1;
   static const int DR[4] = { 1, -1, 0, 0 }, DC[4] = { 0, 0, 1, -1 };
   for (int f = 0; f < FIRST_LOOK && g->gameOverClock <= 0; f++) {
     run(g); run(a); g->input = a->input = 0; g->pressSwap = a->pressSwap = 0;
@@ -160,15 +159,13 @@ static int wastedThree(Board *g, Board *a) {
       int old = 0; for (int q = 0; q < nw && !old; q++) old = was[q] == p[ID];
       for (int q = 0; q < ng && !old; q++) old = got[q] == p[ID];
       if (old || ng >= MAXROWS * W * 2 || (first >= 0 && f != first)) continue;
-      first = f; gotC[ng] = p[COLOR]; got[ng++] = p[ID];
+      first = f; got[ng++] = p[ID];
       for (int d = 0; d < 4; d++) { int rr = r + DR[d], cc = c + DC[d]; if (rr >= 1 && rr < g->nrows && cc >= 1 && cc <= W && g->p[rr][cc].f[ISGARBAGE]) touch = 1; }
     }
   }
   // (a panel of the three the board alone matches later is the board's own, not the swap's)
-  int n = 0, shock = 0; for (int q = 0; q < ng; q++) { int own = 0; for (int k = 0; k < nw && !own; k++) own = was[k] == got[q]; n += !own; shock += !own && gotC[q] == 8; }
+  int n = 0; for (int q = 0; q < ng; q++) { int own = 0; for (int k = 0; k < nw && !own; k++) own = was[k] == got[q]; n += !own; }
   if (n != 3) return 0;
-  // (run 613: a three of colour 8 buys 60 frames of stop alone (ca.c calculateStopTime) -- no waste)
-  if (shock == 3) return 0;
   int32_t gc = g->chainCounter, ac = a->chainCounter;
   for (int k = 0; k < THREE_SETTLE && g->gameOverClock <= 0; k++) {
     run(g); if (a->gameOverClock <= 0) run(a);
@@ -216,9 +213,7 @@ static int32_t firstThree(Ctx *x, int root, int mr, int mc) {
 static int32_t threesOf(const Stats *s) {
   int32_t n = 0;
   for (int j = 0; j < s->n; j++) {
-    // (run 613: nor a three of colour 8, the shock id -- at 8 colours the eighth colour dealt: alone it buys 60 frames of stop, ca.c
-    // calculateStopTime, where any other three buys none)
-    if (s->size[j] != 3 || s->link[j] || s->touch[j] || s->metal[j] >= 3) continue;
+    if (s->size[j] != 3 || s->link[j] || s->touch[j]) continue;
     // (the link right after it makes it the first of a chain; a clear between that is no link begins a chain of its own -- a step long
     // enough holds the next chain too, and a three that stood alone is not made a link by one begun after)
     int later = 0; for (int q = j + 1; q < s->n && !later; q++) { if (s->link[q]) later = 1; else break; }
@@ -575,7 +570,7 @@ static LOCAL int32_t winWaitOff, winWaitAgain;
 static void judgeOnce(const Question *q, const int32_t *seq, int nseq, const JudgeOpts *o, Judged *j) {
   memset(j, 0, sizeof *j);
   winWaitAgain = 0;
-  j->lostAt = NOT_ASKED; j->queueAt = NOT_ASKED; j->ready = NOT_ASKED; j->threes = 0; j->shock3 = 0; j->fire = -1; j->cut = -1; j->cutWhy = 0; j->readyNear = -1; j->readyMat = -1; j->noopAt = -1; j->clearStep = -1; j->preLast = -1; j->noops = 0; j->sames = 0;
+  j->lostAt = NOT_ASKED; j->queueAt = NOT_ASKED; j->ready = NOT_ASKED; j->threes = 0; j->fire = -1; j->cut = -1; j->cutWhy = 0; j->readyNear = -1; j->readyMat = -1; j->noopAt = -1; j->clearStep = -1; j->preLast = -1; j->noops = 0; j->sames = 0;
   Ctx *x = judgeCtx = ctxOf(judgeCtx);
   int root = rootOf(x, q), n = root;
   if (root < 0) { j->dead = 1; return; }
@@ -728,7 +723,6 @@ static void judgeOnce(const Question *q, const int32_t *seq, int nseq, const Jud
     if (st.cleared > 0 && j->clearStep < 0) j->clearStep = k;
     for (int i = 0; i < st.n; i++) { if (st.size[i] > combo) combo = st.size[i]; if (!(st.chainAt[i] > 1) && st.size[i] >= 4 && st.size[i] < MAXCOMBOS + 64) single[st.size[i]] = 1; }
     for (int i = 0; i < st.n; i++) if (!(st.chainAt[i] > 1)) pieces += blocksOf(st.size[i], 0);
-    for (int i = 0; i < st.n; i++) if (st.size[i] == 3 && st.metal[i] >= 3) j->shock3++;
     // (a settled step's chain ends in it, so each is an attack of its own; steps pressed at once are one chain, counted at its longest)
     if (o->settled || last) links += imax(0, chainOfStats(&st) - 1);
     if (chainOfStats(&st) > chain) chain = chainOfStats(&st);

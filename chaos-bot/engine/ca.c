@@ -773,7 +773,7 @@ static void checkMatches(Board *b) {
     b->preStopTime = imax(b->preStopTime, preStop);
     awardStopTime(b, isChainLink, comboSize, metalCount);
     if (isChainLink || comboSize > 3 || metalCount > 0) pushGarbage(b, isChainLink, comboSize, metalCount);
-    if (b->sNCombo < MAXCOMBOS) { b->sCombo[b->sNCombo] = comboSize; b->sChainAt[b->sNCombo] = b->chainCounter; b->sLink[b->sNCombo] = isChainLink; b->sTouch[b->sNCombo] = hit; b->sMetal[b->sNCombo] = metalCount; b->sNCombo++; }
+    if (b->sNCombo < MAXCOMBOS) { b->sCombo[b->sNCombo] = comboSize; b->sChainAt[b->sNCombo] = b->chainCounter; b->sLink[b->sNCombo] = isChainLink; b->sTouch[b->sNCombo] = hit; b->sNCombo++; }
     b->sCleared += comboSize;
     updateScoreWithBonus(b, comboSize, isChainLink);
   }

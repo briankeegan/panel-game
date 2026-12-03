@@ -2302,6 +2302,8 @@
 # run 680 -- FOCUS 8 colours: the tower measured over the lowest column (the spread of the tops), was the lower median (outcome.c).
 #   (result, 15:28-15:46 ET 12-03) 4/8 -- lost chain s21 8853, insane s21 8292, thicc s22 20319, insane s22 4348. Kept.
 # run 681 -- FOCUS 8 colours: the tower rule between two breaks too, the lower tower breaking no less (rank.c).
+#   (result, 15:48-16:13 ET 12-03) 5/8 -- lost thicc s21 19823, combo s22 11186, insane s22 10510. Kept.
+# run 682 -- FOCUS 8 colours: the plan kept gives way to a lower tower between two breaks too, the lower breaking no less (rank.c).
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

@@ -1185,7 +1185,10 @@ static int compareJudged(const Judge *x, const Judge *y) {
         // lost at 12262, column 1 at row 9 over the rest at 4-6 holding the slab (11375-11870); insane s21 lost at 16223, columns 1-2 at
         // row 8 over 3-6 at 4-6 under a four-row slab (15834); thicc s22 lost at 20249, the edges at 8 over a middle at 5 (19350): in the
         // last 3000 frames the plan kept and the line in progress decided 37-74 decisions a game, the tower rule none in the top eight)
-        !((decF.under || garbageComing()) && !c->o.lives && !o->o.lives && !(c->apBroke > 0) && !(o->apBroke > 0) &&
+        // (run 682: between two breaks too, the lower breaking no less, as the tower rule from run 681 -- run 681 8 colours insane s22
+        // 8766-8912: lines in progress breaking 6 kept while columns 2-5 were dug from row 10 to 2 under a slab on the edges, lost at 10510)
+        !((decF.under || garbageComing()) && !c->o.lives && !o->o.lives &&
+          ((!(c->apBroke > 0) && !(o->apBroke > 0)) || (c->apBroke > 0 && o->apBroke > 0 && o->apBroke >= c->apBroke)) &&
           o->o.towerAfter >= 0 && c->o.towerAfter >= 0 && o->o.towerAfter < c->o.towerAfter && diesAt(o) + rankSave / 4 >= diesAt(c)))
       return (cmpKey = __LINE__, (x->carried ? -1 : 1));
   }

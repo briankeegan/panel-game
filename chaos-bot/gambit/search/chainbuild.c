@@ -299,7 +299,10 @@ static Ctx *cbJobCtx;   // (the phase's own: each search makes no nodes)
 static int cbJMaxSw = CB_MAXSWAPS, cbJPartial; static int32_t cbJSwapCost = CB_SWAP_COST;
 static void cbJob(int32_t i) {
   cbMaxSw = cbJMaxSw; cbSwapCost = cbJSwapCost; cbPartial = cbJPartial;
-  cbRand = 2463534242u ^ ((uint32_t)i * 2654435761u) ^ (uint32_t)nowMs();
+  // (run 664: seeded by the decision's own work, not the clock's reading -- the clock run on work still begins at the decision's wall time,
+  // so its reading seeded each runner's design its own way: run 663's twins, the same board and 12544 tries each, a 6-chain found in
+  // one and none in the other, the first decision they parted on in both pairs)
+  cbRand = 2463534242u ^ ((uint32_t)i * 2654435761u) ^ (uint32_t)clockMono;
   if (!cbRand) cbRand = 1;
   cbJV[i] = cbDesign(&cbJG, cbJHasStart ? &cbJStart : 0, cbJMs, &cbJOut[i], &cbJTr[i], &cbJL[i], &cbJS[i]);
 }

@@ -2229,6 +2229,12 @@
 # run 663 -- the clock readings 1 unit (was 64); the design's tries counted, 4 units each (search/chainbuild.c; cb= logs tries and wall
 #   ms); an answer taken on the frame its work says (native.c takeAnswer, vf=), the rate 1700 a ms so the runner has it by then.
 #   The same 10 games.
+#   (result, 08:47-08:56 ET 12-03) 8/10 -- 8 colours 6/8 (lost chain s21 19106, insane s22 4639), both twins lived, 0 late. The twins
+#   now play decision for decision with the same work to the unit (wk) to 904 and 688, where both pairs part on one thing: the
+#   chain design (search/chainbuild.c cbJob) seeds its tries off the clock's reading, which still begins at the wall time -- the same
+#   board and 12544 tries each, a 6-chain designed in one, none in the other. A try: 1.53 us of wall time (6.1M tries), ~3.5 units at
+#   the runners' 2318 a ms -- 4 kept.
+# run 664 -- the design seeded off the decision's own work (clockMono), not the clock's reading. The same 10 games.
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

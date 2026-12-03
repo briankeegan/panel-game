@@ -2,6 +2,10 @@
 
 ## NOW -- the one goal, and the standing orders (the owner, 2026-11-27: "Set your goal so it's clear and you don't keep stopping")
 
+**NEVER STOP TO ASK QUESTIONS (the owner, 2026-12-03: "Never stop to ask qs....all answers are in the goal").** Decide from this file;
+a project hook (.claude/settings.json) blocks AskUserQuestion. Infra choices too: the goal already says infra solutions are wanted
+(not internals), and the data to aim fixes is in the Actions runs' own artifacts.
+
 **NO LOCAL TESTS (the owner, 2026-12-02 ~13:30 ET: "why don't you just run on the fucking action like you're supposed to?" -- "This is
 why I don't like local tests." -- "It says so in the goal.")** Every measurement is a games run on GitHub Actions. The local replay
 (12-02 13:00) was wrong by its own scale: its "x1.0" was 20,000 engine frames a decision where a real decision steps ~137,000 -- its

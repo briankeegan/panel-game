@@ -2263,6 +2263,12 @@
 #   8 colours has been 6, 4, 4, 4, 3 of 8 (runs 663-667), on the wall clock 8 and 6 (659-660): at 1700 a ms the search has 38% less
 #   than the usual runner gives it.
 # run 668 -- no workers again; the work clock at 2300 units a ms (the 6975P-C's slowest tenth). The same 10 games.
+#   (result, 09:49-09:58 ET 12-03) 2/10 -- 8 colours 3/8 (lost combo s21 10785, thicc s21 4032, insane s21 13417, chain s22 6368,
+#   insane s22 11040; twins chain s22 12301, insane s21 lived). At 2300 the 6975P-C itself had 4-14% of answers after their held frame;
+#   the twins parted at their 5th and 6th decisions.
+# run 669 -- THE WALL CLOCK AGAIN (play.sh GC_GAMBIT_WORK_RATE 0: every path of the work clock off): 8 colours on the work clock
+#   6,4,4,4,3,3 of 8 (663-668) against 8 and 6 on the wall (659-660). Kept: the pause's seed and the question's lead (run 660), the
+#   design's seed off the work (664), the stall watch. The same 10 games.
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

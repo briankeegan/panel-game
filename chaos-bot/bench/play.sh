@@ -70,7 +70,11 @@ export GC_GAMBIT_WORKERS="${GC_GAMBIT_WORKERS:-0}"
 # (run 668: 2300 -- the 6975P-C's slowest tenth (run 666): at 1700 the search had 38% less than the usual runner gives, 8 colours
 # 6,4,4,4,3 of 8 on the work clock (runs 663-667) against 8 and 6 on the wall (659-660); a slower runner's late answers shift only
 # their own decisions' frames)
-export GC_GAMBIT_WORK_RATE="${GC_GAMBIT_WORK_RATE:-2300}"
+# (run 669: 0, THE WALL CLOCK AGAIN -- on the work clock 8 colours was 6,4,4,4,3,3 of 8 (runs 663-668) against 8 and 6 on the wall
+# (659-660); at 2300 still 4-14% of answers after their held frame on the 6975P-C itself, the twins parting early. The runners differ
+# 2x in speed: one game run alike on all of them is a bot held to the slowest's search. Kept, being free: the pause's seed, the
+# question's lead, the design's seed, the stall watch)
+export GC_GAMBIT_WORK_RATE="${GC_GAMBIT_WORK_RATE:-0}"
 # THE MATCH'S TIME LIMIT in frames, as the game has it (Match.lua timeLimit: 120 s in a Challenge stage), for the bot to read as the
 # game's clock (decide.c gameTimeLimit, run 382); none in a game without one
 # (run 385: 7250 -- the stage ends at frame 7243-7252 on the frame count the bot reads (run 383's results), not 7200)

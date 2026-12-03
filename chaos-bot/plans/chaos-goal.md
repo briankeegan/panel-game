@@ -1687,3 +1687,5 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   break off), as lostAlike since run 620.
 - run 621 (12-03 00:25-00:32 ET): rule 1b within a break's time -- 4/8 (lost combo s21 3602 early, insane s21 10204, chain s22 7508,
   combo s22 6975), off: current bot stays 8bdf0a2 (run 620, 6/8), sources restored.
+- run 622 (12-03 00:34 ET): current bot 8bdf0a2 + the plan kept over a line credited a quarter break later at 8 colours (run 202's
+  clause off; run 216's own-board clause stays).

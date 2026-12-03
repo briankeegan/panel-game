@@ -1634,3 +1634,5 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   lost). A change is kept where it moves that share clearly (and the score does not fall apart); the bar stays 7/8.
 - run 614 (12-02 ~22:15 ET): current bot 3859509 + 1'h on (rank.c: of two alike breaking the same, more breaks a swap away, then more
   matches a swap away -- readyOf, already computed for every line judged).
+- run 614 (12-02 22:10-22:19 ET): 1'h on -- 5/8 (lost chain s21 11324, chain s22 8547, combo s22 7746); crisis yardstick 0.76 (604-613
+  0.73-0.78): unmoved, though 1'h decided 281 of 7,754 decisions. Off: current bot stays 3859509, sources restored.

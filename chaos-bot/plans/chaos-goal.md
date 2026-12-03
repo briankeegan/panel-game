@@ -1558,3 +1558,6 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   5% with 36+ (dies<100); with <30 panels, decisions that hold/wait run 32% hazard against 8% for a break. Running out of panels kills,
   not the stack's height. The fuel raise (decide.c, materialOn < 2W) came in 1% of decisions under garbage: report "raises 0".
 - run 605 (12-02 19:37 ET): current bot 168f23f + the fuel raise at 4W of material above six colours.
+- run 605 (12-02 19:37-19:45 ET): fuel raise at 4W -- 2/8, off. The raise was never pressed (raises 0; offered in 0 decisions: fuel=2:1
+  never) -- the game takes no manual raise on these boards (chaosRaisable: something moving, the top row, the raise lock), so the
+  starved board is not refilled by raising; panels must be kept, not spent.

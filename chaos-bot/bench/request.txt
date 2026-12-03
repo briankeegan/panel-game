@@ -2286,6 +2286,9 @@
 #   (10:57 ET) CANCELLED -- the owner (11:02 ET): "Think about the infra here, bud, because you got to get this to work."
 # run 674 -- THE SWEEP IN ONE RUN: every mode's 8 games (88) on the one bot (no rules by mode), in the table's order; the workflow a
 #   matrix (was 32 games in 128 jobs by hand), each mode tallied in the report (mode ... BAR MET / under).
+#   (result, 11:00-11:49 ET 12-03) 72/88, 8 of 11 modes at the bar; under: 8 colours 3/8, Line Clear 5/8, training_random 5/8.
+# run 675 -- the no-stop-time mode's path (rank.c: the goal key under garbage, the eight's skip) taken by no game: every game on the
+#   normal path (8 colours fell from 8/8 to 3/8 with these two its only change there). The sweep again, all 88.
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

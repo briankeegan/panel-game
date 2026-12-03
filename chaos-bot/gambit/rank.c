@@ -1745,7 +1745,10 @@ static int compareJudged(const Judge *x, const Judge *y) {
     // quarter break -- run 213 chain s21 3085-3112 (9 queued): the hold lost at 175, 162, 148 put over entries lost at 267, 213, 240 by the
     // goal, both counted safe, lost at 3444)
     int credOnly = 1 && !x->o.lives && !y->o.lives && hi - lo >= rankSave / 4;
-    if ((lx && !credOnly) || (!decF.under && lo >= rankSave &&
+    // (run 675: the no-stop-time mode's path (game mode 3 and up) taken by no game -- run 674 put every game on it and 8 colours fell
+    // to 3/8 (8/8 in run 669 on be5fe41, these two its only change there): the goal key under garbage decided 14 decisions in the eight
+    // games against 44; every game now plays the normal mode's path, as six of the eleven modes did when they reached the bar)
+    if ((lx && !credOnly) || (lo >= rankSave &&
                hi - lo < (1 ? rankSave / 4 : rankSave))) {
       int gx = goalKeyUnder(x), gy = goalKeyUnder(y);
       if (gx != gy) return (cmpKey = __LINE__, (gx - gy));
@@ -2102,7 +2105,6 @@ static void sortJudged(Judge **a, int n) {
       // later than the eight -- run 195 moved the 1b goal key off there, and this move put it back: no stop time combo s8 3092 an eight
       // dying at 172 over a chain at 256, 3118 146 over 247, lost at 3116; thicc s7 16907 an eight breaking none dying at 205 over a
       // break of 6 at 213, lost at 17012)
-      if (1 && decF.under && !a[0]->o.lives && diesAt(e) < diesAt(a[0])) continue;
       if (pressAllowance >= 0 && pressAllowance - lineWalk(e) < BREAK_WALK) continue;   // (and a break's walk of the window kept: the next break is pressed from it)
       if (best < 0 || (e->o.lives && !a[best]->o.lives) || (!a[best]->o.lives && diesAt(e) > diesAt(a[best]))) best = i; }
     if (best > 0) { Judge *e = a[best]; for (int q = best; q > 0; q--) a[q] = a[q - 1]; a[0] = e; rankMoved = -__LINE__; }

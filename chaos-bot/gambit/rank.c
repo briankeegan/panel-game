@@ -1025,11 +1025,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
       x->o.j.gap >= 0 && y->o.j.gap >= 0) {
     // (run 135 added the open side a line digs beside a slab (sideDig): 5/8 against 6/8 -- removed)
     int32_t g0 = gapOf(decQ.b), dx = x->o.j.gap - g0, dy = y->o.j.gap - g0;
-    // (run 626: once a canyon stands -- W or more empty cells under the garbage already -- a three's worth dug deeper is the dig: a
-    // canyon is dug a clear at a time, and none of them digs W. Run 625 chain s21, ~7000-7470: 33 panels to 23 in clears of 3-7, columns
-    // 1-4 emptied from row 3 to 9 under three rows of garbage resting on column 0 alone, nothing to break it with, lost at 7573)
-    int32_t dig = g0 >= W ? 3 : W;
-    int xd = dx >= dig && dy < dig / 2, yd = dy >= dig && dx < dig / 2;
+    int xd = dx >= W && dy < W / 2, yd = dy >= W && dx < W / 2;
     if (xd || yd) { const Judge *dig = xd ? x : y, *o = xd ? y : x;
       // (run 227: unless the dig outlives it by a quarter of a break's time, as the other rules above six colours -- run 226 8 colours combo
       // s22 9918-9947 (24 queued): the hold lost at 201, 187, 172 kept over a dig lost at 258, lost at 10343)

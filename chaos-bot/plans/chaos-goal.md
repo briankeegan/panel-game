@@ -1722,3 +1722,7 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   chain s21 ~7000-7470: 33 panels to 23, columns 1-4 emptied from row 3 to 9 under three rows of garbage resting on column 0 alone,
   lost at 7573; runs 619 insane s22 and 622 insane s22 lost over the same well between towers.
 
+- run 626 (12-03 01:32-01:41 ET): no canyon dug a clear at a time -- 3/8 (lost chain s21 10291, combo s21 4335 early, thicc s21
+  19477, combo s22 6523, insane s22 6593), off: current bot stays 8bdf0a2 (run 620, 6/8), sources restored.
+- RUNS 621-626 (12-03 01:45 ET): six single changes on 8bdf0a2 scored 4, 5, 5, 3, 5, 3 /8 (25/48, 52%) -- the bot's own rate at 8
+  colours is about half a game in two, whatever is changed in the ranking; 6/8 (run 620) and 7/8 are the high tail of that.

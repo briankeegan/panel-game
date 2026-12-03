@@ -2155,11 +2155,13 @@
 #   637: the hold put before a fallback 270 times, 75 with under 60 frames left).
 # run 638 -- (result, 04:05-04:14 ET 12-03) 7/8 -- THE 8-COLOUR BAR MET, KEPT -- current bot 852028f.
 # run 639 -- 7 colours (s23-24) on the current bot 852028f, unchanged: the next mode on the bot that reached 7/8 at 8 colours.
-chain_garbage 23 9 9 1 21600 10 colors=7
-combo_storm 23 9 9 1 21600 10 colors=7
-thicc_combo_storm 23 9 9 1 21600 10 colors=7
-insane_combo_storm 23 9 9 1 21600 10 colors=7
-chain_garbage 24 9 9 1 21600 10 colors=7
-combo_storm 24 9 9 1 21600 10 colors=7
-thicc_combo_storm 24 9 9 1 21600 10 colors=7
-insane_combo_storm 24 9 9 1 21600 10 colors=7
+# run 639 -- (result, 04:18-04:27 ET 12-03) 7/8 -- THE 7-COLOUR BAR MET on current bot 852028f.
+# run 640 -- chaos margin 4 (s25-26) on the current bot 852028f, unchanged: the next mode.
+chain_garbage 25 9 9 1 21600 10 margin=4
+combo_storm 25 9 9 1 21600 10 margin=4
+thicc_combo_storm 25 9 9 1 21600 10 margin=4
+insane_combo_storm 25 9 9 1 21600 10 margin=4
+chain_garbage 26 9 9 1 21600 10 margin=4
+combo_storm 26 9 9 1 21600 10 margin=4
+thicc_combo_storm 26 9 9 1 21600 10 margin=4
+insane_combo_storm 26 9 9 1 21600 10 margin=4

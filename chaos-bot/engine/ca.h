@@ -106,7 +106,7 @@ typedef struct Board {
   // WHAT A STEP DID (search.h MK_SETTLE), as pa.c counts it: each clear's size, the chain counter it reached, whether it is a link
   // and whether it touched garbage; panels cleared, garbage cells converted, the most stop time one clear paid, garbage cells at rest
   // that started to fall, the empty cells under garbage as it landed. Counted since the step began.
-  int32_t sCombo[MAXCOMBOS], sChainAt[MAXCOMBOS], sLink[MAXCOMBOS], sTouch[MAXCOMBOS], sNCombo, sCleared, sBroke, sEarned, sFell, sHollow;
+  int32_t sCombo[MAXCOMBOS], sChainAt[MAXCOMBOS], sLink[MAXCOMBOS], sTouch[MAXCOMBOS], sMetal[MAXCOMBOS], sNCombo, sCleared, sBroke, sEarned, sFell, sHollow;
   // ---- EVENTS: what the engine did, counted for the checks' coverage (never compared, never part of the Lua's stack)
   int32_t ev[16];
   int32_t ninc, nstall, nlanded;

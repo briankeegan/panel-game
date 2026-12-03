@@ -1616,3 +1616,12 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   ZC), search/plan.c connectedOf, search/ideas.c, outcome.c groupsOn -- at 8 colours blind to an eighth of the board (only the engine
   searches and the judge saw it). The only mode with that eighth: 8 colours.
 - run 612 (12-02 21:45 ET): current bot 3859509 + colour 8 a colour in every finder (k <= 8, its tables 9 wide).
+- run 612 (12-02 21:45-21:54 ET): colour 8 a colour in every finder -- 4/8 (lost chain s21 1765, combo s21 1528, chain s22 2741, combo
+  s22 19756), off: current bot stays 3859509. Candidate kinds offered unchanged (zip .05, setup .74, ready .36 against 608's .05/.75/
+  .34) -- nothing seen acting; three losses before 3000 (8.8% of 8c games historically: three in eight ~3%). Sources back to 3859509.
+- THE WASTED THREE OF COLOUR 8: judge.c threesOf (the line's wasted threes) and wastedThree (the judge's first-swap test and the frame
+  loop's press guard, front.c wastedSwap) call any three that breaks nothing and starts no chain wasted -- a three of colour 8 too,
+  which alone buys 60 frames of stop (ca.c calculateStopTime: comboSize 3, metalCount 3). The bot is kept from it, the guard refusing
+  the press.
+- run 613 (12-02 ~22:05 ET): current bot 3859509 + a three of colour 8 is no wasted three (ca.c records each clear's colour-8 count,
+  sMetal; threesOf and wastedThree pass it); the log's s3= counts them in the line played.

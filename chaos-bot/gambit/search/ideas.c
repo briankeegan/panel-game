@@ -18,7 +18,7 @@ static int ideasOn(const Board *b, const List *aims) {
   int np = 0;
   for (int r = 1; r < b0->nrows; r++) for (int c = 1; c <= W; c++) {
     const int32_t *f = b0->p[r][c].f;
-    if (f[COLOR] > 0 && f[COLOR] <= 8 && !f[ISGARBAGE] && f[ID] != NUL && np < MAXROWS * W) pid[np++] = f[ID];
+    if (f[COLOR] > 0 && f[COLOR] < 8 && !f[ISGARBAGE] && f[ID] != NUL && np < MAXROWS * W) pid[np++] = f[ID];
   }
   int nm = swapsOfNode(x, root, ms), ni = 0;
   for (int j = 0; j < nm; j++) par[j] = root;

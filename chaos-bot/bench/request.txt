@@ -2094,6 +2094,9 @@
 # run 619 -- (result, 23:19-23:28 ET 12-02) 4/8, off -- current bot 4f9d1d6.
 # run 620 -- 8 colours only: current bot 4f9d1d6 + LOST ALIKE WITHIN A BREAK'S TIME at 8 colours too (rank.c lostAlike: run 200's
 #   quarter break under garbage above six colours off -- every line is judged lost in 97% of decisions under garbage).
+# run 620 -- (result, 00:14-00:22 ET 12-03) 6/8, KEPT -- current bot 8bdf0a2.
+# run 621 -- 8 colours only: current bot 8bdf0a2 + RULE 1b (THE MODE'S GOALS) WITHIN A BREAK'S TIME at 8 colours too (run 201's
+#   quarter break off -- as lostAlike since run 620).
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

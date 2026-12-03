@@ -173,7 +173,11 @@ static void answerOne(FQuestion *q, Board *b, FAnswer *out) {
   // (run 617: on again -- every lost game since spent its 13 frames at once at the end, holding: all lines lost at plan health 1, the
   // hold winning the tie, where a line that clears within the health actually left could still land (run 614 chain s21, 11499-11512:
   // stop 0, every option lost in 1-6 frames, a three of 3s three swaps away))
-  int healthDraining = b->topRow && b->stopTime == 0 && b->preStopTime == 0;
+  // (run 653: and only while the queue is short of its last 25 (decide.c queueNear) -- a topped board drops nothing (Stack:shouldDropGarbage:
+  // panels in the top row), so with 25 or more waiting, health spent topped walks the queue to fifty, the loss whatever health is left.
+  // Run 652 training_random lost both garbage level 11 games to the queue with health 1 (12 spent topped; 6 of 8 games topped, 9-12
+  // spent); run 306's bot, never planning with it, ended all eight at 13 with the queue at 46-47)
+  int healthDraining = b->topRow && b->stopTime == 0 && b->preStopTime == 0 && !(b->marginTime == 1 && b->ninc >= 50 - 25);
   // (runs 631-632: above six colours, THE HEALTH ABOVE A RESERVE planned with -- the pool less HEALTH_RESERVE, never under gnPlanHealth: at
   // 13 a line topped for a few frames on its way to a break is a line, where at 1 it is lost and the board then spends all 13 at once
   // holding (every loss since run 600, healthLostTop 13); the reserve is never planned with -- run 18 planned with all of it and spent it)

@@ -2125,6 +2125,10 @@
 # run 630 -- 8 colours only: current bot 2391f7f + THE PIECE'S FOOTING (rank.c 1'k2): garbage told of and none on the board, of two
 #   that live or are lost alike, the line leaving two or more columns more at the top under the soonest piece first -- run 629 chain s21:
 #   six rows landed on one column, no break after it; first landings with a break offered survived 88/159 since run 600, without 19/49.
+# run 630 -- (result, 02:26-02:35 ET 12-03) 3/8, off -- current bot stays 2391f7f.
+# run 631 -- 8 colours only: current bot 2391f7f + THE HEALTH ABOVE A RESERVE (native.c): above six colours, planned with the health
+#   less 7 (never under 1) -- at 13 a line topped for a few frames on its way to a break is a line; every loss since run 600 spent all 13
+#   at once at the end; run 18 planned with all of it and spent it, so 7 are never planned with.
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

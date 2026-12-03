@@ -1759,3 +1759,10 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 630 (12-03 02:26-02:35 ET): the piece's footing -- 3/8 (lost combo s21 9121, thicc s21 1880 early, insane s21 12730, thicc s22
   15853 -- its first loss since run 620 -- and insane s22 3734 early), off: the rule decided only 15 decisions as the winning key
   (k1463) in 6385. Current bot stays 2391f7f (run 628, 6/8), sources restored.
+- run 631 (12-03 ET): current bot 2391f7f + THE HEALTH ABOVE A RESERVE (native.c answerOne, HEALTH_RESERVE 7): above six colours the
+  search plans with the health less 7, never under the profile's 1 -- at the full 13 it plans with 6, so a line topped for a few frames
+  on its way to a break is judged a line, not a loss; at 8 left and under it plans at 1 as before; once draining, the real pool (run
+  617). Why: no per-decision yardstick separates won from lost games (runs 600-630: non-breaking clears 155 vs 145 panels a 3600 frames,
+  first-landing panels, holes), but every loss ends spending all 13 health frames at once, holding, with every line judged lost at plan
+  health 1 -- the health it dies with is health it never planned with. Run 18 (all 13 planned with) scored 7/8 but ended survivors at
+  1-7; the reserve keeps 7 out of the plan.

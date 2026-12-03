@@ -161,6 +161,7 @@ static int frameOut(void) {
   return clock_ms() + closeWorst() >= moveStartMs(dueFrame + 1 - burstOf() - more);
 }
 static void ringKeep(int32_t at, int32_t allow);
+#define HEALTH_RESERVE 7   // (run 631: the health never planned with above six colours)
 static void answerOne(FQuestion *q, Board *b, FAnswer *out) {
   double t0 = clock_ms();
   // (CHAOS: health is a permanent pool, drained only on frames topped out with no stop and nothing moving. Planned at gnPlanHealth
@@ -173,7 +174,12 @@ static void answerOne(FQuestion *q, Board *b, FAnswer *out) {
   // hold winning the tie, where a line that clears within the health actually left could still land (run 614 chain s21, 11499-11512:
   // stop 0, every option lost in 1-6 frames, a three of 3s three swaps away))
   int healthDraining = b->topRow && b->stopTime == 0 && b->preStopTime == 0;
-  if (gnPlanHealth && !healthDraining) { b->health = imin(b->health, gnPlanHealth); b->maxHealth = imin(b->maxHealth, gnPlanHealth); }
+  // (run 631: above six colours, THE HEALTH ABOVE A RESERVE planned with -- the pool less HEALTH_RESERVE, never under gnPlanHealth: at
+  // 13 a line topped for a few frames on its way to a break is a line, where at 1 it is lost and the board then spends all 13 at once
+  // holding (every loss since run 600, healthLostTop 13); the reserve is never planned with -- run 18 planned with all of it and spent it)
+  int32_t planH = gnPlanHealth;
+  if (gnPlanHealth && b->colors > 6) planH = imax(gnPlanHealth, b->health - HEALTH_RESERVE);
+  if (gnPlanHealth && !healthDraining) { b->health = imin(b->health, planH); b->maxHealth = imin(b->maxHealth, planH); }
   dueFrame = q->at - 1; clockFrameOut = frameOut; rescueOn = 0;
   // (the searches' deadline is the frame loop's own: the start of the frame the decision is cut at -- the one before its move, sooner by
   // the burst -- less its closing work)

@@ -1707,3 +1707,9 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 
 - run 624 (12-03 01:06-01:15 ET): the panels kept without run 198's guard -- 3/8 (lost chain s21 21438, combo s21 3273 early,
   chain s22 3955 early, combo s22 11035, insane s22 6419), off: current bot stays 8bdf0a2 (run 620, 6/8), sources restored.
+- run 625 (12-03 01:18 ET): current bot 8bdf0a2 + NO HOLDING OUT THE END: neither lives, the hold's own board lost inside a break's time
+  (rankSave), a line that moves (idle or not) lost no sooner on its own board -- the line first. Inside a break's time lostAlike is
+  never true, so survival-first's later loss was the walk charge alone (8 frames an action, or idleLost a half frame behind the hold):
+  the hold always won. Holding hands the next decision the same board with less time; a move hands it a board not yet searched. Run
+  622 chain s21 2014-2053: held from stop 46 to 7 with 42 panels over a survive and a level lost at the same frame (k1374).
+

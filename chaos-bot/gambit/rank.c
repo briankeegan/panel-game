@@ -1365,6 +1365,17 @@ static int compareJudged(const Judge *x, const Judge *y) {
       if (ox - oy >= rankSave && extCounts(y) && !extCounts(x)) return (cmpKey = __LINE__, -1);
     }
   }
+  // (run 625) NO HOLDING OUT THE END: neither lives, the hold's own board lost inside a break's time, and a line that moves lost no
+  // sooner on its own board (no walk charged, idle or not) -- the line first. Inside a break's time no two lines are alike (lostAlike), so the walk
+  // charge alone put the hold first: holding hands the next decision the same board with less time to search it, a move a board it has
+  // not searched. Run 622 chain s21 2014-2053: held from stop 46 to 7 over a survive and a level lost at the same frame (k1374),
+  // 42 panels, lost at 1904
+  if (!lx && x->hold != y->hold) {
+    const Judge *h = x->hold ? x : y, *m = h == x ? y : x;
+    double ho = lostAtOf(h->o.lostAt, 1), mo = lostAtOf(m->o.lostAt, 0);
+    if (!h->o.lives && !m->o.lives && !m->o.dead && ho >= 0 && ho < rankSave && mo < 1e299 && mo >= ho)
+      return (cmpKey = __LINE__, (m == x ? -1 : 1));
+  }
   // (THE WALK TURNS IT: neither lives, and the walk charged is what puts one ahead -- the later loss on the boards as they are first)
   if (!lx && walkTurns(x, y)) return (cmpKey = __LINE__, (diesAt(y) > diesAt(x) ? 1 : -1));
   // (SURVIVAL FIRST, THE LATER LOSS: neither lives and the two are not lost alike -- the one lost later first; the '1. (neither lives)

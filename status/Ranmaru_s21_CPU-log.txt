@@ -1,7 +1,19 @@
-run 47026325818, as of 2026-12-03T03:29:31Z
+run 47026325818, as of 2026-12-03T03:31:35Z
 
 === Bot 'Ranmaru_s21_CPU' (gambit, L10, cursor 4/12, unranked) is idle in the lobby on panelattack.com:49569 ===
     Open your client, CHALLENGE 'Ranmaru_s21_CPU' in the lobby, and play — it auto-accepts.
     Ctrl+C to stop.
+
+game about to start: both players are ready
+match opponent: Spritz
+match start: building the match (seed nil, stage nil, opponent ?)
+match start: the match is built
+match start: the match is started
+match start: gambit: creating the link
+match start: gambit: the link is created
+match start: gambit: the link is starting the match
+match start: gambit: the link has started the match
+both ready — match starting
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1796267950,"at":1796267950}
+live: {"state":"playing","opp":"Spritz","since":1796268690,"at":1796268690}

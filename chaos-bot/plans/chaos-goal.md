@@ -1713,3 +1713,6 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   the hold always won. Holding hands the next decision the same board with less time; a move hands it a board not yet searched. Run
   622 chain s21 2014-2053: held from stop 46 to 7 with 42 panels over a survive and a level lost at the same frame (k1374).
 
+- run 625 (12-03 01:18-01:27 ET): no holding out the end -- 5/8 (lost chain s21 7573, thicc s21 2932 early, insane s22 12225),
+  off: the rule decided 8 decisions in the run (k1377) -- the holds near the end are put first by keys before it. Current bot stays
+  8bdf0a2 (run 620, 6/8), sources restored.

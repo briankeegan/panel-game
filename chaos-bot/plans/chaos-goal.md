@@ -1566,3 +1566,5 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   room, break found 62% (lived) vs 16% (lost), search cut 15% vs 9% -- no break existed in reach, not a short search. 5% a 1800 frames
   compounds to ~50% a game. The lever: a break kept in reach before the crisis.
 - run 606 (12-02 ~20:00 ET): current bot 168f23f + a break kept in reach above six colours (vanilla 7f4d709234+16a84cc3b5).
+- run 606 (12-02 19:50-19:58 ET): a break kept in reach at 8c -- 2/8, off. Its own logs: at <20 frames of room a break found in 9% of
+  the lost moments (16% before) -- the rule did not change what the crisis has; it does not reach the cause.

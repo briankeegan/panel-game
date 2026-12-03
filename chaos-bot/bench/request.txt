@@ -2276,11 +2276,13 @@
 #   with garbage perched on edge columns over a dug middle, the combo/insane losses starved under narrow pieces.
 # run 671 -- no tower above six colours (rank.c, runs 633/636, was eight only): of two lines under garbage or with it coming, the one
 #   leaving its tallest column less far over the stack's middle. 7 colours (s23-24) again.
-chain_garbage 23 9 9 1 21600 10 colors=7
-combo_storm 23 9 9 1 21600 10 colors=7
-thicc_combo_storm 23 9 9 1 21600 10 colors=7
-insane_combo_storm 23 9 9 1 21600 10 colors=7
-chain_garbage 24 9 9 1 21600 10 colors=7
-combo_storm 24 9 9 1 21600 10 colors=7
-thicc_combo_storm 24 9 9 1 21600 10 colors=7
-insane_combo_storm 24 9 9 1 21600 10 colors=7
+#   (result, 10:27-10:36 ET 12-03) 7/8 -- THE 7-COLOUR BAR MET on bot 4db2103; lost combo s23 at 13780 only.
+# run 672 -- the sweep on bot 4db2103, unchanged: margin 4 (s25-26).
+chain_garbage 25 9 9 1 21600 10 margin=4
+combo_storm 25 9 9 1 21600 10 margin=4
+thicc_combo_storm 25 9 9 1 21600 10 margin=4
+insane_combo_storm 25 9 9 1 21600 10 margin=4
+chain_garbage 26 9 9 1 21600 10 margin=4
+combo_storm 26 9 9 1 21600 10 margin=4
+thicc_combo_storm 26 9 9 1 21600 10 margin=4
+insane_combo_storm 26 9 9 1 21600 10 margin=4

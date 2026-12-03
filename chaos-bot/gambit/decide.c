@@ -1682,7 +1682,7 @@ static Played playOf(const Read *R, int n) {
   stopTimed = 0;
   { const Board *sb = decQ.b; int32_t spare = rankSave / 2, stopLeft = sb->stopTime + sb->preStopTime;
   if (!comboTimed && !P.deferred && sb->colors > 6 && decF.under && R->topped && sb->health > 0 && P.line && n && clockFrameOut &&
-      !clockFrameOut() && !cascadeLive(decQ.b) && stopLeft > STOP_WAIT + spare) {
+      !clockFrameOut() && stopLeft > STOP_WAIT + spare) {   // (run 611: while things fall too -- the judge runs the board through the wait)
     static Judge Tm;
     double due = clockDue, share = clockShare; clockDue = 0; clockShare = 0;
     const Judge *T = P.line;

@@ -2063,6 +2063,8 @@
 # run 609 -- (result, 21:10-21:18 ET 12-02) 5/8, off (the wait handed on 4 times: reached near the crisis only) -- current bot 3859509.
 # run 610 -- 8 colours only: current bot 3859509 + the stop's wait held line against line by the stop it leaves (dropAt), reached
 #   where the lines live too; never with no health left (lost when the shake ends). stimed=-1..-7 says what turned it down.
+# run 610 -- (result, 21:20-21:28 ET 12-02) 3/8, off (the wait reached ~20 times a game: 92% of high-stop boards have something falling).
+# run 611 -- 8 colours only: current bot 3859509 + the run 610 wait, reached while things fall too (no cascadeLive gate).
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

@@ -1597,3 +1597,8 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   a wait and STOP_SPARE of stop, each of the best three lines buying stop (never one breaking less than the top line) judged pressed
   20-100 frames later; taken where it leaves 10+ frames more stop than pressed now and than the top line, lives where either lives
   (else is lost no sooner), makes and breaks as much, and its last swap comes rankSave/2 before the stop left now runs out.
+- run 610 (12-02 21:20-21:28 ET): the stop's wait by dropAt -- 3/8 (lost chain s21 6533, combo s21 6861, chain s22 7473, thicc s22
+  15235, insane s22 18572), off: current bot stays 3859509. The wait was reached ~20 times a game, handed on 5 times: its own logs show
+  92% of topped decisions with 65+ frames of stop have something falling (cascadeLive) -- under garbage the board is seldom still.
+- run 611 (12-02 ~21:35 ET): current bot 3859509 + the run 610 wait without the `!cascadeLive` gate (the judge runs the board through
+  the wait; a link the wait loses fails "makes as much").

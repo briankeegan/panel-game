@@ -1575,3 +1575,10 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 607 (12-02 20:14-20:22 ET): colours kept a swap apart under garbage at 8c -- 5/8 (lost chain s21 12578, thicc s22 14997, insane s22
   17603 -- all late), kept (no worse than the current bot's 5/8): current bot 679d8a7. Its logs: spread under garbage 4.12 (runs 604-606:
   3.86-4.43) -- the rule seldom decides; crisis decisions found a break 45% (604 50%, 605 31%, 606 33%).
+- LIVING ON STOP (mined 1,848 8c games): after frame 1500 the board is topped and lives on stop time alone in 75% of decisions in lost
+  games, 89% in survived ones; nothing queued drops while the top row is full. A clear's stop is not added to what is left (the larger
+  stands): 38% of the stop earned topped is lost under what was left (fresh clears 25%, clears within 100 frames of the last 43%), the
+  same in lost and survived games. Pressing each clear with 50 frames left would give back ~2,100 frames a game (~16% of topped time).
+- run 608 (12-02 ~21:00 ET): current bot 679d8a7 + THE STOP NOT SPENT TWICE at 8c (decide.c): topped under garbage, the best three lines
+  that buy stop are judged pressed 20-100 frames later; the one whose board then lasts longest (making and breaking as much, its last
+  swap pressed rankSave/2 or more before the hold is lost) is handed on timed, as finish them's combo timed for its stop.

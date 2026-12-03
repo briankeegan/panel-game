@@ -2054,6 +2054,9 @@
 # run 606 -- (result, 19:50-19:58 ET 12-02) a break kept in reach: 2/8, off; crisis boards still had no break (its own logs).
 # run 607 -- 8 colours only: current bot 168f23f + UNDER GARBAGE THE COLOURS KEPT A SWAP APART above six colours (rank.c: spread by 4+
 #   among lines alike) -- mined logs: hazard 9-10% at spread <=0 vs 6% at 6+ (tight room); spread before losses 3 vs 4.5.
+# run 607 -- (result, 20:14-20:22 ET 12-02) 5/8, kept (neutral) -- current bot 679d8a7.
+# run 608 -- 8 colours only: current bot 679d8a7 + THE STOP NOT SPENT TWICE above six colours (decide.c: topped under garbage, a line
+#   that buys stop judged pressed later and handed on timed) -- mined logs: 38% of the stop earned topped is lost under what was left.
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

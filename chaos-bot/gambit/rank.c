@@ -1286,7 +1286,8 @@ static int compareJudged(const Judge *x, const Judge *y) {
     }
   }
   // 1. (run 633) AT EIGHT COLOURS, NO TOWER: garbage on the board or on its way, of two that do not live and break none of it, the one
-  // leaving its tallest column of panels standing less far over its neighbours first, where it is lost no sooner (outcome.c towerAfter)
+  // leaving its tallest column of panels standing less far over its neighbours first, where it is lost no sooner (outcome.c towerAfter;
+  // run 634: over the stack's middle, the lower median -- edges over a dug middle are towers too)
   // -- a column standing over the stack perches the garbage on itself alone and reaches the top first. Run 632 combo s21 2822-3082:
   // column 1 twelve high over the rest at seven, three-wide garbage on it, 220 frames of stop spent on holds and set-ups lost alike,
   // then topped on it, lost at 3245 (and run 629 chain s21 946, run 630 insane s21 12629: the garbage on one column)

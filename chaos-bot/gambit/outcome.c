@@ -214,13 +214,15 @@ static Outcome outcomeOf(const int32_t *seq, int n, int settled, int waitAt, int
             const int32_t *f = eb->p[r][c].f; int falling = f[ISGARBAGE] && f[STATE] == FALLING;
             if ((f[COLOR] || f[ISGARBAGE]) && !falling && r > top) top = r; }
           if (c0 >= 1) o.landAfter = top; }
-        // (THE TOWER, run 633: each column's top panel -- garbage not counted, it is what a tower holds up -- and the most any column
-        // stands over the taller of its neighbours)
-        { int32_t h[W + 2], most = 0;
+        // (THE TOWER, run 633: each column's top panel -- garbage not counted, it is what a tower holds up -- and how far the tallest
+        // stands over the stack's middle: run 634, over the lower median of the six columns, not the taller neighbour -- run 633 chain
+        // s21 3839: the edges at 8 and 9 over a middle dug to 2-4, the garbage on the edge, a tower its neighbour's rule read as 1)
+        { int32_t h[W + 2], s[W], top = 0;
           for (int c = 1; c <= W; c++) { h[c] = 0;
-            for (int r = 1; r < eb->nrows; r++) { const int32_t *f = eb->p[r][c].f; if (f[COLOR] && !f[ISGARBAGE]) h[c] = r; } }
-          for (int c = 1; c <= W; c++) { int32_t nb = imax(c > 1 ? h[c - 1] : 0, c < W ? h[c + 1] : 0); if (h[c] - nb > most) most = h[c] - nb; }
-          o.towerAfter = most; } }
+            for (int r = 1; r < eb->nrows; r++) { const int32_t *f = eb->p[r][c].f; if (f[COLOR] && !f[ISGARBAGE]) h[c] = r; }
+            s[c - 1] = h[c]; if (h[c] > top) top = h[c]; }
+          for (int i = 1; i < W; i++) for (int k = i; k > 0 && s[k - 1] > s[k]; k--) { int32_t t = s[k]; s[k] = s[k - 1]; s[k - 1] = t; }
+          o.towerAfter = top - s[(W - 1) / 2]; } }
       // (and once the board has settled: a chain still falling at the line's end spends panels after it -- the opener's chains, r1412)
       if (eb && eb->chainCounter > 0) { int sn = settleOf(judgeCtx, o.j.endNode); const Board *sb = liveNode(judgeCtx, sn) ? ensureBoard(judgeCtx, sn) : 0; o.matSettled = sb ? materialOn(sb) : o.matLeft; }
       else o.matSettled = o.matLeft;

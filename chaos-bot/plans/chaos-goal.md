@@ -1781,3 +1781,7 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
   the tower and lost at 3245. The same perch in run 629 chain s21 (946, six rows on one column) and run 630 insane s21 (12629).
 - run 633 (12-03 03:07-03:16 ET): no tower -- 6/8 (lost chain s21 3861 early, insane s21 11142; insane s22 lived again), KEPT as 6/8:
   current bot 49d03b4. The rule was the winning key in 145 decisions (k1296). Survivors ended at 2, 11, 11, 2, 11, 11 health.
+- run 634 (12-03 ET): current bot 49d03b4 + the tower over the stack's middle: towerAfter is the tallest column over the lower median of
+  the six (was over its taller neighbour). Run 633 chain s21 3839-4041: columns 1 and 6 at 8 and 9 over a middle dug to 2-4, the
+  garbage on column 6 -- a tower the neighbour measure read as 1 -- lost at 3861. Insane s21 has lost six runs running (628-633,
+  backlog: the queue 21-33), its boards the same shape (633 10873: column 6 five panels over garbage, the next slab perched on it).

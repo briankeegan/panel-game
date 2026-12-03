@@ -2136,6 +2136,9 @@
 # run 633 -- 8 colours only: current bot c55a1ac + NO TOWER (rank.c, outcome.c towerAfter): garbage on the board or on its way, of two
 #   lines that do not live and break none, the one leaving its tallest column standing less far over its neighbours first, lost no sooner
 #   -- run 632 combo s21: column 1 twelve high over seven, the garbage perched on it, 220 frames of stop spent, lost at 3245.
+# run 633 -- (result, 03:07-03:16 ET 12-03) 6/8, KEPT -- current bot 49d03b4.
+# run 634 -- 8 colours only: current bot 49d03b4 + the tower measured over the stack's middle (the lower median column), not the taller
+#   neighbour -- run 633 chain s21 3839: the edges at 8 and 9 over a middle dug to 2-4, the garbage on the edge column, lost at 3861.
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

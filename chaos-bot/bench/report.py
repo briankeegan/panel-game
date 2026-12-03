@@ -333,6 +333,30 @@ def main():
                            r.get("health", "?"), r.get("reason", "?"), story(d, os.environ.get("GTEST"))))
     if causes:
         print("deaths by cause: " + ", ".join("%s %d" % (k, v) for k, v in sorted(causes.items(), key=lambda kv: -kv[1])))
+    # (THE SWEEP IN ONE RUN -- the owner: every mode on the one bot; each mode's own tally, the bar 7/8: the mode named by its settings)
+    def mode_of(g):
+        ch = g.get("challenge", "") or ""
+        if ch.startswith("15:"): return "Line Clear"
+        if ch: return "Challenge"
+        if g["pattern"] == "training_random": return "training_random"
+        if int(g.get("qlimit", 0)): return "queue limit"
+        if int(g.get("colors", 6)) != 6: return "%s colours" % g["colors"]
+        if int(g.get("margin", 1)) != 1: return "margin %s" % g["margin"]
+        if int(g.get("chaosmode", 0)): return "chaos mode"
+        return {2: "1 HP", 3: "no stop time", 4: "BALL"}.get(int(g.get("mode", 1)), "normal")
+    tally, order = {}, []
+    for g in asked:
+        m = mode_of(g)
+        if m not in tally: tally[m] = [0, 0, []]; order.append(m)
+        r = parse_result(os.path.join(games_dir, "chaosbot-game-%d" % g["n"], "result.txt")) or {}
+        tally[m][1] += 1
+        if r.get("survived") == "1": tally[m][0] += 1
+        else: tally[m][2].append("%s s%d %s" % (g["pattern"], g["seed"], r.get("frames", "noresult")))
+    if len(order) > 1:
+        for m in order:
+            w, n, lost = tally[m]
+            print("mode %-16s %d/%d %s%s" % (m, w, n, "BAR MET" if n >= 8 and w >= n - 1 else "under", ("  lost: " + ", ".join(lost)) if lost else ""))
+        print("modes at the bar: %d/%d" % (sum(1 for m in order if tally[m][1] >= 8 and tally[m][0] >= tally[m][1] - 1), len(order)))
     from zoneinfo import ZoneInfo
     et = datetime.datetime.now(ZoneInfo("America/New_York"))
     print("run games %d survived %d/%d late %d diverged %d overruns %d surprises %d/%d gpm %.2f finished %s ET" % (

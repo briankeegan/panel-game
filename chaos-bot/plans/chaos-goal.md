@@ -1676,3 +1676,8 @@ level's. Nothing below Level 9 is tested (the owner, 2026-11-26).
 - run 619 (12-02 23:19-23:28 ET): opening raise cap -- 4/8 (lost chain s21 11183, insane s21 17969, chain s22 11173, insane s22 8681),
   off: no early loss, but the first garbage still came down on 37 panels in three games -- the passive rise, not the opening's raise,
   stands the stack that tall by frame ~690; the cap barely acted. Current bot stays 4f9d1d6, sources restored.
+- ALL LINES LOST (12-03 00:05 ET, runs 604-619 logs): every line is judged lost in 95% of decisions (live=0/n) -- won games 0.95,
+  lost 0.92; under garbage 0.97 both. At 8 colours the play is the ranking's neither-lives branch: the later loss, and what counts as
+  lost alike (rank.c lostAlike) before the keys after it -- breaks, material -- decide.
+- run 620 (12-03 00:13 ET): current bot 4f9d1d6 + lostAlike's quarter break under garbage above six colours (run 200, kept on 5/8 vs 4/8)
+  off: alike within a break's time as at six colours.

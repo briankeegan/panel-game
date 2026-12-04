@@ -2336,6 +2336,8 @@
 # run 697 -- FOCUS 8 colours, on run 696's bot: dig the backlog gives way to a lower tower that breaks too, lost within the tower's tolerance (rank.c).
 # run 697 result: 8 colours 5/8 (23:12-23:37 ET), off -- lost thicc s21 8905, combo s22 21014, thicc s22 12569.
 # run 698 -- FOCUS 8 colours, on run 696's bot: between waves the next wave's material kept within NEAR_LOSS breaks' time, was one (rank.c).
+# run 698 result: 8 colours 5/8 (23:39-00:06 ET), off -- lost chain s21 1241, insane s21 3949, thicc s22 5253.
+# run 699 -- FOCUS 8 colours, on run 696's bot: the tower rules read each line's loss no later than the horizon (rank.c towerLife).
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

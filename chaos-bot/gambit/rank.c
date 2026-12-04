@@ -1888,6 +1888,15 @@ static int compareJudged(const Judge *x, const Judge *y) {
   if (lx) { int ax = x->met >= 0 ? x->met : MAXAIMS, ay = y->met >= 0 ? y->met : MAXAIMS; if (ax != ay) return (cmpKey = __LINE__, (ax - ay)); }
   // 6. THE NEXT BREAK'S MATERIAL: of two breaks under garbage, the one that leaves a break to build (outcome.c nextBuild) and keeps the
   // board's floor -- before the list's entry: the list orders the breaks the board can afford
+  // (run 703: THE BREAK IN PROGRESS PRESSED, NOT WAITED: of the line in progress waiting for the board to settle and the same line pressed
+  // straight through, both breaking and neither living, the pressed one first where it breaks no less and is lost no sooner -- before
+  // the material, which reads the waiting board as the one that keeps more: run 702 8 colours thicc s22 8168-8492, a carried break of
+  // 9-12 waited 320 frames, the wait put first by the material at every decision, the break never made, lost at 9321 (and run 700
+  // insane s21 4227-4356, run 696 chain s22 17163-17253))
+  if (!lx && x->carried && y->carried && x->wait != y->wait && x->apBroke > 0 && y->apBroke > 0 && !x->o.dead && !y->o.dead) {
+    const Judge *pr = x->wait ? y : x, *wt = pr == x ? y : x;
+    if (pr->apBroke >= wt->apBroke && diesAt(pr) >= diesAt(wt)) return (cmpKey = __LINE__, (pr == x ? -1 : 1));
+  }
   if (x->material >= 0 && y->material >= 0 && x->material != y->material) return (cmpKey = __LINE__, (x->material - y->material));
   // 7. SAVING PANELS UP (decide.c read: begun topped and short, kept until the list's largest combo is sure): of two breaks under
   // garbage, the one whose board has more life by its panels -- before the list's entry: the board's life is its next breaks

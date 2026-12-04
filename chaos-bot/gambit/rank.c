@@ -1350,7 +1350,12 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // (run 636: and of two that both live, two rows or more apart (run 637: a row -- at two it decided 2 decisions in run 636) -- the
   // tower is built while the board lives: run 634 chain s22 7591,
   // column 6 five panels over the garbage below, the next four rows perched on it, lost at 7906)
-  if (lx && ly && (decF.under || garbageComing()) && !(x->apBroke > 0) && !(y->apBroke > 0) &&
+  // (run 696: and of two living lines that both break, the lower breaking no less, as run 681 between dying ones -- run 695 8 colours
+  // thicc s22 11680: a living extend breaking 9 cleared column 4 from row 10 to 7 under the slab on the edges, the canyon dug to row 5
+  // by 11766, lost at 12193)
+  if (lx && ly && (decF.under || garbageComing()) &&
+      ((!(x->apBroke > 0) && !(y->apBroke > 0)) ||
+       (x->apBroke > 0 && y->apBroke > 0 && (x->o.towerAfter < y->o.towerAfter ? x->apBroke >= y->apBroke : y->apBroke >= x->apBroke))) &&
       x->o.towerAfter >= 0 && y->o.towerAfter >= 0 && iabs(x->o.towerAfter - y->o.towerAfter) >= 1)
     return (cmpKey = __LINE__, (x->o.towerAfter - y->o.towerAfter));
   // 1. (run 167, CHAOS) ABOVE SIX COLOURS UNDER GARBAGE, NO BREAK OFFERED, THE PANELS KEPT: of two lost alike that break nothing, the

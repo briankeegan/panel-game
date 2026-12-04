@@ -926,7 +926,10 @@ static int calmKept(const Judge *c, const Judge *o) {
 // (THE TOWER'S TOLERANCE: the lower tower is played over a taller one lost no more than this much later -- run 677 a quarter of a
 // break's time (was no sooner); run 691 half: run 690 8 colours 5/8, insane s21 lost at 16065 with column 4 at 9 over the rest at 5-7
 // (15824) and a ten-piece wave on it, combo s22 at 18781 with columns 3-5 dug from row 9 to 5 under a three-row slab (18551))
-#define TOWER_TOL (rankSave / 2)
+// (run 694: a whole break's time -- run 693 8 colours insane s21 lost at 15589, the whole top -- slabs from row 9 to 12 -- perched on
+// column 6 at 8 over columns 1-5 hollow from row 5 (15208); combo s21 at 7402, column 1 ten high under the slabs over the rest at 3-6
+// (5807-6218))
+#define TOWER_TOL (rankSave)
 static void creditPair(const Judge *x, const Judge *y, int *lxo, int *lyo) {
   int lx = livesOn(x), ly = livesOn(y);
   // (the horizon's credit is no life beside a board that outlives it: the line in progress lost past the horizon, beside a line that
@@ -1180,13 +1183,6 @@ static int compareJudged(const Judge *x, const Judge *y) {
       lx = ly = 1;
     }
   }
-  // 1. (run 693) THE NEXT WAVE'S MATERIAL, WHILE THE BOARD LIVES: garbage on its way and none on the board, of two that both live and
-  // break nothing, the one clearing fewer panels first -- what is left is what the wave is broken with (run 659's rule, for lines lost,
-  // between living lines too). Run 692 8 colours combo s22 3906-4121: lines living on chains of 2-3 clearing 4-6 each, a wave of 14 told
-  // 247-323 frames off, the stack spent 51 -> 26 panels; eighteen pieces on four rows, lost at 4404
-  if (lx && ly && x->o.lives && y->o.lives && !decF.under && garbageComing() && !x->hold && !y->hold && !(x->apBroke > 0) && !(y->apBroke > 0) &&
-      x->o.j.clearedPanels != y->o.j.clearedPanels)
-    return (cmpKey = __LINE__, (x->o.j.clearedPanels < y->o.j.clearedPanels ? -1 : 1));
   // 1. THE PLAN KEPT (the owner: changing plans is wasteful): the line in progress on the board it was planned on -- nothing told since,
   // itself still judged lost on the frame it was judged when played (carriedSame) -- its board standing a break's time, is not put down for another line found this time: every action spent on it
   // is thrown away. Only for a line that breaks more garbage -- as seen, or as the line makes it -- or outlives it by a break's time

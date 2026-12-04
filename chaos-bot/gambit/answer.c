@@ -956,8 +956,9 @@ static void answerTurn(int32_t qid, int32_t at, int32_t allowanceKnown, int32_t 
     else if (decInv == 3) { L_s(decInvKey < 0 ? " won=moved:k" : " won=moved:d"); L_i(decInvKey < 0 ? -decInvKey : decInvKey); L_s(":"); L_play(decInvRu); }
     else if (!ru || ru == top) L_s(" won=tie");
     // (the key that put it first, read now: where the state has moved so that it no longer does, won=drift)
-    if (!decInv && ru && ru != top && compareJudged(top, ru) >= 0) L_s(" won=drift");
-    if (!decInv && ru && ru != top && compareJudged(top, ru) < 0) { L_s(" won=k"); L_i(cmpKey); L_s(":"); L_play(ru->hold ? PLAY_HOLD : ru->k.play);
+    // (read where the order was made, decide.c decWonKey: drift only where top was replaced after it)
+    if (!decInv && ru && ru != top && !decWonKey) L_s(" won=drift");
+    if (!decInv && ru && ru != top && decWonKey) { L_s(" won=k"); L_i(decWonKey); L_s(":"); L_play(ru->hold ? PLAY_HOLD : ru->k.play);
       // (both sides as the order read them: the frame each board is lost on, then that less the walk charged -- inf a board that lives)
       const Judge *s2[2] = { top, ru };
       L_s(" wonBy=");

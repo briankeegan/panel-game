@@ -1896,6 +1896,12 @@ static int compareJudged(const Judge *x, const Judge *y) {
     // -- but of two breaks lost alike that convert the same full rows (2'), the list decides: a combo or chain it does not ask for is the
     // one rule's last clear, after its entries and the three that breaks
     int sameBreak = decF.under && x->apBroke > 0 && y->apBroke > 0 && imax(0, x->apBroke) / W == imax(0, y->apBroke) / W;
+    // (run 726: but under garbage a wait for the list's clear is not put before the same rows broken pressed now, lost no sooner -- the
+    // board the wait settles for is not the one the next block leaves. Run 725 8 colours thicc s22 7076-7223: a carry waiting for its
+    // combo put first by the list four decisions running over the same break pressed through, the stop drained 108 to 27, the break gone
+    // at 7266 (3 broken to none), lost at 7482)
+    if (sameBreak && x->wait != y->wait && !x->hold && !y->hold && !x->o.dead && !y->o.dead && lostOf(x->wait ? y : x) >= lostOf(x->wait ? x : y))
+      return (cmpKey = __LINE__, (x->wait ? 1 : -1));
     if (x->outside != y->outside && (sameBreak || (!(decF.under && x->apBroke > 0 && y->apBroke > 0) && !(decF.under && !x->spends && !y->spends))) &&
         !((x->hold || y->hold) && (lostOf(x) > lostOf(y) ? lostOf(x) - lostOf(y) : lostOf(y) - lostOf(x)) >= rankSave)) return (cmpKey = __LINE__, (x->outside ? 1 : -1));
   }
@@ -2126,10 +2132,7 @@ static void outlivingFirst(Judge **a, int n) {
       // (run 212: above six colours a quarter of a break's time is outliving -- as lostAlike there (OUT_Q, creditPair). Run 211 8 colours:
       // the hold on top lost at 118 over an entry at 159 (insane s21 12423), 216 over a carry at 300 (thicc s22 16414), 331 over 376
       // (insane s22 3371) -- each through a third line)
-      // (run 725: where the top does not beat it compared alone, was where it beats the top -- a tie between two boards lost a quarter
-      // break apart kept the sooner loss: run 724 8 colours chain s22 1193, a carry lost at 213 played over an entry breaking the same 15
-      // lost at 377; 4589 a carry_wait at 303 over an entry breaking the same 35 at 425 (won=drift: the top not first compared alone))
-      for (int i = 1; i < n; i++) if (!a[i]->o.dead && (outlives(a[i], a[0]) || OUT_Q(a[i], a[0])) && compareJudged(a[0], a[i]) >= 0) {
+      for (int i = 1; i < n; i++) if (!a[i]->o.dead && (outlives(a[i], a[0]) || OUT_Q(a[i], a[0])) && compareJudged(a[i], a[0]) < 0) {
         Judge *e = a[i]; for (int q = i; q > 0; q--) a[q] = a[q - 1]; a[0] = e; moved = 1; rankMoved = -__LINE__; break; }
       if (!moved) break; }
     cmpKey = keep; }

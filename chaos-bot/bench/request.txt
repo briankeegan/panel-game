@@ -2390,6 +2390,8 @@
 # run 724 -- FOCUS 8 colours, on run 710's bot: the hollow also counts the slab's underside no panel touches (outcome.c towerAfter).
 # run 724 result: 8 colours 7/8 (16:54-17:12 ET), kept; lost chain s22 6458.
 # run 725 -- FOCUS 8 colours (toward 8/8), on run 724's bot: the outliving line moves up where the top does not beat it, and after the cuts (rank.c, decide.c).
+# run 725 result: 8 colours 5/8 (17:14-17:39 ET), off; lost combo s21 18563, thicc s21 18913, thicc s22 7296.
+# run 726 -- FOCUS 8 colours (toward 8/8), on run 724's bot: under garbage a wait for the list's clear not put before the same break pressed now (rank.c) + won= read where the order was made (decide.c).
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

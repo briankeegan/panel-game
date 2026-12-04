@@ -10,6 +10,7 @@ static int32_t decWhy;
 // (the order against itself, read in playOf with the state the order was made in: decInv 1 where the line played first is put after the
 // next by the order's own key (decInvKey, decInvRu), 2 where the keys leave the two alike; answer.c logs it as won=inv/won=tie)
 static int32_t decInv, decInvKey, decInvRu;
+static int32_t decWonKey;   // (the key that put the line played first, read where the order was made: answer.c's label -- carryOf moves the state compareJudged reads before the log)
 static int32_t canRaiseNow, gambitHit, modeRule = -1, hostTopped, surviveAsked, chaosSmallFirst;
 #define OP_FALL_LOST AT_LEVEL(200)   // (frames to the board's loss inside which an extension short of the eight gives way: set 86 combo_storm 7, its extensions lost at 130-193 and a break at 442-465; combo_storm 3's at 205, kept, made its 8; the large slabs', lost at 299-471 a second chain is still made)
 #define OP_KEEP_PANELS 36   // (the panels the opener's chain leaves once landed, at least: six rows -- the owner: keep enough to break)
@@ -1246,9 +1247,6 @@ static int ranked(const Read *R, const Found *S) {
   // second beats the top compared alone, the two change places, once, after every cut; a line put on top on purpose above (the hold for a
   // needless swap, rankMoved) stays)
   // (run 186 did this: 0 inversions over 6985 decisions, survived 5/8 against run 180's 7/8 -- off by the rule kept; the owner may keep it)
-  // (run 725: and the line that outlives the top, on the order as it is left after the cuts -- the cuts drop lines after the last sort,
-  // and the top left may never have met the line that outlives it)
-  if (n > 1 && !rankMoved) outlivingFirst(order, n);
   if (0 && n > 1 && !rankMoved) { int32_t keep = cmpKey; if (compareJudged(order[1], order[0]) < 0) { Judge *e = order[0]; order[0] = order[1]; order[1] = e; } cmpKey = keep; }
   phaseMs[0] = (int32_t)(t1 - t0); phaseMs[1] = (int32_t)(t2 - t1); phaseMs[2] = (int32_t)(nowMs() - t2);
   return n;
@@ -2430,9 +2428,9 @@ static Played playOf(const Read *R, int n) {
   // (the opener's trigger handed on now -- its line's last swap, or a plan or trigger it begins with nothing before: the chain it fires is
   // held to from here, its first clear and fall too)
   if (P.line && P.line->k.nseq == 1 && R->rule >= 0 && theTables.r[R->rule].table == 2 && ((opLineOn && P.line->carried) || chainUp >= 2)) opFiredAt = decQ.b->clock;
-  decInv = 0;
+  decInv = 0; decWonKey = 0;
   if (!decWhy && P.top && n > 1) { const Judge *ru = order[0] == P.top ? order[1] : order[0]; int32_t keep = cmpKey;
-    if (ru && ru != P.top) { int c = compareJudged(P.top, ru); if (c > 0) { decInv = rankMoved ? 3 : 1; decInvKey = rankMoved ? rankMoved : cmpKey; decInvRu = ru->hold ? PLAY_HOLD : ru->k.play; } else if (c == 0) decInv = 2; }
+    if (ru && ru != P.top) { int c = compareJudged(P.top, ru); decWonKey = c < 0 ? cmpKey : 0; if (c > 0) { decInv = rankMoved ? 3 : 1; decInvKey = rankMoved ? rankMoved : cmpKey; decInvRu = ru->hold ? PLAY_HOLD : ru->k.play; } else if (c == 0) decInv = 2; }
     cmpKey = keep; }
   return P;
 }

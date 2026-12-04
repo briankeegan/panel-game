@@ -1,6 +1,4 @@
-run 47315004142, as of 2026-12-04T12:51:16Z
-match opponent: ponpon
-match start: building the match (seed nil, stage nil, opponent ?)
+run 47315004142, as of 2026-12-04T12:53:20Z
 match start: the match is built
 match start: the match is started
 match start: gambit: creating the link
@@ -147,6 +145,8 @@ match against: ponpon
 match against id: 3044
 match over — bot won (pace: worst 0.19 frames off schedule); waiting for a rematch
 memory after match: rss 9111992 kB, threads 9, lua 40655 kB
+game about to start: both players are ready
+set over: the room is closed, back in the lobby
 game about to start: both players are ready
 set over: the room is closed, back in the lobby
 --- publish (the last 30 lines) ---

@@ -1198,7 +1198,12 @@ static int compareJudged(const Judge *x, const Judge *y) {
         // row 8 over 3-6 at 4-6 under a four-row slab (15834); thicc s22 lost at 20249, the edges at 8 over a middle at 5 (19350): in the
         // last 3000 frames the plan kept and the line in progress decided 37-74 decisions a game, the tower rule none in the top eight)
         !((decF.under || garbageComing()) && !c->o.lives && !o->o.lives && !(c->apBroke > 0) && !(o->apBroke > 0) &&
-          o->o.towerAfter >= 0 && c->o.towerAfter >= 0 && o->o.towerAfter < c->o.towerAfter && diesAt(o) + rankSave / 4 >= diesAt(c)))
+          o->o.towerAfter >= 0 && c->o.towerAfter >= 0 && o->o.towerAfter < c->o.towerAfter && diesAt(o) + rankSave / 4 >= diesAt(c)) &&
+        // (run 690: and of two that both live, garbage on its way, neither breaking -- the tower rule between living lines (run 636), which
+        // the plan kept went ahead of. Run 689 8 colours chain s22 7266-7380: lines in progress living on chains of 2-4 kept by the plan,
+        // a ten-piece wave told, columns 2-4 dug from row 9 to 4 between edges at 9-11 (7537), eighteen pieces on it, lost at 8533)
+        !(c->o.lives && o->o.lives && (decF.under || garbageComing()) && !(c->apBroke > 0) && !(o->apBroke > 0) &&
+          o->o.towerAfter >= 0 && c->o.towerAfter >= 0 && o->o.towerAfter < c->o.towerAfter))
       return (cmpKey = __LINE__, (x->carried ? -1 : 1));
   }
   // 1. READY WHEN IT LANDS (the owner: just be ready -- the stack raised, the garbage on its way): with garbage on its way and none on the

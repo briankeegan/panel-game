@@ -1,10 +1,4 @@
-run 47397904654, as of 2026-12-04T20:50:31Z
-opponent topped out: clock 6690 stopWatch 6502 stop 34 pre-stop 21 shake 45 health 1, top rows r12=gggggg r11=gggggg r10=ggggg0
-garbage landed: our stopWatch 6519 clock 6707, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 6525 clock 6713, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 6810 stopWatch 6622 stop 60 pre-stop 54 shake 4 health 1, top rows r12=000ggg r11=gggggg r10=gggggg
-opponent topped out: clock 6840 stopWatch 6652 stop 60 pre-stop 24 shake 0 health 1, top rows r12=000ggg r11=gggggg r10=gggggg
-opponent topped out: clock 6870 stopWatch 6682 stop 54 pre-stop 0 shake 0 health 1, top rows r12=000ggg r11=gggggg r10=gggggg
+run 47397904654, as of 2026-12-04T20:52:35Z
 garbage landed: our stopWatch 6720 clock 6908, transits in flight before this frame {6760}, opponent copy 1 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 6726 clock 6914, transits in flight before this frame {6760}, opponent copy 1 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 6967 clock 7155, transits in flight before this frame {6984}, opponent copy 1 frames behind, rollbacks so far 0
@@ -149,6 +143,12 @@ match against id: 856
 match over — bot won (pace: worst 0.21 frames off schedule); waiting for a rematch
 memory after match: rss 6716560 kB, threads 9, lua 42726 kB
 game about to start: both players are ready
+game about to start: both players are ready
+game about to start: both players are ready
+game about to start: both players are ready
+game about to start: both players are ready
+nobody started a game in 60 s: leaving the room, back to the lobby
+set over: the room is closed, back in the lobby
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1796408972,"at":1796408972}
 live: {"state":"playing","opp":"litenang","since":1796417070,"at":1796417070}

@@ -1,7 +1,55 @@
-run 47315004142, as of 2026-12-04T11:42:55Z
+run 47315004142, as of 2026-12-04T11:44:59Z
 
 === Bot 'Ranmaru_s29_CPU' (gambit, L10, cursor 4/12, unranked) is idle in the lobby on panelattack.com:49569 ===
     Open your client, CHALLENGE 'Ranmaru_s29_CPU' in the lobby, and play — it auto-accepts.
     Ctrl+C to stop.
+
+game about to start: both players are ready
+match opponent: ponpon
+match start: building the match (seed nil, stage nil, opponent ?)
+match start: the match is built
+match start: the match is started
+match start: gambit: creating the link
+match start: gambit: the link is created
+match start: gambit: the link is starting the match
+match start: gambit: the link has started the match
+both ready — match starting
+garbage landed: our stopWatch 708 clock 896, transits in flight before this frame {708}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1003 clock 1191, transits in flight before this frame {}, opponent copy 2 frames behind, rollbacks so far 0
+opponent topped out: clock 1650 stopWatch 1462 stop 0 pre-stop 0 shake 43 health 1, top rows r12=ggggg0 r11=gggggg r10=gggggg
+opponent topped out: clock 1680 stopWatch 1492 stop 0 pre-stop 0 shake 49 health 1, top rows r12=0ggggg r11=ggggg0 r10=gggggg
+opponent topped out: clock 1680 stopWatch 1492 stop 0 pre-stop 0 shake 49 health 1, top rows r12=0ggggg r11=ggggg0 r10=gggggg
+garbage landed: our stopWatch 1540 clock 1728, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+opponent topped out: clock 1740 stopWatch 1552 stop 0 pre-stop 242 shake 0 health 1, top rows r12=0ggggg r11=ggggg0 r10=gggggg
+opponent topped out: clock 1770 stopWatch 1582 stop 0 pre-stop 212 shake 0 health 1, top rows r12=0ggggg r11=ggggg0 r10=gggggg
+opponent topped out: clock 1800 stopWatch 1612 stop 0 pre-stop 182 shake 0 health 1, top rows r12=0ggggg r11=ggggg0 r10=gggggg
+opponent topped out: clock 1800 stopWatch 1612 stop 0 pre-stop 182 shake 0 health 1, top rows r12=0ggggg r11=ggggg0 r10=gggggg
+opponent topped out: clock 1830 stopWatch 1642 stop 0 pre-stop 152 shake 0 health 1, top rows r12=0ggggg r11=ggggg0 r10=gggggg
+opponent topped out: clock 1830 stopWatch 1642 stop 0 pre-stop 152 shake 0 health 1, top rows r12=0ggggg r11=ggggg0 r10=gggggg
+opponent topped out: clock 1860 stopWatch 1672 stop 0 pre-stop 122 shake 0 health 1, top rows r12=0ggggg r11=ggggg0 r10=gggggg
+opponent topped out: clock 1920 stopWatch 1732 stop 0 pre-stop 62 shake 0 health 1, top rows r12=0ggggg r11=ggggg0 r10=gggggg
+opponent topped out: clock 1920 stopWatch 1732 stop 0 pre-stop 62 shake 0 health 1, top rows r12=0ggggg r11=ggggg0 r10=gggggg
+opponent topped out: clock 1980 stopWatch 1792 stop 0 pre-stop 2 shake 0 health 1, top rows r12=0ggggg r11=ggggg0 r10=gggggg
+REPLAY {"inputs":[["A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","
+engine rolled our stack back 0 times for late garbage this match
+match against: ponpon
+match against id: 3044
+match over — bot won (pace: worst 0.22 frames off schedule); waiting for a rematch
+memory after match: rss 4254992 kB, threads 9, lua 39701 kB
+game about to start: both players are ready
+match opponent: ponpon
+match start: building the match (seed nil, stage nil, opponent ?)
+match start: the match is built
+match start: the match is started
+match start: gambit: creating the link
+match start: gambit: the link is created
+match start: gambit: the link is starting the match
+match start: gambit: the link has started the match
+both ready — match starting
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1796379726,"at":1796379726}
+live: {"state":"playing","opp":null,"since":1796384655,"at":1796384655}
+live: {"state":"lobby","opp":null,"since":1796384689,"at":1796384689}
+live: {"state":"playing","opp":null,"since":1796384694,"at":1796384694}
+[publish] 1 games finished so far; between two games of a set; the last publish 4969 s ago
+[publish] publishing the games so far (1 finished)

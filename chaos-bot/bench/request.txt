@@ -2372,6 +2372,8 @@
 # run 715 -- THE GATE (toward 8/8 every mode): all 88 games on run 713's bot.
 # run 715 result: THE GATE 71/88 (12:47-13:34 ET); 8 colours 3/8, Line Clear 5/8, NST/queue limit/training_random 6/8 -- run 713's change off.
 # run 716 -- FOCUS 8 colours, on run 710's bot: a line lost a quarter break later than a dying top, breaking no less, no taller hollow, put on top (rank.c outlivingFirst).
+# run 716 result: 8 colours 5/8 (13:39-14:05 ET), off; lost chain s21 19706, chain s22 11812, thicc s22 17322.
+# run 717 -- FOCUS 8 colours, on run 710's bot: the hollow charged 24 frames a cell, was 16 (rank.c HOLLOW_FRAMES).
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

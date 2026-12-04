@@ -275,7 +275,9 @@ static double rankHoldOwn = -1; static int32_t rankHoldClock = -1;
 // (run 707: 16 frames a cell, was 8 -- the charge on the scale of a break's time, where lost alike is decided: run 706 7 colours combo
 // s24 5014-5085, column 3 dug from row 9 to 5 by an extend and a carry lost alike with lines that kept it, 4-5 cells charged 32-40
 // frames, under the band; lost at 5494)
-#define HOLLOW_FRAMES 16
+// (run 717: 24, was 16 -- run 716 8 colours chain s22 11020-11368, columns 2-3 dug from row 8 to 5 under a two-row slab; gate 711 chain
+// s22 7712-7950, columns 2-5 emptied under the slab: the middle dug at 16 a cell; lost at 11812 and 8295)
+#define HOLLOW_FRAMES 24
 static int32_t rankHoldTower = -1;   // (the hold's own loss this decision: markIdle)
 static int extCounts(const Judge *x) {
   if (x->hold || x->extLost == NOT_ASKED) return 0;
@@ -2126,13 +2128,7 @@ static void outlivingFirst(Judge **a, int n) {
       // (run 212: above six colours a quarter of a break's time is outliving -- as lostAlike there (OUT_Q, creditPair). Run 211 8 colours:
       // the hold on top lost at 118 over an entry at 159 (insane s21 12423), 216 over a carry at 300 (thicc s22 16414), 331 over 376
       // (insane s22 3371) -- each through a third line)
-      // (run 716: and a line lost a quarter of a break's time later than a dying top, breaking no less and leaving no taller hollow, is
-      // the top whatever the two compared alone say -- death is never an option: run 715 8 colours combo s21 838-892, a carry_wait lost
-      // at 287-301 kept on top over an entry breaking the same 20 lost at 356-370, the entry never compared above it; lost at 1158)
-      for (int i = 1; i < n; i++) if (!a[i]->o.dead && (outlives(a[i], a[0]) || OUT_Q(a[i], a[0])) &&
-          (compareJudged(a[i], a[0]) < 0 ||
-           (!a[0]->o.lives && !a[0]->hold && !a[i]->hold && OUT_Q(a[i], a[0]) && imax(0, a[i]->apBroke) >= imax(0, a[0]->apBroke) &&
-            a[0]->o.towerAfter >= 0 && a[i]->o.towerAfter >= 0 && a[i]->o.towerAfter <= a[0]->o.towerAfter))) {
+      for (int i = 1; i < n; i++) if (!a[i]->o.dead && (outlives(a[i], a[0]) || OUT_Q(a[i], a[0])) && compareJudged(a[i], a[0]) < 0) {
         Judge *e = a[i]; for (int q = i; q > 0; q--) a[q] = a[q - 1]; a[0] = e; moved = 1; rankMoved = -__LINE__; break; }
       if (!moved) break; }
     cmpKey = keep; }

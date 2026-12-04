@@ -1114,7 +1114,12 @@ static int compareJudged(const Judge *x, const Judge *y) {
     int32_t bx = imax(0, x->apBroke) / W, by = imax(0, y->apBroke) / W;
     if (bx != by) {
       const Judge *dig = bx > by ? x : y, *other = dig == x ? y : x;
-      if (lostOf(other) - lostOf(dig) < rankSave) return (cmpKey = __LINE__, (dig == x ? -1 : 1));
+      // (run 697: unless the other breaks too and leaves the lower tower, lost within the tower's tolerance -- run 696 8 colours chain
+      // s22 17163-17253: a break of 14 put first over one of 5 dug column 4 from row 9 to 7 under the slab, the slab stayed, columns 3-5
+      // hollow by 17309, lost at 17550)
+      int lowerTower = other->apBroke > 0 && !other->o.dead && !dig->o.dead && other->o.towerAfter >= 0 && dig->o.towerAfter >= 0 &&
+                       other->o.towerAfter < dig->o.towerAfter && diesAt(other) + TOWER_TOL >= diesAt(dig);
+      if (!lowerTower && lostOf(other) - lostOf(dig) < rankSave) return (cmpKey = __LINE__, (dig == x ? -1 : 1));
     }
   }
   // (CHAOS, STOP TIME IS A MAX, NOT A SUM: a new award only replaces what is left (checkMatches.lua awardStopTime), so panels cleared

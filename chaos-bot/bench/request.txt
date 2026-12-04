@@ -2332,6 +2332,8 @@
 # run 695 -- FOCUS 8 colours, on run 694's bot: the tower measured as the hollow under the tallest column, every column's distance below it summed (outcome.c towerAfter).
 # run 695 result: 8 colours 5/8 (22:28-22:51 ET), kept -- lost chain s22 12391, thicc s22 12193, insane s22 6859.
 # run 696 -- FOCUS 8 colours, on run 695's bot: the tower rule between two living lines that both break too, the lower breaking no less (rank.c).
+# run 696 result: 8 colours 6/8 (22:54-23:11 ET), kept -- lost chain s21 5705, chain s22 17550.
+# run 697 -- FOCUS 8 colours, on run 696's bot: dig the backlog gives way to a lower tower that breaks too, lost within the tower's tolerance (rank.c).
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

@@ -2354,6 +2354,8 @@
 # run 706 -- THE GATE: all 88 games (every mode) on run 705's bot (run 701's + the hollow charged on a line's loss).
 # run 706 result: THE GATE 80/88 (03:41-04:23 ET), all 11 modes at 7/8 -- the 7/8 goal met; now 8/8 every mode.
 # run 707 -- FOCUS 7 colours (toward 8/8), on run 705's bot: the hollow charged 16 frames a cell, was 8 (rank.c HOLLOW_FRAMES).
+# run 707 result: 7 colours 7/8 (08:52-09:18 ET), kept; lost thicc s24 4011.
+# run 708 -- FOCUS 7 colours (toward 8/8), on run 707's bot: the plan not kept over a line lost no sooner whose next moves outlive the plan's by a quarter of a break's time (rank.c).
 chain_garbage 23 9 9 1 21600 10 colors=7
 combo_storm 23 9 9 1 21600 10 colors=7
 thicc_combo_storm 23 9 9 1 21600 10 colors=7

@@ -1218,6 +1218,11 @@ static int compareJudged(const Judge *x, const Judge *y) {
         // (promising 349, 331, 347), lost at 7635)
         !(1 && !c->o.lives && !o->o.lives && !o->o.dead &&
           lostAtOf(o->o.lostAt, o->hold) - lostAtOf(c->o.lostAt, c->hold) >= rankSave / 4) &&
+        // (run 708: nor over a line lost no sooner whose next moves (extLost) outlive the plan's by a quarter of a break's time -- run 707
+        // 7 colours thicc s24 3918-4071: a carry lost at 223 leading to 160-201 kept over break_searches lost at 223 leading to 223-264,
+        // a four-row slab on its way, lost at 4011)
+        !(!c->o.lives && !o->o.lives && !o->o.dead && !c->hold && !o->hold && c->extLost != NOT_ASKED && o->extLost != NOT_ASKED &&
+          lostAtOf(o->o.lostAt, 0) >= lostAtOf(c->o.lostAt, 0) && lostAtOf(o->extLost, 0) - lostAtOf(c->extLost, 0) >= rankSave / 4) &&
         // (run 679: nor over a line that leaves a lower tower, neither breaking, the garbage on the board or on its way, lost no more than
         // a quarter of a break's time sooner -- the tower rule below, which the plan kept went ahead of. Run 678 8 colours 3/8: insane s22
         // lost at 12262, column 1 at row 9 over the rest at 4-6 holding the slab (11375-11870); insane s21 lost at 16223, columns 1-2 at

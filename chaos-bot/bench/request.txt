@@ -2366,11 +2366,13 @@
 # run 712 -- FOCUS 8 colours, on run 710's bot: the dying plan's clock from when it was begun (decide.c carryBeganAt), so run 710's rule holds.
 # run 712 result: 8 colours 5/8 (11:25-11:50 ET), off; lost insane s21 18332, chain s22 16931, combo s22 21471.
 # run 713 -- FOCUS 8 colours, on run 710's bot: a dying plan not kept over a line lost an eighth of a break later, was a quarter (rank.c).
-chain_garbage 21 9 9 1 21600 10 colors=8
-combo_storm 21 9 9 1 21600 10 colors=8
-thicc_combo_storm 21 9 9 1 21600 10 colors=8
-insane_combo_storm 21 9 9 1 21600 10 colors=8
-chain_garbage 22 9 9 1 21600 10 colors=8
-combo_storm 22 9 9 1 21600 10 colors=8
-thicc_combo_storm 22 9 9 1 21600 10 colors=8
-insane_combo_storm 22 9 9 1 21600 10 colors=8
+# run 713 result: 8 colours 7/8 (11:52-12:17 ET), kept; lost combo s22 17534.
+# run 714 -- FOCUS 7 colours, on run 713's bot: the eighth-of-a-break plan rule, reasoned from gate 711 7 colours insane s24 10627-10654 too.
+chain_garbage 23 9 9 1 21600 10 colors=7
+combo_storm 23 9 9 1 21600 10 colors=7
+thicc_combo_storm 23 9 9 1 21600 10 colors=7
+insane_combo_storm 23 9 9 1 21600 10 colors=7
+chain_garbage 24 9 9 1 21600 10 colors=7
+combo_storm 24 9 9 1 21600 10 colors=7
+thicc_combo_storm 24 9 9 1 21600 10 colors=7
+insane_combo_storm 24 9 9 1 21600 10 colors=7

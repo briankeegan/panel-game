@@ -1114,12 +1114,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
     int32_t bx = imax(0, x->apBroke) / W, by = imax(0, y->apBroke) / W;
     if (bx != by) {
       const Judge *dig = bx > by ? x : y, *other = dig == x ? y : x;
-      // (run 697: unless the other breaks too and leaves the lower tower, lost within the tower's tolerance -- run 696 8 colours chain
-      // s22 17163-17253: a break of 14 put first over one of 5 dug column 4 from row 9 to 7 under the slab, the slab stayed, columns 3-5
-      // hollow by 17309, lost at 17550)
-      int lowerTower = other->apBroke > 0 && !other->o.dead && !dig->o.dead && other->o.towerAfter >= 0 && dig->o.towerAfter >= 0 &&
-                       other->o.towerAfter < dig->o.towerAfter && diesAt(other) + TOWER_TOL >= diesAt(dig);
-      if (!lowerTower && lostOf(other) - lostOf(dig) < rankSave) return (cmpKey = __LINE__, (dig == x ? -1 : 1));
+      if (lostOf(other) - lostOf(dig) < rankSave) return (cmpKey = __LINE__, (dig == x ? -1 : 1));
     }
   }
   // (CHAOS, STOP TIME IS A MAX, NOT A SUM: a new award only replaces what is left (checkMatches.lua awardStopTime), so panels cleared
@@ -1454,7 +1449,10 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // under the slab after, lost at 12109. Run 658 had the key after it, among lines lost alike: it decided 1 decision, this rule 97)
   if (!lx && !ly && 1 && !decF.under && garbageComing() && !x->hold && !y->hold && !x->o.lives && !y->o.lives &&
       !x->o.dead && !y->o.dead && x->apBroke <= 0 && y->apBroke <= 0 && x->o.j.clearedPanels != y->o.j.clearedPanels &&
-      (lostOf(x) > lostOf(y) ? lostOf(x) - lostOf(y) : lostOf(y) - lostOf(x)) < rankSave)
+      // (run 698: within NEAR_LOSS breaks' time, was one -- run 697 8 colours thicc s22 11941-12327: 17-20 pieces queued, none on the
+      // board, chains clearing 7 put first over lines clearing 3 by 150-200 frames of stop each time, 53 -> 33 panels, the middle dug
+      // to row 2 between edges at 10 and 12, lost at 12569)
+      (lostOf(x) > lostOf(y) ? lostOf(x) - lostOf(y) : lostOf(y) - lostOf(x)) < NEAR_LOSS * rankSave)
     return (cmpKey = __LINE__, (x->o.j.clearedPanels < y->o.j.clearedPanels ? -1 : 1));
   if (!lx && !lostAlike(x, y) && !boughtWithPanels(x, y) && !goalNoSooner && lostOf(x) != lostOf(y)) return (cmpKey = __LINE__, (lostOf(y) > lostOf(x) ? 1 : -1));
   // (neither lives, lost alike, under garbage, the window short) OF TWO BREAKS, THE CHEAPER: the game allows 76 actions in 600 frames, a

@@ -1246,9 +1246,7 @@ static int ranked(const Read *R, const Found *S) {
   // second beats the top compared alone, the two change places, once, after every cut; a line put on top on purpose above (the hold for a
   // needless swap, rankMoved) stays)
   // (run 186 did this: 0 inversions over 6985 decisions, survived 5/8 against run 180's 7/8 -- off by the rule kept; the owner may keep it)
-  // (run 719: on again -- run 718 8 colours chain s21 1585-1639: a carry lost at 192-218 played over an entry breaking the same 6 lost at
-  // 293-294 that beats it compared alone (won=drift), the stop drained 90 to 52; lost at 2460)
-  if (1 && n > 1 && !rankMoved) { int32_t keep = cmpKey; if (compareJudged(order[1], order[0]) < 0) { Judge *e = order[0]; order[0] = order[1]; order[1] = e; } cmpKey = keep; }
+  if (0 && n > 1 && !rankMoved) { int32_t keep = cmpKey; if (compareJudged(order[1], order[0]) < 0) { Judge *e = order[0]; order[0] = order[1]; order[1] = e; } cmpKey = keep; }
   phaseMs[0] = (int32_t)(t1 - t0); phaseMs[1] = (int32_t)(t2 - t1); phaseMs[2] = (int32_t)(nowMs() - t2);
   return n;
 }

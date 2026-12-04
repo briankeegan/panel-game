@@ -1897,7 +1897,13 @@ static int compareJudged(const Judge *x, const Judge *y) {
     // one rule's last clear, after its entries and the three that breaks
     int sameBreak = decF.under && x->apBroke > 0 && y->apBroke > 0 && imax(0, x->apBroke) / W == imax(0, y->apBroke) / W;
     if (x->outside != y->outside && (sameBreak || (!(decF.under && x->apBroke > 0 && y->apBroke > 0) && !(decF.under && !x->spends && !y->spends))) &&
-        !((x->hold || y->hold) && (lostOf(x) > lostOf(y) ? lostOf(x) - lostOf(y) : lostOf(y) - lostOf(x)) >= rankSave)) return (cmpKey = __LINE__, (x->outside ? 1 : -1));
+        !((x->hold || y->hold) && (lostOf(x) > lostOf(y) ? lostOf(x) - lostOf(y) : lostOf(y) - lostOf(x)) >= rankSave) &&
+        // (run 720: nor the hold over a line lost no sooner whose next moves (extLost) outlive the hold by a quarter of a break's time --
+        // run 719 8 colours insane s21 6505-6673: the stack at row 11, 11-13 queued, the hold kept 170 frames over cuts lost with it
+        // whose next moves were lost 45-64 frames later; lost at 6886)
+        !((x->hold != y->hold) && !(x->hold ? y : x)->o.dead && (x->hold ? y : x)->extLost != NOT_ASKED &&
+          lostAtOf((x->hold ? y : x)->o.lostAt, 0) >= lostAtOf((x->hold ? x : y)->o.lostAt, 1) &&
+          lostAtOf((x->hold ? y : x)->extLost, 0) - lostAtOf((x->hold ? x : y)->o.lostAt, 1) >= rankSave / 4)) return (cmpKey = __LINE__, (x->outside ? 1 : -1));
   }
   // 5a. TWO THAT LIVE: the list before the material -- a board that lives either way throws the attack the list asks, not the cheaper
   // break (the owner: twice as aggressive)

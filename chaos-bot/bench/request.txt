@@ -2382,6 +2382,8 @@
 # run 720 -- FOCUS 8 colours, on run 710's bot: the hold not put first by the list over a line whose next moves outlive it a quarter break (rank.c).
 # run 720 result: 8 colours 2/8 (15:16-15:40 ET), off.
 # run 721 -- FOCUS 8 colours, on run 710's bot: the horizon's credit off beside a line whose own board is lost a quarter break later, breaking no less (rank.c creditPair).
+# run 721 result: 8 colours 5/8 (15:42-16:07 ET), off; lost chain s22 5304, combo s22 10939, thicc s22 10962.
+# run 722 -- FOCUS 8 colours, on run 710's bot: no horizon credit for a line in progress whose next moves are lost inside the horizon (rank.c livesOn).
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

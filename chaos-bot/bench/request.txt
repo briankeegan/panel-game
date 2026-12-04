@@ -2386,6 +2386,8 @@
 # run 722 -- FOCUS 8 colours, on run 710's bot: no horizon credit for a line in progress whose next moves are lost inside the horizon (rank.c livesOn).
 # run 722 result: 8 colours 4/8 (16:09-16:29 ET), off; lost thicc s21 1509, insane s21 2754, chain s22 14329, thicc s22 14180.
 # run 723 -- FOCUS 8 colours, on run 710's bot: the bought rule also with garbage on its way (rank.c).
+# run 723 result: 8 colours 4/8 (16:31-16:52 ET), off; lost chain s21 20577, combo s21 10900, insane s21 5818, thicc s22 11945.
+# run 724 -- FOCUS 8 colours, on run 710's bot: the hollow also counts the slab's underside no panel touches (outcome.c towerAfter).
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

@@ -1,7 +1,43 @@
-run 47280328729, as of 2026-12-04T06:20:16Z
+run 47280328729, as of 2026-12-04T06:22:21Z
 
 === Bot 'Ranmaru_s28_CPU' (gambit, L10, cursor 4/12, unranked) is idle in the lobby on panelattack.com:49569 ===
     Open your client, CHALLENGE 'Ranmaru_s28_CPU' in the lobby, and play — it auto-accepts.
     Ctrl+C to stop.
+
+game about to start: both players are ready
+match opponent: Azyyy
+match start: building the match (seed nil, stage nil, opponent ?)
+match start: the match is built
+match start: the match is started
+match start: gambit: creating the link
+match start: gambit: the link is created
+match start: gambit: the link is starting the match
+match start: gambit: the link has started the match
+both ready — match starting
+garbage landed: our stopWatch 364 clock 552, transits in flight before this frame {364}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 439 clock 627, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+opponent topped out: clock 750 stopWatch 562 stop 60 pre-stop 146 shake 39 health 1, top rows r12=gggggg r11=gggggg r10=530000
+opponent topped out: clock 780 stopWatch 592 stop 60 pre-stop 116 shake 9 health 1, top rows r12=gggggg r11=gggggg r10=530000
+opponent topped out: clock 810 stopWatch 622 stop 60 pre-stop 86 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=530000
+opponent topped out: clock 840 stopWatch 652 stop 60 pre-stop 56 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=000000
+opponent topped out: clock 870 stopWatch 682 stop 60 pre-stop 26 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=000000
+garbage landed: our stopWatch 696 clock 884, transits in flight before this frame {}, opponent copy 2 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1156 clock 1344, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1162 clock 1350, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1258 clock 1446, transits in flight before this frame {1258}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1828 clock 2016, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+opponent topped out: clock 2040 stopWatch 1852 stop 60 pre-stop 23 shake 59 health 1, top rows r12=gggggg r11=gggggg r10=ggg000
+garbage landed: our stopWatch 2108 clock 2296, transits in flight before this frame {2108}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 2454 clock 2642, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 2696 clock 2884, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 2736 clock 2924, transits in flight before this frame {}, opponent copy 3 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 3319 clock 3507, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 3575 clock 3763, transits in flight before this frame {3595}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 3580 clock 3768, transits in flight before this frame {3595}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 3584 clock 3772, transits in flight before this frame {3595}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 3859 clock 4047, transits in flight before this frame {3859}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 3879 clock 4067, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 4105 clock 4293, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1796365213,"at":1796365213}
+live: {"state":"playing","opp":"Azyyy","since":1796365267,"at":1796365267}

@@ -2314,6 +2314,8 @@
 # run 686 -- FOCUS Line Clear: the quiet raise while a design is pressed too (decide.c).
 #   (result, 18:38-18:48 ET 12-03) 6/8 -- lost 15:6 s35 (31.2 rows/min), 15:6 s36 (26.4). Kept.
 # run 687 -- FOCUS Line Clear: the quiet raise's top lowered only past TA_EVEN + 4 rows of unevenness, was + 2 (decide.c).
+#   (result, 18:50-19:02 ET 12-03) 5/8 -- lost 15:5 s36, 15:6 s35, 15:6 s36. Off.
+# run 688 -- FOCUS Line Clear, on run 686's bot: a design built at half its search time only at 4 links or more (decide.c).
 challenge 35 9 9 1 21600 10 challenge=15:3
 challenge 35 9 9 1 21600 10 challenge=15:4
 challenge 35 9 9 1 21600 10 challenge=15:5

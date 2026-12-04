@@ -2320,6 +2320,8 @@
 # run 689 -- THE GATE on bot ac1986c: all 88 (every mode's own 8).
 #   (result, 19:15-20:17 ET 12-03) 76/88, 8 of 11 at the bar; under: 8 colours 4/8, Line Clear 5/8, training_random 6/8.
 # run 690 -- FOCUS 8 colours: the plan kept gives way to a lower tower between two living lines too, garbage on its way (rank.c).
+#   (result, 20:22-20:48 ET 12-03) 5/8 -- lost thicc s21 14169, insane s21 16065, combo s22 18781. Kept.
+# run 691 -- FOCUS 8 colours: the tower's tolerance half a break's time, was a quarter (rank.c TOWER_TOL).
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

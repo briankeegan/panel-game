@@ -2348,6 +2348,8 @@
 # run 703 -- FOCUS 8 colours, on run 701's bot: the break in progress pressed, not waited (rank.c, before the material).
 # run 703 result: 8 colours 4/8 (02:18-02:43 ET), off -- lost chain s21 4499, combo s21 21592, chain s22 15271, combo s22 17218.
 # run 704 -- FOCUS 8 colours, on run 701's bot: the tower's tolerance two breaks' time, was one (rank.c TOWER_TOL).
+# run 704 result: 8 colours 4/8 (02:45-03:12 ET), off -- lost chain s21 2298, chain s22 17478, combo s22 7250, insane s22 16324.
+# run 705 -- FOCUS 8 colours, on run 701's bot: the hollow charged on a line's loss, 8 frames a cell beyond the hold's board (rank.c lostOf).
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

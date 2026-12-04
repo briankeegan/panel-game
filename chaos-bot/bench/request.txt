@@ -2358,6 +2358,8 @@
 # run 708 -- FOCUS 7 colours (toward 8/8), on run 707's bot: the plan not kept over a line lost no sooner whose next moves outlive the plan's by a quarter of a break's time (rank.c).
 # run 708 result: 7 colours 6/8 (09:20-09:46 ET), off; lost combo s23 6613, chain s24 9046.
 # run 709 -- FOCUS 7 colours (toward 8/8), on run 707's bot: the hollow counts empty cells under panels and garbage at rest (outcome.c), charged by HOLLOW_FRAMES.
+# run 709 result: 7 colours 5/8 (09:49-10:06 ET), off; lost chain s23 15307, thicc s23 11000, combo s24 13312.
+# run 710 -- FOCUS 7 colours (toward 8/8), on run 707's bot: a dying plan carried a break's time already not kept over a line lost no sooner (rank.c, decide.c).
 chain_garbage 23 9 9 1 21600 10 colors=7
 combo_storm 23 9 9 1 21600 10 colors=7
 thicc_combo_storm 23 9 9 1 21600 10 colors=7

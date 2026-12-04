@@ -611,6 +611,7 @@ static int32_t carriedSunk = -1;   // (the actions the line in progress was judg
 // their way -- and the frame its own board was judged lost on then (-2 it lived): decide.c carryOf. The same now, and the line still judged
 // lost on that frame, the board is the one the line was planned on, and every other line was there to be found when it was chosen)
 static int64_t carriedTold = -1, carriedLostAbs = -1;
+static int64_t carriedAtClock = -1;   // (run 710: the clock the line in progress was played on: decide.c carryOf)
 static int64_t toldNow(void) { return (decF.next == NOT_ASKED ? -1 : (int64_t)decQ.b->clock + decF.next) * 64 + decQ.narr; }
 // (and WHERE SOMETHING NEW WAS TOLD, THE PLAN NO WORSE FOR IT -- the owner: a line begun is pressed to its end unless survival needs
 // another: the garbage told since leaves the line in progress living, or lost no sooner than it was judged lost when played -- the
@@ -1218,6 +1219,10 @@ static int compareJudged(const Judge *x, const Judge *y) {
         // (promising 349, 331, 347), lost at 7635)
         !(1 && !c->o.lives && !o->o.lives && !o->o.dead &&
           lostAtOf(o->o.lostAt, o->hold) - lostAtOf(c->o.lostAt, c->hold) >= rankSave / 4) &&
+        // (run 710: nor a dying plan carried a break's time already, over a line lost no sooner -- run 707 7 colours thicc s24: carries
+        // kept 86-153 frames each, lost no later for it (2535-2621, 3245-3382, 3761-3856, 3918-4071), the stop drained, lost at 4011)
+        !(!c->o.lives && !o->o.lives && !o->o.dead && carriedAtClock >= 0 && (int64_t)decQ.b->clock - carriedAtClock >= rankSave &&
+          diesAt(o) >= diesAt(c)) &&
         // (run 679: nor over a line that leaves a lower tower, neither breaking, the garbage on the board or on its way, lost no more than
         // a quarter of a break's time sooner -- the tower rule below, which the plan kept went ahead of. Run 678 8 colours 3/8: insane s22
         // lost at 12262, column 1 at row 9 over the rest at 4-6 holding the slab (11375-11870); insane s21 lost at 16223, columns 1-2 at

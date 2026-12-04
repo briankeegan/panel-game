@@ -1213,9 +1213,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
         // over 272; combo s22 16117-16448 202 over 257, 171 over 223)
         // (run 202: garbage resting or not, a quarter of a break's time -- as lostAlike and 1b there. Run 201 combo s22 2543 kept lost at
         // 220 over 264, lost at 2711; chain s22 15665 132 over 236 with 23 queued, lost at 16201)
-        // (run 713: an eighth, was a quarter -- run 711 8 colours insane s22 20746-20998, 34-40 queued: carries kept over lines lost
-        // 4-15 frames later, each decision the plan's loss falling with the clock; lost at 21097)
-        !(1 && !c->o.lives && !o->o.lives && diesAt(o) - diesAt(c) >= rankSave / 8) &&
+        !(1 && !c->o.lives && !o->o.lives && diesAt(o) - diesAt(c) >= rankSave / 4) &&
         // (run 216: nor where the other's own board, no promise counted either side, is lost a quarter break later -- run 214 8 colours
         // insane s22 7060-7100 (11 queued): a carry lost at 213, 195, 173 (promising 369, 351, 329) kept over entries lost at 304, 286, 225
         // (promising 349, 331, 347), lost at 7635)
@@ -2128,7 +2126,13 @@ static void outlivingFirst(Judge **a, int n) {
       // (run 212: above six colours a quarter of a break's time is outliving -- as lostAlike there (OUT_Q, creditPair). Run 211 8 colours:
       // the hold on top lost at 118 over an entry at 159 (insane s21 12423), 216 over a carry at 300 (thicc s22 16414), 331 over 376
       // (insane s22 3371) -- each through a third line)
-      for (int i = 1; i < n; i++) if (!a[i]->o.dead && (outlives(a[i], a[0]) || OUT_Q(a[i], a[0])) && compareJudged(a[i], a[0]) < 0) {
+      // (run 716: and a line lost a quarter of a break's time later than a dying top, breaking no less and leaving no taller hollow, is
+      // the top whatever the two compared alone say -- death is never an option: run 715 8 colours combo s21 838-892, a carry_wait lost
+      // at 287-301 kept on top over an entry breaking the same 20 lost at 356-370, the entry never compared above it; lost at 1158)
+      for (int i = 1; i < n; i++) if (!a[i]->o.dead && (outlives(a[i], a[0]) || OUT_Q(a[i], a[0])) &&
+          (compareJudged(a[i], a[0]) < 0 ||
+           (!a[0]->o.lives && !a[0]->hold && !a[i]->hold && OUT_Q(a[i], a[0]) && imax(0, a[i]->apBroke) >= imax(0, a[0]->apBroke) &&
+            a[0]->o.towerAfter >= 0 && a[i]->o.towerAfter >= 0 && a[i]->o.towerAfter <= a[0]->o.towerAfter))) {
         Judge *e = a[i]; for (int q = i; q > 0; q--) a[q] = a[q - 1]; a[0] = e; moved = 1; rankMoved = -__LINE__; break; }
       if (!moved) break; }
     cmpKey = keep; }

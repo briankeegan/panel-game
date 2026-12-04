@@ -2362,6 +2362,8 @@
 # run 710 -- FOCUS 7 colours (toward 8/8), on run 707's bot: a dying plan carried a break's time already not kept over a line lost no sooner (rank.c, decide.c).
 # run 710 result: 7 colours 8/8 (10:08-10:33 ET), kept.
 # run 711 -- THE GATE (toward 8/8 every mode): all 88 games on run 710's bot.
+# run 711 result: THE GATE 80/88 (10:35-11:20 ET); 8 colours 6/8, 7 colours 6/8, NST/Line Clear/queue limit/training_random 7/8, the rest 8/8. Run 710's rule found inert (clock set every decision).
+# run 712 -- FOCUS 8 colours, on run 710's bot: the dying plan's clock from when it was begun (decide.c carryBeganAt), so run 710's rule holds.
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8
@@ -2370,83 +2372,3 @@ chain_garbage 22 9 9 1 21600 10 colors=8
 combo_storm 22 9 9 1 21600 10 colors=8
 thicc_combo_storm 22 9 9 1 21600 10 colors=8
 insane_combo_storm 22 9 9 1 21600 10 colors=8
-chain_garbage 23 9 9 1 21600 10 colors=7
-combo_storm 23 9 9 1 21600 10 colors=7
-thicc_combo_storm 23 9 9 1 21600 10 colors=7
-insane_combo_storm 23 9 9 1 21600 10 colors=7
-chain_garbage 24 9 9 1 21600 10 colors=7
-combo_storm 24 9 9 1 21600 10 colors=7
-thicc_combo_storm 24 9 9 1 21600 10 colors=7
-insane_combo_storm 24 9 9 1 21600 10 colors=7
-chain_garbage 25 9 9 1 21600 10 margin=4
-combo_storm 25 9 9 1 21600 10 margin=4
-thicc_combo_storm 25 9 9 1 21600 10 margin=4
-insane_combo_storm 25 9 9 1 21600 10 margin=4
-chain_garbage 26 9 9 1 21600 10 margin=4
-combo_storm 26 9 9 1 21600 10 margin=4
-thicc_combo_storm 26 9 9 1 21600 10 margin=4
-insane_combo_storm 26 9 9 1 21600 10 margin=4
-chain_garbage 27 9 9 1 21600 10 chaosmode=1
-combo_storm 27 9 9 1 21600 10 chaosmode=1
-thicc_combo_storm 27 9 9 1 21600 10 chaosmode=1
-insane_combo_storm 27 9 9 1 21600 10 chaosmode=1
-chain_garbage 28 9 9 1 21600 10 chaosmode=1
-combo_storm 28 9 9 1 21600 10 chaosmode=1
-thicc_combo_storm 28 9 9 1 21600 10 chaosmode=1
-insane_combo_storm 28 9 9 1 21600 10 chaosmode=1
-chain_garbage 29 9 9 1 21600 10 mode=2
-combo_storm 29 9 9 1 21600 10 mode=2
-thicc_combo_storm 29 9 9 1 21600 10 mode=2
-insane_combo_storm 29 9 9 1 21600 10 mode=2
-chain_garbage 30 9 9 1 21600 10 mode=2
-combo_storm 30 9 9 1 21600 10 mode=2
-thicc_combo_storm 30 9 9 1 21600 10 mode=2
-insane_combo_storm 30 9 9 1 21600 10 mode=2
-chain_garbage 31 9 9 1 21600 10 mode=3
-combo_storm 31 9 9 1 21600 10 mode=3
-thicc_combo_storm 31 9 9 1 21600 10 mode=3
-insane_combo_storm 31 9 9 1 21600 10 mode=3
-chain_garbage 32 9 9 1 21600 10 mode=3
-combo_storm 32 9 9 1 21600 10 mode=3
-thicc_combo_storm 32 9 9 1 21600 10 mode=3
-insane_combo_storm 32 9 9 1 21600 10 mode=3
-chain_garbage 33 9 9 1 21600 10 mode=4
-combo_storm 33 9 9 1 21600 10 mode=4
-thicc_combo_storm 33 9 9 1 21600 10 mode=4
-insane_combo_storm 33 9 9 1 21600 10 mode=4
-chain_garbage 34 9 9 1 21600 10 mode=4
-combo_storm 34 9 9 1 21600 10 mode=4
-thicc_combo_storm 34 9 9 1 21600 10 mode=4
-insane_combo_storm 34 9 9 1 21600 10 mode=4
-challenge 35 9 9 1 21600 10 challenge=15:3
-challenge 35 9 9 1 21600 10 challenge=15:4
-challenge 35 9 9 1 21600 10 challenge=15:5
-challenge 35 9 9 1 21600 10 challenge=15:6
-challenge 36 9 9 1 21600 10 challenge=15:3
-challenge 36 9 9 1 21600 10 challenge=15:4
-challenge 36 9 9 1 21600 10 challenge=15:5
-challenge 36 9 9 1 21600 10 challenge=15:6
-chain_garbage 37 9 9 1 21600 10 qlimit=1
-combo_storm 37 9 9 1 21600 10 qlimit=1
-thicc_combo_storm 37 9 9 1 21600 10 qlimit=1
-insane_combo_storm 37 9 9 1 21600 10 qlimit=1
-chain_garbage 38 9 9 1 21600 10 qlimit=1
-combo_storm 38 9 9 1 21600 10 qlimit=1
-thicc_combo_storm 38 9 9 1 21600 10 qlimit=1
-insane_combo_storm 38 9 9 1 21600 10 qlimit=1
-training_random 39 8 8 1 21600 10
-training_random 39 9 9 1 21600 10
-training_random 39 10 10 1 21600 10
-training_random 39 11 11 1 21600 10
-training_random 40 8 8 1 21600 10
-training_random 40 9 9 1 21600 10
-training_random 40 10 10 1 21600 10
-training_random 40 11 11 1 21600 10
-challenge 41 9 9 1 21600 10 challenge=11:5
-challenge 41 9 9 1 21600 10 challenge=11:6
-challenge 41 9 9 1 21600 10 challenge=11:7
-challenge 41 9 9 1 21600 10 challenge=11:8
-challenge 42 9 9 1 21600 10 challenge=11:5
-challenge 42 9 9 1 21600 10 challenge=11:6
-challenge 42 9 9 1 21600 10 challenge=11:7
-challenge 42 9 9 1 21600 10 challenge=11:8

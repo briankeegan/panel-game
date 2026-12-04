@@ -611,7 +611,8 @@ static int32_t carriedSunk = -1;   // (the actions the line in progress was judg
 // their way -- and the frame its own board was judged lost on then (-2 it lived): decide.c carryOf. The same now, and the line still judged
 // lost on that frame, the board is the one the line was planned on, and every other line was there to be found when it was chosen)
 static int64_t carriedTold = -1, carriedLostAbs = -1;
-static int64_t carriedAtClock = -1;   // (run 710: the clock the line in progress was played on: decide.c carryOf)
+static int64_t carriedAtClock = -1;   // (run 710: the clock the line in progress was begun on: decide.c carryOf -- run 712: carryBeganAt, was
+// the clock it was last played on, set again every decision, so the rule never held)
 static int64_t toldNow(void) { return (decF.next == NOT_ASKED ? -1 : (int64_t)decQ.b->clock + decF.next) * 64 + decQ.narr; }
 // (and WHERE SOMETHING NEW WAS TOLD, THE PLAN NO WORSE FOR IT -- the owner: a line begun is pressed to its end unless survival needs
 // another: the garbage told since leaves the line in progress living, or lost no sooner than it was judged lost when played -- the

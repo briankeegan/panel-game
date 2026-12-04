@@ -364,7 +364,11 @@ static double lostOf(const Judge *x) {
   if (x->idle) return x->idleLost;   // (a move must beat doing nothing: markIdle)
   double own = lostAtOf(x->o.lostAt, x->hold);
   if (extCounts(x)) { double ext = lostAtOf(x->extLost, 0); if (ext > own) own = ext; }
+  // (run 727: not near the end -- the line's own board lost inside NEAR_LOSS breaks' time, the frames are the board's life, not a shape
+  // preference: run 726 8 colours thicc s21 4672-4685, a level lost at 155 and 142 put after the hold lost at 119 and 106 for its
+  // hollow, 15 queued, lost at 4869)
   if (!x->hold && own >= 0 && own < 1e299 && rankHoldClock == decQ.b->clock && rankHoldTower >= 0 && x->o.towerAfter > rankHoldTower &&
+      own >= 3 * rankSave &&   // (NEAR_LOSS, defined below)
       (decF.under || decQ.narr > 0 || (decQ.b && decQ.b->ninc > 0)))
     own -= (double)HOLLOW_FRAMES * (x->o.towerAfter - rankHoldTower);
   if (x->hold || own >= 1e299 || own < 0 || waitWalks(x)) return own;
@@ -1896,12 +1900,6 @@ static int compareJudged(const Judge *x, const Judge *y) {
     // -- but of two breaks lost alike that convert the same full rows (2'), the list decides: a combo or chain it does not ask for is the
     // one rule's last clear, after its entries and the three that breaks
     int sameBreak = decF.under && x->apBroke > 0 && y->apBroke > 0 && imax(0, x->apBroke) / W == imax(0, y->apBroke) / W;
-    // (run 726: but under garbage a wait for the list's clear is not put before the same rows broken pressed now, lost no sooner -- the
-    // board the wait settles for is not the one the next block leaves. Run 725 8 colours thicc s22 7076-7223: a carry waiting for its
-    // combo put first by the list four decisions running over the same break pressed through, the stop drained 108 to 27, the break gone
-    // at 7266 (3 broken to none), lost at 7482)
-    if (sameBreak && x->wait != y->wait && !x->hold && !y->hold && !x->o.dead && !y->o.dead && lostOf(x->wait ? y : x) >= lostOf(x->wait ? x : y))
-      return (cmpKey = __LINE__, (x->wait ? 1 : -1));
     if (x->outside != y->outside && (sameBreak || (!(decF.under && x->apBroke > 0 && y->apBroke > 0) && !(decF.under && !x->spends && !y->spends))) &&
         !((x->hold || y->hold) && (lostOf(x) > lostOf(y) ? lostOf(x) - lostOf(y) : lostOf(y) - lostOf(x)) >= rankSave)) return (cmpKey = __LINE__, (x->outside ? 1 : -1));
   }

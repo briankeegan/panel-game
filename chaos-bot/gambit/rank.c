@@ -272,7 +272,10 @@ static double rankHoldOwn = -1; static int32_t rankHoldClock = -1;
 // (outcome.c towerAfter) it leaves beyond the hold's board, as the walk is charged: run 694-704 8 colours, every loss a middle or a
 // column dug under a slab perched on the edges, each dug by a line lost a few frames later than one that kept the board level -- the
 // tower rules decided 2-9 decisions a game, the later loss the rest)
-#define HOLLOW_FRAMES 8
+// (run 707: 16 frames a cell, was 8 -- the charge on the scale of a break's time, where lost alike is decided: run 706 7 colours combo
+// s24 5014-5085, column 3 dug from row 9 to 5 by an extend and a carry lost alike with lines that kept it, 4-5 cells charged 32-40
+// frames, under the band; lost at 5494)
+#define HOLLOW_FRAMES 16
 static int32_t rankHoldTower = -1;   // (the hold's own loss this decision: markIdle)
 static int extCounts(const Judge *x) {
   if (x->hold || x->extLost == NOT_ASKED) return 0;

@@ -2126,7 +2126,10 @@ static void outlivingFirst(Judge **a, int n) {
       // (run 212: above six colours a quarter of a break's time is outliving -- as lostAlike there (OUT_Q, creditPair). Run 211 8 colours:
       // the hold on top lost at 118 over an entry at 159 (insane s21 12423), 216 over a carry at 300 (thicc s22 16414), 331 over 376
       // (insane s22 3371) -- each through a third line)
-      for (int i = 1; i < n; i++) if (!a[i]->o.dead && (outlives(a[i], a[0]) || OUT_Q(a[i], a[0])) && compareJudged(a[i], a[0]) < 0) {
+      // (run 725: where the top does not beat it compared alone, was where it beats the top -- a tie between two boards lost a quarter
+      // break apart kept the sooner loss: run 724 8 colours chain s22 1193, a carry lost at 213 played over an entry breaking the same 15
+      // lost at 377; 4589 a carry_wait at 303 over an entry breaking the same 35 at 425 (won=drift: the top not first compared alone))
+      for (int i = 1; i < n; i++) if (!a[i]->o.dead && (outlives(a[i], a[0]) || OUT_Q(a[i], a[0])) && compareJudged(a[0], a[i]) >= 0) {
         Judge *e = a[i]; for (int q = i; q > 0; q--) a[q] = a[q - 1]; a[0] = e; moved = 1; rankMoved = -__LINE__; break; }
       if (!moved) break; }
     cmpKey = keep; }

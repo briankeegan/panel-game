@@ -1180,6 +1180,13 @@ static int compareJudged(const Judge *x, const Judge *y) {
       lx = ly = 1;
     }
   }
+  // 1. (run 693) THE NEXT WAVE'S MATERIAL, WHILE THE BOARD LIVES: garbage on its way and none on the board, of two that both live and
+  // break nothing, the one clearing fewer panels first -- what is left is what the wave is broken with (run 659's rule, for lines lost,
+  // between living lines too). Run 692 8 colours combo s22 3906-4121: lines living on chains of 2-3 clearing 4-6 each, a wave of 14 told
+  // 247-323 frames off, the stack spent 51 -> 26 panels; eighteen pieces on four rows, lost at 4404
+  if (lx && ly && x->o.lives && y->o.lives && !decF.under && garbageComing() && !x->hold && !y->hold && !(x->apBroke > 0) && !(y->apBroke > 0) &&
+      x->o.j.clearedPanels != y->o.j.clearedPanels)
+    return (cmpKey = __LINE__, (x->o.j.clearedPanels < y->o.j.clearedPanels ? -1 : 1));
   // 1. THE PLAN KEPT (the owner: changing plans is wasteful): the line in progress on the board it was planned on -- nothing told since,
   // itself still judged lost on the frame it was judged when played (carriedSame) -- its board standing a break's time, is not put down for another line found this time: every action spent on it
   // is thrown away. Only for a line that breaks more garbage -- as seen, or as the line makes it -- or outlives it by a break's time

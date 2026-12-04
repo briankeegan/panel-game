@@ -2324,6 +2324,8 @@
 # run 691 -- FOCUS 8 colours: the tower's tolerance half a break's time, was a quarter (rank.c TOWER_TOL).
 #   (result, 20:50-21:21 ET 12-03) 5/8 -- lost insane s21 20686, chain s22 12353, insane s22 21243. Kept.
 # run 692 -- FOCUS 8 colours: the horizon's credit taken back beside a line breaking more than it (rank.c creditPair).
+#   (result, 21:23-21:37 ET 12-03) 5/8 -- lost combo s21 12252, thicc s21 18633, combo s22 4404. Kept.
+# run 693 -- FOCUS 8 colours: garbage on its way, none on the board, of two living lines the one clearing fewer panels (rank.c).
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

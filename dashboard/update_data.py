@@ -335,4 +335,4 @@ save("games.json", rows); save("versions.json", vers)
 info["n"] = len(games); info["jptr"] = jptr; info["replays"] = (prior.get("replays", []) if resume else []) + made
 if a.partial: part[a.run_id] = info; save("partial.json", part)
 else: runs.append(a.run_id); save("runs.json", runs); save("partial.json", part)
-print("run %s: %d games added (%s, %s, %d new replays)" % (a.run_id, added, bot, sha, sum(1 for g in rows[-added:] if g.get("replay"))))
+print("run %s: %d games added (%s, %s, %d new replays)" % (a.run_id, added, bot, sha, sum(1 for g in rows if g.get("run") == a.run_id and g.get("replay"))))   # (not rows[-added:]: none added is rows[-0:], every row)

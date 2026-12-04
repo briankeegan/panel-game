@@ -930,10 +930,6 @@ static int calmKept(const Judge *c, const Judge *o) {
 // column 6 at 8 over columns 1-5 hollow from row 5 (15208); combo s21 at 7402, column 1 ten high under the slabs over the rest at 3-6
 // (5807-6218))
 #define TOWER_TOL (rankSave)
-// (run 699: THE TOWER'S LIFE READ TO THE HORIZON -- each line's loss taken no later than HORIZON, past which a line is planned again:
-// run 698 8 colours thicc s22 4561-4862, under the slab, chains for stop lost at 400-556 put over lines lost at 174-260 by more than
-// the tolerance, column 3 dug from row 8 to 4 under it, lost at 5253)
-static double towerLife(const Judge *J) { double d = diesAt(J); return d > HORIZON ? HORIZON : d; }
 static void creditPair(const Judge *x, const Judge *y, int *lxo, int *lyo) {
   int lx = livesOn(x), ly = livesOn(y);
   // (the horizon's credit is no life beside a board that outlives it: the line in progress lost past the horizon, beside a line that
@@ -948,7 +944,7 @@ static void creditPair(const Judge *x, const Judge *y, int *lxo, int *lyo) {
   // insane s22: columns 3-5 dug from row 10 to 6 with column 6 at the top (14944), an eight-piece wave on it, lost at 16143 -- in the
   // last 3000 frames the line in progress kept by the horizon's credit decided 36 decisions, 158 of 171 such in the game on the credit)
   #define TOWER_LOW(A, B) ((decF.under || garbageComing()) && !(A)->o.dead && !(A)->o.lives && (A)->o.towerAfter >= 0 && (B)->o.towerAfter >= 0 && \
-    (A)->o.towerAfter < (B)->o.towerAfter && towerLife(A) + TOWER_TOL >= towerLife(B) && \
+    (A)->o.towerAfter < (B)->o.towerAfter && diesAt(A) + TOWER_TOL >= diesAt(B) && \
     ((!((A)->apBroke > 0) && !((B)->apBroke > 0)) || ((A)->apBroke > 0 && (B)->apBroke > 0 && (A)->apBroke >= (B)->apBroke)))
   if (lx && !x->o.lives && TOWER_LOW(y, x) && !calmKept(x, y)) lx = 0;
   if (ly && !y->o.lives && TOWER_LOW(x, y) && !calmKept(y, x)) ly = 0;
@@ -1212,7 +1208,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
         // row 8 over 3-6 at 4-6 under a four-row slab (15834); thicc s22 lost at 20249, the edges at 8 over a middle at 5 (19350): in the
         // last 3000 frames the plan kept and the line in progress decided 37-74 decisions a game, the tower rule none in the top eight)
         !((decF.under || garbageComing()) && !c->o.lives && !o->o.lives && !(c->apBroke > 0) && !(o->apBroke > 0) &&
-          o->o.towerAfter >= 0 && c->o.towerAfter >= 0 && o->o.towerAfter < c->o.towerAfter && towerLife(o) + TOWER_TOL >= towerLife(c)) &&
+          o->o.towerAfter >= 0 && c->o.towerAfter >= 0 && o->o.towerAfter < c->o.towerAfter && diesAt(o) + TOWER_TOL >= diesAt(c)) &&
         // (run 690: and of two that both live, garbage on its way, neither breaking -- the tower rule between living lines (run 636), which
         // the plan kept went ahead of. Run 689 8 colours chain s22 7266-7380: lines in progress living on chains of 2-4 kept by the plan,
         // a ten-piece wave told, columns 2-4 dug from row 9 to 4 between edges at 9-11 (7537), eighteen pieces on it, lost at 8533)
@@ -1349,7 +1345,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
     // (run 677: unless the taller outlives it by a quarter of a break's time, as the other rules from run 227 on -- was no sooner: run 676
     // 8 colours combo s22 lost at 7783, column 1 at row 11 over a middle at 7 (6251), then columns 1-4 dug to row 5 under the slab with
     // 5-6 at 8 (7574): the lines that dug lived a few frames longer each time)
-    if (towerLife(lo) + TOWER_TOL >= towerLife(hi)) return (cmpKey = __LINE__, (lo == x ? -1 : 1));
+    if (diesAt(lo) + TOWER_TOL >= diesAt(hi)) return (cmpKey = __LINE__, (lo == x ? -1 : 1));
   }
   // (run 636: and of two that both live, two rows or more apart (run 637: a row -- at two it decided 2 decisions in run 636) -- the
   // tower is built while the board lives: run 634 chain s22 7591,

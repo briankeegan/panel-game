@@ -224,7 +224,10 @@ static Outcome outcomeOf(const int32_t *seq, int n, int settled, int waitAt, int
           for (int i = 1; i < W; i++) for (int k = i; k > 0 && s[k - 1] > s[k]; k--) { int32_t t = s[k]; s[k] = s[k - 1]; s[k - 1] = t; }
           // (run 680: over the LOWEST column, the spread of the tops -- run 679 8 colours insane s22 7018-7159: column 4 dug from row 7 to
           // row 2, a four-wide slab perched over the canyon, read as 2 over the median; lost at 7960 with column 1 at 11 over a dug board)
-          o.towerAfter = top - s[0]; } }
+          // (run 695: THE HOLLOW under the tallest column, every column's distance below it summed -- run 694 insane s22 6299-6406: column 2
+          // dug alone, then columns 1-4 dug from row 10 to 6 under a six-wide slab on columns 1 and 6, read the same: the lowest column no
+          // lower, the hollow four times wider; lost at 6643)
+          { int32_t v = 0; for (int i = 0; i < W; i++) v += top - s[i]; o.towerAfter = v; } } }
       // (and once the board has settled: a chain still falling at the line's end spends panels after it -- the opener's chains, r1412)
       if (eb && eb->chainCounter > 0) { int sn = settleOf(judgeCtx, o.j.endNode); const Board *sb = liveNode(judgeCtx, sn) ? ensureBoard(judgeCtx, sn) : 0; o.matSettled = sb ? materialOn(sb) : o.matLeft; }
       else o.matSettled = o.matLeft;

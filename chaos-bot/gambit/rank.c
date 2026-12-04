@@ -611,8 +611,7 @@ static int32_t carriedSunk = -1;   // (the actions the line in progress was judg
 // their way -- and the frame its own board was judged lost on then (-2 it lived): decide.c carryOf. The same now, and the line still judged
 // lost on that frame, the board is the one the line was planned on, and every other line was there to be found when it was chosen)
 static int64_t carriedTold = -1, carriedLostAbs = -1;
-static int64_t carriedAtClock = -1;   // (run 710: the clock the line in progress was begun on: decide.c carryOf -- run 712: carryBeganAt, was
-// the clock it was last played on, set again every decision, so the rule never held)
+static int64_t carriedAtClock = -1;   // (run 710: the clock the line in progress was played on: decide.c carryOf)
 static int64_t toldNow(void) { return (decF.next == NOT_ASKED ? -1 : (int64_t)decQ.b->clock + decF.next) * 64 + decQ.narr; }
 // (and WHERE SOMETHING NEW WAS TOLD, THE PLAN NO WORSE FOR IT -- the owner: a line begun is pressed to its end unless survival needs
 // another: the garbage told since leaves the line in progress living, or lost no sooner than it was judged lost when played -- the
@@ -1214,7 +1213,9 @@ static int compareJudged(const Judge *x, const Judge *y) {
         // over 272; combo s22 16117-16448 202 over 257, 171 over 223)
         // (run 202: garbage resting or not, a quarter of a break's time -- as lostAlike and 1b there. Run 201 combo s22 2543 kept lost at
         // 220 over 264, lost at 2711; chain s22 15665 132 over 236 with 23 queued, lost at 16201)
-        !(1 && !c->o.lives && !o->o.lives && diesAt(o) - diesAt(c) >= rankSave / 4) &&
+        // (run 713: an eighth, was a quarter -- run 711 8 colours insane s22 20746-20998, 34-40 queued: carries kept over lines lost
+        // 4-15 frames later, each decision the plan's loss falling with the clock; lost at 21097)
+        !(1 && !c->o.lives && !o->o.lives && diesAt(o) - diesAt(c) >= rankSave / 8) &&
         // (run 216: nor where the other's own board, no promise counted either side, is lost a quarter break later -- run 214 8 colours
         // insane s22 7060-7100 (11 queued): a carry lost at 213, 195, 173 (promising 369, 351, 329) kept over entries lost at 304, 286, 225
         // (promising 349, 331, 347), lost at 7635)

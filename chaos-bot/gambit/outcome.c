@@ -227,14 +227,7 @@ static Outcome outcomeOf(const int32_t *seq, int n, int settled, int waitAt, int
           // (run 695: THE HOLLOW under the tallest column, every column's distance below it summed -- run 694 insane s22 6299-6406: column 2
           // dug alone, then columns 1-4 dug from row 10 to 6 under a six-wide slab on columns 1 and 6, read the same: the lowest column no
           // lower, the hollow four times wider; lost at 6643)
-          // (run 700: and every empty cell with a panel or garbage at rest above it in its column -- run 699 8 colours chain s21 19813:
-          // a row of panels on the slab read the board flat, hollow 0, columns 2-6 empty from row 2 to 6 under the slab; lost at 20000)
-          { int32_t v = 0; for (int i = 0; i < W; i++) v += top - s[i];
-            for (int c = 1; c <= W; c++) { int over = 0;
-              for (int r = eb->nrows - 1; r >= 1; r--) { const int32_t *f = eb->p[r][c].f;
-                int at = (f[COLOR] || f[ISGARBAGE]) && !(f[ISGARBAGE] && f[STATE] == FALLING);
-                if (at) over = 1; else if (over) v++; } }
-            o.towerAfter = v; } } }
+          { int32_t v = 0; for (int i = 0; i < W; i++) v += top - s[i]; o.towerAfter = v; } } }
       // (and once the board has settled: a chain still falling at the line's end spends panels after it -- the opener's chains, r1412)
       if (eb && eb->chainCounter > 0) { int sn = settleOf(judgeCtx, o.j.endNode); const Board *sb = liveNode(judgeCtx, sn) ? ensureBoard(judgeCtx, sn) : 0; o.matSettled = sb ? materialOn(sb) : o.matLeft; }
       else o.matSettled = o.matLeft;

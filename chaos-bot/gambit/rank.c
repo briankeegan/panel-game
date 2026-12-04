@@ -1170,7 +1170,9 @@ static int compareJudged(const Judge *x, const Judge *y) {
     // (run 683: and a line that lives breaking nothing at all, clearing or waiting -- run 681 8 colours insane s22 8587-8691: a wait in
     // progress living, breaking nothing, kept eight decisions over entries breaking 6, the stop drained 45 to 0 and 7 more queued; lost
     // at 8704, then the board at 10510. Run 682 chain s22 the same at 3875-3927)
-    int bought = decF.under && l->o.lives && !l->hold && !(l->apBroke > 0) && !o->hold && !o->o.dead && o->apBroke > 0 &&
+    // (run 701: a life breaking less than the other's break too, was only one breaking nothing -- as run 692 for the horizon's credit:
+    // run 700 8 colours insane s21 4227-4356, carried lines breaking 6 kept, the break never made, column 3 dug from row 8 to 1)
+    int bought = decF.under && l->o.lives && !l->hold && imax(0, l->apBroke) < o->apBroke && !o->hold && !o->o.dead && o->apBroke > 0 &&
                  diesAt(o) >= NEAR_LOSS * rankSave && diesAt(o) < 1e299;
     if (bought) return (cmpKey = __LINE__, (lx ? 1 : -1));
     // (run 102, CHAOS: but never a dying plan kept over a line that lives and breaks as much garbage -- under garbage the break that

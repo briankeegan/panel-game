@@ -2340,6 +2340,8 @@
 # run 699 -- FOCUS 8 colours, on run 696's bot: the tower rules read each line's loss no later than the horizon (rank.c towerLife).
 # run 699 result: 8 colours 5/8 (00:09-00:36 ET), off -- lost chain s21 20000, chain s22 19995, insane s22 2321.
 # run 700 -- FOCUS 8 colours, on run 696's bot: the hollow counts every empty cell under a panel or garbage at rest in its column (outcome.c towerAfter).
+# run 700 result: 8 colours 3/8 (00:39-00:55 ET), off -- lost chain s21 21592, thicc s21 2528, insane s21 5266, combo s22 21224, insane s22 20733.
+# run 701 -- FOCUS 8 colours, on run 696's bot: under garbage a life breaking less than the other gives way to its break standing NEAR_LOSS breaks (rank.c bought).
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

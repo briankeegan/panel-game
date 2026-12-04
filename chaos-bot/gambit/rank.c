@@ -919,9 +919,6 @@ static int lineWalk(const Judge *J);
 static int livesOn(const Judge *J) {
   if (J->o.lives) return 1;
   if (!(J->carried && !J->o.dead && J->o.lostAt != NOT_ASKED && J->o.lostAt >= HORIZON)) return 0;
-  // (run 722: nor a line in progress whose own next moves (extLost) are lost inside the horizon -- run 721 8 colours chain s22 4983-5067:
-  // a carry_wait lost at 348-264 leading to 206-169, the stack at row 12 and 4-5 pieces on their way, kept by the credit; lost at 5304)
-  if (!J->hold && J->extLost != NOT_ASKED && J->extLost != FOREVER && J->extLost < HORIZON) return 0;
   return pressAllowance < 0 || lineWalk(J) <= pressAllowance;
 }
 // (A BOARD THAT OUTLIVES ANOTHER: c's is lost -- past the horizon or not -- and o's lives, stands the whole judging, or is lost a break's
@@ -1190,7 +1187,10 @@ static int compareJudged(const Judge *x, const Judge *y) {
     // at 8704, then the board at 10510. Run 682 chain s22 the same at 3875-3927)
     // (run 701: a life breaking less than the other's break too, was only one breaking nothing -- as run 692 for the horizon's credit:
     // run 700 8 colours insane s21 4227-4356, carried lines breaking 6 kept, the break never made, column 3 dug from row 8 to 1)
-    int bought = decF.under && l->o.lives && !l->hold && imax(0, l->apBroke) < o->apBroke && !o->hold && !o->o.dead && o->apBroke > 0 &&
+    // (run 723: and with garbage on its way, was only on the board -- run 722 8 colours insane s21 2220-2276: a carry_wait living on a
+    // chain, breaking nothing, kept over a break_line breaking 17 lost at 594, seven to nine pieces on their way, the stop drained 143
+    // to 87; the wave landed on the stack, lost at 2754)
+    int bought = (decF.under || garbageComing()) && l->o.lives && !l->hold && imax(0, l->apBroke) < o->apBroke && !o->hold && !o->o.dead && o->apBroke > 0 &&
                  diesAt(o) >= NEAR_LOSS * rankSave && diesAt(o) < 1e299;
     if (bought) return (cmpKey = __LINE__, (lx ? 1 : -1));
     // (run 102, CHAOS: but never a dying plan kept over a line that lives and breaks as much garbage -- under garbage the break that

@@ -2380,6 +2380,8 @@
 # run 719 -- FOCUS 8 colours, on run 710's bot: the top pair agrees -- the second put first where it beats the top compared alone (decide.c).
 # run 719 result: 8 colours 5/8 (14:56-15:13 ET), off; lost chain s21 9273, insane s21 6886, insane s22 14206.
 # run 720 -- FOCUS 8 colours, on run 710's bot: the hold not put first by the list over a line whose next moves outlive it a quarter break (rank.c).
+# run 720 result: 8 colours 2/8 (15:16-15:40 ET), off.
+# run 721 -- FOCUS 8 colours, on run 710's bot: the horizon's credit off beside a line whose own board is lost a quarter break later, breaking no less (rank.c creditPair).
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

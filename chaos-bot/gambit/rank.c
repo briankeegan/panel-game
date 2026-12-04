@@ -954,6 +954,13 @@ static void creditPair(const Judge *x, const Judge *y, int *lxo, int *lyo) {
   #define OUT_Q(A, B) (1 && !(A)->o.dead && ((A)->o.lives || diesAt(A) - diesAt(B) >= rankSave / 4))
   if (lx && !x->o.lives && (outlives(y, x) || OUT_Q(y, x)) && !calmKept(x, y)) lx = 0;
   if (ly && !y->o.lives && (outlives(x, y) || OUT_Q(x, y)) && !calmKept(y, x)) ly = 0;
+  // (run 721: nor beside a line whose own board, no next moves counted, is lost a quarter of a break's time later and breaks no less --
+  // run 720 8 colours chain s21 1226-1268: a carry lost at 303-261 kept by the horizon's credit over entries breaking the same 6 lost at
+  // 334-292, the two alike only by their next moves; lost at 2491)
+  if (lx && !x->o.lives && !y->o.dead && !y->hold && imax(0, y->apBroke) >= imax(0, x->apBroke) &&
+      lostAtOf(y->o.lostAt, 0) - lostAtOf(x->o.lostAt, 0) >= rankSave / 4 && !calmKept(x, y)) lx = 0;
+  if (ly && !y->o.lives && !x->o.dead && !x->hold && imax(0, x->apBroke) >= imax(0, y->apBroke) &&
+      lostAtOf(x->o.lostAt, 0) - lostAtOf(y->o.lostAt, 0) >= rankSave / 4 && !calmKept(y, x)) ly = 0;
   // (run 684: nor beside a lower tower lost no more than a quarter of a break's time sooner, the garbage on the board or on its way,
   // neither breaking or both, the lower breaking no less -- the tower rule then decides between two that are lost. Run 683 8 colours
   // insane s22: columns 3-5 dug from row 10 to 6 with column 6 at the top (14944), an eight-piece wave on it, lost at 16143 -- in the
@@ -1897,13 +1904,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
     // one rule's last clear, after its entries and the three that breaks
     int sameBreak = decF.under && x->apBroke > 0 && y->apBroke > 0 && imax(0, x->apBroke) / W == imax(0, y->apBroke) / W;
     if (x->outside != y->outside && (sameBreak || (!(decF.under && x->apBroke > 0 && y->apBroke > 0) && !(decF.under && !x->spends && !y->spends))) &&
-        !((x->hold || y->hold) && (lostOf(x) > lostOf(y) ? lostOf(x) - lostOf(y) : lostOf(y) - lostOf(x)) >= rankSave) &&
-        // (run 720: nor the hold over a line lost no sooner whose next moves (extLost) outlive the hold by a quarter of a break's time --
-        // run 719 8 colours insane s21 6505-6673: the stack at row 11, 11-13 queued, the hold kept 170 frames over cuts lost with it
-        // whose next moves were lost 45-64 frames later; lost at 6886)
-        !((x->hold != y->hold) && !(x->hold ? y : x)->o.dead && (x->hold ? y : x)->extLost != NOT_ASKED &&
-          lostAtOf((x->hold ? y : x)->o.lostAt, 0) >= lostAtOf((x->hold ? x : y)->o.lostAt, 1) &&
-          lostAtOf((x->hold ? y : x)->extLost, 0) - lostAtOf((x->hold ? x : y)->o.lostAt, 1) >= rankSave / 4)) return (cmpKey = __LINE__, (x->outside ? 1 : -1));
+        !((x->hold || y->hold) && (lostOf(x) > lostOf(y) ? lostOf(x) - lostOf(y) : lostOf(y) - lostOf(x)) >= rankSave)) return (cmpKey = __LINE__, (x->outside ? 1 : -1));
   }
   // 5a. TWO THAT LIVE: the list before the material -- a board that lives either way throws the attack the list asks, not the cheaper
   // break (the owner: twice as aggressive)

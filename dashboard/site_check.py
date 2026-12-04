@@ -13,4 +13,4 @@ for rel in sets:
     if gone:
         for r in gone: del r["replay"]
         json.dump(rows, open(p, "w"), separators=(",", ":"))
-        print("::warning::%d games%s pointed at replay files that are not in the commit; the references were dropped" % (len(gone), " (" + rel.rstrip("/") + ")" if rel else ""))
+        print("::error::%d games%s pointed at replay files that are not in the commit (a replay lost: this must not happen); the references were dropped" % (len(gone), " (" + rel.rstrip("/") + ")" if rel else ""))

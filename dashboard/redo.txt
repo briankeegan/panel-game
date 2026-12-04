@@ -1,3 +1,5 @@
 # Runs to take back and ingest again, one run id a line (the stats update does it once and records it in data/redone.json).
 # 42561401447: Ranmaru_p72_CPU -- its games r693 to r695 were matched to the wrong decision blocks (fixed in update_data.py).
 42561401447
+# 47280328729: Ranmaru_s28_CPU -- three replays (06:25, 06:28, 06:35 vs Azyyy) were lost when the 06:42 rebuild of s26/s27 reused replay numbers (fixed in update_data.py)
+47280328729

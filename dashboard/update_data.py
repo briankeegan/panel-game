@@ -174,7 +174,22 @@ if gl:
 
 rows = load("games.json", [])
 def rnum(name): return int(re.search(r"r(\d+)", name).group(1))
-nrep = max([rnum(os.path.basename(f)) for f in glob.glob(os.path.join(a.data, "replay_r*.json.gz"))] + [rnum(r["replay"]) for r in rows if r.get("replay")] + [0])
+# A REPLAY NUMBER IS NEVER USED TWICE: above every replay anywhere -- the files here, every row's, every file on the branch (--sizes: the
+# replays are not checked out, so the files here are only the new ones), and every one a run still going has made (partial.json). On
+# 2026-12-04 the number came from the rows alone: a rebuild of two finished runs reused r4021-r4065 while a live run's r4066-r4068 were
+# on the branch, and those three were lost.
+def branch_replays():
+    out = []
+    if a.sizes and os.path.exists(a.sizes):
+        for line in open(a.sizes):
+            parts = line.split(None, 1)
+            if len(parts) == 2:
+                nm = parts[1].strip()
+                if (SETDIR and nm.startswith(SETDIR)) or (not SETDIR and "/" not in nm): out.append(nm[len(SETDIR):])
+    return [n for n in out if n.startswith("replay_r")]
+live_replays = {n_ for v_ in part.values() for n_ in v_.get("replays", [])}   # the replays of runs still going: never pruned, never reused
+nrep = max([rnum(os.path.basename(f)) for f in glob.glob(os.path.join(a.data, "replay_r*.json.gz"))] + [rnum(r["replay"]) for r in rows if r.get("replay")]
+           + [rnum(n_) for n_ in branch_replays()] + [rnum(n_) for n_ in live_replays] + [0])
 added = 0; jptr = prior["jptr"] if resume else 0; skip = prior["n"] if resume else 0; made = []
 for gi, g in enumerate(games):
     if gi < skip: continue
@@ -300,8 +315,11 @@ if not a.partial:
             if nm.startswith("replay_r"): known.setdefault(nm, int(parts[0]))
     total = sum(known.values()); limit = a.max_mb * 1e6; gone = []
     when = {("replay_" + r["replay"] + ".json.gz"): (r.get("at") or (r.get("date", "") + "T00:00:00Z")) for r in rows if r.get("replay")}
+    # (never a replay a run still going made, nor one a game newer than this run's last game points at: the limit drops the OLDEST)
+    newest = max([times[i] for i in range(len(games)) if times[i]] or [""])
     for name in sorted(known, key=lambda n: (when.get(n, ""), rnum(n))):
         if total <= limit: break
+        if name in live_replays or (newest and when.get(name, "") > newest): continue
         total -= known[name]; gone.append(name)
         fp = os.path.join(a.data, name)
         if os.path.exists(fp): os.remove(fp)

@@ -1,5 +1,4 @@
-run 47228538308, as of 2026-12-04T01:15:38Z
-garbage landed: our stopWatch 1736 clock 1924, transits in flight before this frame {1760}, opponent copy 1 frames behind, rollbacks so far 0
+run 47228538308, as of 2026-12-04T01:17:42Z
 garbage landed: our stopWatch 1750 clock 1938, transits in flight before this frame {1760}, opponent copy 1 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 1763 clock 1951, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
 opponent topped out: clock 2010 stopWatch 1822 stop 9 pre-stop 0 shake 66 health 11, top rows r12=gggggg r11=gggggg r10=ggggg0
@@ -149,6 +148,7 @@ match over — bot won (pace: worst 0.24 frames off schedule); waiting for a rem
 memory after match: rss 9754984 kB, threads 9, lua 42359 kB
 game about to start: both players are ready
 set over: the room is closed, back in the lobby
+game about to start: both players are ready
 --- publish (the last 30 lines) ---
 live: {"state":"playing","opp":"eeeeyuke","since":1796344632,"at":1796344632}
 [publish] 8 games finished so far; between two games of a set; the last publish 61 s ago

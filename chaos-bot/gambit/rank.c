@@ -364,11 +364,7 @@ static double lostOf(const Judge *x) {
   if (x->idle) return x->idleLost;   // (a move must beat doing nothing: markIdle)
   double own = lostAtOf(x->o.lostAt, x->hold);
   if (extCounts(x)) { double ext = lostAtOf(x->extLost, 0); if (ext > own) own = ext; }
-  // (run 727: not near the end -- the line's own board lost inside NEAR_LOSS breaks' time, the frames are the board's life, not a shape
-  // preference: run 726 8 colours thicc s21 4672-4685, a level lost at 155 and 142 put after the hold lost at 119 and 106 for its
-  // hollow, 15 queued, lost at 4869)
   if (!x->hold && own >= 0 && own < 1e299 && rankHoldClock == decQ.b->clock && rankHoldTower >= 0 && x->o.towerAfter > rankHoldTower &&
-      own >= 3 * rankSave &&   // (NEAR_LOSS, defined below)
       (decF.under || decQ.narr > 0 || (decQ.b && decQ.b->ninc > 0)))
     own -= (double)HOLLOW_FRAMES * (x->o.towerAfter - rankHoldTower);
   if (x->hold || own >= 1e299 || own < 0 || waitWalks(x)) return own;

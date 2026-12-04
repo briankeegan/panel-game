@@ -2322,6 +2322,8 @@
 # run 690 -- FOCUS 8 colours: the plan kept gives way to a lower tower between two living lines too, garbage on its way (rank.c).
 #   (result, 20:22-20:48 ET 12-03) 5/8 -- lost thicc s21 14169, insane s21 16065, combo s22 18781. Kept.
 # run 691 -- FOCUS 8 colours: the tower's tolerance half a break's time, was a quarter (rank.c TOWER_TOL).
+#   (result, 20:50-21:21 ET 12-03) 5/8 -- lost insane s21 20686, chain s22 12353, insane s22 21243. Kept.
+# run 692 -- FOCUS 8 colours: the horizon's credit taken back beside a line breaking more than it (rank.c creditPair).
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

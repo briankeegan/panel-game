@@ -740,8 +740,9 @@ jobs:
           while :; do
             left=$(( deadline - $(date +%s) )); [ "$left" -gt 60 ] || break
             PA_IDLE_LIMIT="$idle" PA_CHALLENGE="$target" PA_CHALLENGE_GAMES="$games" PA_CHALLENGE_FIRST_TO="$first" PA_ACCEPT_ONLY="$only" PA_DECLINE_MODES="$decline" timeout "$left" $pin luajit bot/playBot.lua "$BOT_HOST" "$BOT_PORT" "$name" 4 12 "$brain" \
-              2>&1 | tee -a "$GITHUB_WORKSPACE/bot-prod-smoke.log"
-            rc=${PIPESTATUS[0]}
+              2>&1 | tee -a "$GITHUB_WORKSPACE/bot-prod-smoke.log" && rc=0 || rc=${PIPESTATUS[0]}
+            # (the "&& ||" keeps the step's set -e from ending the script on the bot's exit code: before 2026-12-04 a dropped connection
+            # (75) ended the run right here, and this log-back-in line never ran)
             if [ "$rc" -eq 75 ]; then echo "the server closed the connection: logging back in in 20 s"; sleep 20; continue; fi
             break
           done

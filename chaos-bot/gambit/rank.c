@@ -275,9 +275,9 @@ static double rankHoldOwn = -1; static int32_t rankHoldClock = -1;
 // (run 707: 16 frames a cell, was 8 -- the charge on the scale of a break's time, where lost alike is decided: run 706 7 colours combo
 // s24 5014-5085, column 3 dug from row 9 to 5 by an extend and a carry lost alike with lines that kept it, 4-5 cells charged 32-40
 // frames, under the band; lost at 5494)
-// (run 717: 24, was 16 -- run 716 8 colours chain s22 11020-11368, columns 2-3 dug from row 8 to 5 under a two-row slab; gate 711 chain
-// s22 7712-7950, columns 2-5 emptied under the slab: the middle dug at 16 a cell; lost at 11812 and 8295)
-#define HOLLOW_FRAMES 24
+// (run 718: 8 again, was 16 -- 8 colours by the charge: gate 706 8/8 at 8, gate 711 6/8 at 16, run 717 4/8 at 24; the losses at 16 and
+// 24 boards lost with the stack kept level under a backlog, the break that dug put after a line that kept it)
+#define HOLLOW_FRAMES 8
 static int32_t rankHoldTower = -1;   // (the hold's own loss this decision: markIdle)
 static int extCounts(const Judge *x) {
   if (x->hold || x->extLost == NOT_ASKED) return 0;

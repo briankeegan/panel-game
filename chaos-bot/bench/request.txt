@@ -2346,6 +2346,8 @@
 # run 702 -- THE GATE: all 88 games (every mode) on run 701's bot (run 696's + bought widened to lives breaking less).
 # run 702 result: THE GATE 76/88 (01:24-02:12 ET), 7/11 at the bar -- under: 8 colours 5/8, margin 4 6/8, BALL 6/8, Line Clear 6/8.
 # run 703 -- FOCUS 8 colours, on run 701's bot: the break in progress pressed, not waited (rank.c, before the material).
+# run 703 result: 8 colours 4/8 (02:18-02:43 ET), off -- lost chain s21 4499, combo s21 21592, chain s22 15271, combo s22 17218.
+# run 704 -- FOCUS 8 colours, on run 701's bot: the tower's tolerance two breaks' time, was one (rank.c TOWER_TOL).
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

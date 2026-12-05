@@ -2398,6 +2398,8 @@
 # run 728 -- FOCUS 8 colours (toward 8/8), on run 724's bot: the hollow read between walls, was W x tallest less the panels (outcome.c towerAfter).
 # run 728 result: 8 colours 2/8 (18:44-19:02 ET), off; lost combo s21, thicc s21, insane s21, chain s22, combo s22, insane s22.
 # run 729 -- FOCUS 8 colours (toward 8/8), on run 724's bot: the hollow's sum kept, the canyon between walls added (outcome.c towerAfter).
+# run 729 result: 8 colours 6/8 (19:03-19:34 ET), off; lost insane s21 17618, chain s22 11060.
+# run 730 -- FOCUS 8 colours (toward 8/8), on run 724's bot: no horizon credit for a line in progress whose next swap is a break's time away (rank.c livesOn).
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

@@ -919,6 +919,11 @@ static int lineWalk(const Judge *J);
 static int livesOn(const Judge *J) {
   if (J->o.lives) return 1;
   if (!(J->carried && !J->o.dead && J->o.lostAt != NOT_ASKED && J->o.lostAt >= HORIZON)) return 0;
+  // (run 730: nor a line in progress whose next swap is a break's time or more away -- it presses nothing until then, a wait, and what it
+  // promises past the horizon is the board as it is now: run 729 8 colours chain s22 10274-10473, an entry pressed once and its next swap
+  // timed 205 frames on, kept fifteen decisions on the credit over every line that pressed, 22-25 queued, put down at 10511 before it
+  // fired; lost at 11060)
+  if (J->apNats > 0 && J->apAts[0] >= rankSave) return 0;
   return pressAllowance < 0 || lineWalk(J) <= pressAllowance;
 }
 // (A BOARD THAT OUTLIVES ANOTHER: c's is lost -- past the horizon or not -- and o's lives, stands the whole judging, or is lost a break's

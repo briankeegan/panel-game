@@ -278,9 +278,7 @@ static double rankHoldOwn = -1; static int32_t rankHoldClock = -1;
 // (run 785: 8 frames a cell, run 705's, was 16 -- runs 783 and 784 each weighed the board's shape more against the later loss (a board
 // never read no longer the best shape; 32 frames a cell) and 8 colours fell from run 782's 6/8 to 2/8 and 3/8, the deaths sooner (5229-
 // 8480 beside 8712-19573): the shape outweighing the life already at 16)
-// (run 790: 0, the charge off -- 32 frames a cell 3/8 (run 784), 16 6/8 (run 782), 8 6/8 (run 785), and a board never read made no
-// longer the best shape 2/8 (run 783): every weight more on the shape against the later loss lost 8 colours games sooner)
-#define HOLLOW_FRAMES 0
+#define HOLLOW_FRAMES 8
 static int32_t garbageSeen;   // (decide.c: garbage has been on the board or on its way this game -- run 746)
 static int32_t rankHoldTower = -1;   // (the hold's own loss this decision: markIdle)
 static int extCounts(const Judge *x) {
@@ -1485,8 +1483,10 @@ static int compareJudged(const Judge *x, const Judge *y) {
     // (run 774: each own board charged its hollow, as lostOf charges it -- run 773 8 colours chain s22 14961: nothing told, a survive
     // in a chain of 5 lost at 387 leaving a hollow of 51 put over a set-up lost at 138 leaving 32 (charged, 83 against 138), columns
     // 1-4 cleared to the floor beside 5-6 twelve high, the next waves perched on them, lost at 15459)
-    if (ox >= 0 && ox < 1e299) ox -= hollowCharge(x);
-    if (oy >= 0 && oy < 1e299) oy -= hollowCharge(y);
+    // (run 791: off -- every weight more on the shape against the later loss lost 8 colours games sooner: a board never read no longer
+    // the best shape 2/8 (run 783), the charge at 32 frames a cell 3/8 (run 784), against 6/8 at 8 and 16 (runs 785, 782))
+    if (0 && ox >= 0 && ox < 1e299) ox -= hollowCharge(x);
+    if (0 && oy >= 0 && oy < 1e299) oy -= hollowCharge(y);
     if (ox >= 0 && oy >= 0 && ox < 1e299 && oy < 1e299) {
       if (oy - ox >= rankSave && extCounts(x) && !extCounts(y)) return (cmpKey = __LINE__, 1);
       if (ox - oy >= rankSave && extCounts(y) && !extCounts(x)) return (cmpKey = __LINE__, -1);

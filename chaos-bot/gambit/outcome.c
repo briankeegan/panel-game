@@ -233,12 +233,7 @@ static Outcome outcomeOf(const int32_t *seq, int n, int settled, int waitAt, int
           { int32_t v = 0; for (int i = 0; i < W; i++) v += top - s[i];
             for (int c = 1; c <= W; c++) for (int r = 2; r < eb->nrows; r++) { const int32_t *f = eb->p[r][c].f, *u = eb->p[r - 1][c].f;
               if (f[ISGARBAGE] && f[STATE] != FALLING && !u[COLOR] && !u[ISGARBAGE]) v++; }
-            o.towerAfter = v;
-            // (run 754: an end board with no panel standing -- the line's board read where it is lost, emptied -- has no shape: no hollow,
-            // no top, no landing column. Run 753 8 colours thicc s21 14936: a toward read t0, beside lines at 33, over edges at rows 9 and
-            // 6 and a middle dug to row 1 -- the let-down put under it (run 750's lower hollow); 1291 decisions of run 753 had a line at t0
-            // beside one at 15 or more)
-            if (!top) { o.towerAfter = -1; o.topAfter = -1; o.landAfter = -1; } } } }
+            o.towerAfter = v; } } }
       // (and once the board has settled: a chain still falling at the line's end spends panels after it -- the opener's chains, r1412)
       if (eb && eb->chainCounter > 0) { int sn = settleOf(judgeCtx, o.j.endNode); const Board *sb = liveNode(judgeCtx, sn) ? ensureBoard(judgeCtx, sn) : 0; o.matSettled = sb ? materialOn(sb) : o.matLeft; }
       else o.matSettled = o.matLeft;

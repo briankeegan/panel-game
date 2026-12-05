@@ -203,7 +203,7 @@ static Outcome outcomeOf(const int32_t *seq, int n, int settled, int waitAt, int
     // (a break: whether the board it leaves still has a break to build -- the material the next one needs)
     o.nextBuild = -1;
     o.panelsLeft = -1; o.nearAfter = -1; o.twinAfter = -1; o.lifeLeft = -1; o.floorKept = -1; o.matLeft = -1; o.matSettled = -1; o.groups = -1; o.topAfter = -1; o.landAfter = -1; o.towerAfter = -1; o.towerSig = -1;
-    if (!waitTo) {
+    {   // (run 776: the end board read for a wait too -- its shape below; the rest still left unread for it, as before)
       const Board *eb = ensureBoard(judgeCtx, o.j.endNode);
       if (eb) { o.panelsLeft = panelsOn(eb); o.lifeLeft = lifeOf(o.panelsLeft); o.floorKept = floorOf ? floorOf(eb) : -1; o.matLeft = materialOn(eb); o.groups = groupsOn(eb); o.topAfter = fullTop(eb);
         // (THE LANDING COLUMNS, run 603: the soonest piece told of narrower than the board lands at its spawn column -- the top of those
@@ -239,7 +239,7 @@ static Outcome outcomeOf(const int32_t *seq, int n, int settled, int waitAt, int
       // (and once the board has settled: a chain still falling at the line's end spends panels after it -- the opener's chains, r1412)
       if (eb && eb->chainCounter > 0) { int sn = settleOf(judgeCtx, o.j.endNode); const Board *sb = liveNode(judgeCtx, sn) ? ensureBoard(judgeCtx, sn) : 0; o.matSettled = sb ? materialOn(sb) : o.matLeft; }
       else o.matSettled = o.matLeft;
-      if (eb && endWanted == 1) { if (!endBoard) endBoard = nb_new(); if (endBoard) { cloneBoard(endBoard, eb); endWanted = 2; } }
+      if (eb && !waitTo && endWanted == 1) { if (!endBoard) endBoard = nb_new(); if (endBoard) { cloneBoard(endBoard, eb); endWanted = 2; } }
       // (under garbage, how near the next break is on the board it leaves: a garbage-free board has no break to be near)
       if (eb && decF.under) o.nearAfter = garbageOn(eb) ? nearOf(eb) : 0;
       if (eb && twinWanted && !clockOut()) o.twinAfter = twinCostOn((Board *)eb);
@@ -275,6 +275,11 @@ static Outcome outcomeOf(const int32_t *seq, int n, int settled, int waitAt, int
         int cycle = fuel && margin >= (clears ? need : 2 * need);
         if (cycle) o.lives = breaks || !coming ? 1 : (ready == 1 || ready == NOT_ASKED);
       }
+      // (run 776: A WAIT HAS A SHAPE -- the line in progress waiting for the board to settle was judged with no end board read (towerAfter,
+      // topAfter, landAfter -1), so every tower rule and the hollow charge passed it by: run 774 8 colours thicc s22 14634-14720, waits
+      // put over lines leaving hollows of 9-15, columns 3-4 cleared from row 12 to 5 between edges at 9, the next wave perched on them,
+      // lost at 15856. Its shape is read now; what it leaves to break with is left unread for it, as before)
+      if (waitTo) { o.panelsLeft = -1; o.lifeLeft = -1; o.floorKept = -1; o.matLeft = -1; o.matSettled = -1; o.groups = -1; o.nearAfter = -1; o.twinAfter = -1; o.nextBuild = -1; }
     }
     // (THE MATERIAL FLOOR: under garbage, a line that breaks nothing, does not stand and leaves no break to build where the board left
     // alone keeps one has spent what the next break needs -- it is lost the frame it is done)

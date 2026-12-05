@@ -2410,6 +2410,8 @@
 # run 734 -- FOCUS 8 colours (toward 8/8), on run 724's bot: the hollow also counts the steps between neighbouring columns (outcome.c towerAfter).
 # run 734 result: 8 colours 2/8 (21:26-21:39 ET), off; lost thicc s21, insane s21 3019, chain s22 2696, combo s22, thicc s22, insane s22 3443.
 # run 735 -- FOCUS 8 colours (toward 8/8), on run 724's bot: dig the backlog counts a row begun (rounded up) (rank.c).
+# run 735 result: 8 colours 4/8 (21:40-22:04 ET), off; lost combo s21 20589, thicc s21 2423, chain s22 11078, insane s22 16318.
+# run 736 -- FOCUS 8 colours (toward 8/8), on run 724's bot: no horizon credit for a wait past its cap (rank.c livesOn).
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

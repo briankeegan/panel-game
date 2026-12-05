@@ -916,9 +916,15 @@ static int finishSafeCombo(const Judge *J, const Judge *o) {
 // set 86 combo_storm 1, 2718-2775: a line of five swaps across the board kept on the credit with five actions left, over a break lost
 // at 478; it was put down at 2805 with the board lost in 20)
 static int lineWalk(const Judge *J);
+static int carryWaitsOut(void);   // (decide.c: the line in progress has waited CARRY_WAITS decisions)
 static int livesOn(const Judge *J) {
   if (J->o.lives) return 1;
   if (!(J->carried && !J->o.dead && J->o.lostAt != NOT_ASKED && J->o.lostAt >= HORIZON)) return 0;
+  // (run 736: nor a wait that has waited out -- CARRY_WAITS decisions for a board that has not settled (decide.c carryWaitsOut): the cap
+  // ranks it with the hold, and the horizon's credit put it back above every line that presses. Run 735 8 colours thicc s21 1639-1819:
+  // a 3x chain waited for five times, kept on the credit (k1202) over lines lost at 297-397, garbage resting on columns 1-3 over 4-5 dug
+  // out, 55 panels to 45 breaking nothing; lost at 2611)
+  if (J->wait && carryWaitsOut()) return 0;
   return pressAllowance < 0 || lineWalk(J) <= pressAllowance;
 }
 // (A BOARD THAT OUTLIVES ANOTHER: c's is lost -- past the horizon or not -- and o's lives, stands the whole judging, or is lost a break's
@@ -1126,10 +1132,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // a life bought with stop time spends the panels the next break needs -- run 16 insane_combo_storm s1: 15-24 pieces queued for 1,700
   // frames, panels 40 to 7 on survive lines breaking nothing, then the top-out)
   if (decF.under && decQ.b->ninc > 0 && !x->o.lives && !y->o.lives) {
-    // (run 735: a row begun counts -- rounded up, was down: a three- or five-wide piece broken whole read as no row at all, the same as
-    // breaking nothing. Run 727 8 colours insane s22 6256-6437: breaks of 3 (a three-wide piece) beside lines breaking none, 19-23 queued,
-    // never preferred for it; run 733 chain s22 16039 a break of 3 beside a wait breaking none, 24 queued, lost at 16907)
-    int32_t bx = (imax(0, x->apBroke) + W - 1) / W, by = (imax(0, y->apBroke) + W - 1) / W;
+    int32_t bx = imax(0, x->apBroke) / W, by = imax(0, y->apBroke) / W;
     if (bx != by) {
       const Judge *dig = bx > by ? x : y, *other = dig == x ? y : x;
       if (lostOf(other) - lostOf(dig) < rankSave) return (cmpKey = __LINE__, (dig == x ? -1 : 1));

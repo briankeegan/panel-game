@@ -961,7 +961,10 @@ static void creditPair(const Judge *x, const Judge *y, int *lxo, int *lyo) {
   // neither breaking or both, the lower breaking no less -- the tower rule then decides between two that are lost. Run 683 8 colours
   // insane s22: columns 3-5 dug from row 10 to 6 with column 6 at the top (14944), an eight-piece wave on it, lost at 16143 -- in the
   // last 3000 frames the line in progress kept by the horizon's credit decided 36 decisions, 158 of 171 such in the game on the credit)
-  #define TOWER_LOW(A, B) ((decF.under || garbageComing()) && !(A)->o.dead && !(A)->o.lives && (A)->o.towerAfter >= 0 && (B)->o.towerAfter >= 0 && \
+  // (run 768: and between waves in a game garbage has come to, as every tower rule from run 766 -- gate 767 8 colours chain s22
+  // 17776-17855: nothing told, lines in progress living by the horizon alone kept over lower towers (k1202), columns 3-4 dug from row
+  // 10 to 7 between edges at 11, the next wave perched on them, lost at 18420)
+  #define TOWER_LOW(A, B) ((decF.under || garbageComing() || garbageSeen) && !(A)->o.dead && !(A)->o.lives && (A)->o.towerAfter >= 0 && (B)->o.towerAfter >= 0 && \
     (A)->o.towerAfter < (B)->o.towerAfter && diesAt(A) + TOWER_TOL >= diesAt(B) && \
     ((!((A)->apBroke > 0) && !((B)->apBroke > 0)) || ((A)->apBroke > 0 && (B)->apBroke > 0 && (A)->apBroke >= (B)->apBroke)))
   if (lx && !x->o.lives && TOWER_LOW(y, x) && !calmKept(x, y)) lx = 0;
@@ -1231,7 +1234,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
         // lost at 12262, column 1 at row 9 over the rest at 4-6 holding the slab (11375-11870); insane s21 lost at 16223, columns 1-2 at
         // row 8 over 3-6 at 4-6 under a four-row slab (15834); thicc s22 lost at 20249, the edges at 8 over a middle at 5 (19350): in the
         // last 3000 frames the plan kept and the line in progress decided 37-74 decisions a game, the tower rule none in the top eight)
-        !((decF.under || garbageComing()) && !c->o.lives && !o->o.lives && !(c->apBroke > 0) && !(o->apBroke > 0) &&
+        !((decF.under || garbageComing() || garbageSeen) && !c->o.lives && !o->o.lives && !(c->apBroke > 0) && !(o->apBroke > 0) &&
           o->o.towerAfter >= 0 && c->o.towerAfter >= 0 && o->o.towerAfter < c->o.towerAfter && diesAt(o) + TOWER_TOL >= diesAt(c)) &&
         // (run 690: and of two that both live, garbage on its way, neither breaking -- the tower rule between living lines (run 636), which
         // the plan kept went ahead of. Run 689 8 colours chain s22 7266-7380: lines in progress living on chains of 2-4 kept by the plan,

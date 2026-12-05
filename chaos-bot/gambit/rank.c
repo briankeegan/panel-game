@@ -1833,6 +1833,9 @@ static int compareJudged(const Judge *x, const Judge *y) {
     // window on swaps pressed for nothing -- unless the one in progress is lost within a break's time)
     if (!keep && !oOutlives && decF.under && c->apBroke > 0 && o->apBroke > 0 && lineWalk(o) > lineWalk(c) && lostOf(c) >= rankSave) keep = 1;
     if (finishEightBy(o, c)) keep = 0;
+    // (run 802: and never a line in progress judged dead over one that is not -- as NO CHANGING MINDS asks (!c->o.dead): run 801 8 colours
+    // combo s21 6421-6597, a carry toward the next break judged dead kept 180 frames over survives and readies as the stop ran out)
+    if (c->o.dead && !o->o.dead) keep = 0;
     if (keep) return (cmpKey = __LINE__, (x->carried ? -1 : 1));
   }
   // 1b. THE MODE'S GOALS (the owner: a mode plays its first entry, builds toward it otherwise, and takes a fallback only where the board

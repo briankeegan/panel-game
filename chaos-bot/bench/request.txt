@@ -2440,6 +2440,8 @@
 # run 749 -- FOCUS 8 colours, on run 746's bot: a break begun is finished no longer over a line that outlives it (rank.c).
 # run 749 result: 8 colours 3/8 (03:10-03:30 ET), off; lost combo s21 17598, thicc s21 5198, chain s22 14850, combo s22 9274, insane s22 6686.
 # run 750 -- FOCUS 8 colours, on run 746's bot: the let-down never over a line leaving a lower hollow (rank.c).
+# run 750 result: 8 colours 6/8 (03:32-03:56 ET), KEPT; lost chain s22 14283, combo s22 14562.
+# run 751 -- FOCUS 8 colours, on run 750's bot: the dying tower rule not over a line leaving the stack's top lower (rank.c).
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

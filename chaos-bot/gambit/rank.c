@@ -1373,7 +1373,11 @@ static int compareJudged(const Judge *x, const Judge *y) {
     // (run 677: unless the taller outlives it by a quarter of a break's time, as the other rules from run 227 on -- was no sooner: run 676
     // 8 colours combo s22 lost at 7783, column 1 at row 11 over a middle at 7 (6251), then columns 1-4 dug to row 5 under the slab with
     // 5-6 at 8 (7574): the lines that dug lived a few frames longer each time)
-    if (diesAt(lo) + TOWER_TOL >= diesAt(hi)) return (cmpKey = __LINE__, (lo == x ? -1 : 1));
+    // (run 751: nor where the taller leaves the stack's top lower -- a full board's clear lowers the top and raises the hollow; a dig under
+    // a perched slab leaves the slab at the top. Run 750 8 colours chain s22 14021: 60 panels at row 11, 19 queued, a toward lost at 110
+    // (hollow 10) over an entry clearing 9 in a chain of 3 lost at 197 (hollow 19); lost at 14283 on 56 panels)
+    int lowerTop = lo->o.topAfter >= 0 && hi->o.topAfter >= 0 && hi->o.topAfter < lo->o.topAfter;
+    if (diesAt(lo) + TOWER_TOL >= diesAt(hi) && !lowerTop) return (cmpKey = __LINE__, (lo == x ? -1 : 1));
   }
   // (run 636: and of two that both live, two rows or more apart (run 637: a row -- at two it decided 2 decisions in run 636) -- the
   // tower is built while the board lives: run 634 chain s22 7591,

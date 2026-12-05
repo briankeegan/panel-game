@@ -1759,7 +1759,10 @@ static int compareJudged(const Judge *x, const Judge *y) {
       // (run 638: above six colours, only while the stop left is a three's award or more -- a new award replaces what is left, so a clear
       // pressed then buys nothing, but under it a clear's stop is stop bought: run 637, the hold put before a fallback 270 times, 75 of
       // them with under 60 frames of stop left)
-      if (fx != fy && !(1 && imax(decQ.b->stopTime + decQ.b->preStopTime, decQ.b->shakeTime) < STOP_THREE)) return (cmpKey = __LINE__, (fx ? 1 : -1));
+      // (run 803: the award a clear can make is the level's stop base (40 frames at level 10, a combo of 4 or a 2-chain; a three awards
+      // none -- ca.c calculateStopTime), not the 60 run 616's notes gave a three: between the base and 60 a clear buys no stop, the hold
+      // keeps its panels -- run 802 8 colours combo s22, 19065: a clear of 3 pressed at stop 41, panels 48 to 30 by 19403, lost at 19334)
+      if (fx != fy && !(1 && imax(decQ.b->stopTime + decQ.b->preStopTime, decQ.b->shakeTime) < (1 ? decQ.b->stopBase : STOP_THREE))) return (cmpKey = __LINE__, (fx ? 1 : -1));
       // (and a swap toward an eight, lost no sooner and the reserve kept, before the wait -- set up between moves: rank.c nearerEight)
       int ex = nearerEight(x, y), ey = nearerEight(y, x);
       if (ex != ey) return (cmpKey = __LINE__, (ex ? -1 : 1));

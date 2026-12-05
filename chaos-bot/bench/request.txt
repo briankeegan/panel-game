@@ -2544,6 +2544,8 @@
 # run 801 -- FOCUS 8 colours on run 800's bot: a promise never beats a life between dead lines too (rank.c).
 # run 801 result: 8 colours 4/8 (17:48-17:57 ET), KEPT (no worse than run 800's 4/8).
 # run 802 -- FOCUS 8 colours on run 801's bot: the line in progress judged dead is not kept over one that is not (rank.c).
+# run 802 result: 8 colours 4/8 (17:58-18:07 ET), KEPT (no worse than run 801's 4/8).
+# run 803 -- FOCUS 8 colours on run 802's bot: the hold over a fallback while the stop left is the level's stop base or more, was 60 (rank.c).
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

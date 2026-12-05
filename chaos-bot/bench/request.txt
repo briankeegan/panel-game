@@ -2462,6 +2462,8 @@
 # run 760 -- THE LOG ONLY, on run 758's bot: a line read at hollow 0 logs its end board's column tops (answer.c, outcome.c).
 # run 760 result: CANCELLED (08:27 ET) -- a run changing no play is a rerun; the cause read in the code.
 # run 761 -- FOCUS 8 colours, on run 758's bot: a line judged dead has no shape -- hollow, top, landing -1, were 0 (outcome.c).
+# run 761 result: 8 colours 3/8 (08:28-09:00 ET), off; the t0 reads gone (47 decisions), the play worse.
+# run 762 -- FOCUS 8 colours, on run 758's bot: a dead line has no hollow, its top and landing as they were (outcome.c).
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

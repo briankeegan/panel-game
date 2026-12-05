@@ -276,6 +276,7 @@ static double rankHoldOwn = -1; static int32_t rankHoldClock = -1;
 // s24 5014-5085, column 3 dug from row 9 to 5 by an extend and a carry lost alike with lines that kept it, 4-5 cells charged 32-40
 // frames, under the band; lost at 5494)
 #define HOLLOW_FRAMES 16
+static int32_t garbageSeen;   // (decide.c: garbage has been on the board or on its way this game -- run 746)
 static int32_t rankHoldTower = -1;   // (the hold's own loss this decision: markIdle)
 static int extCounts(const Judge *x) {
   if (x->hold || x->extLost == NOT_ASKED) return 0;
@@ -364,8 +365,10 @@ static double lostOf(const Judge *x) {
   if (x->idle) return x->idleLost;   // (a move must beat doing nothing: markIdle)
   double own = lostAtOf(x->o.lostAt, x->hold);
   if (extCounts(x)) { double ext = lostAtOf(x->extLost, 0); if (ext > own) own = ext; }
+  // (run 746: and between waves in a game garbage has come to -- run 745 8 colours insane s21 3649: 62 panels, nothing told, an entry
+  // clearing 17 into a hollow of 26 (lost at 326) over a carry leaving none (161); thirteen pieces told at 3787 landed on it, lost at 3751)
   if (!x->hold && own >= 0 && own < 1e299 && rankHoldClock == decQ.b->clock && rankHoldTower >= 0 && x->o.towerAfter > rankHoldTower &&
-      (decF.under || decQ.narr > 0 || (decQ.b && decQ.b->ninc > 0)))
+      (decF.under || decQ.narr > 0 || (decQ.b && decQ.b->ninc > 0) || garbageSeen))
     own -= (double)HOLLOW_FRAMES * (x->o.towerAfter - rankHoldTower);
   if (x->hold || own >= 1e299 || own < 0 || waitWalks(x)) return own;
   int walk = lineWalk(x);
@@ -1358,7 +1361,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // columns at 10 over the right at 7-8 at the end (15554))
   // (run 681: and of two that both break, the lower tower breaking no less -- run 680 8 colours insane s21 lost at 8292: column 5 dug
   // from row 5 to 2 under the slab (7294), column 4 from 5 to 3 (7698), column 2-3 (8049), each dug by breaks the rule never compared)
-  if (!lx && (decF.under || garbageComing()) && !x->o.dead && !y->o.dead &&
+  if (!lx && (decF.under || garbageComing() || garbageSeen) && !x->o.dead && !y->o.dead &&
       ((!(x->apBroke > 0) && !(y->apBroke > 0)) ||
        (x->apBroke > 0 && y->apBroke > 0 && (x->o.towerAfter < y->o.towerAfter ? x->apBroke >= y->apBroke : y->apBroke >= x->apBroke))) &&
       x->o.towerAfter >= 0 && y->o.towerAfter >= 0 && x->o.towerAfter != y->o.towerAfter) {
@@ -1468,11 +1471,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // queued slabs are broken with, and the later loss bought by clearing is the room it makes for them, no break with it. Run 657 insane
   // s21 11047-11319: 15 queued, none on the board, chains clearing 12, 9, 6, 9, 9 put first by this rule took 56 panels to 35; 13-19
   // under the slab after, lost at 12109. Run 658 had the key after it, among lines lost alike: it decided 1 decision, this rule 97)
-  // (run 745: and under garbage where no break is offered -- run 744 8 colours chain s21 2583-2787: slabs perched on columns 1-3, lines
-  // clearing 3-6 for stop over lines clearing none dug columns 4-6 from row 8 to 2, 55 -> 32 panels with 9-15 queued, nothing broken,
-  // lost at 2764; run 743 insane s22 3609-3895 the same, lost at 3893. Under a slab no break reaches, the panels a clear spends are the
-  // next break's and the perch's hollow)
-  if (!lx && !ly && 1 && ((!decF.under && garbageComing()) || (decF.under && !breakOffered)) && !x->hold && !y->hold && !x->o.lives && !y->o.lives &&
+  if (!lx && !ly && 1 && !decF.under && garbageComing() && !x->hold && !y->hold && !x->o.lives && !y->o.lives &&
       !x->o.dead && !y->o.dead && x->apBroke <= 0 && y->apBroke <= 0 && x->o.j.clearedPanels != y->o.j.clearedPanels &&
       (lostOf(x) > lostOf(y) ? lostOf(x) - lostOf(y) : lostOf(y) - lostOf(x)) < rankSave)
     return (cmpKey = __LINE__, (x->o.j.clearedPanels < y->o.j.clearedPanels ? -1 : 1));

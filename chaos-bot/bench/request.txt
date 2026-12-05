@@ -2464,6 +2464,8 @@
 # run 761 -- FOCUS 8 colours, on run 758's bot: a line judged dead has no shape -- hollow, top, landing -1, were 0 (outcome.c).
 # run 761 result: 8 colours 3/8 (08:28-09:00 ET), off; the t0 reads gone (47 decisions), the play worse.
 # run 762 -- FOCUS 8 colours, on run 758's bot: a dead line has no hollow, its top and landing as they were (outcome.c).
+# run 762 result: 8 colours 4/8 (09:01-09:10 ET), off; lost chain s21, insane s21, thicc s22, insane s22.
+# run 763 -- FOCUS 8 colours, on run 758's bot: a set-up not first over a line lost NEAR_GAIN later clearing more (rank.c).
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

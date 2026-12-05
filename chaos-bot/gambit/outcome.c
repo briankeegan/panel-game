@@ -182,10 +182,6 @@ static Outcome outcomeOf(const int32_t *seq, int n, int settled, int waitAt, int
   jo.rooted = outRooted; jo.winWait = outWinWait;
   Outcome o;
   memset(&o, 0, sizeof o);
-  // (run 762: a line judged dead has no hollow -- its towerAfter was left at the memset's 0, read by the tower rule and run 750's
-  // let-down check as no hollow at all (run 753 thicc s21 14936: a toward at 0 put over the let-down at 33). Run 761 took the dead line's
-  // top and landing too (all three -1): 3/8 -- the hollow alone here, the top and landing as they were)
-  o.towerAfter = -1; o.towerSig = -1;
   judge(&decQ, seq, n, &jo, &o.j);
   o.late = o.j.late;
   o.dead = 1; o.lostAt = o.j.lostAt; o.lives = 0; o.ready = NOT_ASKED;

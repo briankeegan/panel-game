@@ -1753,7 +1753,11 @@ static int compareJudged(const Judge *x, const Judge *y) {
         // the set-up first only within WALK_EARN actions of the other, or lost NEAR_GAIN frames later; run 4119, 849: a toward walked 20
         // actions over a hold lost on the same frame)
         int nearEnough = lineWalk(m) - lineWalk(h) <= WALK_EARN || (diesAt(m) - diesAt(h) >= NEAR_GAIN && !m->o.dead);
-        if (m->k.nseq && nearEnough && !wastesThree(m) && (!spendsReserve(m) || flattenFree(m)) && (!chaining || (chainReach(m) >= chainReach(h) && !cutsShort(m))))
+        // (run 763: nor over a line lost NEAR_GAIN frames later that clears more panels -- the room the next wave lands in: run 762 8 colours
+        // thicc s22 2878, a nearest lost at 212 clearing 6 put over an entry lost at 278 clearing 12 in a chain of 3; the board full at 65
+        // panels by 4205, lost at 4054. Gate 752 insane s21 and run 754 combo s21 lost full the same)
+        int roomLater = !h->hold && diesAt(h) - diesAt(m) >= NEAR_GAIN && h->o.j.clearedPanels > m->o.j.clearedPanels;
+        if (m->k.nseq && nearEnough && !roomLater && !wastesThree(m) && (!spendsReserve(m) || flattenFree(m)) && (!chaining || (chainReach(m) >= chainReach(h) && !cutsShort(m))))
           return (cmpKey = __LINE__, (sx ? -1 : 1));
       }
       if (sx && sy && zipOver(x, y)) return (cmpKey = __LINE__, zipOver(x, y));

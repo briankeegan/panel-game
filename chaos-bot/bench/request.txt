@@ -2438,6 +2438,8 @@
 # run 748 -- FOCUS 8 colours, on run 746's bot: the let-down never near its loss over a line lost a break's time later (rank.c).
 # run 748 result: 8 colours 3/8 (02:45-03:09 ET), off; lost chain s21 7315, combo s21 19797, insane s21 12927, chain s22 10413, thicc s22 4571.
 # run 749 -- FOCUS 8 colours, on run 746's bot: a break begun is finished no longer over a line that outlives it (rank.c).
+# run 749 result: 8 colours 3/8 (03:10-03:30 ET), off; lost combo s21 17598, thicc s21 5198, chain s22 14850, combo s22 9274, insane s22 6686.
+# run 750 -- FOCUS 8 colours, on run 746's bot: the let-down never over a line leaving a lower hollow (rank.c).
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

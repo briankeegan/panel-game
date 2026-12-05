@@ -1335,7 +1335,11 @@ static int compareJudged(const Judge *x, const Judge *y) {
     int dx = letsDown(x), dy = letsDown(y);
     // (never over a line that breaks garbage -- the line in progress, an entry: letting the garbage down stands in for a break, and that
     // line is one)
-    if (dx != dy) { const Judge *d = dx ? x : y, *o = dx ? y : x; if (!(o->apBroke > 0) && (lostOf(d) >= lostOf(o) || lostAlike(d, o))) return (cmpKey = __LINE__, (dx ? -1 : 1)); }
+    // (run 750: never over a line leaving a lower hollow -- the let-down is for the garbage onto more of the stack. Run 749 8 colours thicc
+    // s21 5282: a let-down lost at 75 leaving a hollow of 11 over a carry lost at 135 leaving none, alike within a break; lost at 5198)
+    if (dx != dy) { const Judge *d = dx ? x : y, *o = dx ? y : x;
+      int lower = o->o.towerAfter >= 0 && d->o.towerAfter >= 0 && o->o.towerAfter < d->o.towerAfter;
+      if (!(o->apBroke > 0) && !lower && (lostOf(d) >= lostOf(o) || lostAlike(d, o))) return (cmpKey = __LINE__, (dx ? -1 : 1)); }
     // (and of two lost alike that break nothing, the one whose board at rest leaves the garbage nearer coming down onto the stack
     // (restOn, outcome.c restOf): a perch built up is a break put further off -- the garbage on two towers over a well, every break
     // walked to it a support at a time)
@@ -1414,10 +1418,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // of six actions or more to them)
   if (!lx && x->carried != y->carried && !x->hold && !y->hold) {
     const Judge *c = x->carried ? x : y, *o = x->carried ? y : x;
-    // (run 749: nor over a line that outlives it -- as the plan kept: run 748 8 colours thicc s22 4019, a carry breaking 6 lost at 137
-    // (55 with its next moves) kept over an entry breaking the same 6 lost at 309; 13-39 panels under eight rows of slabs, lost at 4571)
-    if (carriedSunk >= 0 && carriedSunk - lineWalk(c) > 0 && !c->o.dead && brokeSeen(c) > 0 && imax(0, brokeSeen(o)) <= brokeSeen(c) && !o->o.lives && lostOf(c) >= rankSave &&
-        !outlives(o, c))
+    if (carriedSunk >= 0 && carriedSunk - lineWalk(c) > 0 && !c->o.dead && brokeSeen(c) > 0 && imax(0, brokeSeen(o)) <= brokeSeen(c) && !o->o.lives && lostOf(c) >= rankSave)
       return (cmpKey = __LINE__, (x->carried ? -1 : 1));
   }
   // (THE ACTIONS ALREADY SPENT -- the owner: efficiency is key, no wasted moves: a line in progress that has walked and pressed some of

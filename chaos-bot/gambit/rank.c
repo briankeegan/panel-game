@@ -360,11 +360,16 @@ static int finishEightBy(const Judge *e, const Judge *o) {
   return de >= rankSave && d0 - de < rankSave;
 }
 static double nextBreakDelay(int walk);
+// (run 737: THE HOLLOW READ ONLY ON A BOARD SHORT OF PANELS -- the line leaves fewer than eight rows' worth (decide.c's saving-up band):
+// the hollow, six times the tallest less the panels, charges every clear that leaves the tallest standing, and on a full board that is
+// the room the next wave needs. Run 736 8 colours chain s22 10914-11041: 63 panels, the stack at 11, 17 queued, the tower rule put a
+// level, the hold and small combos first four decisions running, lost at 12202; insane s21 7248-7454: 57-63 panels at 11-12, lost at 7488)
+static int hollowRead(const Judge *J) { return J->o.panelsLeft >= 0 && J->o.panelsLeft < 8 * W; }
 static double lostOf(const Judge *x) {
   if (x->idle) return x->idleLost;   // (a move must beat doing nothing: markIdle)
   double own = lostAtOf(x->o.lostAt, x->hold);
   if (extCounts(x)) { double ext = lostAtOf(x->extLost, 0); if (ext > own) own = ext; }
-  if (!x->hold && own >= 0 && own < 1e299 && rankHoldClock == decQ.b->clock && rankHoldTower >= 0 && x->o.towerAfter > rankHoldTower &&
+  if (!x->hold && own >= 0 && own < 1e299 && rankHoldClock == decQ.b->clock && rankHoldTower >= 0 && x->o.towerAfter > rankHoldTower && hollowRead(x) &&
       (decF.under || decQ.narr > 0 || (decQ.b && decQ.b->ninc > 0)))
     own -= (double)HOLLOW_FRAMES * (x->o.towerAfter - rankHoldTower);
   if (x->hold || own >= 1e299 || own < 0 || waitWalks(x)) return own;
@@ -916,15 +921,9 @@ static int finishSafeCombo(const Judge *J, const Judge *o) {
 // set 86 combo_storm 1, 2718-2775: a line of five swaps across the board kept on the credit with five actions left, over a break lost
 // at 478; it was put down at 2805 with the board lost in 20)
 static int lineWalk(const Judge *J);
-static int carryWaitsOut(void);   // (decide.c: the line in progress has waited CARRY_WAITS decisions)
 static int livesOn(const Judge *J) {
   if (J->o.lives) return 1;
   if (!(J->carried && !J->o.dead && J->o.lostAt != NOT_ASKED && J->o.lostAt >= HORIZON)) return 0;
-  // (run 736: nor a wait that has waited out -- CARRY_WAITS decisions for a board that has not settled (decide.c carryWaitsOut): the cap
-  // ranks it with the hold, and the horizon's credit put it back above every line that presses. Run 735 8 colours thicc s21 1639-1819:
-  // a 3x chain waited for five times, kept on the credit (k1202) over lines lost at 297-397, garbage resting on columns 1-3 over 4-5 dug
-  // out, 55 panels to 45 breaking nothing; lost at 2611)
-  if (J->wait && carryWaitsOut()) return 0;
   return pressAllowance < 0 || lineWalk(J) <= pressAllowance;
 }
 // (A BOARD THAT OUTLIVES ANOTHER: c's is lost -- past the horizon or not -- and o's lives, stands the whole judging, or is lost a break's
@@ -1367,7 +1366,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
   if (!lx && (decF.under || garbageComing()) && !x->o.dead && !y->o.dead &&
       ((!(x->apBroke > 0) && !(y->apBroke > 0)) ||
        (x->apBroke > 0 && y->apBroke > 0 && (x->o.towerAfter < y->o.towerAfter ? x->apBroke >= y->apBroke : y->apBroke >= x->apBroke))) &&
-      x->o.towerAfter >= 0 && y->o.towerAfter >= 0 && x->o.towerAfter != y->o.towerAfter) {
+      x->o.towerAfter >= 0 && y->o.towerAfter >= 0 && x->o.towerAfter != y->o.towerAfter && (hollowRead(x) || hollowRead(y))) {
     const Judge *lo = x->o.towerAfter < y->o.towerAfter ? x : y, *hi = lo == x ? y : x;
     // (run 677: unless the taller outlives it by a quarter of a break's time, as the other rules from run 227 on -- was no sooner: run 676
     // 8 colours combo s22 lost at 7783, column 1 at row 11 over a middle at 7 (6251), then columns 1-4 dug to row 5 under the slab with

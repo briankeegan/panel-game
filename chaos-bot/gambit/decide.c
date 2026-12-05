@@ -438,7 +438,10 @@ static int readBoard_(Read *R) {
   // (run 649: lowered only past TA_EVEN + 2 rows of unevenness, was + 1 (run 281's) -- run 648 Line Clear 15:6 at 7 colours stood 6-7 rows
   // uneven for long stretches, the raise's top 6-7 under a stack topped at 7-9: no raise, 32-35 panels on average, and s36 ended starved
   // (17-23 panels at 6916-6980), where a raise takes 17 to 41 panels in ~130 frames once let)
-  int32_t taTo = TA_TOP - imax(0, evenOf(decQ.b) - (TA_EVEN + 2));
+  // (run 742: and never on a stack under four rows' worth of panels -- run 741 Line Clear 15:6 s36 5357-5517: 23 panels levelled for 160
+  // frames, the raise's top under the uneven stack's tallest column, no raise; the rows lifted while the level is pressed, the board
+  // still asked to stand TA_STAND once raised: taRaiseRows)
+  int32_t taTo = TA_TOP - (panelsOn(decQ.b) < 4 * W ? 0 : imax(0, evenOf(decQ.b) - (TA_EVEN + 2)));
   // (run 646, run 472's: A QUIET BOARD RAISES -- up to QUIET_TOP rows; a block told of meanwhile stops the raise where the board lives
   // through it, as any raise (runs 354-355, 452))
   #define QUIET_TOP 10

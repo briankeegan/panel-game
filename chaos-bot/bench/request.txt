@@ -2422,6 +2422,8 @@
 # run 740 -- THE GATE, all 88 games on run 724's bot (8 colours at 7/8 since run 724; the owner: at 7/8 move on).
 # run 740 result: THE GATE 71/88 (23:41-00:24 ET); under 7/8: 8 colours 5/8, Line Clear 5/8, margin 4 6/8, NST 6/8, training_random 6/8.
 # run 741 -- FOCUS Line Clear (15:3-6, s35-36), on run 724's bot: a design fired at half its search time only at 6 links, was 4 (decide.c TA_SHORT).
+# run 741 result: Line Clear 6/8 (00:33-00:45 ET), KEPT; lost 15:6 s35 7243, 15:6 s36 7251 (27.2 rows a minute each).
+# run 742 -- FOCUS Line Clear, on run 741's bot: the raise's top not lowered by unevenness under four rows' worth of panels (decide.c taTo).
 challenge 35 9 9 1 21600 10 challenge=15:3
 challenge 35 9 9 1 21600 10 challenge=15:4
 challenge 35 9 9 1 21600 10 challenge=15:5

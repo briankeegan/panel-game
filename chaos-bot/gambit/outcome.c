@@ -182,6 +182,10 @@ static Outcome outcomeOf(const int32_t *seq, int n, int settled, int waitAt, int
   jo.rooted = outRooted; jo.winWait = outWinWait;
   Outcome o;
   memset(&o, 0, sizeof o);
+  // (run 761: a line judged dead has no shape -- its hollow, top and landing were left at the memset's 0, read by the tower, top and
+  // landing rules (all >= 0) as no hollow and the lowest board there is: the t0 of runs 745-759, 1183-1374 decisions a run with a line
+  // at 0 beside one at 15 or more -- run 753 thicc s21 14936, a toward at 0 put over the let-down at 33)
+  o.topAfter = -1; o.landAfter = -1; o.towerAfter = -1; o.towerSig = -1;
   judge(&decQ, seq, n, &jo, &o.j);
   o.late = o.j.late;
   o.dead = 1; o.lostAt = o.j.lostAt; o.lives = 0; o.ready = NOT_ASKED;

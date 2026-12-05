@@ -84,6 +84,7 @@ static int carryHeld(void);
 #define OPEN_FIRE_BY 338      // (the frame the opener's trigger is pressed by while no garbage is shown: the frame before the first garbage lands, 339 in every pattern of the 99 opener games -- it lands on the stack's top, not on the chain)
 #define NEAR_SAVE 3   // (the breaks' time within which a three that buys a break's time more is a save, asked of no search)
 #define FINISH_ROWS 8   // the rows finish them raises a low stack to where no garbage has come: an eight's columns, and rows over them
+#define MATERIAL_FLOOR 36   // panels: below it a board is below the floor where the rules set none (run 799; run 5's floor)
 #define LOW_ROWS 6   // a stack under this many rows of panels is raised (the floor's raise)
 #define PRESS_FRAMES 3   // the frames an action of a break's walk is pressed in, held walks and taps between
 #define OPENING_RAISE 600   // the opening raise's frames: the countdown and the seconds before garbage first lands (340-400 in the garbage patterns)
@@ -356,7 +357,12 @@ static int readBoard_(Read *R) {
   // spends the panels the board digs out with; one already begun is the line in progress, never dropped for the frame: rank.c judgeCand)
   if (oi >= 0 && ri == oi && decF.next != NOT_ASKED && decF.next > 0 && (R->by == NOT_ASKED || decF.next < R->by)) R->by = decF.next;
   // (below the material floor a step that clears and breaks nothing is out, as the judge drops it)
-  R->belowFloor = R->keepOn && R->keep.t[KEEP_MATERIAL].op && !test(F->v[FACT_US_MATERIAL], R->keep.t[KEEP_MATERIAL]);
+  // (run 799: THE FLOOR BACK -- chaos-rules.json has had no material floor since run 7 (judged then with every line lost, runs 1-27),
+  // so every rule written for a board below it (the break's material kept, bought with panels, two breaks short of panels) never ran:
+  // with no floor in the rules, below MATERIAL_FLOOR panels, run 5's. Gate 798 8 colours combo s22: panels 58 to 24 in clears breaking
+  // nothing, the garbage tower 15 to 38, lost at 2395)
+  R->belowFloor = R->keepOn && R->keep.t[KEEP_MATERIAL].op ? !test(F->v[FACT_US_MATERIAL], R->keep.t[KEEP_MATERIAL]) :
+                  F->v[FACT_US_MATERIAL] < MATERIAL_FLOOR;
   theList = R->list; listOn = 1; decF.belowFloor = R->belowFloor;
   // (an eight is set up ahead wherever some mode asks one -- outcome.c twinAfter, rank.c 7d)
   twinWanted = 0;

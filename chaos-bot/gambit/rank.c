@@ -211,13 +211,6 @@ static int judgeCand(const Read *R, const Cand *k0, Judge *J) {
   else { J->apNats = k->xNats; for (int i = 0; i < k->xNats; i++) J->apAts[i] = k->xAts[i]; }
   J->apChain = m.chain; J->apChainAll = j ? j->chainAll : 0; J->apCombo = m.combo; J->apBroke = m.broke; J->apPlayed = !!j;
   J->apWhole = j ? j->whole.chain : 0;
-  // (run 770: NO BREAK ON THE LANDING FRAME -- a break whose last swap is pressed within KNIFE_FRAMES of the next block landing counts
-  // as no break: garbage still falling or landing is not broken by a clear beside it (judge.c), and a press a few frames off the one
-  // judged turns the break into nothing. Run 768 8 colours combo s21 15465: a carry breaking 20, its last swap at the landing (fire 0,
-  // land 0), the four-combo popped beside the slab as it came to rest and broke nothing, 22 pieces queued after, lost at 16867; chain
-  // s21 1964 the same (fire 0, land 1), lost at 2026)
-  #define KNIFE_FRAMES 6
-  if (J->apBroke > 0 && fire >= 0 && decF.next != NOT_ASKED && decF.next >= 0 && iabs(fire - decF.next) <= KNIFE_FRAMES) J->apBroke = 0;
   return 1;
 }
 // THE HOLD, a candidate like any other: nothing pressed, its outcome the board's own -- below every play that fits, above a clear

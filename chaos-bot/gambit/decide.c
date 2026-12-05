@@ -2329,7 +2329,7 @@ static Played playOf(const Read *R, int n) {
       // (run 688: at half the time only a design of TA_SHORT links or more, the whole time for a shorter one -- run 686 Line Clear 15:6
       // s36 fired designs of 1 and 2 links 23 and 15 times, s35 16 and 7: a chain of two sends one row for the search, the hold and the
       // walk a chain of six takes)
-      #define TA_SHORT 4
+      #define TA_SHORT 6
       if (taHave && (taLinks >= TA_LINKS || (taMs >= TA_DESIGN_MS / 2 && taLinks >= TA_SHORT) || taMs >= TA_DESIGN_MS || panelTop(decQ.b) >= TA_TOP)) taOn = 1;
       // (and while it is searched, the board is left as it is -- a swap played meanwhile changes the rows the design is of -- unless it
       // is dying or raised: a raise only lifts the rows)

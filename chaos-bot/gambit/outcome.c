@@ -182,6 +182,12 @@ static Outcome outcomeOf(const int32_t *seq, int n, int settled, int waitAt, int
   jo.rooted = outRooted; jo.winWait = outWinWait;
   Outcome o;
   memset(&o, 0, sizeof o);
+  // (run 787: THE LANDING COLUMNS NOT READ ARE NOT THE LOWEST -- a line judged dead, or one the clock stopped the judge on, kept the
+  // memset's 0 for where the next narrow piece lands, the lowest the landing rule (rank.c, run 603) reads, so a board never read won it:
+  // run 786 8 colours insane s22 21005-21061 and run 781 thicc s22 11045-11407, a toward stopped by the clock (t0/h00000000) breaking
+  // nothing put over the hold by the landing rule, 28 and 22 queued. -1, unread -- its top and hollow left as they were (run 783, all
+  // four unread: 2/8))
+  o.landAfter = -1;
   judge(&decQ, seq, n, &jo, &o.j);
   o.late = o.j.late;
   o.dead = 1; o.lostAt = o.j.lostAt; o.lives = 0; o.ready = NOT_ASKED;

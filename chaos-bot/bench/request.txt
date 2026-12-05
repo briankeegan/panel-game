@@ -2446,6 +2446,8 @@
 # run 752 -- THE GATE, all 88 games on run 751's bot.
 # run 752 result: THE GATE 77/88 (04:26-05:12 ET); under 7/8: 8 colours 5/8, Line Clear 6/8, training_random 6/8.
 # run 753 -- FOCUS 8 colours, on run 751's bot: the let-down judged past the decision's clock, to the move's own frame (decide.c).
+# run 753 result: 8 colours 5/8 (05:19-05:40 ET), KEPT; lost chain s21 3369, thicc s21 15557, insane s21 14132.
+# run 754 -- FOCUS 8 colours, on run 753's bot: an end board with no panel standing reads no hollow, top or landing (outcome.c).
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

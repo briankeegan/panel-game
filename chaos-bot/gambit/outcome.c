@@ -230,12 +230,11 @@ static Outcome outcomeOf(const int32_t *seq, int n, int settled, int waitAt, int
           // (run 724: and every cell of garbage at rest with nothing under it -- the slab's underside no panel touches, where no clear can
           // reach it: run 723 8 colours combo s21 10189-10869, the slab on row 12 over columns 2-4 dug from row 11 to 8, one panel under it,
           // nothing broken for 900 frames with 19-27 queued; lost at 10900)
-          // (run 728: THE HOLLOW BETWEEN WALLS -- each column's depth below the lower of the tallest columns on either side of it, summed:
-          // run 695's sum of every column under the tallest is the tallest times six less the panels, the same whatever the shape -- a
-          // clear anywhere charged, a panel walked from a wall into the canyon not credited. Run 727 8 colours thicc s21 7481-8186: columns
-          // 3-4 dug from row 8 to 2 under a six-wide slab on 1-2 and 5-6, nothing broken for 900 frames, lost at 8374; insane s22 6337-6841
-          // the same over columns 2-5, lost at 7029)
-          { int32_t v = 0; (void)s; (void)top;
+          // (run 728 read the hollow between walls alone -- each column's depth below the lower of the tallest on either side -- in place of
+          // run 695's sum under the tallest (six times the tallest less the panels: every clear that leaves the tallest standing charged):
+          // 8 colours 2/8, the panels spent. Run 729: both -- the sum kept, the canyon between walls added: run 727 thicc s21 7481-8186,
+          // columns 3-4 dug from row 8 to 2 under a slab on 1-2 and 5-6, nothing broken for 900 frames, lost at 8374)
+          { int32_t v = 0; for (int i = 0; i < W; i++) v += top - s[i];
             for (int c = 1; c <= W; c++) { int32_t lm = 0, rm = 0; for (int k = 1; k <= c; k++) if (h[k] > lm) lm = h[k]; for (int k = c; k <= W; k++) if (h[k] > rm) rm = h[k];
               v += (lm < rm ? lm : rm) - h[c]; }
             for (int c = 1; c <= W; c++) for (int r = 2; r < eb->nrows; r++) { const int32_t *f = eb->p[r][c].f, *u = eb->p[r - 1][c].f;

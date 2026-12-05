@@ -2510,6 +2510,8 @@
 # run 784 -- FOCUS 8 colours on run 782's bot: the hollow charged 32 frames a cell, was 16 (rank.c HOLLOW_FRAMES).
 # run 784 result: 8 colours 3/8 (14:25-14:35 ET), off -- back to run 782's bot (774dda5).
 # run 785 -- FOCUS 8 colours on run 782's bot: the hollow charged 8 frames a cell, was 16 (rank.c HOLLOW_FRAMES).
+# run 785 result: 8 colours 6/8 (14:35-14:44 ET), kept -- lost chain s21 14328, insane s21 8883.
+# run 786 -- FOCUS 8 colours: the rows a break converts rounded up (rank.c rowsBroke).
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

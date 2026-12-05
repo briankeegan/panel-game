@@ -365,6 +365,11 @@ static int finishEightBy(const Judge *e, const Judge *o) {
 }
 // (the hollow charge on a line's loss, frames: HOLLOW_FRAMES a cell of hollow beyond the hold's board -- lostOf, and from run 774 the
 // own-board comparison of a promise against a life)
+// (run 786: THE ROWS A BREAK CONVERTS -- each piece it touches gives up a row, a piece narrower than the board too: cells broken over the
+// width rounded up, was rounded down, so a break of a 3-5 wide piece counted no row, the same as breaking nothing: run 785 8 colours,
+// 1-16 decisions a game of a dying line breaking nothing kept over one breaking 1-5 cells lost within a break's time of it, the dig rule
+// passed by)
+static int32_t rowsBroke(const Judge *x) { return (imax(0, x->apBroke) + W - 1) / W; }
 static double hollowCharge(const Judge *x) {
   if (!x->hold && rankHoldClock == decQ.b->clock && rankHoldTower >= 0 && x->o.towerAfter > rankHoldTower &&
       (decF.under || decQ.narr > 0 || (decQ.b && decQ.b->ninc > 0) || garbageSeen))
@@ -1131,7 +1136,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // the same rows and neither lives, the one that spends more panels goes first only where it is lost later by a break's time (rankSave)
   // for each three more it spends -- a three kept is the next break. Runs 4196-4220, large_garbage 7 and 8: every row broke for more than
   // the six it returns, the losers ~22 panels a game on a break of the same rows offered three or more panels cheaper
-  if (decF.under && !x->o.lives && !y->o.lives && shortOfPanels(x, y) && imax(0, x->apBroke) / W == imax(0, y->apBroke) / W &&
+  if (decF.under && !x->o.lives && !y->o.lives && shortOfPanels(x, y) && rowsBroke(x) == rowsBroke(y) &&
       lostOf(x) >= rankSave && lostOf(y) >= rankSave) {
     const Judge *keep = panelsLeft(x) > panelsLeft(y) ? x : y, *sp = keep == x ? y : x;
     if (lostOf(sp) - lostOf(keep) < ((panelsLeft(keep) - panelsLeft(sp)) / 3) * rankSave) return (cmpKey = __LINE__, (keep == x ? -1 : 1));
@@ -1141,7 +1146,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // a life bought with stop time spends the panels the next break needs -- run 16 insane_combo_storm s1: 15-24 pieces queued for 1,700
   // frames, panels 40 to 7 on survive lines breaking nothing, then the top-out)
   if (decF.under && decQ.b->ninc > 0 && !x->o.lives && !y->o.lives) {
-    int32_t bx = imax(0, x->apBroke) / W, by = imax(0, y->apBroke) / W;
+    int32_t bx = rowsBroke(x), by = rowsBroke(y);
     if (bx != by) {
       const Judge *dig = bx > by ? x : y, *other = dig == x ? y : x;
       if (lostOf(other) - lostOf(dig) < rankSave) return (cmpKey = __LINE__, (dig == x ? -1 : 1));
@@ -1897,7 +1902,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
     // -- but of two lost alike, one within the mode's list before one outside it: the rows a line converts are no reason for an attack
     // the mode does not ask (the owner: every attack is what the mode asks)
     if (decF.under && bx && by && x->outside != y->outside && lostAlike(x, y)) return (cmpKey = __LINE__, (x->outside ? 1 : -1));
-    if (decF.under && bx && by) { int rx = imax(0, x->apBroke) / W, ry = imax(0, y->apBroke) / W;
+    if (decF.under && bx && by) { int rx = rowsBroke(x), ry = rowsBroke(y);
       if (rx != ry && (lostAlike(x, y) || (rx > ry) == (lostOf(x) > lostOf(y)))) return (cmpKey = __LINE__, (ry - rx)); }
     // 3. (neither lives) the later loss -- unless both leave the next decision the time a break takes (rankSave): those survive alike, and
     // the material, the saving and the list decide between them before the later loss does (10). Not alike: one that leaves the board
@@ -1926,7 +1931,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
     // (lostAlike) the hold put first by the list is the board left to the frame it dies, the tower growing while a line that lives on waits
     // -- but of two breaks lost alike that convert the same full rows (2'), the list decides: a combo or chain it does not ask for is the
     // one rule's last clear, after its entries and the three that breaks
-    int sameBreak = decF.under && x->apBroke > 0 && y->apBroke > 0 && imax(0, x->apBroke) / W == imax(0, y->apBroke) / W;
+    int sameBreak = decF.under && x->apBroke > 0 && y->apBroke > 0 && rowsBroke(x) == rowsBroke(y);
     if (x->outside != y->outside && (sameBreak || (!(decF.under && x->apBroke > 0 && y->apBroke > 0) && !(decF.under && !x->spends && !y->spends))) &&
         !((x->hold || y->hold) && (lostOf(x) > lostOf(y) ? lostOf(x) - lostOf(y) : lostOf(y) - lostOf(x)) >= rankSave)) return (cmpKey = __LINE__, (x->outside ? 1 : -1));
   }

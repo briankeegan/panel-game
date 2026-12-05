@@ -2432,6 +2432,8 @@
 # run 745 -- FOCUS 8 colours, on run 742's bot: run 659's panels-kept rule also under garbage where no break is offered (rank.c); opts log :t :p.
 # run 745 result: 8 colours 3/8 (01:56-02:05 ET), off (opts log kept); lost chain s21 13453, thicc s21 5622, insane s21 3751, chain s22 16930, insane s22 5028.
 # run 746 -- FOCUS 8 colours, on run 742's bot + the log: the hollow charged and the tower rule read between waves once garbage has come (rank.c).
+# run 746 result: 8 colours 6/8 (02:07-02:24 ET), KEPT; lost combo s21 10288, thicc s21 18939.
+# run 747 -- FOCUS 8 colours, on run 746's bot: dig the backlog counts breaks in threes, was rows of W (rank.c).
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

@@ -1129,7 +1129,10 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // a life bought with stop time spends the panels the next break needs -- run 16 insane_combo_storm s1: 15-24 pieces queued for 1,700
   // frames, panels 40 to 7 on survive lines breaking nothing, then the top-out)
   if (decF.under && decQ.b->ninc > 0 && !x->o.lives && !y->o.lives) {
-    int32_t bx = imax(0, x->apBroke) / W, by = imax(0, y->apBroke) / W;
+    // (run 747: in threes, the narrowest piece, was rows of W -- run 746 8 colours combo s21 and thicc s21 lost under 26-29 queued, the
+    // backlog grown all game (10 at 2400, 15 at 5600, 26 at 10000), breaks of 3-6 cells: a three-, four- or five-wide piece broken read
+    // as no row, the same as breaking nothing)
+    int32_t bx = imax(0, x->apBroke) / 3, by = imax(0, y->apBroke) / 3;
     if (bx != by) {
       const Judge *dig = bx > by ? x : y, *other = dig == x ? y : x;
       if (lostOf(other) - lostOf(dig) < rankSave) return (cmpKey = __LINE__, (dig == x ? -1 : 1));

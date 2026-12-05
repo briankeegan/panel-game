@@ -276,6 +276,7 @@ static double rankHoldOwn = -1; static int32_t rankHoldClock = -1;
 // s24 5014-5085, column 3 dug from row 9 to 5 by an extend and a carry lost alike with lines that kept it, 4-5 cells charged 32-40
 // frames, under the band; lost at 5494)
 #define HOLLOW_FRAMES 16
+static int carryWaitsOut(void);   // (decide.c: the line in progress has waited CARRY_WAITS decisions -- run 769)
 static int32_t garbageSeen;   // (decide.c: garbage has been on the board or on its way this game -- run 746)
 static int32_t rankHoldTower = -1;   // (the hold's own loss this decision: markIdle)
 static int extCounts(const Judge *x) {
@@ -1922,6 +1923,14 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // walks much less is played (the owner: no big corner-to-corner moves; the far idea is still there next decision, nearer)
   if (lx && x->met >= 0 && y->met >= 0 && !x->hold && !y->hold) { int wx = lineWalk(x), wy = lineWalk(y); if (iabs(wx - wy) > WALK_EARN) return (cmpKey = __LINE__, (wx - wy)); }
   if (lx) { int ax = x->met >= 0 ? x->met : MAXAIMS, ay = y->met >= 0 ? y->met : MAXAIMS; if (ax != ay) return (cmpKey = __LINE__, (ax - ay)); }
+  // (run 769: A WAIT THAT HAS WAITED OUT (decide.c carryWaitsOut) AFTER THE SAME LINE PRESSED THROUGH, breaking no less and lost no
+  // sooner -- the owner: no lazy waits. Run 768 8 colours chain s21 1807-1916: a carry_wait breaking 14 put before the same line pressed
+  // through (lost at 288 both, breaking 14 both) by the material, nine decisions running, 158 frames of stop drained to 1 and the break
+  // never made; lost at 2026)
+  if (x->carried && y->carried && !x->hold && !y->hold && (x->k.play == PLAY_CARRYWAIT) != (y->k.play == PLAY_CARRYWAIT) && carryWaitsOut()) {
+    const Judge *w = x->k.play == PLAY_CARRYWAIT ? x : y, *t = w == x ? y : x;
+    if (!t->o.dead && imax(0, t->apBroke) >= imax(0, w->apBroke) && lostOf(t) >= lostOf(w)) return (cmpKey = __LINE__, (t == x ? -1 : 1));
+  }
   // 6. THE NEXT BREAK'S MATERIAL: of two breaks under garbage, the one that leaves a break to build (outcome.c nextBuild) and keeps the
   // board's floor -- before the list's entry: the list orders the breaks the board can afford
   if (x->material >= 0 && y->material >= 0 && x->material != y->material) return (cmpKey = __LINE__, (x->material - y->material));

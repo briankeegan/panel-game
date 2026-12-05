@@ -2476,6 +2476,8 @@
 # run 767 -- THE GATE: all 88 games on run 766's bot (08fe283).
 # run 767 result: THE GATE 76/88 (09:56-10:17 ET), 9/11 at 7/8; under 8 colours 5/8, training_random 6/8.
 # run 768 -- FOCUS 8 colours, on run 766's bot: the horizon credit's tower check between waves too (rank.c TOWER_LOW).
+# run 768 result: 8 colours 6/8 (10:21-10:30 ET), KEPT; lost chain s21 2026, combo s21 16867.
+# run 769 -- FOCUS 8 colours, on run 768's bot: a wait that has waited out after the same line pressed through (rank.c).
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

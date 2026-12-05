@@ -1083,9 +1083,6 @@ static int ranked(const Read *R, const Found *S) {
     // its threes: no line lives and no line breaks without a three -- the three is on the way to the break, and taken out the board
     // is held, or its panels cleared for stop time, until it is lost)
     // (lost on the frame the engine has it, no walk charged: rank.c diesAt)
-    // (run 756: and a line that breaks nothing, wasting a three, where it is lost NEAR_GAIN frames or more after every line that keeps its
-    // threes -- run 755 8 colours thicc s22 2389-2429: 27 panels under nine rows of garbage, the dig toward a break taken out as a three for
-    // nothing, the hold the only line left four decisions running; lost at 3046)
     int breakThrough = 0; double keptDies = -1;
     if (!saveOk && decF.under) {
       int lives = 0, clean = 0;
@@ -1097,7 +1094,7 @@ static int ranked(const Read *R, const Found *S) {
       }
       breakThrough = !lives && !clean;
     }
-    if (!saveOk) { int m = 0; for (int i = 0; i < n; i++) { if (wastesThree(order[i]) && order[i] != opCarried && !(order[i] == carriedJ && carrySave) && !(breakThrough && (order[i]->apBroke > 0 ? diesAt(order[i]) >= keptDies : diesAt(order[i]) >= keptDies + NEAR_GAIN))) { dropAs(order[i]->k.play, DROP_WASTE); if (order[i]->k.twin == 1 && wasteWhy >= 1 && wasteWhy <= 4) { twinWaste[wasteWhy]++; if (wasteWhy == 2) { twinWasteC = order[i]->apCombo; twinWasteX = order[i]->k.x.combo; twinWasteN = order[i]->apChain; } } if (order[i] == carriedJ) { carryWaste[0] = wasteWhy; carryWaste[1] = order[i]->o.j.whole.chain; carryWaste[2] = aloneChain; carryWaste[3] = order[i]->o.j.threes; carryWaste[4] = order[i]->o.dead; carriedJ = strippedCarry; if (!carriedJ) carryNone = 20; } } else order[m++] = order[i]; } n = m; } }
+    if (!saveOk) { int m = 0; for (int i = 0; i < n; i++) { if (wastesThree(order[i]) && order[i] != opCarried && !(order[i] == carriedJ && carrySave) && !(breakThrough && order[i]->apBroke > 0 && diesAt(order[i]) >= keptDies)) { dropAs(order[i]->k.play, DROP_WASTE); if (order[i]->k.twin == 1 && wasteWhy >= 1 && wasteWhy <= 4) { twinWaste[wasteWhy]++; if (wasteWhy == 2) { twinWasteC = order[i]->apCombo; twinWasteX = order[i]->k.x.combo; twinWasteN = order[i]->apChain; } } if (order[i] == carriedJ) { carryWaste[0] = wasteWhy; carryWaste[1] = order[i]->o.j.whole.chain; carryWaste[2] = aloneChain; carryWaste[3] = order[i]->o.j.threes; carryWaste[4] = order[i]->o.dead; carriedJ = strippedCarry; if (!carriedJ) carryNone = 20; } } else order[m++] = order[i]; } n = m; } }
   // THE REACH (the owner: can't move more than five, keep moves close by -- and no emergency lets one through): no line may walk the
   // cursor more than REACH_STEPS steps, rows and columns, from the cursor to its first swap or from one swap to the next
   // (THE LINE UP TO ITS FIRST FAR STEP: a line past the reach is offered as its swaps before the step that leaves it -- re-judged as a line

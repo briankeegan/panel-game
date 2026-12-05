@@ -2452,6 +2452,8 @@
 # run 755 -- FOCUS 8 colours, on run 753's bot: the fallback after the hold under a stop only under 8 rows' worth of panels (rank.c).
 # run 755 result: 8 colours 3/8 (06:18-06:35 ET), off; lost chain s21, thicc s21, insane s21, chain s22, thicc s22.
 # run 756 -- FOCUS 8 colours, on run 753's bot: a three wasted kept under garbage where it outlives the rest by NEAR_GAIN (decide.c).
+# run 756 result: 8 colours 4/8 (06:37-07:01 ET), off; lost combo s21, thicc s21, insane s21, chain s22.
+# run 757 -- FOCUS 8 colours, on run 753's bot: a third of the decision kept for judging, was a quarter (propose.c).
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

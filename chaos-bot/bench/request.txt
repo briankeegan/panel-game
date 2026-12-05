@@ -2404,6 +2404,8 @@
 # run 731 -- FOCUS 8 colours (toward 8/8), on run 724's bot: the canyon between walls charged beside the hold's, the tower rules untouched (outcome.c, rank.c lostOf).
 # run 731 result: 8 colours 5/8 (20:02-20:27 ET), off; lost chain s21 10462, combo s21 20615, insane s21 11898.
 # run 732 -- FOCUS 8 colours (toward 8/8), on run 724's bot: the tower rule's tie-break, the shallower canyon (outcome.c canyonAfter, rank.c).
+# run 732 result: 8 colours 5/8 (20:30-20:55 ET), off; lost insane s21 13509, chain s22 15082, combo s22 8892.
+# run 733 -- FOCUS 8 colours (toward 8/8), on run 724's bot: a wait past its cap not put by the list before the same break pressed now (rank.c).
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

@@ -916,6 +916,7 @@ static int finishSafeCombo(const Judge *J, const Judge *o) {
 // set 86 combo_storm 1, 2718-2775: a line of five swaps across the board kept on the credit with five actions left, over a break lost
 // at 478; it was put down at 2805 with the board lost in 20)
 static int lineWalk(const Judge *J);
+static int carryWaitsOut(void);   // (decide.c: the line in progress has waited CARRY_WAITS decisions)
 static int livesOn(const Judge *J) {
   if (J->o.lives) return 1;
   if (!(J->carried && !J->o.dead && J->o.lostAt != NOT_ASKED && J->o.lostAt >= HORIZON)) return 0;
@@ -1366,15 +1367,6 @@ static int compareJudged(const Judge *x, const Judge *y) {
     // (run 677: unless the taller outlives it by a quarter of a break's time, as the other rules from run 227 on -- was no sooner: run 676
     // 8 colours combo s22 lost at 7783, column 1 at row 11 over a middle at 7 (6251), then columns 1-4 dug to row 5 under the slab with
     // 5-6 at 8 (7574): the lines that dug lived a few frames longer each time)
-    if (diesAt(lo) + TOWER_TOL >= diesAt(hi)) return (cmpKey = __LINE__, (lo == x ? -1 : 1));
-  }
-  // (run 732: and where the hollow is the same either way, the shallower canyon -- each column's depth below the lower of the tallest on
-  // either side (outcome.c canyonAfter): run 731 8 colours chain s21 9600-9930, column 4 empty from row 4 beside columns 1-3 at 11, then
-  // columns 3-6 dug to rows 4-6 under a slab on 1-2, the lines between lost alike and decided by the set-up and the plan kept; lost at
-  // 10462. Runs 729 and 731 read the canyon into the hollow and its charge: 6/8 and 5/8)
-  if (!lx && (decF.under || garbageComing()) && !x->o.dead && !y->o.dead && !(x->apBroke > 0) && !(y->apBroke > 0) &&
-      x->o.towerAfter >= 0 && x->o.towerAfter == y->o.towerAfter && x->o.canyonAfter >= 0 && y->o.canyonAfter >= 0 && x->o.canyonAfter != y->o.canyonAfter) {
-    const Judge *lo = x->o.canyonAfter < y->o.canyonAfter ? x : y, *hi = lo == x ? y : x;
     if (diesAt(lo) + TOWER_TOL >= diesAt(hi)) return (cmpKey = __LINE__, (lo == x ? -1 : 1));
   }
   // (run 636: and of two that both live, two rows or more apart (run 637: a row -- at two it decided 2 decisions in run 636) -- the
@@ -1905,6 +1897,12 @@ static int compareJudged(const Judge *x, const Judge *y) {
     // -- but of two breaks lost alike that convert the same full rows (2'), the list decides: a combo or chain it does not ask for is the
     // one rule's last clear, after its entries and the three that breaks
     int sameBreak = decF.under && x->apBroke > 0 && y->apBroke > 0 && imax(0, x->apBroke) / W == imax(0, y->apBroke) / W;
+    // (run 733: but a line in progress that has waited out (decide.c carryWaitsOut, CARRY_WAITS decisions for a board that has not
+    // settled) is not put by the list before the same line pressed straight through, breaking as many rows -- the cap is there to end
+    // the wait. Run 732 8 colours combo s22 7914-8085: a 23-cell break waited five decisions, the wait put first by the list each time
+    // over the same line pressed through, the break 6 at 8161, lost at 8892; run 725 thicc s22 7076-7223 four waits, the break gone)
+    if (sameBreak && x->wait != y->wait && x->carried && y->carried && !x->hold && !y->hold && carryWaitsOut())
+      return (cmpKey = __LINE__, (x->wait ? 1 : -1));
     if (x->outside != y->outside && (sameBreak || (!(decF.under && x->apBroke > 0 && y->apBroke > 0) && !(decF.under && !x->spends && !y->spends))) &&
         !((x->hold || y->hold) && (lostOf(x) > lostOf(y) ? lostOf(x) - lostOf(y) : lostOf(y) - lostOf(x)) >= rankSave)) return (cmpKey = __LINE__, (x->outside ? 1 : -1));
   }

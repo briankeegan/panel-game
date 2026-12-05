@@ -2538,6 +2538,8 @@
 # run 798 -- THE GATE: all 88 games on run 797's bot.
 # run 798 result: THE GATE 76/88 (16:59-17:22 ET): 8 colours 3/8, 7c 8/8, margin 4 8/8, chaos 8/8, 1 HP 8/8, NST 7/8, BALL 5/8, Line Clear 7/8, queue 8/8, training_random 7/8, Challenge 7/8.
 # run 799 -- FOCUS 8 colours (3/8, the worst) on run 797's bot: the material floor back, 36 panels where the rules set none (decide.c).
+# run 799 result: 8 colours 4/8 (17:27-17:35 ET), KEPT (no worse than gate 798's 3/8).
+# run 800 -- FOCUS 8 colours on run 799's bot: the material floor 42 panels (was 36) (decide.c).
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

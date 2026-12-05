@@ -84,7 +84,7 @@ static int carryHeld(void);
 #define OPEN_FIRE_BY 338      // (the frame the opener's trigger is pressed by while no garbage is shown: the frame before the first garbage lands, 339 in every pattern of the 99 opener games -- it lands on the stack's top, not on the chain)
 #define NEAR_SAVE 3   // (the breaks' time within which a three that buys a break's time more is a save, asked of no search)
 #define FINISH_ROWS 8   // the rows finish them raises a low stack to where no garbage has come: an eight's columns, and rows over them
-#define MATERIAL_FLOOR 36   // panels: below it a board is below the floor where the rules set none (run 799; run 5's floor)
+#define MATERIAL_FLOOR 42   // panels: below it a board is below the floor where the rules set none (run 799: 36, run 5's floor; run 800: 42, seven rows -- run 799's losses ran down to 19-22 panels with the floor at 36)
 #define LOW_ROWS 6   // a stack under this many rows of panels is raised (the floor's raise)
 #define PRESS_FRAMES 3   // the frames an action of a break's walk is pressed in, held walks and taps between
 #define OPENING_RAISE 600   // the opening raise's frames: the countdown and the seconds before garbage first lands (340-400 in the garbage patterns)

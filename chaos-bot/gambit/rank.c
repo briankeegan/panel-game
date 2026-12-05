@@ -1170,9 +1170,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // 48 thicc s1, both lost in the last 15 s: 22-33 pieces queued, entries and combos clearing 6-18 panels breaking nothing --
   // Training's garbage is scripted, so attack buys no life -- panels down to 13-21, then nothing to break the slab with)
   // (run 51: off, to test it -- run 50 seeds 3-4 survived 5/8 with it, two early losses (chain s4 3860, insane s3 5221))
-  // (run 792: on again, on run 791's bot -- run 791 8 colours insane s22: 20 lines clearing 143 panels breaking nothing in its 3412
-  // frames, panels down to 17, lost at 3412; run 788 (on run 785's bot) with the rule on: insane s21 lived, the first time since 782)
-  if ((decF.under || decQ.b->ninc > 0) && !x->o.lives && !y->o.lives && x->apBroke <= 0 && y->apBroke <= 0 &&
+  if (0 && (decF.under || decQ.b->ninc > 0) && !x->o.lives && !y->o.lives && x->apBroke <= 0 && y->apBroke <= 0 &&
       x->o.j.clearedPanels > 0 && y->o.j.clearedPanels > 0 && x->o.j.clearedPanels != y->o.j.clearedPanels) {
     const Judge *keep = x->o.j.clearedPanels < y->o.j.clearedPanels ? x : y, *sp = keep == x ? y : x;
     if (lostOf(sp) - lostOf(keep) < rankSave) return (cmpKey = __LINE__, (keep == x ? -1 : 1));
@@ -1591,7 +1589,10 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // alike, the one leaving the columns it lands on two rows or more lower first -- a narrow piece rests on the tallest of its own columns,
   // and the pieces after it stack there (run 597 thicc s21/s22: three-wide pieces stacked on one side to the top; run 598 with this
   // rule, both thicc games lived). On run 227's bot: run 602 thicc s22 lost early at 3009
-  if (1 && (lx || lostAlike(x, y)) && x->o.landAfter >= 0 && y->o.landAfter >= 0 && iabs(x->o.landAfter - y->o.landAfter) >= 2)
+  // (run 793: off -- run 791 8 colours insane s22 2230-2300 and 3100: towards breaking nothing put over the hold and set-ups by it, 7
+  // queued, panels 43 to 17, lost at 3412; run 786 insane s22 21005-21061 and run 781 thicc s22 11045-11407 the same. Narrowed to a
+  // narrow soonest piece (run 782) it held 6/8; a board never read left out of it (run 787) 5/8)
+  if (0 && (lx || lostAlike(x, y)) && x->o.landAfter >= 0 && y->o.landAfter >= 0 && iabs(x->o.landAfter - y->o.landAfter) >= 2)
     return (cmpKey = __LINE__, (x->o.landAfter - y->o.landAfter));
   // 1'j. (run 127, CHAOS) ABOVE SIX COLOURS UNDER GARBAGE, THE PANELS KEPT EVEN: of two that live or are lost alike and break the same
   // garbage, the one leaving its panel columns two rows or more more even (judge.c panelEvenOf: garbage never counted) first -- every

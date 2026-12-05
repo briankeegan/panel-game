@@ -1,6 +1,4 @@
-run 47556140509, as of 2026-12-05T21:38:30Z
-garbage landed: our stopWatch 3169 clock 3357, transits in flight before this frame {3169}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 3480 stopWatch 3292 stop 30 pre-stop 99 shake 63 health 1, top rows r12=gggggg r11=gggggg r10=0ggggg
+run 47556140509, as of 2026-12-05T21:40:34Z
 garbage landed: our stopWatch 3313 clock 3501, transits in flight before this frame {3314}, opponent copy 1 frames behind, rollbacks so far 0
 opponent topped out: clock 3510 stopWatch 3322 stop 30 pre-stop 69 shake 33 health 1, top rows r12=gggggg r11=gggggg r10=0ggggg
 garbage landed: our stopWatch 3339 clock 3527, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
@@ -147,6 +145,8 @@ match against: LAZGamer
 match against id: 8290
 match over — bot won (pace: worst 0.27 frames off schedule); waiting for a rematch
 memory after match: rss 9134400 kB, threads 9, lua 42874 kB
+game about to start: both players are ready
+set over: the room is closed, back in the lobby
 game about to start: both players are ready
 set over: the room is closed, back in the lobby
 --- publish (the last 30 lines) ---

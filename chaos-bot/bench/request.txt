@@ -2488,6 +2488,8 @@
 # run 773 -- THE GATE: all 88 games on run 772's bot (49d3d53).
 # run 773 result: THE GATE 73/88 (11:36-12:00 ET), 8/11 at 7/8; under 8 colours 5/8, 7 colours 5/8, Line Clear 6/8.
 # run 774 -- FOCUS 8 colours, on run 772's bot: a promise never beats a life, own boards charged their hollow (rank.c).
+# run 774 result: 8 colours 5/8 (12:04-12:13 ET), KEPT; lost insane s21 15722, combo s22 20942, thicc s22 15856.
+# run 775 -- FOCUS 8 colours, on run 774's bot: no break within 2 frames of the landing (rank.c KNIFE_FRAMES).
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

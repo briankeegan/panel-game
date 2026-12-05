@@ -1144,7 +1144,9 @@ static int compareJudged(const Judge *x, const Judge *y) {
     int32_t bx = imax(0, x->apBroke) / W, by = imax(0, y->apBroke) / W;
     if (bx != by) {
       const Judge *dig = bx > by ? x : y, *other = dig == x ? y : x;
-      if (lostOf(other) - lostOf(dig) < rankSave) return (cmpKey = __LINE__, (dig == x ? -1 : 1));
+      // (run 807: never a dig judged dead over a line that is not -- in run 806 this rule put a dead line over a live runner-up 83 times,
+      // the most of any key; the garbage a line breaks on its way to the top-out is no backlog dug)
+      if (lostOf(other) - lostOf(dig) < rankSave && !(dig->o.dead && !other->o.dead)) return (cmpKey = __LINE__, (dig == x ? -1 : 1));
     }
   }
   // (CHAOS, STOP TIME IS A MAX, NOT A SUM: a new award only replaces what is left (checkMatches.lua awardStopTime), so panels cleared

@@ -976,7 +976,7 @@ static void answerTurn(int32_t qid, int32_t at, int32_t allowanceKnown, int32_t 
     if (!j->hold && j->extLost != NOT_ASKED && !j->o.lives) { L_s(":then"); if (j->extLost == FOREVER) L_s("inf"); else L_i(j->extLost); }   // (lost with the next moves played: readiness's break or the survival search after it)
     if (!j->hold && j->apCombo >= 3) { L_s(":c"); L_i(j->apCombo); }   // (the biggest clear it makes)
     if (j->apChainAll >= 2) { L_s(":x"); L_i(j->apChainAll); }   // (the whole chain it ends in, the board's own falling chain with it)
-    if (j->o.towerAfter >= 0) { L_s(":t"); L_i(j->o.towerAfter); }   // (run 745: the hollow it leaves, outcome.c towerAfter)
+    if (j->o.towerAfter >= 0) { L_s(":t"); L_i(j->o.towerAfter); if (!j->o.towerAfter && j->o.towerSig >= 0) { char hx[12]; int32_t g = j->o.towerSig; for (int k = 7; k >= 0; k--) { int d = g & 15; hx[k] = (char)(d < 10 ? '0' + d : 'a' + d - 10); g >>= 4; } hx[8] = 0; L_s("/h"); L_s(hx); } }   // (run 745: the hollow it leaves, outcome.c towerAfter)
     if (!j->hold && j->o.j.clearedPanels > 0) { L_s(":p"); L_i(j->o.j.clearedPanels); }   // (and the panels it clears)
   }
   // (WHAT EACH SWAP OF THE LINE PLAYED DOES: the line judged again without it -- n nothing lost without it (it does nothing), else what

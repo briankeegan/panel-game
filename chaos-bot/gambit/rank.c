@@ -809,8 +809,10 @@ static int lostAlike(const Judge *x, const Judge *y) {
   // r1362, 16608: a cut lost at 158 over a line lost at 414, alike on the walk charged; r1351, 478-513: a ready lost at 160 over 315)
   // (each line's own loss: no walk charged, and no credit for moves after it -- a promise is no loss told: set 86 combo_storm 1, 6846, a
   // toward lost at 218 credited 494 put a break in progress lost at 242 down, the promise never kept and the board lost at 7141)
+  // (run 795: and half a break's time apart near the end -- run 794 combo s22 5683, 8 colours: a hold lost at 106 kept over an entry
+  // lost at 157 (stop 106, nothing living), alike within the break's time 92; lost at 5808)
   { double dx = lostAtOf(x->o.lostAt, x->hold), dy = lostAtOf(y->o.lostAt, y->hold), dlo = dx < dy ? dx : dy, dhi = dx < dy ? dy : dx;
-    if (!x->o.lives && !y->o.lives && dlo >= 0 && dhi < 1e299 && dlo < NEAR_LOSS * rankSave && dhi - dlo >= rankSave) return 0; }
+    if (!x->o.lives && !y->o.lives && dlo >= 0 && dhi < 1e299 && dlo < NEAR_LOSS * rankSave && dhi - dlo >= rankSave / 2) return 0; }
   double lo = lostOf(x) < lostOf(y) ? lostOf(x) : lostOf(y), hi = lostOf(x) < lostOf(y) ? lostOf(y) : lostOf(x);
   int tlo = (int)(lo / rankSave), thi = (int)(hi / rankSave);
   // (run 200: above six colours under garbage, alike only within a quarter of a break's time -- run 199 8 colours, the line put first
@@ -1312,12 +1314,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
     if (finishAsked() && !o->hold && !o->o.dead && chainPastTwo(c) && !chainPastTwo(o) && diesAt(o) >= diesAt(c)) modeOver = 1;
     // (run 218: above six colours a quarter of a break's time is outliving here too (OUT_Q, creditPair) -- run 216 8 colours insane s21
     // 7195 a carry lost at 225 kept over an entry lost at 289, 7607/7621 137 and 123 over 181 and 171 (10-12 queued), lost at 7746)
-    // (run 794: and under garbage with more queued, never a line in progress that dies breaking nothing -- it is no plan, only presses:
-    // runs 791 and 793 8 colours, this rule won 5.9% of the decisions of the last 1500 frames before each loss against 2.4% in the games
-    // lived at 9000-10500; run 793 thicc s22 9651-9707 and 11202-11260, carries breaking nothing kept by it with 10-18 queued, lost at
-    // 12264)
-    int idlePlan = decF.under && decQ.b->ninc > 0 && !c->o.lives && !(c->apBroke > 0);
-    if (!c->hold && !modeOver && !idlePlan && imax(0, brokeSeen(c)) >= imax(0, brokeSeen(o)) && !c->o.dead && ((!outlives(o, c) && !OUT_Q(o, c)) || calmKept(c, o))) return (cmpKey = __LINE__, (x->carried ? -1 : 1));
+    if (!c->hold && !modeOver && imax(0, brokeSeen(c)) >= imax(0, brokeSeen(o)) && !c->o.dead && ((!outlives(o, c) && !OUT_Q(o, c)) || calmKept(c, o))) return (cmpKey = __LINE__, (x->carried ? -1 : 1));
   }
   // 1. THE MODE, AMONG LINES THAT LIVE (the owner: just don't die; the mode is respected, garbage on the board or not): a line off the
   // mode after one that keeps to it and lives -- where the one keeping to it does not live, the later loss decides. Under garbage, only

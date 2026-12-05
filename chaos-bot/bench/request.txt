@@ -2436,6 +2436,8 @@
 # run 747 -- FOCUS 8 colours, on run 746's bot: dig the backlog counts breaks in threes, was rows of W (rank.c).
 # run 747 result: 8 colours 4/8 (02:26-02:43 ET), off; lost chain s21 4816, combo s21 6113, insane s21 15616, chain s22 18775.
 # run 748 -- FOCUS 8 colours, on run 746's bot: the let-down never near its loss over a line lost a break's time later (rank.c).
+# run 748 result: 8 colours 3/8 (02:45-03:09 ET), off; lost chain s21 7315, combo s21 19797, insane s21 12927, chain s22 10413, thicc s22 4571.
+# run 749 -- FOCUS 8 colours, on run 746's bot: a break begun is finished no longer over a line that outlives it (rank.c).
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

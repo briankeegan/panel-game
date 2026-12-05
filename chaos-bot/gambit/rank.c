@@ -1335,13 +1335,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
     int dx = letsDown(x), dy = letsDown(y);
     // (never over a line that breaks garbage -- the line in progress, an entry: letting the garbage down stands in for a break, and that
     // line is one)
-    // (run 748: nor near its loss over a line whose own board is lost a break's time later -- the charges are preferences, not losses, as
-    // lostAlike reads them there. Run 747 8 colours chain s21 4801: a let-down lost at 62 over a survive lost at 299 (a chain of 3,
-    // clearing 12, the hollow 30 against 17), the survive's hollow and walk charged below it; lost at 4816)
-    if (dx != dy) { const Judge *d = dx ? x : y, *o = dx ? y : x;
-      double rd = lostAtOf(d->o.lostAt, 0), ro = lostAtOf(o->o.lostAt, 0);
-      int nearLater = !o->o.dead && !d->o.lives && rd >= 0 && rd < NEAR_LOSS * rankSave && (o->o.lives || (ro < 1e299 && ro - rd >= rankSave));
-      if (!(o->apBroke > 0) && !nearLater && (lostOf(d) >= lostOf(o) || lostAlike(d, o))) return (cmpKey = __LINE__, (dx ? -1 : 1)); }
+    if (dx != dy) { const Judge *d = dx ? x : y, *o = dx ? y : x; if (!(o->apBroke > 0) && (lostOf(d) >= lostOf(o) || lostAlike(d, o))) return (cmpKey = __LINE__, (dx ? -1 : 1)); }
     // (and of two lost alike that break nothing, the one whose board at rest leaves the garbage nearer coming down onto the stack
     // (restOn, outcome.c restOf): a perch built up is a break put further off -- the garbage on two towers over a well, every break
     // walked to it a support at a time)
@@ -1420,7 +1414,10 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // of six actions or more to them)
   if (!lx && x->carried != y->carried && !x->hold && !y->hold) {
     const Judge *c = x->carried ? x : y, *o = x->carried ? y : x;
-    if (carriedSunk >= 0 && carriedSunk - lineWalk(c) > 0 && !c->o.dead && brokeSeen(c) > 0 && imax(0, brokeSeen(o)) <= brokeSeen(c) && !o->o.lives && lostOf(c) >= rankSave)
+    // (run 749: nor over a line that outlives it -- as the plan kept: run 748 8 colours thicc s22 4019, a carry breaking 6 lost at 137
+    // (55 with its next moves) kept over an entry breaking the same 6 lost at 309; 13-39 panels under eight rows of slabs, lost at 4571)
+    if (carriedSunk >= 0 && carriedSunk - lineWalk(c) > 0 && !c->o.dead && brokeSeen(c) > 0 && imax(0, brokeSeen(o)) <= brokeSeen(c) && !o->o.lives && lostOf(c) >= rankSave &&
+        !outlives(o, c))
       return (cmpKey = __LINE__, (x->carried ? -1 : 1));
   }
   // (THE ACTIONS ALREADY SPENT -- the owner: efficiency is key, no wasted moves: a line in progress that has walked and pressed some of

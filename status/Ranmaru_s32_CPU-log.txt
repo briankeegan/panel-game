@@ -1,14 +1,4 @@
-run 47438641834, as of 2026-12-05T01:11:31Z
-garbage landed: our stopWatch 5473 clock 5661, transits in flight before this frame {5473}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 5790 stopWatch 5602 stop 60 pre-stop 113 shake 19 health 1, top rows r12=0gggg0 r11=gggggg r10=gggggg
-opponent topped out: clock 5820 stopWatch 5632 stop 60 pre-stop 83 shake 0 health 1, top rows r12=0gggg0 r11=gggggg r10=gggggg
-opponent topped out: clock 5850 stopWatch 5662 stop 60 pre-stop 53 shake 0 health 1, top rows r12=0gggg0 r11=gggggg r10=gggggg
-opponent topped out: clock 5880 stopWatch 5692 stop 60 pre-stop 23 shake 0 health 1, top rows r12=0gggg0 r11=gggggg r10=gggggg
-opponent topped out: clock 6030 stopWatch 5842 stop 0 pre-stop 0 shake 16 health 1, top rows r12=00gggg r11=000ggg r10=0gggg0
-REPLAY {"mine":1,"settings":{"garbageFlows":[{"source":1,"recipients":[2]},{"source":2,"recipients":[1]}],"panelSource":{"shockEnabled":true,"sourceType":3,"seed":9307240},"metadata":{"gameModeName":"VS","completed":false,"timestamp":1796426045,"stageId":"pa_stages_wind","stacks":[{"publicId":12076,
-engine rolled our stack back 0 times for late garbage this match
-match against: LAZGamer
-match against id: 8290
+run 47438641834, as of 2026-12-05T01:13:37Z
 match over — bot won (pace: worst 0.26 frames off schedule); waiting for a rematch
 memory after match: rss 5153436 kB, threads 9, lua 42248 kB
 game about to start: both players are ready
@@ -149,8 +139,17 @@ match over — bot won (pace: worst 0.32 frames off schedule); waiting for a rem
 memory after match: rss 5441168 kB, threads 9, lua 42839 kB
 game about to start: both players are ready
 set over: the room is closed, back in the lobby
+game about to start: both players are ready
+match opponent: rexasaurusrexxx
+match start: building the match (seed nil, stage nil, opponent ?)
+match start: the match is built
+match start: the match is started
+match start: gambit: creating the link
+match start: gambit: the link is created
+match start: gambit: the link is starting the match
+match start: gambit: the link has started the match
+both ready — match starting
 --- publish (the last 30 lines) ---
-live: {"state":"playing","opp":"LAZGamer","since":1796426048,"at":1796426048}
 [publish] 5 games finished so far; between two games of a set; the last publish 75 s ago
 [publish] publishing the games so far (5 finished)
 [publish] run 47438641834: 1 games added (s32, c4559764, 5 new replays)
@@ -180,3 +179,4 @@ live: {"state":"lobby","opp":null,"since":1796426355,"at":1796426355}
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] asked for the Cloudflare Pages copy
 [publish] published (attempt 1)
+live: {"state":"playing","opp":null,"since":1796433192,"at":1796433192}

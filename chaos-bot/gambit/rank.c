@@ -1312,7 +1312,12 @@ static int compareJudged(const Judge *x, const Judge *y) {
     if (finishAsked() && !o->hold && !o->o.dead && chainPastTwo(c) && !chainPastTwo(o) && diesAt(o) >= diesAt(c)) modeOver = 1;
     // (run 218: above six colours a quarter of a break's time is outliving here too (OUT_Q, creditPair) -- run 216 8 colours insane s21
     // 7195 a carry lost at 225 kept over an entry lost at 289, 7607/7621 137 and 123 over 181 and 171 (10-12 queued), lost at 7746)
-    if (!c->hold && !modeOver && imax(0, brokeSeen(c)) >= imax(0, brokeSeen(o)) && !c->o.dead && ((!outlives(o, c) && !OUT_Q(o, c)) || calmKept(c, o))) return (cmpKey = __LINE__, (x->carried ? -1 : 1));
+    // (run 794: and under garbage with more queued, never a line in progress that dies breaking nothing -- it is no plan, only presses:
+    // runs 791 and 793 8 colours, this rule won 5.9% of the decisions of the last 1500 frames before each loss against 2.4% in the games
+    // lived at 9000-10500; run 793 thicc s22 9651-9707 and 11202-11260, carries breaking nothing kept by it with 10-18 queued, lost at
+    // 12264)
+    int idlePlan = decF.under && decQ.b->ninc > 0 && !c->o.lives && !(c->apBroke > 0);
+    if (!c->hold && !modeOver && !idlePlan && imax(0, brokeSeen(c)) >= imax(0, brokeSeen(o)) && !c->o.dead && ((!outlives(o, c) && !OUT_Q(o, c)) || calmKept(c, o))) return (cmpKey = __LINE__, (x->carried ? -1 : 1));
   }
   // 1. THE MODE, AMONG LINES THAT LIVE (the owner: just don't die; the mode is respected, garbage on the board or not): a line off the
   // mode after one that keeps to it and lives -- where the one keeping to it does not live, the later loss decides. Under garbage, only
@@ -1589,10 +1594,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // alike, the one leaving the columns it lands on two rows or more lower first -- a narrow piece rests on the tallest of its own columns,
   // and the pieces after it stack there (run 597 thicc s21/s22: three-wide pieces stacked on one side to the top; run 598 with this
   // rule, both thicc games lived). On run 227's bot: run 602 thicc s22 lost early at 3009
-  // (run 793: off -- run 791 8 colours insane s22 2230-2300 and 3100: towards breaking nothing put over the hold and set-ups by it, 7
-  // queued, panels 43 to 17, lost at 3412; run 786 insane s22 21005-21061 and run 781 thicc s22 11045-11407 the same. Narrowed to a
-  // narrow soonest piece (run 782) it held 6/8; a board never read left out of it (run 787) 5/8)
-  if (0 && (lx || lostAlike(x, y)) && x->o.landAfter >= 0 && y->o.landAfter >= 0 && iabs(x->o.landAfter - y->o.landAfter) >= 2)
+  if (1 && (lx || lostAlike(x, y)) && x->o.landAfter >= 0 && y->o.landAfter >= 0 && iabs(x->o.landAfter - y->o.landAfter) >= 2)
     return (cmpKey = __LINE__, (x->o.landAfter - y->o.landAfter));
   // 1'j. (run 127, CHAOS) ABOVE SIX COLOURS UNDER GARBAGE, THE PANELS KEPT EVEN: of two that live or are lost alike and break the same
   // garbage, the one leaving its panel columns two rows or more more even (judge.c panelEvenOf: garbage never counted) first -- every

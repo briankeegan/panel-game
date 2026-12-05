@@ -1,4 +1,4 @@
-run 47579776551, as of 2026-12-05T23:41:40Z
+run 47579776551, as of 2026-12-05T23:43:45Z
 
 === Bot 'Ranmaru_s38_CPU' (gambit, L10, cursor 4/12, unranked) is idle in the lobby on panelattack.com:49569 ===
     Open your client, CHALLENGE 'Ranmaru_s38_CPU' in the lobby, and play — it auto-accepts.
@@ -46,6 +46,31 @@ opponent topped out: clock 1980 stopWatch 1792 stop 38 pre-stop 58 shake 17 heal
 opponent topped out: clock 2010 stopWatch 1822 stop 38 pre-stop 28 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
 garbage landed: our stopWatch 1893 clock 2081, transits in flight before this frame {}, opponent copy 2 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 1896 clock 2084, transits in flight before this frame {}, opponent copy 2 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 3777 clock 3965, transits in flight before this frame {}, opponent copy 2 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 5232 clock 5420, transits in flight before this frame {}, opponent copy 2 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 5487 clock 5675, transits in flight before this frame {}, opponent copy 2 frames behind, rollbacks so far 0
+opponent topped out: clock 5820 stopWatch 5632 stop 27 pre-stop 0 shake 37 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
+garbage landed: our stopWatch 6077 clock 6265, transits in flight before this frame {6128}, opponent copy 2 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 6390 clock 6578, transits in flight before this frame {}, opponent copy 2 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 7014 clock 7202, transits in flight before this frame {}, opponent copy 2 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 7298 clock 7486, transits in flight before this frame {}, opponent copy 2 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 8202 clock 8390, transits in flight before this frame {}, opponent copy 2 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 8205 clock 8393, transits in flight before this frame {}, opponent copy 2 frames behind, rollbacks so far 0
+REPLAY {"settings":{"engineVersion":"049","rules":{"stackOverConditions":{"HEALTH":0},"doCountdown":true,"stackSetupModifications":[],"stackWinConditions":[],"matchEndConditions":{"STACKS_ACTIVE":1},"matchWinRuleset":[{"GAME_OVER_CLOCK":"HIGHEST"}]},"panelSource":{"shockEnabled":true,"sourceType":3,
+engine rolled our stack back 0 times for late garbage this match
+match against: wynnie
+match against id: 12085
+match over — bot won (pace: worst 0.29 frames off schedule); waiting for a rematch
+memory after match: rss 4452492 kB, threads 9, lua 42301 kB
+game about to start: both players are ready
+set over: the room is closed, back in the lobby
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1796511610,"at":1796511610}
 live: {"state":"playing","opp":"wynnie","since":1796514051,"at":1796514051}
+[publish] 1 games finished so far; the set is over; the last publish 2597 s ago
+[publish] publishing the games so far (1 finished)
+live: {"state":"lobby","opp":null,"since":1796514207,"at":1796514207}
+[publish] run 47579776551: 1 games added (s38, c4559764, 1 new replays)
+[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 1)

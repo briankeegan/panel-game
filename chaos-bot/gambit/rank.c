@@ -275,7 +275,10 @@ static double rankHoldOwn = -1; static int32_t rankHoldClock = -1;
 // (run 707: 16 frames a cell, was 8 -- the charge on the scale of a break's time, where lost alike is decided: run 706 7 colours combo
 // s24 5014-5085, column 3 dug from row 9 to 5 by an extend and a carry lost alike with lines that kept it, 4-5 cells charged 32-40
 // frames, under the band; lost at 5494)
-#define HOLLOW_FRAMES 16
+// (run 784: 32 frames a cell, was 16 -- run 782 8 colours insane s22 8162-8340: a carry leaving a hollow of 21 lost at 302 over the
+// hold's 15 lost at 160, an entry's 27 lost at 311 over 21 lost at 142, each charged 96 and still ahead; columns 2-3 dug from row 8 to
+// 5 under the slab perched on columns 1 and 6, lost at 8712 -- doubled, as run 707 doubled it)
+#define HOLLOW_FRAMES 32
 static int32_t garbageSeen;   // (decide.c: garbage has been on the board or on its way this game -- run 746)
 static int32_t rankHoldTower = -1;   // (the hold's own loss this decision: markIdle)
 static int extCounts(const Judge *x) {

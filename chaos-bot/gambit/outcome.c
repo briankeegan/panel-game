@@ -182,11 +182,6 @@ static Outcome outcomeOf(const int32_t *seq, int n, int settled, int waitAt, int
   jo.rooted = outRooted; jo.winWait = outWinWait;
   Outcome o;
   memset(&o, 0, sizeof o);
-  // (run 783: A SHAPE NOT READ IS NOT THE BEST SHAPE -- a line judged dead, or one the clock stopped the judge on (rank.c: ranked lost
-  // at the frame it was judged alive to), kept the memset's 0s for its top, landing columns and hollow -- 0 the best each rule reads, so
-  // the board never read won every tower and landing rule: run 782 8 colours, 400+ decisions won by a line printed t0/h00000000, 52 of
-  // them by the landing rule; insane s21 17945-18005, a 20-swap toward breaking nothing carried over the hold with 35 queued. -1, unread)
-  o.topAfter = -1; o.landAfter = -1; o.towerAfter = -1; o.towerSig = -1;
   judge(&decQ, seq, n, &jo, &o.j);
   o.late = o.j.late;
   o.dead = 1; o.lostAt = o.j.lostAt; o.lives = 0; o.ready = NOT_ASKED;

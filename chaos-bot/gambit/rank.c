@@ -360,6 +360,14 @@ static int finishEightBy(const Judge *e, const Judge *o) {
   double de = diesAt(e), d0 = diesAt(o);
   return de >= rankSave && d0 - de < rankSave;
 }
+// (the hollow charge on a line's loss, frames: HOLLOW_FRAMES a cell of hollow beyond the hold's board -- lostOf, and from run 774 the
+// own-board comparison of a promise against a life)
+static double hollowCharge(const Judge *x) {
+  if (!x->hold && rankHoldClock == decQ.b->clock && rankHoldTower >= 0 && x->o.towerAfter > rankHoldTower &&
+      (decF.under || decQ.narr > 0 || (decQ.b && decQ.b->ninc > 0) || garbageSeen))
+    return (double)HOLLOW_FRAMES * (x->o.towerAfter - rankHoldTower);
+  return 0;
+}
 static double nextBreakDelay(int walk);
 static double lostOf(const Judge *x) {
   if (x->idle) return x->idleLost;   // (a move must beat doing nothing: markIdle)
@@ -367,9 +375,7 @@ static double lostOf(const Judge *x) {
   if (extCounts(x)) { double ext = lostAtOf(x->extLost, 0); if (ext > own) own = ext; }
   // (run 746: and between waves in a game garbage has come to -- run 745 8 colours insane s21 3649: 62 panels, nothing told, an entry
   // clearing 17 into a hollow of 26 (lost at 326) over a carry leaving none (161); thirteen pieces told at 3787 landed on it, lost at 3751)
-  if (!x->hold && own >= 0 && own < 1e299 && rankHoldClock == decQ.b->clock && rankHoldTower >= 0 && x->o.towerAfter > rankHoldTower &&
-      (decF.under || decQ.narr > 0 || (decQ.b && decQ.b->ninc > 0) || garbageSeen))
-    own -= (double)HOLLOW_FRAMES * (x->o.towerAfter - rankHoldTower);
+  if (own >= 0 && own < 1e299) own -= hollowCharge(x);
   if (x->hold || own >= 1e299 || own < 0 || waitWalks(x)) return own;
   int walk = lineWalk(x);
   double charge = (double)WALK_FRAMES * walk, delay = nextBreakDelay(walk);
@@ -1471,6 +1477,11 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // block with no break)
   if (!lx && !x->o.dead && !y->o.dead) {
     double ox = lostAtOf(x->o.lostAt, x->hold), oy = lostAtOf(y->o.lostAt, y->hold);
+    // (run 774: each own board charged its hollow, as lostOf charges it -- run 773 8 colours chain s22 14961: nothing told, a survive
+    // in a chain of 5 lost at 387 leaving a hollow of 51 put over a set-up lost at 138 leaving 32 (charged, 83 against 138), columns
+    // 1-4 cleared to the floor beside 5-6 twelve high, the next waves perched on them, lost at 15459)
+    if (ox >= 0 && ox < 1e299) ox -= hollowCharge(x);
+    if (oy >= 0 && oy < 1e299) oy -= hollowCharge(y);
     if (ox >= 0 && oy >= 0 && ox < 1e299 && oy < 1e299) {
       if (oy - ox >= rankSave && extCounts(x) && !extCounts(y)) return (cmpKey = __LINE__, 1);
       if (ox - oy >= rankSave && extCounts(y) && !extCounts(x)) return (cmpKey = __LINE__, -1);

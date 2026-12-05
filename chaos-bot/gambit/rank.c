@@ -1480,7 +1480,10 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // engine -- outlives the other's by a break's time comes first, where the other is ahead only on what its next moves promise
   // (extCounts): run 4609, factory 3, 11099, an entry lost at 128 promising 282 over a survive lost at 293, the board lost to the next
   // block with no break)
-  if (!lx && !x->o.dead && !y->o.dead) {
+  // (run 801: dead ones too -- a line the judge's clock stopped is dead at the frame it was still alive (outcome late); its own board is
+  // a loss told: run 800 8 colours chain s21 8047, a carry outside the list lost at 113 promising 398 put over a break of 6 judged late
+  // at 358; lost at 8495)
+  if (!lx) {
     double ox = lostAtOf(x->o.lostAt, x->hold), oy = lostAtOf(y->o.lostAt, y->hold);
     // (run 774: each own board charged its hollow, as lostOf charges it -- run 773 8 colours chain s22 14961: nothing told, a survive
     // in a chain of 5 lost at 387 leaving a hollow of 51 put over a set-up lost at 138 leaving 32 (charged, 83 against 138), columns

@@ -219,7 +219,12 @@ static Outcome outcomeOf(const int32_t *seq, int n, int settled, int waitAt, int
         // s21 3839: the edges at 8 and 9 over a middle dug to 2-4, the garbage on the edge, a tower its neighbour's rule read as 1)
         { int32_t h[W + 2], s[W], top = 0;
           for (int c = 1; c <= W; c++) { h[c] = 0;
-            for (int r = 1; r < eb->nrows; r++) { const int32_t *f = eb->p[r][c].f; if (f[COLOR] && !f[ISGARBAGE]) h[c] = r; }
+            // (run 759: panels at rest only -- a slab's converted row hangs over the hollow at one height on every column, and read as
+            // panels it hid the hollow under it: 1374 decisions of run 754 had a line read 0 beside one at 15 or more -- run 753 thicc s21
+            // 14936, a toward at 0 over a let-down at 33 with edges at rows 9 and 6 over a middle dug to row 1; run 758 chain s22 8146, a
+            // carry at 0 beside the hold at 24, columns 4-5 dug under four rows of slab)
+            for (int r = 1; r < eb->nrows; r++) { const int32_t *f = eb->p[r][c].f; int st = f[STATE];
+              if (f[COLOR] && !f[ISGARBAGE] && st != HOVERING && st != FALLING && st != MATCHED && st != POPPING && st != POPPED) h[c] = r; }
             s[c - 1] = h[c]; if (h[c] > top) top = h[c]; }
           for (int i = 1; i < W; i++) for (int k = i; k > 0 && s[k - 1] > s[k]; k--) { int32_t t = s[k]; s[k] = s[k - 1]; s[k - 1] = t; }
           // (run 680: over the LOWEST column, the spread of the tops -- run 679 8 colours insane s22 7018-7159: column 4 dug from row 7 to

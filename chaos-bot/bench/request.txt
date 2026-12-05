@@ -2456,6 +2456,8 @@
 # run 757 -- FOCUS 8 colours, on run 753's bot: a third of the decision kept for judging, was a quarter (propose.c).
 # run 757 result: 8 colours 5/8 (07:03-07:27 ET), KEPT; lost combo s21 2955, insane s21 11342, thicc s22 13244.
 # run 758 -- FOCUS 8 colours, on run 757's bot: a line wasting a three never taken out where it leaves the hold alone (decide.c).
+# run 758 result: 8 colours 6/8 (07:28-07:54 ET), KEPT; lost insane s21 14546, chain s22 9022.
+# run 759 -- FOCUS 8 colours, on run 758's bot: the hollow read from panels at rest only (outcome.c towerAfter).
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

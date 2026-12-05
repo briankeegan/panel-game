@@ -2504,6 +2504,8 @@
 # run 781 -- THE GATE: all 88 games on run 780's bot (1f9be26).
 # run 781 result: THE GATE 77/88 (13:36-13:59 ET) -- under 7/8: 8 colours 5/8, 7 colours 6/8, Line Clear 6/8, training_random 6/8.
 # run 782 -- FOCUS 8 colours: the landing columns only when the soonest piece of any width is narrow (outcome.c).
+# run 782 result: 8 colours 6/8 (14:03-14:12 ET), kept -- lost insane s21 19573, insane s22 8712.
+# run 783 -- FOCUS 8 colours: a shape not read is not the best shape (outcome.c: dead/late lines' top, landing, hollow -1).
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

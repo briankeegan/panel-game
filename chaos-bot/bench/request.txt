@@ -2416,6 +2416,8 @@
 # run 737 -- FOCUS 8 colours (toward 8/8), on run 724's bot: the hollow read only under eight rows' worth of panels (rank.c hollowRead).
 # run 737 result: 8 colours 5/8 (22:25-22:44 ET), off; lost insane s21 7796, combo s22 10536, insane s22 4695.
 # run 738 -- FOCUS 8 colours (toward 8/8), on run 724's bot: the hollow counts every empty cell under a resting slab (outcome.c towerAfter).
+# run 738 result: 8 colours 2/8 (22:48-23:05 ET), off; lost combo s21 2871, insane s21 17689, chain s22 15003, combo s22 20895, thicc s22 2677, insane s22 21126.
+# run 739 -- FOCUS 8 colours (toward 8/8), on run 724's bot: the let-down over a dig within a break's time (rank.c LET_DOWN_OVER).
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

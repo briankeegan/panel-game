@@ -905,7 +905,13 @@ static int ranked(const Read *R, const Found *S) {
     int breaks = 0; for (int i = 0; i < n && !breaks; i++) breaks = order[i]->apBroke > 0;
     if (!breaks) {
       static Cand lk; static Judge letJ;
-      if (!clockOut() && letDownCand(&lk)) { offered[PLAY_LEVEL]++; if (judgeCand(R, &lk, &letJ)) { order[n] = &letJ; n++; } }
+      // (run 753: judged whatever the decision's clock says, to the move's own frame (clockFrameOut) as the line in progress is -- run 752
+      // 8 colours combo s22 14469-14957: the break search took the decision's time every decision, the let-downs offered went unjudged
+      // (cands level:2, live 0/4), the slab left on column 0 over a dug board, lost at 14835)
+      int ownT = clockFrameOut != 0; double lDue = clockDue, lShare = clockShare;
+      if (ownT) { clockDue = 0; clockShare = 0; }
+      if ((ownT || !clockOut()) && letDownCand(&lk)) { offered[PLAY_LEVEL]++; if (judgeCand(R, &lk, &letJ)) { order[n] = &letJ; n++; } }
+      if (ownT) { clockDue = lDue; clockShare = lShare; }
       rankHold = H; sortJudged(order, n);
     }
   }

@@ -2498,38 +2498,8 @@
 # run 778 -- FOCUS 7 colours (the worst now), on run 776's bot (6a36668): runs 774/776's play changes on 7 colours.
 # run 778 result: 7 colours 8/8 (12:49-12:58 ET) -- 7 colours at the bar.
 # run 779 -- THE GATE: all 88 games on run 776's bot (6a36668).
-chain_garbage 21 9 9 1 21600 10 colors=8
-combo_storm 21 9 9 1 21600 10 colors=8
-thicc_combo_storm 21 9 9 1 21600 10 colors=8
-insane_combo_storm 21 9 9 1 21600 10 colors=8
-chain_garbage 22 9 9 1 21600 10 colors=8
-combo_storm 22 9 9 1 21600 10 colors=8
-thicc_combo_storm 22 9 9 1 21600 10 colors=8
-insane_combo_storm 22 9 9 1 21600 10 colors=8
-chain_garbage 23 9 9 1 21600 10 colors=7
-combo_storm 23 9 9 1 21600 10 colors=7
-thicc_combo_storm 23 9 9 1 21600 10 colors=7
-insane_combo_storm 23 9 9 1 21600 10 colors=7
-chain_garbage 24 9 9 1 21600 10 colors=7
-combo_storm 24 9 9 1 21600 10 colors=7
-thicc_combo_storm 24 9 9 1 21600 10 colors=7
-insane_combo_storm 24 9 9 1 21600 10 colors=7
-chain_garbage 25 9 9 1 21600 10 margin=4
-combo_storm 25 9 9 1 21600 10 margin=4
-thicc_combo_storm 25 9 9 1 21600 10 margin=4
-insane_combo_storm 25 9 9 1 21600 10 margin=4
-chain_garbage 26 9 9 1 21600 10 margin=4
-combo_storm 26 9 9 1 21600 10 margin=4
-thicc_combo_storm 26 9 9 1 21600 10 margin=4
-insane_combo_storm 26 9 9 1 21600 10 margin=4
-chain_garbage 27 9 9 1 21600 10 chaosmode=1
-combo_storm 27 9 9 1 21600 10 chaosmode=1
-thicc_combo_storm 27 9 9 1 21600 10 chaosmode=1
-insane_combo_storm 27 9 9 1 21600 10 chaosmode=1
-chain_garbage 28 9 9 1 21600 10 chaosmode=1
-combo_storm 28 9 9 1 21600 10 chaosmode=1
-thicc_combo_storm 28 9 9 1 21600 10 chaosmode=1
-insane_combo_storm 28 9 9 1 21600 10 chaosmode=1
+# run 779 result: THE GATE 75/88 (12:59-13:20 ET) -- under 7/8: 8 colours 5/8, 1 HP 5/8, Line Clear 6/8.
+# run 780 -- FOCUS 1 HP: a wait's tower, top and landing read on the board once it has settled (outcome.c).
 chain_garbage 29 9 9 1 21600 10 mode=2
 combo_storm 29 9 9 1 21600 10 mode=2
 thicc_combo_storm 29 9 9 1 21600 10 mode=2
@@ -2538,51 +2508,3 @@ chain_garbage 30 9 9 1 21600 10 mode=2
 combo_storm 30 9 9 1 21600 10 mode=2
 thicc_combo_storm 30 9 9 1 21600 10 mode=2
 insane_combo_storm 30 9 9 1 21600 10 mode=2
-chain_garbage 31 9 9 1 21600 10 mode=3
-combo_storm 31 9 9 1 21600 10 mode=3
-thicc_combo_storm 31 9 9 1 21600 10 mode=3
-insane_combo_storm 31 9 9 1 21600 10 mode=3
-chain_garbage 32 9 9 1 21600 10 mode=3
-combo_storm 32 9 9 1 21600 10 mode=3
-thicc_combo_storm 32 9 9 1 21600 10 mode=3
-insane_combo_storm 32 9 9 1 21600 10 mode=3
-chain_garbage 33 9 9 1 21600 10 mode=4
-combo_storm 33 9 9 1 21600 10 mode=4
-thicc_combo_storm 33 9 9 1 21600 10 mode=4
-insane_combo_storm 33 9 9 1 21600 10 mode=4
-chain_garbage 34 9 9 1 21600 10 mode=4
-combo_storm 34 9 9 1 21600 10 mode=4
-thicc_combo_storm 34 9 9 1 21600 10 mode=4
-insane_combo_storm 34 9 9 1 21600 10 mode=4
-challenge 35 9 9 1 21600 10 challenge=15:3
-challenge 35 9 9 1 21600 10 challenge=15:4
-challenge 35 9 9 1 21600 10 challenge=15:5
-challenge 35 9 9 1 21600 10 challenge=15:6
-challenge 36 9 9 1 21600 10 challenge=15:3
-challenge 36 9 9 1 21600 10 challenge=15:4
-challenge 36 9 9 1 21600 10 challenge=15:5
-challenge 36 9 9 1 21600 10 challenge=15:6
-chain_garbage 37 9 9 1 21600 10 qlimit=1
-combo_storm 37 9 9 1 21600 10 qlimit=1
-thicc_combo_storm 37 9 9 1 21600 10 qlimit=1
-insane_combo_storm 37 9 9 1 21600 10 qlimit=1
-chain_garbage 38 9 9 1 21600 10 qlimit=1
-combo_storm 38 9 9 1 21600 10 qlimit=1
-thicc_combo_storm 38 9 9 1 21600 10 qlimit=1
-insane_combo_storm 38 9 9 1 21600 10 qlimit=1
-training_random 39 8 8 1 21600 10
-training_random 39 9 9 1 21600 10
-training_random 39 10 10 1 21600 10
-training_random 39 11 11 1 21600 10
-training_random 40 8 8 1 21600 10
-training_random 40 9 9 1 21600 10
-training_random 40 10 10 1 21600 10
-training_random 40 11 11 1 21600 10
-challenge 41 9 9 1 21600 10 challenge=11:5
-challenge 41 9 9 1 21600 10 challenge=11:6
-challenge 41 9 9 1 21600 10 challenge=11:7
-challenge 41 9 9 1 21600 10 challenge=11:8
-challenge 42 9 9 1 21600 10 challenge=11:5
-challenge 42 9 9 1 21600 10 challenge=11:6
-challenge 42 9 9 1 21600 10 challenge=11:7
-challenge 42 9 9 1 21600 10 challenge=11:8

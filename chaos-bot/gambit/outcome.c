@@ -205,6 +205,11 @@ static Outcome outcomeOf(const int32_t *seq, int n, int settled, int waitAt, int
     o.panelsLeft = -1; o.nearAfter = -1; o.twinAfter = -1; o.lifeLeft = -1; o.floorKept = -1; o.matLeft = -1; o.matSettled = -1; o.groups = -1; o.topAfter = -1; o.landAfter = -1; o.towerAfter = -1; o.towerSig = -1;
     {   // (run 776: the end board read for a wait too -- its shape below; the rest still left unread for it, as before)
       const Board *eb = ensureBoard(judgeCtx, o.j.endNode);
+      // (run 780: A WAIT'S SHAPE ONCE SETTLED -- a wait's end board is a frame into the clear, the panels still popping and the gaps under
+      // them and under the garbage open: its tower and hollow read there overstated what the board keeps. Run 779 1 HP thicc s30 621,
+      // insane s29 722: waits kept at gate 773 put under break lines by the tower and hollow rules on the gaps the clear was about to
+      // close; lost at 12845 and 8289 after both survived every gate since 711. Read on the board once it has settled)
+      if (eb && waitTo) { int sn = settleOf(judgeCtx, o.j.endNode); const Board *sb = liveNode(judgeCtx, sn) ? ensureBoard(judgeCtx, sn) : 0; if (sb) eb = sb; }
       if (eb) { o.panelsLeft = panelsOn(eb); o.lifeLeft = lifeOf(o.panelsLeft); o.floorKept = floorOf ? floorOf(eb) : -1; o.matLeft = materialOn(eb); o.groups = groupsOn(eb); o.topAfter = fullTop(eb);
         // (THE LANDING COLUMNS, run 603: the soonest piece told of narrower than the board lands at its spawn column -- the top of those
         // columns on the board the line leaves)

@@ -1,0 +1,204 @@
+# ONE CHAOS-BOT GAME (called by chaos-bot-games.yml, one call a game): up to four tries, each its own job. A try whose runner is a
+# skip-list model plays nothing and the next try asks for another runner AT ONCE -- each game's tries chained on their own (was: a
+# round of every game, the next round waiting on the slowest game of the last -- a skipped game cost a whole game's time, the 8-game
+# run took 20-25 minutes; the owner, 2026-12-05: "It should be done in 10 minutes"). The skip rule is the owner's (2026-11-27: "if we
+# get a bad runner... we just skip it.... and wait for another"; "Skip by model, not by vendor"); the fourth try plays on whatever it draws.
+name: chaos-bot game
+on:
+  workflow_call:
+    inputs:
+      g:
+        description: the game, as JSON (chaos-bot-games.yml plan)
+        required: true
+        type: string
+jobs:
+  try1:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    name: try 1
+    outputs:
+      go: ${{ steps.gate.outputs.go }}
+    steps:
+      - id: gate
+        run: |
+          n=${{ fromJSON(inputs.g).n }}
+          model=$(lscpu | sed -n 's/^Model name: *//p' | head -1)
+          if [ "1" -lt "4" ] && echo "$model" | grep -Eqi '8573C|7763|9V74'; then
+            echo "go=false" >> "$GITHUB_OUTPUT"; echo "skipped runner: $model" >> "$GITHUB_STEP_SUMMARY"
+            echo "::notice title=game $n::skipped runner: $model (try 1; the game asks for another runner at once)"; exit 0
+          fi
+          echo "$model | $(nproc) cpus | $(sed -n 's/^cpu MHz.*: *//p' /proc/cpuinfo | head -1) MHz" > "$RUNNER_TEMP/cpu.txt"   # (checkout cleans the workspace: the Play step copies it into out/)
+          echo "go=true" >> "$GITHUB_OUTPUT"; echo "game $n: try 1 plays on $model"
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.go == 'true'
+      - name: love, cached
+        if: steps.gate.outputs.go == 'true'
+        uses: actions/cache@v4
+        with:
+          path: /tmp/love.tar.gz
+          key: chaosbot-love-12.0-linux-x86_64
+      - name: chaos client, cached
+        if: steps.gate.outputs.go == 'true'
+        uses: actions/cache@v4
+        with:
+          path: /tmp/chaosbot-zip
+          key: chaosbot-client-test-build-v3-ec5baf00
+      - name: xvfb, love, clang
+        if: steps.gate.outputs.go == 'true'
+        run: bash chaos-bot/bench/ci-setup.sh
+      - name: Play
+        if: steps.gate.outputs.go == 'true'
+        env:
+          G: ${{ inputs.g }}
+        run: bash chaos-bot/bench/ci-play.sh
+      - uses: actions/upload-artifact@v4
+        if: steps.gate.outputs.go == 'true' && (always())
+        with:
+          name: chaosbot-game-${{ fromJSON(inputs.g).n }}
+          path: out/
+          if-no-files-found: warn
+          retention-days: 14
+  try2:
+    needs: [try1]
+    if: always() && needs.try1.outputs.go == 'false'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    name: try 2
+    outputs:
+      go: ${{ steps.gate.outputs.go }}
+    steps:
+      - id: gate
+        run: |
+          n=${{ fromJSON(inputs.g).n }}
+          model=$(lscpu | sed -n 's/^Model name: *//p' | head -1)
+          if [ "2" -lt "4" ] && echo "$model" | grep -Eqi '8573C|7763|9V74'; then
+            echo "go=false" >> "$GITHUB_OUTPUT"; echo "skipped runner: $model" >> "$GITHUB_STEP_SUMMARY"
+            echo "::notice title=game $n::skipped runner: $model (try 2; the game asks for another runner at once)"; exit 0
+          fi
+          echo "$model | $(nproc) cpus | $(sed -n 's/^cpu MHz.*: *//p' /proc/cpuinfo | head -1) MHz" > "$RUNNER_TEMP/cpu.txt"   # (checkout cleans the workspace: the Play step copies it into out/)
+          echo "go=true" >> "$GITHUB_OUTPUT"; echo "game $n: try 2 plays on $model"
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.go == 'true'
+      - name: love, cached
+        if: steps.gate.outputs.go == 'true'
+        uses: actions/cache@v4
+        with:
+          path: /tmp/love.tar.gz
+          key: chaosbot-love-12.0-linux-x86_64
+      - name: chaos client, cached
+        if: steps.gate.outputs.go == 'true'
+        uses: actions/cache@v4
+        with:
+          path: /tmp/chaosbot-zip
+          key: chaosbot-client-test-build-v3-ec5baf00
+      - name: xvfb, love, clang
+        if: steps.gate.outputs.go == 'true'
+        run: bash chaos-bot/bench/ci-setup.sh
+      - name: Play
+        if: steps.gate.outputs.go == 'true'
+        env:
+          G: ${{ inputs.g }}
+        run: bash chaos-bot/bench/ci-play.sh
+      - uses: actions/upload-artifact@v4
+        if: steps.gate.outputs.go == 'true' && (always())
+        with:
+          name: chaosbot-game-${{ fromJSON(inputs.g).n }}
+          path: out/
+          if-no-files-found: warn
+          retention-days: 14
+  try3:
+    needs: [try2]
+    if: always() && needs.try2.outputs.go == 'false'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    name: try 3
+    outputs:
+      go: ${{ steps.gate.outputs.go }}
+    steps:
+      - id: gate
+        run: |
+          n=${{ fromJSON(inputs.g).n }}
+          model=$(lscpu | sed -n 's/^Model name: *//p' | head -1)
+          if [ "3" -lt "4" ] && echo "$model" | grep -Eqi '8573C|7763|9V74'; then
+            echo "go=false" >> "$GITHUB_OUTPUT"; echo "skipped runner: $model" >> "$GITHUB_STEP_SUMMARY"
+            echo "::notice title=game $n::skipped runner: $model (try 3; the game asks for another runner at once)"; exit 0
+          fi
+          echo "$model | $(nproc) cpus | $(sed -n 's/^cpu MHz.*: *//p' /proc/cpuinfo | head -1) MHz" > "$RUNNER_TEMP/cpu.txt"   # (checkout cleans the workspace: the Play step copies it into out/)
+          echo "go=true" >> "$GITHUB_OUTPUT"; echo "game $n: try 3 plays on $model"
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.go == 'true'
+      - name: love, cached
+        if: steps.gate.outputs.go == 'true'
+        uses: actions/cache@v4
+        with:
+          path: /tmp/love.tar.gz
+          key: chaosbot-love-12.0-linux-x86_64
+      - name: chaos client, cached
+        if: steps.gate.outputs.go == 'true'
+        uses: actions/cache@v4
+        with:
+          path: /tmp/chaosbot-zip
+          key: chaosbot-client-test-build-v3-ec5baf00
+      - name: xvfb, love, clang
+        if: steps.gate.outputs.go == 'true'
+        run: bash chaos-bot/bench/ci-setup.sh
+      - name: Play
+        if: steps.gate.outputs.go == 'true'
+        env:
+          G: ${{ inputs.g }}
+        run: bash chaos-bot/bench/ci-play.sh
+      - uses: actions/upload-artifact@v4
+        if: steps.gate.outputs.go == 'true' && (always())
+        with:
+          name: chaosbot-game-${{ fromJSON(inputs.g).n }}
+          path: out/
+          if-no-files-found: warn
+          retention-days: 14
+  try4:
+    needs: [try3]
+    if: always() && needs.try3.outputs.go == 'false'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    name: try 4
+    outputs:
+      go: ${{ steps.gate.outputs.go }}
+    steps:
+      - id: gate
+        run: |
+          n=${{ fromJSON(inputs.g).n }}
+          model=$(lscpu | sed -n 's/^Model name: *//p' | head -1)
+          if [ "4" -lt "4" ] && echo "$model" | grep -Eqi '8573C|7763|9V74'; then
+            echo "go=false" >> "$GITHUB_OUTPUT"; echo "skipped runner: $model" >> "$GITHUB_STEP_SUMMARY"
+            echo "::notice title=game $n::skipped runner: $model (try 4; the game asks for another runner at once)"; exit 0
+          fi
+          echo "$model | $(nproc) cpus | $(sed -n 's/^cpu MHz.*: *//p' /proc/cpuinfo | head -1) MHz" > "$RUNNER_TEMP/cpu.txt"   # (checkout cleans the workspace: the Play step copies it into out/)
+          echo "go=true" >> "$GITHUB_OUTPUT"; echo "game $n: try 4 plays on $model"
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.go == 'true'
+      - name: love, cached
+        if: steps.gate.outputs.go == 'true'
+        uses: actions/cache@v4
+        with:
+          path: /tmp/love.tar.gz
+          key: chaosbot-love-12.0-linux-x86_64
+      - name: chaos client, cached
+        if: steps.gate.outputs.go == 'true'
+        uses: actions/cache@v4
+        with:
+          path: /tmp/chaosbot-zip
+          key: chaosbot-client-test-build-v3-ec5baf00
+      - name: xvfb, love, clang
+        if: steps.gate.outputs.go == 'true'
+        run: bash chaos-bot/bench/ci-setup.sh
+      - name: Play
+        if: steps.gate.outputs.go == 'true'
+        env:
+          G: ${{ inputs.g }}
+        run: bash chaos-bot/bench/ci-play.sh
+      - uses: actions/upload-artifact@v4
+        if: steps.gate.outputs.go == 'true' && (always())
+        with:
+          name: chaosbot-game-${{ fromJSON(inputs.g).n }}
+          path: out/
+          if-no-files-found: warn
+          retention-days: 14

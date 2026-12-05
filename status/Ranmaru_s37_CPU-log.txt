@@ -1,7 +1,54 @@
-run 47556140509, as of 2026-12-05T19:16:06Z
+run 47556140509, as of 2026-12-05T19:18:10Z
 
 === Bot 'Ranmaru_s37_CPU' (gambit, L10, cursor 4/12, unranked) is idle in the lobby on panelattack.com:49569 ===
     Open your client, CHALLENGE 'Ranmaru_s37_CPU' in the lobby, and play — it auto-accepts.
     Ctrl+C to stop.
+
+game about to start: both players are ready
+match opponent: bramp
+match start: building the match (seed nil, stage nil, opponent ?)
+match start: the match is built
+match start: the match is started
+match start: gambit: creating the link
+match start: gambit: the link is created
+match start: gambit: the link is starting the match
+match start: gambit: the link has started the match
+both ready — match starting
+garbage landed: our stopWatch 478 clock 666, transits in flight before this frame {478}, opponent copy 0 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 949 clock 1137, transits in flight before this frame {949}, opponent copy 0 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 959 clock 1147, transits in flight before this frame {}, opponent copy 0 frames behind, rollbacks so far 0
+opponent topped out: clock 1830 stopWatch 1642 stop 0 pre-stop 0 shake 27 health 1, top rows r12=gggggg r11=gggggg r10=ggggg0
+REPLAY {"mine":1,"settings":{"stacks":[{"inputMethod":"controller","levelData":{"startingSpeed":32,"shockCap":3,"colors":6,"stop":{"coefficient":2,"dangerCoefficient":2,"formula":1,"comboConstant":22,"chainConstant":56,"dangerConstant":88},"adjacentDenialFrequency":1,"frameConstants":{"HOVER":6,"GAR
+engine rolled our stack back 0 times for late garbage this match
+match against: bramp
+match against id: 8522
+match over — bot won (pace: worst 0.26 frames off schedule); waiting for a rematch
+memory after match: rss 5400552 kB, threads 9, lua 39519 kB
+game about to start: both players are ready
+match opponent: bramp
+match start: building the match (seed nil, stage nil, opponent ?)
+match start: the match is built
+match start: the match is started
+match start: gambit: creating the link
+match start: gambit: the link is created
+match start: gambit: the link is starting the match
+match start: gambit: the link has started the match
+both ready — match starting
+garbage landed: our stopWatch 390 clock 578, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 827 clock 1015, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1045 clock 1233, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1550 clock 1738, transits in flight before this frame {1550}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 2047 clock 2235, transits in flight before this frame {}, opponent copy 0 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 2213 clock 2401, transits in flight before this frame {}, opponent copy 0 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 2707 clock 2895, transits in flight before this frame {}, opponent copy 0 frames behind, rollbacks so far 0
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1796497043,"at":1796497043}
+live: {"state":"playing","opp":"bramp","since":1796498207,"at":1796498207}
+live: {"state":"lobby","opp":null,"since":1796498239,"at":1796498239}
+[publish] 1 games finished so far; between two games of a set; the last publish 1201 s ago
+[publish] publishing the games so far (1 finished)
+live: {"state":"playing","opp":"bramp","since":1796498243,"at":1796498243}
+[publish] run 47556140509: 1 games added (s37, c4559764, 1 new replays)
+[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 1)

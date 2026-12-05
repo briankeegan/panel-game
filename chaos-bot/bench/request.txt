@@ -2400,6 +2400,8 @@
 # run 729 -- FOCUS 8 colours (toward 8/8), on run 724's bot: the hollow's sum kept, the canyon between walls added (outcome.c towerAfter).
 # run 729 result: 8 colours 6/8 (19:03-19:34 ET), off; lost insane s21 17618, chain s22 11060.
 # run 730 -- FOCUS 8 colours (toward 8/8), on run 724's bot: no horizon credit for a line in progress whose next swap is a break's time away (rank.c livesOn).
+# run 730 result: 8 colours 4/8 (19:37-20:00 ET), off; lost thicc s21 13371, combo s22 12601, thicc s22 9817, insane s22 6907.
+# run 731 -- FOCUS 8 colours (toward 8/8), on run 724's bot: the canyon between walls charged beside the hold's, the tower rules untouched (outcome.c, rank.c lostOf).
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

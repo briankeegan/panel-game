@@ -277,6 +277,7 @@ static double rankHoldOwn = -1; static int32_t rankHoldClock = -1;
 // frames, under the band; lost at 5494)
 #define HOLLOW_FRAMES 16
 static int32_t rankHoldTower = -1;   // (the hold's own loss this decision: markIdle)
+static int32_t rankHoldCanyon = -1;   // (run 731: the hold's canyon this decision: markIdle)
 static int extCounts(const Judge *x) {
   if (x->hold || x->extLost == NOT_ASKED) return 0;
   if (lostAtOf(x->o.lostAt, 0) < rankSave) return 0;   // (a board lost inside a break's time presses no promise after it)
@@ -367,6 +368,12 @@ static double lostOf(const Judge *x) {
   if (!x->hold && own >= 0 && own < 1e299 && rankHoldClock == decQ.b->clock && rankHoldTower >= 0 && x->o.towerAfter > rankHoldTower &&
       (decF.under || decQ.narr > 0 || (decQ.b && decQ.b->ninc > 0)))
     own -= (double)HOLLOW_FRAMES * (x->o.towerAfter - rankHoldTower);
+  // (run 731: and the canyon dug past the hold's, as much a cell -- run 730 8 colours, every loss a slab on walls over columns dug out:
+  // insane s22 6309-6626 combos of 4 and 7 planned in columns 2-4, 59 panels to 47 breaking nothing, the middle at row 3-4 under edges
+  // at 10, lost at 6907; thicc s22 9381 columns 2-6 under a slab held by column 1, lost at 9817)
+  if (!x->hold && own >= 0 && own < 1e299 && rankHoldClock == decQ.b->clock && rankHoldCanyon >= 0 && x->o.canyonAfter > rankHoldCanyon &&
+      (decF.under || decQ.narr > 0 || (decQ.b && decQ.b->ninc > 0)))
+    own -= (double)HOLLOW_FRAMES * (x->o.canyonAfter - rankHoldCanyon);
   if (x->hold || own >= 1e299 || own < 0 || waitWalks(x)) return own;
   int walk = lineWalk(x);
   double charge = (double)WALK_FRAMES * walk, delay = nextBreakDelay(walk);
@@ -575,6 +582,7 @@ static void markIdle(Judge **a, int n) {
   rankHoldTower = -1;
   rankHoldClock = decQ.b->clock; rankHoldOwn = H && !H->o.dead && H->o.lostAt != NOT_ASKED ? lostAtOf(H->o.lostAt, 1) : -1;
   rankHoldTower = H && !H->o.dead ? H->o.towerAfter : -1;
+  rankHoldCanyon = H && !H->o.dead ? H->o.canyonAfter : -1;
   double holdLost = H ? lostOf(H) : 0;
   for (int i = 0; i < n; i++) if (H && clearsNothing(a[i]) && !beatsHold(a[i], H) && !levelsFree(a[i], H) && !loadsFree(a[i], H) && !(a[i]->k.readyGain > 0 && !a[i]->o.dead && diesAt(a[i]) >= diesAt(H))) { a[i]->idle = 1; a[i]->idleLost = holdLost - 0.5; }
 }
@@ -919,11 +927,6 @@ static int lineWalk(const Judge *J);
 static int livesOn(const Judge *J) {
   if (J->o.lives) return 1;
   if (!(J->carried && !J->o.dead && J->o.lostAt != NOT_ASKED && J->o.lostAt >= HORIZON)) return 0;
-  // (run 730: nor a line in progress whose next swap is a break's time or more away -- it presses nothing until then, a wait, and what it
-  // promises past the horizon is the board as it is now: run 729 8 colours chain s22 10274-10473, an entry pressed once and its next swap
-  // timed 205 frames on, kept fifteen decisions on the credit over every line that pressed, 22-25 queued, put down at 10511 before it
-  // fired; lost at 11060)
-  if (J->apNats > 0 && J->apAts[0] >= rankSave) return 0;
   return pressAllowance < 0 || lineWalk(J) <= pressAllowance;
 }
 // (A BOARD THAT OUTLIVES ANOTHER: c's is lost -- past the horizon or not -- and o's lives, stands the whole judging, or is lost a break's

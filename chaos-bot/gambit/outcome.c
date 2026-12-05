@@ -214,7 +214,11 @@ static Outcome outcomeOf(const int32_t *seq, int n, int settled, int waitAt, int
         // (THE LANDING COLUMNS, run 603: the soonest piece told of narrower than the board lands at its spawn column -- the top of those
         // columns on the board the line leaves)
         int32_t w = 0, at = 1 << 30;
-        for (int i = 0; i < decQ.narr; i++) if (decQ.arr[i].width > 0 && decQ.arr[i].width < W && decQ.arr[i].at < at) { at = decQ.arr[i].at; w = decQ.arr[i].width; }
+        // (run 782: the soonest piece of any width -- a narrow piece told of after a full-width one lands on it, not on its spawn
+        // columns: run 781 8 colours thicc s22 11045-11407, a 6-wide piece due at 37 and a 3-wide at 94, lines breaking nothing put over
+        // the hold for the 3-wide's columns dug, the stop window spent with 22 queued; lost at 11264)
+        for (int i = 0; i < decQ.narr; i++) if (decQ.arr[i].width > 0 && decQ.arr[i].at < at) { at = decQ.arr[i].at; w = decQ.arr[i].width; }
+        if (w >= W) w = 0;
         if (w) { int32_t c0 = caSpawnColumn(eb, w), top = 0;
           if (c0 >= 1) for (int r = 1; r < eb->nrows; r++) for (int c = c0; c < c0 + w && c <= W; c++) {
             const int32_t *f = eb->p[r][c].f; int falling = f[ISGARBAGE] && f[STATE] == FALLING;

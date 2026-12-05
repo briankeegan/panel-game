@@ -1597,7 +1597,10 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // alike, the one leaving the columns it lands on two rows or more lower first -- a narrow piece rests on the tallest of its own columns,
   // and the pieces after it stack there (run 597 thicc s21/s22: three-wide pieces stacked on one side to the top; run 598 with this
   // rule, both thicc games lived). On run 227's bot: run 602 thicc s22 lost early at 3009
-  if (1 && (lx || lostAlike(x, y)) && x->o.landAfter >= 0 && y->o.landAfter >= 0 && iabs(x->o.landAfter - y->o.landAfter) >= 2)
+  // (run 805: never a dead one -- a line judged dead (or late) has its outcome zeroed, landAfter 0, the lowest landing there is: in run
+  // 804 the rule put a dead line first in 55 of its 61 decisions -- insane s22 18157-18216, a carry toward the next break judged dead
+  // over set-ups lost no sooner that promised 239-283, lost at 18216)
+  if (1 && (lx || lostAlike(x, y)) && !x->o.dead && !y->o.dead && x->o.landAfter >= 0 && y->o.landAfter >= 0 && iabs(x->o.landAfter - y->o.landAfter) >= 2)
     return (cmpKey = __LINE__, (x->o.landAfter - y->o.landAfter));
   // 1'j. (run 127, CHAOS) ABOVE SIX COLOURS UNDER GARBAGE, THE PANELS KEPT EVEN: of two that live or are lost alike and break the same
   // garbage, the one leaving its panel columns two rows or more more even (judge.c panelEvenOf: garbage never counted) first -- every

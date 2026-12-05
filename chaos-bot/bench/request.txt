@@ -2548,6 +2548,8 @@
 # run 803 -- FOCUS 8 colours on run 802's bot: the hold over a fallback while the stop left is the level's stop base or more, was 60 (rank.c).
 # run 803 result: 8 colours 5/8 (18:10-18:19 ET), KEPT (above run 802's 4/8).
 # run 804 -- FOCUS 8 colours on run 803's bot: the lower tower held to its own board, no next moves credited (rank.c).
+# run 804 result: 8 colours 5/8 (18:20-18:29 ET), KEPT (no worse than run 803's 5/8).
+# run 805 -- FOCUS 8 colours on run 804's bot: BUG FIX, the landing rule never between dead lines (zeroed outcome, landAfter 0) (rank.c).
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

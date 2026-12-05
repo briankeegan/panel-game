@@ -277,7 +277,6 @@ static double rankHoldOwn = -1; static int32_t rankHoldClock = -1;
 // frames, under the band; lost at 5494)
 #define HOLLOW_FRAMES 16
 static int32_t rankHoldTower = -1;   // (the hold's own loss this decision: markIdle)
-static int32_t rankHoldCanyon = -1;   // (run 731: the hold's canyon this decision: markIdle)
 static int extCounts(const Judge *x) {
   if (x->hold || x->extLost == NOT_ASKED) return 0;
   if (lostAtOf(x->o.lostAt, 0) < rankSave) return 0;   // (a board lost inside a break's time presses no promise after it)
@@ -368,12 +367,6 @@ static double lostOf(const Judge *x) {
   if (!x->hold && own >= 0 && own < 1e299 && rankHoldClock == decQ.b->clock && rankHoldTower >= 0 && x->o.towerAfter > rankHoldTower &&
       (decF.under || decQ.narr > 0 || (decQ.b && decQ.b->ninc > 0)))
     own -= (double)HOLLOW_FRAMES * (x->o.towerAfter - rankHoldTower);
-  // (run 731: and the canyon dug past the hold's, as much a cell -- run 730 8 colours, every loss a slab on walls over columns dug out:
-  // insane s22 6309-6626 combos of 4 and 7 planned in columns 2-4, 59 panels to 47 breaking nothing, the middle at row 3-4 under edges
-  // at 10, lost at 6907; thicc s22 9381 columns 2-6 under a slab held by column 1, lost at 9817)
-  if (!x->hold && own >= 0 && own < 1e299 && rankHoldClock == decQ.b->clock && rankHoldCanyon >= 0 && x->o.canyonAfter > rankHoldCanyon &&
-      (decF.under || decQ.narr > 0 || (decQ.b && decQ.b->ninc > 0)))
-    own -= (double)HOLLOW_FRAMES * (x->o.canyonAfter - rankHoldCanyon);
   if (x->hold || own >= 1e299 || own < 0 || waitWalks(x)) return own;
   int walk = lineWalk(x);
   double charge = (double)WALK_FRAMES * walk, delay = nextBreakDelay(walk);
@@ -582,7 +575,6 @@ static void markIdle(Judge **a, int n) {
   rankHoldTower = -1;
   rankHoldClock = decQ.b->clock; rankHoldOwn = H && !H->o.dead && H->o.lostAt != NOT_ASKED ? lostAtOf(H->o.lostAt, 1) : -1;
   rankHoldTower = H && !H->o.dead ? H->o.towerAfter : -1;
-  rankHoldCanyon = H && !H->o.dead ? H->o.canyonAfter : -1;
   double holdLost = H ? lostOf(H) : 0;
   for (int i = 0; i < n; i++) if (H && clearsNothing(a[i]) && !beatsHold(a[i], H) && !levelsFree(a[i], H) && !loadsFree(a[i], H) && !(a[i]->k.readyGain > 0 && !a[i]->o.dead && diesAt(a[i]) >= diesAt(H))) { a[i]->idle = 1; a[i]->idleLost = holdLost - 0.5; }
 }
@@ -1374,6 +1366,15 @@ static int compareJudged(const Judge *x, const Judge *y) {
     // (run 677: unless the taller outlives it by a quarter of a break's time, as the other rules from run 227 on -- was no sooner: run 676
     // 8 colours combo s22 lost at 7783, column 1 at row 11 over a middle at 7 (6251), then columns 1-4 dug to row 5 under the slab with
     // 5-6 at 8 (7574): the lines that dug lived a few frames longer each time)
+    if (diesAt(lo) + TOWER_TOL >= diesAt(hi)) return (cmpKey = __LINE__, (lo == x ? -1 : 1));
+  }
+  // (run 732: and where the hollow is the same either way, the shallower canyon -- each column's depth below the lower of the tallest on
+  // either side (outcome.c canyonAfter): run 731 8 colours chain s21 9600-9930, column 4 empty from row 4 beside columns 1-3 at 11, then
+  // columns 3-6 dug to rows 4-6 under a slab on 1-2, the lines between lost alike and decided by the set-up and the plan kept; lost at
+  // 10462. Runs 729 and 731 read the canyon into the hollow and its charge: 6/8 and 5/8)
+  if (!lx && (decF.under || garbageComing()) && !x->o.dead && !y->o.dead && !(x->apBroke > 0) && !(y->apBroke > 0) &&
+      x->o.towerAfter >= 0 && x->o.towerAfter == y->o.towerAfter && x->o.canyonAfter >= 0 && y->o.canyonAfter >= 0 && x->o.canyonAfter != y->o.canyonAfter) {
+    const Judge *lo = x->o.canyonAfter < y->o.canyonAfter ? x : y, *hi = lo == x ? y : x;
     if (diesAt(lo) + TOWER_TOL >= diesAt(hi)) return (cmpKey = __LINE__, (lo == x ? -1 : 1));
   }
   // (run 636: and of two that both live, two rows or more apart (run 637: a row -- at two it decided 2 decisions in run 636) -- the

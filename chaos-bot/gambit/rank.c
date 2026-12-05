@@ -1468,7 +1468,11 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // queued slabs are broken with, and the later loss bought by clearing is the room it makes for them, no break with it. Run 657 insane
   // s21 11047-11319: 15 queued, none on the board, chains clearing 12, 9, 6, 9, 9 put first by this rule took 56 panels to 35; 13-19
   // under the slab after, lost at 12109. Run 658 had the key after it, among lines lost alike: it decided 1 decision, this rule 97)
-  if (!lx && !ly && 1 && !decF.under && garbageComing() && !x->hold && !y->hold && !x->o.lives && !y->o.lives &&
+  // (run 745: and under garbage where no break is offered -- run 744 8 colours chain s21 2583-2787: slabs perched on columns 1-3, lines
+  // clearing 3-6 for stop over lines clearing none dug columns 4-6 from row 8 to 2, 55 -> 32 panels with 9-15 queued, nothing broken,
+  // lost at 2764; run 743 insane s22 3609-3895 the same, lost at 3893. Under a slab no break reaches, the panels a clear spends are the
+  // next break's and the perch's hollow)
+  if (!lx && !ly && 1 && ((!decF.under && garbageComing()) || (decF.under && !breakOffered)) && !x->hold && !y->hold && !x->o.lives && !y->o.lives &&
       !x->o.dead && !y->o.dead && x->apBroke <= 0 && y->apBroke <= 0 && x->o.j.clearedPanels != y->o.j.clearedPanels &&
       (lostOf(x) > lostOf(y) ? lostOf(x) - lostOf(y) : lostOf(y) - lostOf(x)) < rankSave)
     return (cmpKey = __LINE__, (x->o.j.clearedPanels < y->o.j.clearedPanels ? -1 : 1));

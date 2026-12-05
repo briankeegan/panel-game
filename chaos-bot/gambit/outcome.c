@@ -232,11 +232,7 @@ static Outcome outcomeOf(const int32_t *seq, int n, int settled, int waitAt, int
           // nothing broken for 900 frames with 19-27 queued; lost at 10900)
           { int32_t v = 0; for (int i = 0; i < W; i++) v += top - s[i];
             for (int c = 1; c <= W; c++) for (int r = 2; r < eb->nrows; r++) { const int32_t *f = eb->p[r][c].f, *u = eb->p[r - 1][c].f;
-              // (run 744: and the empty cell under that one too, two at most -- run 743 8 colours insane s22 3609-3895: slabs on column 1
-              // over columns 2-6 dug to row 4, lost at 3893; run 738 counted every cell down to the panels and the let-down took every
-              // decision (2/8): two a column charges a canyon dug deeper under the slab, the let-down credited no more than two)
-              if (f[ISGARBAGE] && f[STATE] != FALLING && !u[COLOR] && !u[ISGARBAGE]) {
-                v++; if (r >= 3) { const int32_t *u2 = eb->p[r - 2][c].f; if (!u2[COLOR] && !u2[ISGARBAGE]) v++; } } }
+              if (f[ISGARBAGE] && f[STATE] != FALLING && !u[COLOR] && !u[ISGARBAGE]) v++; }
             o.towerAfter = v; } } }
       // (and once the board has settled: a chain still falling at the line's end spends panels after it -- the opener's chains, r1412)
       if (eb && eb->chainCounter > 0) { int sn = settleOf(judgeCtx, o.j.endNode); const Board *sb = liveNode(judgeCtx, sn) ? ensureBoard(judgeCtx, sn) : 0; o.matSettled = sb ? materialOn(sb) : o.matLeft; }

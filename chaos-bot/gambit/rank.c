@@ -1236,7 +1236,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
         // (run 690: and of two that both live, garbage on its way, neither breaking -- the tower rule between living lines (run 636), which
         // the plan kept went ahead of. Run 689 8 colours chain s22 7266-7380: lines in progress living on chains of 2-4 kept by the plan,
         // a ten-piece wave told, columns 2-4 dug from row 9 to 4 between edges at 9-11 (7537), eighteen pieces on it, lost at 8533)
-        !(c->o.lives && o->o.lives && (decF.under || garbageComing()) && !(c->apBroke > 0) && !(o->apBroke > 0) &&
+        !(c->o.lives && o->o.lives && (decF.under || garbageComing() || garbageSeen) && !(c->apBroke > 0) && !(o->apBroke > 0) &&
           o->o.towerAfter >= 0 && c->o.towerAfter >= 0 && o->o.towerAfter < c->o.towerAfter))
       return (cmpKey = __LINE__, (x->carried ? -1 : 1));
   }
@@ -1385,7 +1385,10 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // (run 696: and of two living lines that both break, the lower breaking no less, as run 681 between dying ones -- run 695 8 colours
   // thicc s22 11680: a living extend breaking 9 cleared column 4 from row 10 to 7 under the slab on the edges, the canyon dug to row 5
   // by 11766, lost at 12193)
-  if (lx && ly && (decF.under || garbageComing()) &&
+  // (run 766: and between waves in a game garbage has come to, as run 746 between dying lines -- run 765 8 colours combo s22 17022:
+  // nothing told, a living chain of 2 clearing columns 2-3 from row 10 to 4 between edges at 10, the next wave perched on them, lost at
+  // 17590)
+  if (lx && ly && (decF.under || garbageComing() || garbageSeen) &&
       ((!(x->apBroke > 0) && !(y->apBroke > 0)) ||
        (x->apBroke > 0 && y->apBroke > 0 && (x->o.towerAfter < y->o.towerAfter ? x->apBroke >= y->apBroke : y->apBroke >= x->apBroke))) &&
       x->o.towerAfter >= 0 && y->o.towerAfter >= 0 && iabs(x->o.towerAfter - y->o.towerAfter) >= 1)
@@ -1583,11 +1586,9 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // break on 57% of decisions under garbage
   // (run 128 measured it off: 4/8 against 5/8 on -- kept on)
   // (run 151: off, measured on the wider search (64 x 6) -- run 128 measured it off at 4/8 against 5/8, within the noise)
-  // (run 765: the breaks a swap away on again, under garbage only, the matches a swap away left off -- run 758 8 colours insane s21
-  // 10464-12622: columns 2-5 dug under the slabs again and again with no break in reach, the panels 47 to 16 with 16-18 queued, lost at
-  // 14546; insane s21 lost in nine of the eleven runs 752-764)
-  if (decF.under && (lx || lostAlike(x, y)) && imax(0, x->apBroke) == imax(0, y->apBroke)) {
+  if (0 && 1 && (lx || lostAlike(x, y)) && imax(0, x->apBroke) == imax(0, y->apBroke)) {
     if (x->o.j.readyBreak != y->o.j.readyBreak) return (cmpKey = __LINE__, (x->o.j.readyBreak > y->o.j.readyBreak ? -1 : 1));
+    if (x->o.j.swapReady != y->o.j.swapReady) return (cmpKey = __LINE__, (x->o.j.swapReady > y->o.j.swapReady ? -1 : 1));
   }
   // (1'h', run 136: of two dying lines breaking nothing, a break a swap away over waiting though lost up to two breaks' time sooner --
   // 2/8 against run 132's 6/8: removed)

@@ -2470,6 +2470,8 @@
 # run 764 -- FOCUS 8 colours, on run 758's bot: a quiet board of 7 rows or more clears before a set-up clearing nothing (rank.c).
 # run 764 result: 8 colours 5/8 (09:23-09:32 ET), off; lost combo s21 10188, insane s21 5307, thicc s22 15976.
 # run 765 -- FOCUS 8 colours, on run 758's bot: under garbage, the line leaving more breaks a swap away (rank.c 1'h).
+# run 765 result: 8 colours 5/8 (09:35-09:44 ET), off; lost chain s22 15826, combo s22 17590, insane s22 3344.
+# run 766 -- FOCUS 8 colours, on run 758's bot: the living tower rule between waves too (rank.c garbageSeen).
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

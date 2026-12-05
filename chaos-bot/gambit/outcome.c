@@ -279,7 +279,10 @@ static Outcome outcomeOf(const int32_t *seq, int n, int settled, int waitAt, int
       // topAfter, landAfter -1), so every tower rule and the hollow charge passed it by: run 774 8 colours thicc s22 14634-14720, waits
       // put over lines leaving hollows of 9-15, columns 3-4 cleared from row 12 to 5 between edges at 9, the next wave perched on them,
       // lost at 15856. Its shape is read now; what it leaves to break with is left unread for it, as before)
-      if (waitTo) { o.panelsLeft = -1; o.lifeLeft = -1; o.floorKept = -1; o.matLeft = -1; o.matSettled = -1; o.groups = -1; o.nearAfter = -1; o.twinAfter = -1; o.nextBuild = -1; }
+      // (run 777: and its floor and next build too -- the material rank.c reads off them, (nextBuild == 0) + (floorKept == 0), read 0, the
+      // best there is, off a wait's -1s: every wait that broke garbage was put over the same line pressed through by the material (runs
+      // 768 chain s21 1807-1916, 771 margin 4 chain s25 6677-6973, 774 insane s21 15115-15416: nine to twenty decisions a wait running)
+      if (waitTo) { o.panelsLeft = -1; o.lifeLeft = -1; o.matLeft = -1; o.matSettled = -1; o.groups = -1; o.nearAfter = -1; o.twinAfter = -1; }
     }
     // (THE MATERIAL FLOOR: under garbage, a line that breaks nothing, does not stand and leaves no break to build where the board left
     // alone keeps one has spent what the next break needs -- it is lost the frame it is done)

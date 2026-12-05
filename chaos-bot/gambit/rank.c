@@ -211,6 +211,13 @@ static int judgeCand(const Read *R, const Cand *k0, Judge *J) {
   else { J->apNats = k->xNats; for (int i = 0; i < k->xNats; i++) J->apAts[i] = k->xAts[i]; }
   J->apChain = m.chain; J->apChainAll = j ? j->chainAll : 0; J->apCombo = m.combo; J->apBroke = m.broke; J->apPlayed = !!j;
   J->apWhole = j ? j->whole.chain : 0;
+  // (run 770: NO BREAK ON THE LANDING FRAME -- a break whose last swap is pressed within KNIFE_FRAMES of the next block landing counts
+  // as no break: garbage still falling or landing is not broken by a clear beside it (judge.c), and a press a few frames off the one
+  // judged turns the break into nothing. Run 768 8 colours combo s21 15465: a carry breaking 20, its last swap at the landing (fire 0,
+  // land 0), the four-combo popped beside the slab as it came to rest and broke nothing, 22 pieces queued after, lost at 16867; chain
+  // s21 1964 the same (fire 0, land 1), lost at 2026)
+  #define KNIFE_FRAMES 6
+  if (J->apBroke > 0 && fire >= 0 && decF.next != NOT_ASKED && decF.next >= 0 && iabs(fire - decF.next) <= KNIFE_FRAMES) J->apBroke = 0;
   return 1;
 }
 // THE HOLD, a candidate like any other: nothing pressed, its outcome the board's own -- below every play that fits, above a clear
@@ -276,7 +283,6 @@ static double rankHoldOwn = -1; static int32_t rankHoldClock = -1;
 // s24 5014-5085, column 3 dug from row 9 to 5 by an extend and a carry lost alike with lines that kept it, 4-5 cells charged 32-40
 // frames, under the band; lost at 5494)
 #define HOLLOW_FRAMES 16
-static int carryWaitsOut(void);   // (decide.c: the line in progress has waited CARRY_WAITS decisions -- run 769)
 static int32_t garbageSeen;   // (decide.c: garbage has been on the board or on its way this game -- run 746)
 static int32_t rankHoldTower = -1;   // (the hold's own loss this decision: markIdle)
 static int extCounts(const Judge *x) {
@@ -1923,14 +1929,6 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // walks much less is played (the owner: no big corner-to-corner moves; the far idea is still there next decision, nearer)
   if (lx && x->met >= 0 && y->met >= 0 && !x->hold && !y->hold) { int wx = lineWalk(x), wy = lineWalk(y); if (iabs(wx - wy) > WALK_EARN) return (cmpKey = __LINE__, (wx - wy)); }
   if (lx) { int ax = x->met >= 0 ? x->met : MAXAIMS, ay = y->met >= 0 ? y->met : MAXAIMS; if (ax != ay) return (cmpKey = __LINE__, (ax - ay)); }
-  // (run 769: A WAIT THAT HAS WAITED OUT (decide.c carryWaitsOut) AFTER THE SAME LINE PRESSED THROUGH, breaking no less and lost no
-  // sooner -- the owner: no lazy waits. Run 768 8 colours chain s21 1807-1916: a carry_wait breaking 14 put before the same line pressed
-  // through (lost at 288 both, breaking 14 both) by the material, nine decisions running, 158 frames of stop drained to 1 and the break
-  // never made; lost at 2026)
-  if (x->carried && y->carried && !x->hold && !y->hold && (x->k.play == PLAY_CARRYWAIT) != (y->k.play == PLAY_CARRYWAIT) && carryWaitsOut()) {
-    const Judge *w = x->k.play == PLAY_CARRYWAIT ? x : y, *t = w == x ? y : x;
-    if (!t->o.dead && imax(0, t->apBroke) >= imax(0, w->apBroke) && lostOf(t) >= lostOf(w)) return (cmpKey = __LINE__, (t == x ? -1 : 1));
-  }
   // 6. THE NEXT BREAK'S MATERIAL: of two breaks under garbage, the one that leaves a break to build (outcome.c nextBuild) and keeps the
   // board's floor -- before the list's entry: the list orders the breaks the board can afford
   if (x->material >= 0 && y->material >= 0 && x->material != y->material) return (cmpKey = __LINE__, (x->material - y->material));

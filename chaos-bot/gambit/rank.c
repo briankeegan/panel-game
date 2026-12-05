@@ -945,10 +945,6 @@ static int calmKept(const Judge *c, const Judge *o) {
 // column 6 at 8 over columns 1-5 hollow from row 5 (15208); combo s21 at 7402, column 1 ten high under the slabs over the rest at 3-6
 // (5807-6218))
 #define TOWER_TOL (rankSave)
-// (run 739: THE LET-DOWN OVER A DIG -- d lets the perched garbage down (letsDown), o breaks nothing and leaves the hollow deeper, d lost
-// no more than the tower's tolerance sooner)
-#define LET_DOWN_OVER(D, O) (decF.under && !(O)->hold && !((O)->apBroke > 0) && letsDown(D) && (D)->o.towerAfter >= 0 && \
-  (O)->o.towerAfter > (D)->o.towerAfter && lostOf(D) + TOWER_TOL >= lostOf(O))
 static void creditPair(const Judge *x, const Judge *y, int *lxo, int *lyo) {
   int lx = livesOn(x), ly = livesOn(y);
   // (the horizon's credit is no life beside a board that outlives it: the line in progress lost past the horizon, beside a line that
@@ -1238,12 +1234,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
         // the plan kept went ahead of. Run 689 8 colours chain s22 7266-7380: lines in progress living on chains of 2-4 kept by the plan,
         // a ten-piece wave told, columns 2-4 dug from row 9 to 4 between edges at 9-11 (7537), eighteen pieces on it, lost at 8533)
         !(c->o.lives && o->o.lives && (decF.under || garbageComing()) && !(c->apBroke > 0) && !(o->apBroke > 0) &&
-          o->o.towerAfter >= 0 && c->o.towerAfter >= 0 && o->o.towerAfter < c->o.towerAfter) &&
-        // (run 739: nor a plan breaking nothing that digs under a perched slab, over the line letting it down lost no more than a
-        // break's time sooner -- the let-down rule below decides. Run 737 8 colours insane s22 4329-4388: the slab on column 1 at row 9,
-        // a carry dug column 5 from row 8 to 5 for its stop time (lost at 233), the let-down beside it lost at 129; lost at 4883, nothing
-        // broken from 3816)
-        !LET_DOWN_OVER(o, c))
+          o->o.towerAfter >= 0 && c->o.towerAfter >= 0 && o->o.towerAfter < c->o.towerAfter))
       return (cmpKey = __LINE__, (x->carried ? -1 : 1));
   }
   // 1. READY WHEN IT LANDS (the owner: just be ready -- the stack raised, the garbage on its way): with garbage on its way and none on the
@@ -1341,8 +1332,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
     int dx = letsDown(x), dy = letsDown(y);
     // (never over a line that breaks garbage -- the line in progress, an entry: letting the garbage down stands in for a break, and that
     // line is one)
-    // (run 739: or over a line that digs -- leaves the hollow deeper -- lost no more than a break's time later: LET_DOWN_OVER)
-    if (dx != dy) { const Judge *d = dx ? x : y, *o = dx ? y : x; if (!(o->apBroke > 0) && (lostOf(d) >= lostOf(o) || lostAlike(d, o) || LET_DOWN_OVER(d, o))) return (cmpKey = __LINE__, (dx ? -1 : 1)); }
+    if (dx != dy) { const Judge *d = dx ? x : y, *o = dx ? y : x; if (!(o->apBroke > 0) && (lostOf(d) >= lostOf(o) || lostAlike(d, o))) return (cmpKey = __LINE__, (dx ? -1 : 1)); }
     // (and of two lost alike that break nothing, the one whose board at rest leaves the garbage nearer coming down onto the stack
     // (restOn, outcome.c restOf): a perch built up is a break put further off -- the garbage on two towers over a well, every break
     // walked to it a support at a time)

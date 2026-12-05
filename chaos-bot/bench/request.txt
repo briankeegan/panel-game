@@ -2532,6 +2532,8 @@
 # run 795 -- FOCUS 8 colours on run 791's bot: near the end, lines half a break's time apart no longer lost alike (rank.c lostAlike).
 # run 795 result: 8 colours 5/8 (16:27-16:36 ET), off (under run 791's 6/8) -- back to run 791's bot (b639fa5). The bar is 8/8.
 # run 796 -- FOCUS 8 colours on run 791's bot: the focus rule no longer decides between two dying lines 30+ frames apart (rank.c).
+# run 796 result: 8 colours 4/8 (16:39-16:48 ET), off (under run 791's 6/8) -- back to run 791's bot (b639fa5).
+# run 797 -- FOCUS 8 colours on run 791's bot: near the end a later loss is a later loss out of the race too, sooner lost within a break's time (rank.c).
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

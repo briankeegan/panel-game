@@ -1273,7 +1273,9 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // survival line lost 74 frames later passed over six times as the stack came down from 170 frames to 63)
   // (only in the race: the enemy topped out -- under garbage mid-game a board is lost within three breaks' time most of the time, and
   // there the line in progress and the mode decide: finish them, sets 86-89, 97 against main's 105 with the key always on)
-  if (!lx && raceOn) {
+  // (run 797: and out of the race where the sooner is lost within one break's time -- run 796 chain s21 6224, 8 colours, stop 0: a level
+  // lost at 43 over a survive lost at 159; the hold's own rule below asks the same of a hold)
+  if (!lx) {
     // (the losses as the board has them, no walk charged: the judge pressed the walk on the engine, its time is in the loss already --
     // r1362, 16763: a level lost at 52 over a break lost at 452, the walk's charge leaving the two 30 frames apart, the board lost at 16820)
     // (and its own loss, no credit for moves after it: a promise is no later loss)
@@ -1282,7 +1284,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
     // the board kept, and the keys after this one order the two)
     double a = lostAtOf(x->o.lostAt, x->hold), b = lostAtOf(y->o.lostAt, y->hold), lo = a < b ? a : b, hi = a < b ? b : a;
     const Judge *late = a > b ? x : y, *soon = a > b ? y : x;
-    if (lo >= 0 && lo < NEAR_LOSS * rankSave && hi - lo >= NEAR_GAIN && !x->o.dead == !y->o.dead && !waitSpent(late, soon) &&
+    if (lo >= 0 && lo < (raceOn ? NEAR_LOSS : 1) * rankSave && hi - lo >= NEAR_GAIN && !x->o.dead == !y->o.dead && !waitSpent(late, soon) &&
         !(soon->apBroke > 0 && boughtWithPanels(x, y)))
       return (cmpKey = __LINE__, (a > b ? -1 : 1));
   }
@@ -1721,10 +1723,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // other already has: the fewer actions for as much garbage decides first, 1'' below)
   // (never an eight left for a nearer line in finish them: the two 4s fired as one -- set 86 combo_storm 1, 2864: a set-up lost at 150
   // over an eight lost at 308, for its walk)
-  // (run 796: and never nearer for NEAR_GAIN frames of the board's life or more where neither lives -- run 791 chain s22 525, 8 colours:
-  // a ready lost at 141 begun nearer kept over a clear lost at 204, alike within the break's time; lost at 3349)
   if ((lx || lostAlike(x, y)) && !x->hold && !y->hold && (x->apBroke > 0) == (y->apBroke > 0) && x->k.nseq && y->k.nseq &&
-      (lx || (diesAt(x) > diesAt(y) ? diesAt(x) - diesAt(y) : diesAt(y) - diesAt(x)) < NEAR_GAIN) &&
       !finishEightBy(x, y) && !finishEightBy(y, x) && !finishBigger(x, y) && !finishBigger(y, x) &&
       !(x->apBroke > 0 && imax(0, x->apBroke) == imax(0, y->apBroke) && lineWalk(x) != lineWalk(y))) {
     int bx = focusBand(x), by = focusBand(y);

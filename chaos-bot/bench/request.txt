@@ -2514,6 +2514,8 @@
 # run 786 -- FOCUS 8 colours: the rows a break converts rounded up (rank.c rowsBroke).
 # run 786 result: 8 colours 5/8 (14:47-14:55 ET), off -- back to run 785's bot (5c73d47).
 # run 787 -- FOCUS 8 colours on run 785's bot: a line never read has its landing columns unread (outcome.c).
+# run 787 result: 8 colours 5/8 (14:57-15:05 ET), off -- back to run 785's bot (5c73d47).
+# run 788 -- FOCUS 8 colours on run 785's bot: a clear breaking no garbage paid in fuel (run 48's rule on, rank.c).
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

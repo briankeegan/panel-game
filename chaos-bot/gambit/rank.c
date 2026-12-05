@@ -1170,7 +1170,9 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // 48 thicc s1, both lost in the last 15 s: 22-33 pieces queued, entries and combos clearing 6-18 panels breaking nothing --
   // Training's garbage is scripted, so attack buys no life -- panels down to 13-21, then nothing to break the slab with)
   // (run 51: off, to test it -- run 50 seeds 3-4 survived 5/8 with it, two early losses (chain s4 3860, insane s3 5221))
-  if (0 && (decF.under || decQ.b->ninc > 0) && !x->o.lives && !y->o.lives && x->apBroke <= 0 && y->apBroke <= 0 &&
+  // (run 788: on again -- run 787 8 colours insane s21: 31 lines in its last 3600 frames clearing 233 panels breaking nothing, lost at
+  // 7822; run 785 the same game 24 lines, 154 panels, lost at 8883; the board left nothing to break the next wave with)
+  if ((decF.under || decQ.b->ninc > 0) && !x->o.lives && !y->o.lives && x->apBroke <= 0 && y->apBroke <= 0 &&
       x->o.j.clearedPanels > 0 && y->o.j.clearedPanels > 0 && x->o.j.clearedPanels != y->o.j.clearedPanels) {
     const Judge *keep = x->o.j.clearedPanels < y->o.j.clearedPanels ? x : y, *sp = keep == x ? y : x;
     if (lostOf(sp) - lostOf(keep) < rankSave) return (cmpKey = __LINE__, (keep == x ? -1 : 1));

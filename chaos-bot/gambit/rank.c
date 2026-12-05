@@ -809,10 +809,8 @@ static int lostAlike(const Judge *x, const Judge *y) {
   // r1362, 16608: a cut lost at 158 over a line lost at 414, alike on the walk charged; r1351, 478-513: a ready lost at 160 over 315)
   // (each line's own loss: no walk charged, and no credit for moves after it -- a promise is no loss told: set 86 combo_storm 1, 6846, a
   // toward lost at 218 credited 494 put a break in progress lost at 242 down, the promise never kept and the board lost at 7141)
-  // (run 795: and half a break's time apart near the end -- run 794 combo s22 5683, 8 colours: a hold lost at 106 kept over an entry
-  // lost at 157 (stop 106, nothing living), alike within the break's time 92; lost at 5808)
   { double dx = lostAtOf(x->o.lostAt, x->hold), dy = lostAtOf(y->o.lostAt, y->hold), dlo = dx < dy ? dx : dy, dhi = dx < dy ? dy : dx;
-    if (!x->o.lives && !y->o.lives && dlo >= 0 && dhi < 1e299 && dlo < NEAR_LOSS * rankSave && dhi - dlo >= rankSave / 2) return 0; }
+    if (!x->o.lives && !y->o.lives && dlo >= 0 && dhi < 1e299 && dlo < NEAR_LOSS * rankSave && dhi - dlo >= rankSave) return 0; }
   double lo = lostOf(x) < lostOf(y) ? lostOf(x) : lostOf(y), hi = lostOf(x) < lostOf(y) ? lostOf(y) : lostOf(x);
   int tlo = (int)(lo / rankSave), thi = (int)(hi / rankSave);
   // (run 200: above six colours under garbage, alike only within a quarter of a break's time -- run 199 8 colours, the line put first
@@ -1723,7 +1721,10 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // other already has: the fewer actions for as much garbage decides first, 1'' below)
   // (never an eight left for a nearer line in finish them: the two 4s fired as one -- set 86 combo_storm 1, 2864: a set-up lost at 150
   // over an eight lost at 308, for its walk)
+  // (run 796: and never nearer for NEAR_GAIN frames of the board's life or more where neither lives -- run 791 chain s22 525, 8 colours:
+  // a ready lost at 141 begun nearer kept over a clear lost at 204, alike within the break's time; lost at 3349)
   if ((lx || lostAlike(x, y)) && !x->hold && !y->hold && (x->apBroke > 0) == (y->apBroke > 0) && x->k.nseq && y->k.nseq &&
+      (lx || (diesAt(x) > diesAt(y) ? diesAt(x) - diesAt(y) : diesAt(y) - diesAt(x)) < NEAR_GAIN) &&
       !finishEightBy(x, y) && !finishEightBy(y, x) && !finishBigger(x, y) && !finishBigger(y, x) &&
       !(x->apBroke > 0 && imax(0, x->apBroke) == imax(0, y->apBroke) && lineWalk(x) != lineWalk(y))) {
     int bx = focusBand(x), by = focusBand(y);

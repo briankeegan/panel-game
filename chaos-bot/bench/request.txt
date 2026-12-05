@@ -2530,6 +2530,8 @@
 # run 794 -- FOCUS 8 colours on run 791's bot: no changing minds keeps no dying line breaking nothing under a backlog (rank.c).
 # run 794 result: 8 colours 5/8 (16:12-16:21 ET), off -- back to run 791's bot (b639fa5).
 # run 795 -- FOCUS 8 colours on run 791's bot: near the end, lines half a break's time apart no longer lost alike (rank.c lostAlike).
+# run 795 result: 8 colours 5/8 (16:27-16:36 ET), off (under run 791's 6/8) -- back to run 791's bot (b639fa5). The bar is 8/8.
+# run 796 -- FOCUS 8 colours on run 791's bot: the focus rule no longer decides between two dying lines 30+ frames apart (rank.c).
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

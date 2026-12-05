@@ -278,7 +278,9 @@ static double rankHoldOwn = -1; static int32_t rankHoldClock = -1;
 // (run 785: 8 frames a cell, run 705's, was 16 -- runs 783 and 784 each weighed the board's shape more against the later loss (a board
 // never read no longer the best shape; 32 frames a cell) and 8 colours fell from run 782's 6/8 to 2/8 and 3/8, the deaths sooner (5229-
 // 8480 beside 8712-19573): the shape outweighing the life already at 16)
-#define HOLLOW_FRAMES 8
+// (run 790: 0, the charge off -- 32 frames a cell 3/8 (run 784), 16 6/8 (run 782), 8 6/8 (run 785), and a board never read made no
+// longer the best shape 2/8 (run 783): every weight more on the shape against the later loss lost 8 colours games sooner)
+#define HOLLOW_FRAMES 0
 static int32_t garbageSeen;   // (decide.c: garbage has been on the board or on its way this game -- run 746)
 static int32_t rankHoldTower = -1;   // (the hold's own loss this decision: markIdle)
 static int extCounts(const Judge *x) {
@@ -1170,10 +1172,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // 48 thicc s1, both lost in the last 15 s: 22-33 pieces queued, entries and combos clearing 6-18 panels breaking nothing --
   // Training's garbage is scripted, so attack buys no life -- panels down to 13-21, then nothing to break the slab with)
   // (run 51: off, to test it -- run 50 seeds 3-4 survived 5/8 with it, two early losses (chain s4 3860, insane s3 5221))
-  // (run 789: on again, while the board holds fewer panels than half its cells -- run 787 8 colours insane s21: 31 lines in its last
-  // 3600 frames clearing 233 panels breaking nothing at 28-38 panels, lost at 7822; run 788, the rule on at every count: insane s21
-  // lived, insane s22 lost at 20593 with clears put off at 52-64 panels and 24-34 queued -- a board near full has panels to spare)
-  if (materialOn(decQ.b) * 2 < W * (decQ.b->height ? decQ.b->height : 12) && (decF.under || decQ.b->ninc > 0) && !x->o.lives && !y->o.lives && x->apBroke <= 0 && y->apBroke <= 0 &&
+  if (0 && (decF.under || decQ.b->ninc > 0) && !x->o.lives && !y->o.lives && x->apBroke <= 0 && y->apBroke <= 0 &&
       x->o.j.clearedPanels > 0 && y->o.j.clearedPanels > 0 && x->o.j.clearedPanels != y->o.j.clearedPanels) {
     const Judge *keep = x->o.j.clearedPanels < y->o.j.clearedPanels ? x : y, *sp = keep == x ? y : x;
     if (lostOf(sp) - lostOf(keep) < rankSave) return (cmpKey = __LINE__, (keep == x ? -1 : 1));

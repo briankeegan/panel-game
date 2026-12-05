@@ -3,6 +3,8 @@
 # round of every game, the next round waiting on the slowest game of the last -- a skipped game cost a whole game's time, the 8-game
 # run took 20-25 minutes; the owner, 2026-12-05: "It should be done in 10 minutes"). The skip rule is the owner's (2026-11-27: "if we
 # get a bad runner... we just skip it.... and wait for another"; "Skip by model, not by vendor"); the fourth try plays on whatever it draws.
+# (run 790: the 8370C on the skip list -- run 666 measured it at 1330 units of work a ms, half the 6975P-C's 2750, 2 of 3 answers late;
+# run 788 chain s22 on it parted from run 785's game at 455 on the search's candidates, 13 entries found against 21, lost at 1229)
 name: chaos-bot game
 on:
   workflow_call:
@@ -23,7 +25,7 @@ jobs:
         run: |
           n=${{ fromJSON(inputs.g).n }}
           model=$(lscpu | sed -n 's/^Model name: *//p' | head -1)
-          if [ "1" -lt "4" ] && echo "$model" | grep -Eqi '8573C|7763|9V74'; then
+          if [ "1" -lt "4" ] && echo "$model" | grep -Eqi '8573C|7763|9V74|8370C'; then
             echo "go=false" >> "$GITHUB_OUTPUT"; echo "skipped runner: $model" >> "$GITHUB_STEP_SUMMARY"
             echo "::notice title=game $n::skipped runner: $model (try 1; the game asks for another runner at once)"; exit 0
           fi
@@ -71,7 +73,7 @@ jobs:
         run: |
           n=${{ fromJSON(inputs.g).n }}
           model=$(lscpu | sed -n 's/^Model name: *//p' | head -1)
-          if [ "2" -lt "4" ] && echo "$model" | grep -Eqi '8573C|7763|9V74'; then
+          if [ "2" -lt "4" ] && echo "$model" | grep -Eqi '8573C|7763|9V74|8370C'; then
             echo "go=false" >> "$GITHUB_OUTPUT"; echo "skipped runner: $model" >> "$GITHUB_STEP_SUMMARY"
             echo "::notice title=game $n::skipped runner: $model (try 2; the game asks for another runner at once)"; exit 0
           fi
@@ -119,7 +121,7 @@ jobs:
         run: |
           n=${{ fromJSON(inputs.g).n }}
           model=$(lscpu | sed -n 's/^Model name: *//p' | head -1)
-          if [ "3" -lt "4" ] && echo "$model" | grep -Eqi '8573C|7763|9V74'; then
+          if [ "3" -lt "4" ] && echo "$model" | grep -Eqi '8573C|7763|9V74|8370C'; then
             echo "go=false" >> "$GITHUB_OUTPUT"; echo "skipped runner: $model" >> "$GITHUB_STEP_SUMMARY"
             echo "::notice title=game $n::skipped runner: $model (try 3; the game asks for another runner at once)"; exit 0
           fi
@@ -167,7 +169,7 @@ jobs:
         run: |
           n=${{ fromJSON(inputs.g).n }}
           model=$(lscpu | sed -n 's/^Model name: *//p' | head -1)
-          if [ "4" -lt "4" ] && echo "$model" | grep -Eqi '8573C|7763|9V74'; then
+          if [ "4" -lt "4" ] && echo "$model" | grep -Eqi '8573C|7763|9V74|8370C'; then
             echo "go=false" >> "$GITHUB_OUTPUT"; echo "skipped runner: $model" >> "$GITHUB_STEP_SUMMARY"
             echo "::notice title=game $n::skipped runner: $model (try 4; the game asks for another runner at once)"; exit 0
           fi

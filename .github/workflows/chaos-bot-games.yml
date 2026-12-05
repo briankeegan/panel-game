@@ -90,7 +90,7 @@ jobs:
           for m in re.finditer(r'^game (\d+) .* survived (\d)', t, re.M):
               mod = cpu.get(int(m.group(1)), '?'); tot[mod] = tot.get(mod, 0) + 1; lost[mod] = lost.get(mod, 0) + (1 - int(m.group(2)))
           for mod in sorted(tot, key=lambda k: -tot[k]):
-              flag = '  << SKIP-LIST MODEL (played on the last try)' if re.search(r'8573C|7763|9V74', mod, re.I) else ''
+              flag = '  << SKIP-LIST MODEL (played on the last try)' if re.search(r'8573C|7763|9V74|8370C', mod, re.I) else ''
               print(f'cpu model: {tot[mod]} games, {lost[mod]} lost  {mod}{flag}')
           PY
           { echo '```'; cat report.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

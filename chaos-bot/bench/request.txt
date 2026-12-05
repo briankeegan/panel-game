@@ -2518,6 +2518,8 @@
 # run 788 -- FOCUS 8 colours on run 785's bot: a clear breaking no garbage paid in fuel (run 48's rule on, rank.c).
 # run 788 result: 8 colours 5/8 (15:06-15:15 ET), off -- insane s21 lived; lost combo s21 18337, chain s22 1229, insane s22 20593.
 # run 789 -- FOCUS 8 colours on run 785's bot: run 48's rule while the board holds fewer panels than half its cells (rank.c).
+# run 789 result: 8 colours 4/8 (15:18-15:27 ET), off -- back to run 785's bot (5c73d47).
+# run 790 -- FOCUS 8 colours on run 785's bot: the hollow charge off (rank.c HOLLOW_FRAMES 0); the 8370C runner skipped.
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

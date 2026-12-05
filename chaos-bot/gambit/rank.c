@@ -1583,9 +1583,11 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // break on 57% of decisions under garbage
   // (run 128 measured it off: 4/8 against 5/8 on -- kept on)
   // (run 151: off, measured on the wider search (64 x 6) -- run 128 measured it off at 4/8 against 5/8, within the noise)
-  if (0 && 1 && (lx || lostAlike(x, y)) && imax(0, x->apBroke) == imax(0, y->apBroke)) {
+  // (run 765: the breaks a swap away on again, under garbage only, the matches a swap away left off -- run 758 8 colours insane s21
+  // 10464-12622: columns 2-5 dug under the slabs again and again with no break in reach, the panels 47 to 16 with 16-18 queued, lost at
+  // 14546; insane s21 lost in nine of the eleven runs 752-764)
+  if (decF.under && (lx || lostAlike(x, y)) && imax(0, x->apBroke) == imax(0, y->apBroke)) {
     if (x->o.j.readyBreak != y->o.j.readyBreak) return (cmpKey = __LINE__, (x->o.j.readyBreak > y->o.j.readyBreak ? -1 : 1));
-    if (x->o.j.swapReady != y->o.j.swapReady) return (cmpKey = __LINE__, (x->o.j.swapReady > y->o.j.swapReady ? -1 : 1));
   }
   // (1'h', run 136: of two dying lines breaking nothing, a break a swap away over waiting though lost up to two breaks' time sooner --
   // 2/8 against run 132's 6/8: removed)
@@ -1753,11 +1755,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
         // the set-up first only within WALK_EARN actions of the other, or lost NEAR_GAIN frames later; run 4119, 849: a toward walked 20
         // actions over a hold lost on the same frame)
         int nearEnough = lineWalk(m) - lineWalk(h) <= WALK_EARN || (diesAt(m) - diesAt(h) >= NEAR_GAIN && !m->o.dead);
-        // (run 764: nor, on a quiet board standing seven rows' worth of panels or more, a set-up clearing nothing over a line that clears --
-        // the stack rises a row every ninety frames while set-ups clear none, and the first wave lands on its top: run 763 8 colours thicc
-        // s22, 30 panels to 48 by 455 on set-ups and zips, 50-58 when the slabs came, lost at 2278; run 755 thicc s22 3046, run 762 4054)
-        int quietTall = !decF.under && !garbageComing() && panelsOn(decQ.b) >= 7 * W && !h->hold && h->o.j.clearedPanels > 0 && m->o.j.clearedPanels == 0;
-        if (m->k.nseq && nearEnough && !quietTall && !wastesThree(m) && (!spendsReserve(m) || flattenFree(m)) && (!chaining || (chainReach(m) >= chainReach(h) && !cutsShort(m))))
+        if (m->k.nseq && nearEnough && !wastesThree(m) && (!spendsReserve(m) || flattenFree(m)) && (!chaining || (chainReach(m) >= chainReach(h) && !cutsShort(m))))
           return (cmpKey = __LINE__, (sx ? -1 : 1));
       }
       if (sx && sy && zipOver(x, y)) return (cmpKey = __LINE__, zipOver(x, y));

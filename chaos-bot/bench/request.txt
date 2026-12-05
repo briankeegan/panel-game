@@ -2468,6 +2468,8 @@
 # run 763 -- FOCUS 8 colours, on run 758's bot: a set-up not first over a line lost NEAR_GAIN later clearing more (rank.c).
 # run 763 result: 8 colours 5/8 (09:12-09:21 ET), off; lost thicc s21 9737, combo s22 6868, thicc s22 2278.
 # run 764 -- FOCUS 8 colours, on run 758's bot: a quiet board of 7 rows or more clears before a set-up clearing nothing (rank.c).
+# run 764 result: 8 colours 5/8 (09:23-09:32 ET), off; lost combo s21 10188, insane s21 5307, thicc s22 15976.
+# run 765 -- FOCUS 8 colours, on run 758's bot: under garbage, the line leaving more breaks a swap away (rank.c 1'h).
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

@@ -2550,6 +2550,8 @@
 # run 804 -- FOCUS 8 colours on run 803's bot: the lower tower held to its own board, no next moves credited (rank.c).
 # run 804 result: 8 colours 5/8 (18:20-18:29 ET), KEPT (no worse than run 803's 5/8).
 # run 805 -- FOCUS 8 colours on run 804's bot: BUG FIX, the landing rule never between dead lines (zeroed outcome, landAfter 0) (rank.c).
+# run 805 result: 8 colours 5/8 (18:31-18:40 ET), KEPT (no worse than run 804's 5/8).
+# run 806 -- FOCUS 8 colours on run 805's bot: the line in progress (1'0) never kept judged dead over one that is not (rank.c).
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

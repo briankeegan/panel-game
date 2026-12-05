@@ -1746,7 +1746,9 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // pressed of a line put down is spent from the input window for nothing
   if (x->carried != y->carried && !x->hold && !y->hold && (lx || lostAlike(x, y))) {
     const Judge *c = x->carried ? x : y, *o = x->carried ? y : x;
-    if (lostOf(c) >= lostOf(o) && imax(0, c->apBroke) >= imax(0, o->apBroke) && !(goalLine(o) && !goalLine(c))) return (cmpKey = __LINE__, (x->carried ? -1 : 1));
+    // (run 806: never a line in progress judged dead over one that is not, as NO CHANGING MINDS and run 802's keep ask -- in run 805 this
+    // rule kept a dead line in progress in 95 of its 115 decisions)
+    if (lostOf(c) >= lostOf(o) && imax(0, c->apBroke) >= imax(0, o->apBroke) && !(goalLine(o) && !goalLine(c)) && !(c->o.dead && !o->o.dead)) return (cmpKey = __LINE__, (x->carried ? -1 : 1));
   }
   // 1''. UNDER GARBAGE, THE WINDOW SPENT ON BREAKS: of two that survive alike, a line that breaks before one that breaks nothing, then
   // the one that walks fewer actions -- the hold walks none: under garbage only a break is worth what it spends from the input window,

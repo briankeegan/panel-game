@@ -1129,10 +1129,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // a life bought with stop time spends the panels the next break needs -- run 16 insane_combo_storm s1: 15-24 pieces queued for 1,700
   // frames, panels 40 to 7 on survive lines breaking nothing, then the top-out)
   if (decF.under && decQ.b->ninc > 0 && !x->o.lives && !y->o.lives) {
-    // (run 747: in threes, the narrowest piece, was rows of W -- run 746 8 colours combo s21 and thicc s21 lost under 26-29 queued, the
-    // backlog grown all game (10 at 2400, 15 at 5600, 26 at 10000), breaks of 3-6 cells: a three-, four- or five-wide piece broken read
-    // as no row, the same as breaking nothing)
-    int32_t bx = imax(0, x->apBroke) / 3, by = imax(0, y->apBroke) / 3;
+    int32_t bx = imax(0, x->apBroke) / W, by = imax(0, y->apBroke) / W;
     if (bx != by) {
       const Judge *dig = bx > by ? x : y, *other = dig == x ? y : x;
       if (lostOf(other) - lostOf(dig) < rankSave) return (cmpKey = __LINE__, (dig == x ? -1 : 1));
@@ -1338,7 +1335,13 @@ static int compareJudged(const Judge *x, const Judge *y) {
     int dx = letsDown(x), dy = letsDown(y);
     // (never over a line that breaks garbage -- the line in progress, an entry: letting the garbage down stands in for a break, and that
     // line is one)
-    if (dx != dy) { const Judge *d = dx ? x : y, *o = dx ? y : x; if (!(o->apBroke > 0) && (lostOf(d) >= lostOf(o) || lostAlike(d, o))) return (cmpKey = __LINE__, (dx ? -1 : 1)); }
+    // (run 748: nor near its loss over a line whose own board is lost a break's time later -- the charges are preferences, not losses, as
+    // lostAlike reads them there. Run 747 8 colours chain s21 4801: a let-down lost at 62 over a survive lost at 299 (a chain of 3,
+    // clearing 12, the hollow 30 against 17), the survive's hollow and walk charged below it; lost at 4816)
+    if (dx != dy) { const Judge *d = dx ? x : y, *o = dx ? y : x;
+      double rd = lostAtOf(d->o.lostAt, 0), ro = lostAtOf(o->o.lostAt, 0);
+      int nearLater = !o->o.dead && !d->o.lives && rd >= 0 && rd < NEAR_LOSS * rankSave && (o->o.lives || (ro < 1e299 && ro - rd >= rankSave));
+      if (!(o->apBroke > 0) && !nearLater && (lostOf(d) >= lostOf(o) || lostAlike(d, o))) return (cmpKey = __LINE__, (dx ? -1 : 1)); }
     // (and of two lost alike that break nothing, the one whose board at rest leaves the garbage nearer coming down onto the stack
     // (restOn, outcome.c restOf): a perch built up is a break put further off -- the garbage on two towers over a well, every break
     // walked to it a support at a time)

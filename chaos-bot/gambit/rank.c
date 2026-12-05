@@ -916,7 +916,6 @@ static int finishSafeCombo(const Judge *J, const Judge *o) {
 // set 86 combo_storm 1, 2718-2775: a line of five swaps across the board kept on the credit with five actions left, over a break lost
 // at 478; it was put down at 2805 with the board lost in 20)
 static int lineWalk(const Judge *J);
-static int carryWaitsOut(void);   // (decide.c: the line in progress has waited CARRY_WAITS decisions)
 static int livesOn(const Judge *J) {
   if (J->o.lives) return 1;
   if (!(J->carried && !J->o.dead && J->o.lostAt != NOT_ASKED && J->o.lostAt >= HORIZON)) return 0;
@@ -1897,12 +1896,6 @@ static int compareJudged(const Judge *x, const Judge *y) {
     // -- but of two breaks lost alike that convert the same full rows (2'), the list decides: a combo or chain it does not ask for is the
     // one rule's last clear, after its entries and the three that breaks
     int sameBreak = decF.under && x->apBroke > 0 && y->apBroke > 0 && imax(0, x->apBroke) / W == imax(0, y->apBroke) / W;
-    // (run 733: but a line in progress that has waited out (decide.c carryWaitsOut, CARRY_WAITS decisions for a board that has not
-    // settled) is not put by the list before the same line pressed straight through, breaking as many rows -- the cap is there to end
-    // the wait. Run 732 8 colours combo s22 7914-8085: a 23-cell break waited five decisions, the wait put first by the list each time
-    // over the same line pressed through, the break 6 at 8161, lost at 8892; run 725 thicc s22 7076-7223 four waits, the break gone)
-    if (sameBreak && x->wait != y->wait && x->carried && y->carried && !x->hold && !y->hold && carryWaitsOut())
-      return (cmpKey = __LINE__, (x->wait ? 1 : -1));
     if (x->outside != y->outside && (sameBreak || (!(decF.under && x->apBroke > 0 && y->apBroke > 0) && !(decF.under && !x->spends && !y->spends))) &&
         !((x->hold || y->hold) && (lostOf(x) > lostOf(y) ? lostOf(x) - lostOf(y) : lostOf(y) - lostOf(x)) >= rankSave)) return (cmpKey = __LINE__, (x->outside ? 1 : -1));
   }

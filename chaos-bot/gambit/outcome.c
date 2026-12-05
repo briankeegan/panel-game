@@ -230,7 +230,11 @@ static Outcome outcomeOf(const int32_t *seq, int n, int settled, int waitAt, int
           // (run 724: and every cell of garbage at rest with nothing under it -- the slab's underside no panel touches, where no clear can
           // reach it: run 723 8 colours combo s21 10189-10869, the slab on row 12 over columns 2-4 dug from row 11 to 8, one panel under it,
           // nothing broken for 900 frames with 19-27 queued; lost at 10900)
+          // (run 734: and the steps between neighbouring columns, summed -- a cliff as well as a canyon: run 733 8 colours combo s21 10632-10975,
+          // columns 3-6 dug to rows 5-7 under a slab on 1-2 at rows 9-10, lost at 11272; runs 731-732 chain s21 the same. The canyon
+          // between walls (runs 729, 731, 732) reads nothing where the low side runs to the edge)
           { int32_t v = 0; for (int i = 0; i < W; i++) v += top - s[i];
+            for (int c = 1; c < W; c++) v += h[c] > h[c + 1] ? h[c] - h[c + 1] : h[c + 1] - h[c];
             for (int c = 1; c <= W; c++) for (int r = 2; r < eb->nrows; r++) { const int32_t *f = eb->p[r][c].f, *u = eb->p[r - 1][c].f;
               if (f[ISGARBAGE] && f[STATE] != FALLING && !u[COLOR] && !u[ISGARBAGE]) v++; }
             o.towerAfter = v; } } }

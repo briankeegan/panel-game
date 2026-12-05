@@ -1,4 +1,4 @@
-run 47532410335, as of 2026-12-05T16:19:03Z
+run 47532410335, as of 2026-12-05T16:21:07Z
 opponent topped out: clock 4500 stopWatch 4312 stop 12 pre-stop 0 shake 11 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 garbage landed: our stopWatch 4317 clock 4505, transits in flight before this frame {4317}, opponent copy 1 frames behind, rollbacks so far 0
 REPLAY {"settings":{"engineVersion":"049","rules":{"stackOverConditions":{"HEALTH":0},"doCountdown":true,"stackSetupModifications":[],"stackWinConditions":[],"matchWinRuleset":[{"GAME_OVER_CLOCK":"HIGHEST"}],"matchEndConditions":{"STACKS_ACTIVE":1}},"metadata":{"completed":false,"stageId":"pa_stages
@@ -150,12 +150,6 @@ memory after match: rss 9135000 kB, threads 9, lua 42546 kB
 game about to start: both players are ready
 set over: the room is closed, back in the lobby
 --- publish (the last 30 lines) ---
-[publish] 8 games finished so far; between two games of a set; the last publish 60 s ago
-[publish] publishing the games so far (8 finished)
-[publish] run 47532410335: 1 games added (s36, c4559764, 8 new replays)
-[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
-live: {"state":"playing","opp":"Zanon","since":1796487223,"at":1796487223}
-[publish] asked for the Cloudflare Pages copy
 [publish] published (attempt 1)
 live: {"state":"lobby","opp":null,"since":1796487337,"at":1796487337}
 live: {"state":"playing","opp":"Zanon","since":1796487341,"at":1796487341}
@@ -180,3 +174,9 @@ live: {"state":"playing","opp":"Zanon","since":1796487453,"at":1796487453}
 [publish] asked for the Cloudflare Pages copy
 [publish] published (attempt 1)
 live: {"state":"lobby","opp":null,"since":1796487510,"at":1796487510}
+[publish] 12 games finished so far; the set is over; the last publish 60 s ago
+[publish] publishing the games so far (12 finished)
+[publish] run 47532410335: 1 games added (s36, c4559764, 12 new replays)
+[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 1)

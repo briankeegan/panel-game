@@ -1732,10 +1732,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
       // (run 638: above six colours, only while the stop left is a three's award or more -- a new award replaces what is left, so a clear
       // pressed then buys nothing, but under it a clear's stop is stop bought: run 637, the hold put before a fallback 270 times, 75 of
       // them with under 60 frames of stop left)
-      // (run 755: and only on a board holding fewer than eight rows' worth of panels -- a full board's clear is the room the next wave
-      // lands in, whatever stop it replaces: gate 752 8 colours insane s21 13654 held at 59 panels, run 754 combo s21 7600 held at 64,
-      // each by this rule over a clear lost no sooner; both lost full)
-      if (fx != fy && panelsOn(decQ.b) < 8 * W && !(1 && imax(decQ.b->stopTime + decQ.b->preStopTime, decQ.b->shakeTime) < STOP_THREE)) return (cmpKey = __LINE__, (fx ? 1 : -1));
+      if (fx != fy && !(1 && imax(decQ.b->stopTime + decQ.b->preStopTime, decQ.b->shakeTime) < STOP_THREE)) return (cmpKey = __LINE__, (fx ? 1 : -1));
       // (and a swap toward an eight, lost no sooner and the reserve kept, before the wait -- set up between moves: rank.c nearerEight)
       int ex = nearerEight(x, y), ey = nearerEight(y, x);
       if (ex != ey) return (cmpKey = __LINE__, (ex ? -1 : 1));

@@ -1391,7 +1391,10 @@ static int compareJudged(const Judge *x, const Judge *y) {
     // a perched slab leaves the slab at the top. Run 750 8 colours chain s22 14021: 60 panels at row 11, 19 queued, a toward lost at 110
     // (hollow 10) over an entry clearing 9 in a chain of 3 lost at 197 (hollow 19); lost at 14283 on 56 panels)
     int lowerTop = lo->o.topAfter >= 0 && hi->o.topAfter >= 0 && hi->o.topAfter < lo->o.topAfter;
-    if (diesAt(lo) + TOWER_TOL >= diesAt(hi) && !lowerTop) return (cmpKey = __LINE__, (lo == x ? -1 : 1));
+    // (run 804: the lower tower held to its own board, no next moves credited -- a promise never beats a life: run 803 8 colours combo s22
+    // 1678, a carry_wait lost at 234 promising 399 (tower 16) put over an entry lost at 470 throwing an 8 in a chain of 3 (tower 30);
+    // lost at 2031)
+    if ((1 ? lostAtOf(lo->o.lostAt, lo->hold) : diesAt(lo)) + TOWER_TOL >= diesAt(hi) && !lowerTop) return (cmpKey = __LINE__, (lo == x ? -1 : 1));
   }
   // (run 636: and of two that both live, two rows or more apart (run 637: a row -- at two it decided 2 decisions in run 636) -- the
   // tower is built while the board lives: run 634 chain s22 7591,

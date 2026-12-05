@@ -2508,6 +2508,8 @@
 # run 783 -- FOCUS 8 colours: a shape not read is not the best shape (outcome.c: dead/late lines' top, landing, hollow -1).
 # run 783 result: 8 colours 2/8 (14:15-14:24 ET), off -- back to run 782's bot (774dda5).
 # run 784 -- FOCUS 8 colours on run 782's bot: the hollow charged 32 frames a cell, was 16 (rank.c HOLLOW_FRAMES).
+# run 784 result: 8 colours 3/8 (14:25-14:35 ET), off -- back to run 782's bot (774dda5).
+# run 785 -- FOCUS 8 colours on run 782's bot: the hollow charged 8 frames a cell, was 16 (rank.c HOLLOW_FRAMES).
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

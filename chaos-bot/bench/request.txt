@@ -2596,11 +2596,13 @@
 # run 827 -- FOCUS Line Clear (7/8, 15:6 s35 at the wall at r814) on run 824's bot + time attack's top 11, was 10. Kept if no worse than 7/8
 # run 827 result: Line Clear 6/8, REJECTED.
 # run 828 -- FOCUS Line Clear (7/8, 15:6 s35 at the wall at r814) on run 824's bot + time attack's top 9, was 10. Kept if no worse than 7/8
-challenge 35 9 9 1 21600 10 challenge=15:3
-challenge 35 9 9 1 21600 10 challenge=15:4
-challenge 35 9 9 1 21600 10 challenge=15:5
-challenge 35 9 9 1 21600 10 challenge=15:6
-challenge 36 9 9 1 21600 10 challenge=15:3
-challenge 36 9 9 1 21600 10 challenge=15:4
-challenge 36 9 9 1 21600 10 challenge=15:5
-challenge 36 9 9 1 21600 10 challenge=15:6
+# run 828 result: Line Clear 8/8, KEPT.
+# run 829 -- FOCUS training_random (7/8, gate 798; games 4 and 8 lost to the queue) on run 828's bot + the queue's top-row rule from 25 waiting, was 35. Kept if no worse than 7/8
+training_random 39 8 8 1 21600 10
+training_random 39 9 9 1 21600 10
+training_random 39 10 10 1 21600 10
+training_random 39 11 11 1 21600 10
+training_random 40 8 8 1 21600 10
+training_random 40 9 9 1 21600 10
+training_random 40 10 10 1 21600 10
+training_random 40 11 11 1 21600 10

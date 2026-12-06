@@ -602,7 +602,10 @@ static int cutsShort(const Judge *J) {
 #define FLAT_ROWS 2
 #define CHAOS_QUEUE_LIMIT 50   // (the chaos queue limit, as decide.c names it)
 #define QUEUE_LAST 6    // (run 105: pieces short of the queue's limit from which the top row is emptied whatever the lines' losses)
-#define QUEUE_ROOM 15   // (run 100: pieces short of the queue's limit from which the top row is kept empty)
+#define QUEUE_ROOM 25   // (run 100: pieces short of the queue's limit from which the top row is kept empty)
+                        // (run 829: 25, was 15 -- runs 819-825 training_random games 4 and 8 lost to the queue, not the health: 825 g4
+                        // waiting 25+ from ~7500 and 35+ from ~12900, fifty at 20615 with health 12 left; g8 25+ from ~9400, 35+ from
+                        // ~11400, fifty at 19796; game 1 kept 5-16 all game)
 #define GAP_CELLS 3   // (1'g: three empty cells under the garbage, a column half dug out, or three columns a row each)
 #define BREAK_WALK 20   // the actions a break's line is pressed in, as the allowance keeps them (an estimate: a few swaps and their walks)
 static int downtime(void) {

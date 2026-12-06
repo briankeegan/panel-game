@@ -1,14 +1,4 @@
-run 47579776551, as of 2026-12-06T01:56:35Z
-opponent topped out: clock 7560 stopWatch 7372 stop 89 pre-stop 0 shake 0 health 66, top rows r12=000ggg r11=gggggg r10=gggggg
-opponent topped out: clock 7590 stopWatch 7402 stop 59 pre-stop 0 shake 0 health 66, top rows r12=000ggg r11=gggggg r10=gggggg
-opponent topped out: clock 7620 stopWatch 7432 stop 29 pre-stop 0 shake 0 health 66, top rows r12=000ggg r11=gggggg r10=gggggg
-opponent topped out: clock 7650 stopWatch 7462 stop 25 pre-stop 104 shake 0 health 66, top rows r12=000ggg r11=gggggg r10=gggggg
-opponent topped out: clock 7680 stopWatch 7492 stop 25 pre-stop 74 shake 0 health 66, top rows r12=000ggg r11=gggggg r10=gggggg
-opponent topped out: clock 7710 stopWatch 7522 stop 25 pre-stop 44 shake 0 health 66, top rows r12=000ggg r11=gggggg r10=gggggg
-opponent topped out: clock 7740 stopWatch 7552 stop 25 pre-stop 14 shake 0 health 66, top rows r12=000ggg r11=gggggg r10=gggggg
-garbage landed: our stopWatch 7567 clock 7755, transits in flight before this frame {}, opponent copy 0 frames behind, rollbacks so far 0
-opponent topped out: clock 7770 stopWatch 7582 stop 9 pre-stop 0 shake 0 health 66, top rows r12=000ggg r11=gggggg r10=gggggg
-opponent topped out: clock 7800 stopWatch 7612 stop 150 pre-stop 64 shake 0 health 66, top rows r12=000ggg r11=gggggg r10=gggggg
+run 47579776551, as of 2026-12-06T01:58:39Z
 opponent topped out: clock 7830 stopWatch 7642 stop 150 pre-stop 34 shake 0 health 66, top rows r12=000ggg r11=gggggg r10=gggggg
 opponent topped out: clock 7860 stopWatch 7672 stop 150 pre-stop 4 shake 0 health 66, top rows r12=000ggg r11=gggggg r10=gggggg
 opponent topped out: clock 7890 stopWatch 7702 stop 124 pre-stop 0 shake 0 health 66, top rows r12=000ggg r11=gggggg r10=gggggg
@@ -149,8 +139,17 @@ game about to start: both players are ready
 set over: the room is closed, back in the lobby
 game about to start: both players are ready
 set over: the room is closed, back in the lobby
+game about to start: both players are ready
+match opponent: thebfin314
+match start: building the match (seed nil, stage nil, opponent ?)
+match start: the match is built
+match start: the match is started
+match start: gambit: creating the link
+match start: gambit: the link is created
+match start: gambit: the link is starting the match
+match start: gambit: the link has started the match
+both ready — match starting
 --- publish (the last 30 lines) ---
-[publish] 7 games finished so far; between two games of a set; the last publish 60 s ago
 [publish] publishing the games so far (7 finished)
 [publish] run 47579776551: 1 games added (s38, c4559764, 7 new replays)
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
@@ -180,3 +179,4 @@ live: {"state":"lobby","opp":null,"since":1796516835,"at":1796516835}
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] asked for the Cloudflare Pages copy
 [publish] published (attempt 1)
+live: {"state":"playing","opp":"thebfin314","since":1796522313,"at":1796522313}

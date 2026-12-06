@@ -1531,14 +1531,6 @@ static int compareJudged(const Judge *x, const Judge *y) {
       !x->o.dead && !y->o.dead && x->apBroke <= 0 && y->apBroke <= 0 && x->o.j.clearedPanels != y->o.j.clearedPanels &&
       (lostOf(x) > lostOf(y) ? lostOf(x) - lostOf(y) : lostOf(y) - lostOf(x)) < rankSave)
     return (cmpKey = __LINE__, (x->o.j.clearedPanels < y->o.j.clearedPanels ? -1 : 1));
-  // (run 823: UNDER GARBAGE WITH MORE ON ITS WAY, ROOM FOR IT -- as 1c' for two that live: of two that both die, neither judged dead,
-  // breaking the same rows, lost within a break's time of each other, the one leaving the stack's top two rows or more lower. The loss
-  // read is the board with the garbage told so far; what comes after lands on what the line leaves. Runs 819-822 training_random games
-  // 4 and 8: lines judged lost 208-482 frames out, each lost 88-123 once the next piece was told (822 g4 17708-17748), lost 15255-21552)
-  if (!lx && !ly && decF.under && garbageComing() && !x->o.lives && !y->o.lives && !x->o.dead && !y->o.dead &&
-      imax(0, x->apBroke) / W == imax(0, y->apBroke) / W && x->o.topAfter >= 0 && y->o.topAfter >= 0 &&
-      iabs(x->o.topAfter - y->o.topAfter) >= 2 && (lostOf(x) > lostOf(y) ? lostOf(x) - lostOf(y) : lostOf(y) - lostOf(x)) < rankSave)
-    return (cmpKey = __LINE__, (x->o.topAfter - y->o.topAfter));
   if (!lx && !lostAlike(x, y) && !boughtWithPanels(x, y) && !goalNoSooner && lostOf(x) != lostOf(y)) return (cmpKey = __LINE__, (lostOf(y) > lostOf(x) ? 1 : -1));
   // (neither lives, lost alike, under garbage, the window short) OF TWO BREAKS, THE CHEAPER: the game allows 76 actions in 600 frames, a
   // block lands every 100-150 in factory and a break walks 15-25 -- once the window holds less than three breaks' walks, the break that
@@ -1982,12 +1974,16 @@ static int compareJudged(const Judge *x, const Judge *y) {
     // (lostAlike) the hold put first by the list is the board left to the frame it dies, the tower growing while a line that lives on waits
     // -- nor a line the judge finds dead on the way in the list over one outside it that is not, lost later: the list's ask is not met by a
     // line that dies before it ends (run 812 BALL chain_garbage 1, 14176: a break_line dead at 159 over an extend lost at 270)
+    // (run 824: nor, of two that break nothing, one in the list lost a break's time or more sooner than one outside it not dead -- run
+    // 816 Challenge 11:8 s42 6473: a level lost at 115 over a toward lost at 301; 11 such in the game, lost at 7479. Run 821's wider
+    // form, every line lost sooner, broke training_random)
     // -- but of two breaks lost alike that convert the same full rows (2'), the list decides: a combo or chain it does not ask for is the
     // one rule's last clear, after its entries and the three that breaks
     int sameBreak = decF.under && x->apBroke > 0 && y->apBroke > 0 && imax(0, x->apBroke) / W == imax(0, y->apBroke) / W;
     if (x->outside != y->outside && (sameBreak || (!(decF.under && x->apBroke > 0 && y->apBroke > 0) && !(decF.under && !x->spends && !y->spends))) &&
         !((x->hold || y->hold) && (lostOf(x) > lostOf(y) ? lostOf(x) - lostOf(y) : lostOf(y) - lostOf(x)) >= rankSave) &&
-        !((x->outside ? y : x)->o.dead && !(x->outside ? x : y)->o.dead && lostOf(x->outside ? x : y) > lostOf(x->outside ? y : x)))
+        !((x->outside ? y : x)->o.dead && !(x->outside ? x : y)->o.dead && lostOf(x->outside ? x : y) > lostOf(x->outside ? y : x)) &&
+        !(!(x->outside ? x : y)->o.dead && x->apBroke <= 0 && y->apBroke <= 0 && lostOf(x->outside ? x : y) - lostOf(x->outside ? y : x) >= rankSave))
       return (cmpKey = __LINE__, (x->outside ? 1 : -1));
   }
   // 5a. TWO THAT LIVE: the list before the material -- a board that lives either way throws the attack the list asks, not the cheaper

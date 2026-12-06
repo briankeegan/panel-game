@@ -1073,7 +1073,9 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // break's time sooner or more (judge.c dropAt: the line's end, its stop and shake after) -- stop time holds the queue back. Runs 819-832
   // training_random games 4 and 8 lost to fifty waiting with health 11-12 left, living on stop time; run 832 left the board alone 50-57
   // times a game and the queue still rose 33 to 47 over the last 5000 frames)
-  if (decQ.b->ninc >= CHAOS_QUEUE_LIMIT - QUEUE_ROOM && !x->o.dead && !y->o.dead && iabs(x->o.j.dropAt - y->o.j.dropAt) >= rankSave / 2 &&
+  // (run 834: from 25 waiting, was 35 -- run 833 game 8 s40: 33 waiting at ~10400, 39 at ~11400, fifty at 14734 with health 13; the key
+  // decided 9 decisions there, 21 in game 4 that lived)
+  if (decQ.b->ninc >= CHAOS_QUEUE_LIMIT - 25 && !x->o.dead && !y->o.dead && iabs(x->o.j.dropAt - y->o.j.dropAt) >= rankSave / 2 &&
       ((x->o.lives && y->o.lives) || (!x->o.lives && !y->o.lives && (lostOf(x) > lostOf(y) ? lostOf(x) - lostOf(y) : lostOf(y) - lostOf(x)) < rankSave)))
     return (cmpKey = __LINE__, (x->o.j.dropAt - y->o.j.dropAt));
   // (run 117, CHAOS, ABOVE SIX COLOURS, NO CANYON DUG FOR NOTHING: under garbage, of two lines that break the same garbage -- none -- the

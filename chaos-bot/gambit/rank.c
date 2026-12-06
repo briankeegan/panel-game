@@ -1147,7 +1147,10 @@ static int compareJudged(const Judge *x, const Judge *y) {
     int32_t bx = imax(0, x->apBroke) / W, by = imax(0, y->apBroke) / W;
     if (bx != by) {
       const Judge *dig = bx > by ? x : y, *other = dig == x ? y : x;
-      if (lostOf(other) - lostOf(dig) < rankSave) return (cmpKey = __LINE__, (dig == x ? -1 : 1));
+      // (run 817: never a dig judged dead over a live line lost no sooner -- narrower than run 807's (every dead dig over a live line,
+      // 8 colours 3/8): gate 798 NST thicc s32 10331, a dead break of 6 lost at 199 over a live entry lost at 211; 10349 a dead carry
+      // lost at 181 over an entry lost at 211; lost at 11843)
+      if (lostOf(other) - lostOf(dig) < rankSave && !(dig->o.dead && !other->o.dead && lostOf(other) >= lostOf(dig))) return (cmpKey = __LINE__, (dig == x ? -1 : 1));
     }
   }
   // (CHAOS, STOP TIME IS A MAX, NOT A SUM: a new award only replaces what is left (checkMatches.lua awardStopTime), so panels cleared

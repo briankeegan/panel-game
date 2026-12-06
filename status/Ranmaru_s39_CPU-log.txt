@@ -1,4 +1,4 @@
-run 47601065895, as of 2026-12-06T05:53:12Z
+run 47601065895, as of 2026-12-06T05:55:17Z
 match start: building the match (seed nil, stage nil, opponent ?)
 match start: the match is built
 match start: the match is started
@@ -150,12 +150,6 @@ memory after match: rss 9696436 kB, threads 9, lua 43288 kB
 game about to start: both players are ready
 set over: the room is closed, back in the lobby
 --- publish (the last 30 lines) ---
-[publish] run 47601065895: 1 games added (s39, c4559764, 13 new replays)
-[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
-live: {"state":"playing","opp":"Spyda1221","since":1796536087,"at":1796536087}
-[publish] asked for the Cloudflare Pages copy
-[publish] published (attempt 1)
-[publish] 14 games finished so far; between two games of a set; the last publish 76 s ago
 [publish] publishing the games so far (14 finished)
 live: {"state":"lobby","opp":null,"since":1796536165,"at":1796536165}
 [publish] run 47601065895: 1 games added (s39, c4559764, 14 new replays)
@@ -180,3 +174,9 @@ live: {"state":"playing","opp":"Spyda1221","since":1796536276,"at":1796536276}
 [publish] asked for the Cloudflare Pages copy
 [publish] published (attempt 1)
 live: {"state":"lobby","opp":null,"since":1796536375,"at":1796536375}
+[publish] 17 games finished so far; the set is over; the last publish 60 s ago
+[publish] publishing the games so far (17 finished)
+[publish] run 47601065895: 1 games added (s39, c4559764, 17 new replays)
+[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 1)

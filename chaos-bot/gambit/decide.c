@@ -363,6 +363,7 @@ static int readBoard_(Read *R) {
   // nothing, the garbage tower 15 to 38, lost at 2395)
   R->belowFloor = R->keepOn && R->keep.t[KEEP_MATERIAL].op ? !test(F->v[FACT_US_MATERIAL], R->keep.t[KEEP_MATERIAL]) :
                   F->v[FACT_US_MATERIAL] < MATERIAL_FLOOR;
+  floorMat = R->keepOn && R->keep.t[KEEP_MATERIAL].op ? -1 : MATERIAL_FLOOR;   // (run 811: the floor read on the board a line leaves too)
   theList = R->list; listOn = 1; decF.belowFloor = R->belowFloor;
   // (an eight is set up ahead wherever some mode asks one -- outcome.c twinAfter, rank.c 7d)
   twinWanted = 0;

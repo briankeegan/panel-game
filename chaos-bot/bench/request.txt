@@ -2560,6 +2560,8 @@
 # run 809 -- THE GATE: all 88 games on run 808's bot.
 # run 809 -- THE GATE cancelled at 19:27 ET (the owner: one mode at a time, at 7/8 straight to the next worst, no gate).
 # run 810 -- FOCUS BALL (5/8 at gate 798) on run 808's bot + the plan kept's tower exception never for a dead line. Kept if no worse than 5/8.
+# run 810 result: BALL 7/8 (lost insane s33 3815), KEPT -- every mode 7/8 or better; BALL stays the focus (earliest loss).
+# run 811 -- BALL on run 810's bot + below the floor (or leaving it below), of two living lines the one keeping 3+ more panels first. Kept if no worse than 7/8.
 chain_garbage 33 9 9 1 21600 10 mode=4
 combo_storm 33 9 9 1 21600 10 mode=4
 thicc_combo_storm 33 9 9 1 21600 10 mode=4

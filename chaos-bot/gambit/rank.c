@@ -841,6 +841,9 @@ static int32_t cmpKey;
 // (THE NEXT BREAK'S PANELS: under garbage below the floor, the panels a break leaves under the lowest garbage once everything shown has
 // landed -- what the next break is made of; -1 not known)
 static int32_t panelsLeft(const Judge *J) { return J->o.j.readyMat >= 0 ? J->o.j.readyMat : J->o.matLeft; }
+static int32_t floorMat = -1;   // the material floor's panels where the rules set none (decide.c sets it each decision), -1: the rules' own
+// (run 811: a line that leaves the board below the floor -- the floor read on the board the line leaves, not only the board it starts from)
+static int leavesBelow(const Judge *J) { int32_t p = panelsLeft(J); return floorMat >= 0 && p >= 0 && p < floorMat; }
 static int shortOfPanels(const Judge *x, const Judge *y) {
   return decF.under && decF.belowFloor && x->apBroke > 0 && y->apBroke > 0 && panelsLeft(x) >= 0 && panelsLeft(y) >= 0 &&
          iabs(panelsLeft(x) - panelsLeft(y)) >= 3;
@@ -1215,6 +1218,13 @@ static int compareJudged(const Judge *x, const Judge *y) {
       lx = ly = 1;
     }
   }
+  // 1. (both live) BELOW THE FLOOR, THE PANELS KEPT (run 811; the owner: keep enough panels to break the garbage): of two that live,
+  // the board below the material floor or either leaving it below, the one that leaves three panels or more beyond the other first --
+  // a life bought with the panels is the next wave met with none. Run 810 BALL insane s33 3510-3774: living chains breaking nothing
+  // carried and kept, the panels 46 to 20, the next wave told, every line lost, lost at 3815 with 8
+  if (lx && ly && x->o.lives && y->o.lives && (decF.belowFloor || leavesBelow(x) || leavesBelow(y)) && panelsLeft(x) >= 0 && panelsLeft(y) >= 0 &&
+      iabs(panelsLeft(x) - panelsLeft(y)) >= 3)
+    return (cmpKey = __LINE__, (panelsLeft(y) - panelsLeft(x)));
   // 1. THE PLAN KEPT (the owner: changing plans is wasteful): the line in progress on the board it was planned on -- nothing told since,
   // itself still judged lost on the frame it was judged when played (carriedSame) -- its board standing a break's time, is not put down for another line found this time: every action spent on it
   // is thrown away. Only for a line that breaks more garbage -- as seen, or as the line makes it -- or outlives it by a break's time

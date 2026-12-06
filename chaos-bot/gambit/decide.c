@@ -361,9 +361,13 @@ static int readBoard_(Read *R) {
   // so every rule written for a board below it (the break's material kept, bought with panels, two breaks short of panels) never ran:
   // with no floor in the rules, below MATERIAL_FLOOR panels, run 5's. Gate 798 8 colours combo s22: panels 58 to 24 in clears breaking
   // nothing, the garbage tower 15 to 38, lost at 2395)
+  // (run 814: the floor where the rules set none (run 799's) only with garbage on the board or on its way -- the panels kept are the next break's, and with none to break a
+  // clear that breaks nothing is the attack itself. Run 813 Line Clear 4/8, every stage slower than gate 798's (15:4 s35 6094 against
+  // 4571), the board below the floor in 55-70% of its decisions with no garbage on it: every attack below it outside the list)
+  int floorNear = (!theTables.underIgnore && F->known[FACT_US_CONTACT]) || garbageComing();
   R->belowFloor = R->keepOn && R->keep.t[KEEP_MATERIAL].op ? !test(F->v[FACT_US_MATERIAL], R->keep.t[KEEP_MATERIAL]) :
-                  F->v[FACT_US_MATERIAL] < MATERIAL_FLOOR;
-  floorMat = R->keepOn && R->keep.t[KEEP_MATERIAL].op ? -1 : MATERIAL_FLOOR;   // (run 811: the floor read on the board a line leaves too)
+                  floorNear && F->v[FACT_US_MATERIAL] < MATERIAL_FLOOR;
+  floorMat = !floorNear || (R->keepOn && R->keep.t[KEEP_MATERIAL].op) ? -1 : MATERIAL_FLOOR;   // (run 811: the floor read on the board a line leaves too)
   theList = R->list; listOn = 1; decF.belowFloor = R->belowFloor;
   // (an eight is set up ahead wherever some mode asks one -- outcome.c twinAfter, rank.c 7d)
   twinWanted = 0;

@@ -1,26 +1,4 @@
-run 47601065895, as of 2026-12-06T05:40:42Z
-match against id: 10757
-match over — bot won (pace: worst 0.23 frames off schedule); waiting for a rematch
-memory after match: rss 8092600 kB, threads 9, lua 43521 kB
-game about to start: both players are ready
-set over: the room is closed, back in the lobby
-game about to start: both players are ready
-match opponent: Spyda_89_PERCENT
-match start: building the match (seed nil, stage nil, opponent ?)
-match start: the match is built
-match start: the match is started
-match start: gambit: creating the link
-match start: gambit: the link is created
-match start: gambit: the link is starting the match
-match start: gambit: the link has started the match
-both ready — match starting
-REPLAY {"mine":1,"inputs":[["A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A",
-engine rolled our stack back 0 times for late garbage this match
-match against: Spyda_89_PERCENT
-match against id: 6775
-match over — bot won (pace: worst 0.26 frames off schedule); waiting for a rematch
-memory after match: rss 8186804 kB, threads 9, lua 42961 kB
-game about to start: both players are ready
+run 47601065895, as of 2026-12-06T05:42:47Z
 set over: the room is closed, back in the lobby
 game about to start: both players are ready
 match opponent: Spyda_89_PERCENT
@@ -149,20 +127,29 @@ match start: gambit: the link has started the match
 both ready — match starting
 garbage landed: our stopWatch 406 clock 594, transits in flight before this frame {451}, opponent copy 1 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 451 clock 639, transits in flight before this frame {451}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 890 clock 1078, transits in flight before this frame {907}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 901 clock 1089, transits in flight before this frame {907}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 908 clock 1096, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 915 clock 1103, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+opponent topped out: clock 1680 stopWatch 1492 stop 62 pre-stop 71 shake 71 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 1710 stopWatch 1522 stop 62 pre-stop 51 shake 41 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 1740 stopWatch 1552 stop 62 pre-stop 21 shake 11 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 1770 stopWatch 1582 stop 53 pre-stop 0 shake 63 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 1800 stopWatch 1612 stop 23 pre-stop 0 shake 33 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+garbage landed: our stopWatch 1630 clock 1818, transits in flight before this frame {1630,1657}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1942 clock 2130, transits in flight before this frame {}, opponent copy 3 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1947 clock 2135, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+opponent topped out: clock 2160 stopWatch 1972 stop 0 pre-stop 0 shake 47 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 2190 stopWatch 2002 stop 0 pre-stop 0 shake 17 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+REPLAY {"mine":1,"inputs":[["A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A",
+engine rolled our stack back 0 times for late garbage this match
+match against: Spyda_89_PERCENT
+match against id: 6775
+match over — bot won (pace: worst 0.29 frames off schedule); waiting for a rematch
+memory after match: rss 8534684 kB, threads 9, lua 42969 kB
+game about to start: both players are ready
+set over: the room is closed, back in the lobby
 --- publish (the last 30 lines) ---
-live: {"state":"lobby","opp":null,"since":1796529470,"at":1796529470}
-[publish] asked for the Cloudflare Pages copy
-[publish] published (attempt 1)
-live: {"state":"playing","opp":"Spyda_89_PERCENT","since":1796535441,"at":1796535441}
-[publish] 8 games finished so far; between two games of a set; the last publish 5975 s ago
-[publish] publishing the games so far (8 finished)
-live: {"state":"lobby","opp":null,"since":1796535452,"at":1796535452}
-[publish] run 47601065895: 1 games added (s39, c4559764, 8 new replays)
-[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
-live: {"state":"playing","opp":"Spyda_89_PERCENT","since":1796535456,"at":1796535456}
-[publish] asked for the Cloudflare Pages copy
-[publish] published (attempt 1)
-live: {"state":"lobby","opp":null,"since":1796535498,"at":1796535498}
 live: {"state":"playing","opp":"Spyda_89_PERCENT","since":1796535502,"at":1796535502}
 [publish] 9 games finished so far; the set is over; the last publish 60 s ago
 [publish] publishing the games so far (9 finished)
@@ -180,3 +167,16 @@ live: {"state":"playing","opp":"Spyda_89_PERCENT","since":1796535560,"at":179653
 [publish] published (attempt 1)
 live: {"state":"lobby","opp":null,"since":1796535601,"at":1796535601}
 live: {"state":"playing","opp":"Spyda_89_PERCENT","since":1796535626,"at":1796535626}
+[publish] 11 games finished so far; between two games of a set; the last publish 60 s ago
+[publish] publishing the games so far (11 finished)
+[publish] run 47601065895: 1 games added (s39, c4559764, 11 new replays)
+live: {"state":"lobby","opp":null,"since":1796535661,"at":1796535661}
+[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 1)
+[publish] 12 games finished so far; the set is over; the last publish 60 s ago
+[publish] publishing the games so far (12 finished)
+[publish] run 47601065895: 1 games added (s39, c4559764, 12 new replays)
+[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 1)

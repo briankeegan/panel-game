@@ -2588,11 +2588,13 @@
 # run 823 -- FOCUS training_random (7/8, s40 17284 at gate 798) on run 818's bot + under garbage with more on its way, of two dying lines alike the lower top. Kept if no worse than 7/8
 # run 823 result: training_random 6/8, REJECTED. Games 4 and 8 lost in all of 819-823; training_random left at 7/8 (gate 798) to come back to.
 # run 824 -- FOCUS Challenge (7/8, 11:8 s42 7479 at r816) on run 818's bot + list before outside not between two that break nothing where the list's is lost a break's time sooner. Kept if no worse than 7/8
-challenge 41 9 9 1 21600 10 challenge=11:5
-challenge 41 9 9 1 21600 10 challenge=11:6
-challenge 41 9 9 1 21600 10 challenge=11:7
-challenge 41 9 9 1 21600 10 challenge=11:8
-challenge 42 9 9 1 21600 10 challenge=11:5
-challenge 42 9 9 1 21600 10 challenge=11:6
-challenge 42 9 9 1 21600 10 challenge=11:7
-challenge 42 9 9 1 21600 10 challenge=11:8
+# run 824 result: Challenge 8/8, KEPT.
+# run 825 -- FOCUS training_random (7/8, s40 17284 at gate 798) on run 824's bot + room for garbage told: two that live, the lower top, under garbage too. Kept if no worse than 7/8
+training_random 39 8 8 1 21600 10
+training_random 39 9 9 1 21600 10
+training_random 39 10 10 1 21600 10
+training_random 39 11 11 1 21600 10
+training_random 40 8 8 1 21600 10
+training_random 40 9 9 1 21600 10
+training_random 40 10 10 1 21600 10
+training_random 40 11 11 1 21600 10

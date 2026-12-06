@@ -2568,6 +2568,8 @@
 # run 813 -- FOCUS LINE CLEAR (7/8 at gate 798; 15:6 s36 lost at the wall in every run since 767) on run 812's bot + the hold never the line that keeps to the mode. Kept if no worse than 7/8.
 # run 813 result: Line Clear 4/8 (15:5, 15:6 both seeds at the wall), REJECTED -- back to run 812's bot.
 # run 814 -- Line Clear on run 812's bot + the floor where the rules set none only with garbage on the board or on its way. Kept if no worse than 7/8.
+# run 814 result: Line Clear 7/8 (lost 15:6 s35 at the wall 7247; 15:6 s36 won 7175), KEPT.
+# run 815 -- Line Clear on run 814's bot + the hold never the line that keeps to the mode. Kept if no worse than 7/8.
 challenge 35 9 9 1 21600 10 challenge=15:3
 challenge 35 9 9 1 21600 10 challenge=15:4
 challenge 35 9 9 1 21600 10 challenge=15:5

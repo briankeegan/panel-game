@@ -1335,7 +1335,11 @@ static int compareJudged(const Judge *x, const Judge *y) {
     const Judge *f = offMode(x) ? x : y, *o = f == x ? y : x;
     // (garbage on its way counts as garbage on the board: set 86 combo_storm 2, 14200, the hold lost at 245 put before a line breaking the
     // garbage 81 frames off and lost at 409 -- the board lost at 14666 with no break)
-    if (livesOn(o) && (!(decF.under || garbageComing()) || imax(0, brokeSeen(o)) >= imax(0, brokeSeen(f))))
+    // (run 815: never the hold as the line that keeps to it -- holding attacks nothing, the mode's list or any (the owner: hold is dumb,
+    // a set-up is better 90% of the time; twice as aggressive). Run 814 Line Clear 7/8: this rule decided 8-18 decisions a stage, the
+    // hold first in nearly all; 15:6 s35 lost at the wall at 7247 short of its rows. Run 813 tried it on run 812's bot, every stage
+    // slowed then by the floor run 814 lifted)
+    if (livesOn(o) && !o->hold && (!(decF.under || garbageComing()) || imax(0, brokeSeen(o)) >= imax(0, brokeSeen(f))))
       return (cmpKey = __LINE__, (f == x ? 1 : -1));
   }
   // 1. (neither lives) SURVIVAL FIRST: the later loss, unless the two are lost alike (lostAlike: as many breaks' time left) -- every key

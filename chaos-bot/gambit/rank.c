@@ -1150,11 +1150,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
       // (run 817: never a dig judged dead over a live line lost no sooner -- narrower than run 807's (every dead dig over a live line,
       // 8 colours 3/8): gate 798 NST thicc s32 10331, a dead break of 6 lost at 199 over a live entry lost at 211; 10349 a dead carry
       // lost at 181 over an entry lost at 211; lost at 11843)
-      // (run 819: nor over a line lost a quarter of a break's time later or more that leaves the lower tower -- gate 798 training_random
-      // s40 L11 16726: a carry_wait breaking a row lost at 325, tower 11, over an entry lost at 451, tower 5; lost at 17284)
-      if (lostOf(other) - lostOf(dig) < rankSave && !(dig->o.dead && !other->o.dead && lostOf(other) >= lostOf(dig)) &&
-          !(!other->o.dead && other->o.towerAfter >= 0 && dig->o.towerAfter >= 0 && other->o.towerAfter < dig->o.towerAfter &&
-            lostOf(other) - lostOf(dig) >= rankSave / 4)) return (cmpKey = __LINE__, (dig == x ? -1 : 1));
+      if (lostOf(other) - lostOf(dig) < rankSave && !(dig->o.dead && !other->o.dead && lostOf(other) >= lostOf(dig))) return (cmpKey = __LINE__, (dig == x ? -1 : 1));
     }
   }
   // (CHAOS, STOP TIME IS A MAX, NOT A SUM: a new award only replaces what is left (checkMatches.lua awardStopTime), so panels cleared
@@ -1464,7 +1460,11 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // of six actions or more to them)
   if (!lx && x->carried != y->carried && !x->hold && !y->hold) {
     const Judge *c = x->carried ? x : y, *o = x->carried ? y : x;
-    if (carriedSunk >= 0 && carriedSunk - lineWalk(c) > 0 && !c->o.dead && brokeSeen(c) > 0 && imax(0, brokeSeen(o)) <= brokeSeen(c) && !o->o.lives && lostOf(c) >= rankSave)
+    // (run 820: nor over a line not judged dead lost a break's time later or more -- gate 798 training_random s40: 14646 a carry breaking
+    // 24 lost at 266 over an entry breaking 24 lost at 557; 16165 a carry lost at 231 over an extend lost at 346; 16219 a carry lost at
+    // 177 over an entry lost at 343, each breaking the same; lost at 17284)
+    if (carriedSunk >= 0 && carriedSunk - lineWalk(c) > 0 && !c->o.dead && brokeSeen(c) > 0 && imax(0, brokeSeen(o)) <= brokeSeen(c) && !o->o.lives && lostOf(c) >= rankSave &&
+        !(!o->o.dead && lostOf(o) - lostOf(c) >= rankSave))
       return (cmpKey = __LINE__, (x->carried ? -1 : 1));
   }
   // (THE ACTIONS ALREADY SPENT -- the owner: efficiency is key, no wasted moves: a line in progress that has walked and pressed some of

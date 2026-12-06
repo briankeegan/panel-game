@@ -2578,6 +2578,8 @@
 # run 818 -- FOCUS BALL (7/8, chain s33 14439 at r812) on run 817's bot + list before outside never a dead line in the list over a line outside it lost later. Kept if no worse than 7/8
 # run 818 result: BALL 8/8, KEPT.
 # run 819 -- FOCUS training_random (7/8, s40 L11 17284 at gate 798) on run 818's bot + dig the backlog not over a line lost a quarter break later with the lower tower. Kept if no worse than 7/8
+# run 819 result: training_random 5/8, REJECTED.
+# run 820 -- FOCUS training_random (7/8, s40 17284 at gate 798) on run 818's bot + a break begun is finished not over a line not dead lost a break's time later. Kept if no worse than 7/8
 training_random 39 8 8 1 21600 10
 training_random 39 9 9 1 21600 10
 training_random 39 10 10 1 21600 10

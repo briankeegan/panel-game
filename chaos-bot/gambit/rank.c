@@ -1243,7 +1243,9 @@ static int compareJudged(const Judge *x, const Judge *y) {
         // lost at 12262, column 1 at row 9 over the rest at 4-6 holding the slab (11375-11870); insane s21 lost at 16223, columns 1-2 at
         // row 8 over 3-6 at 4-6 under a four-row slab (15834); thicc s22 lost at 20249, the edges at 8 over a middle at 5 (19350): in the
         // last 3000 frames the plan kept and the line in progress decided 37-74 decisions a game, the tower rule none in the top eight)
-        !((decF.under || garbageComing() || garbageSeen) && !c->o.lives && !o->o.lives && !(c->apBroke > 0) && !(o->apBroke > 0) &&
+        // (run 810: never for a dead one -- a line judged dead (or late) has its outcome zeroed, towerAfter 0, the lowest tower there is,
+        // as runs 801-808 found in the other keys: gate 798 BALL lost 3/8, the plan kept deciding 230 decisions in the three losses)
+        !((decF.under || garbageComing() || garbageSeen) && !c->o.lives && !o->o.lives && !(c->apBroke > 0) && !(o->apBroke > 0) && !o->o.dead &&
           o->o.towerAfter >= 0 && c->o.towerAfter >= 0 && o->o.towerAfter < c->o.towerAfter && diesAt(o) + TOWER_TOL >= diesAt(c)) &&
         // (run 690: and of two that both live, garbage on its way, neither breaking -- the tower rule between living lines (run 636), which
         // the plan kept went ahead of. Run 689 8 colours chain s22 7266-7380: lines in progress living on chains of 2-4 kept by the plan,

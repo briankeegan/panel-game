@@ -2570,11 +2570,13 @@
 # run 814 -- Line Clear on run 812's bot + the floor where the rules set none only with garbage on the board or on its way. Kept if no worse than 7/8.
 # run 814 result: Line Clear 7/8 (lost 15:6 s35 at the wall 7247; 15:6 s36 won 7175), KEPT.
 # run 815 -- Line Clear on run 814's bot + the hold never the line that keeps to the mode. Kept if no worse than 7/8.
-challenge 35 9 9 1 21600 10 challenge=15:3
-challenge 35 9 9 1 21600 10 challenge=15:4
-challenge 35 9 9 1 21600 10 challenge=15:5
-challenge 35 9 9 1 21600 10 challenge=15:6
-challenge 36 9 9 1 21600 10 challenge=15:3
-challenge 36 9 9 1 21600 10 challenge=15:4
-challenge 36 9 9 1 21600 10 challenge=15:5
-challenge 36 9 9 1 21600 10 challenge=15:6
+# run 815 result: Line Clear 6/8 (both 15:6 at the wall), REJECTED -- back to run 814's bot.
+# run 816 -- FOCUS CHALLENGE (7/8 at gate 798) on run 814's bot + garbage told, of two living lines the lower top first. Kept if no worse than 7/8.
+challenge 41 9 9 1 21600 10 challenge=11:5
+challenge 41 9 9 1 21600 10 challenge=11:6
+challenge 41 9 9 1 21600 10 challenge=11:7
+challenge 41 9 9 1 21600 10 challenge=11:8
+challenge 42 9 9 1 21600 10 challenge=11:5
+challenge 42 9 9 1 21600 10 challenge=11:6
+challenge 42 9 9 1 21600 10 challenge=11:7
+challenge 42 9 9 1 21600 10 challenge=11:8

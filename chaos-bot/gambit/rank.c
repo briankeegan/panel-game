@@ -1335,11 +1335,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
     const Judge *f = offMode(x) ? x : y, *o = f == x ? y : x;
     // (garbage on its way counts as garbage on the board: set 86 combo_storm 2, 14200, the hold lost at 245 put before a line breaking the
     // garbage 81 frames off and lost at 409 -- the board lost at 14666 with no break)
-    // (run 815: never the hold as the line that keeps to it -- holding attacks nothing, the mode's list or any (the owner: hold is dumb,
-    // a set-up is better 90% of the time; twice as aggressive). Run 814 Line Clear 7/8: this rule decided 8-18 decisions a stage, the
-    // hold first in nearly all; 15:6 s35 lost at the wall at 7247 short of its rows. Run 813 tried it on run 812's bot, every stage
-    // slowed then by the floor run 814 lifted)
-    if (livesOn(o) && !o->hold && (!(decF.under || garbageComing()) || imax(0, brokeSeen(o)) >= imax(0, brokeSeen(f))))
+    if (livesOn(o) && (!(decF.under || garbageComing()) || imax(0, brokeSeen(o)) >= imax(0, brokeSeen(f))))
       return (cmpKey = __LINE__, (f == x ? 1 : -1));
   }
   // 1. (neither lives) SURVIVAL FIRST: the later loss, unless the two are lost alike (lostAlike: as many breaks' time left) -- every key
@@ -1906,6 +1902,13 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // leaves the board flatter by FLAT_ROWS or more -- the hold too
   if (lx && downtime() && x->o.j.even >= 0 && y->o.j.even >= 0 && iabs(x->o.j.even - y->o.j.even) >= FLAT_ROWS)
     return (cmpKey = __LINE__, (x->o.j.even - y->o.j.even));
+  // 1c'. GARBAGE TOLD, ROOM FOR IT (run 816): with garbage on its way and none on the board, of two that live, the one that leaves the
+  // stack's top two rows or more lower -- the next block told after it lands on what this one leaves. Gate 798 Challenge 11:6 s42: a
+  // slab and four pieces told at 1787 over a stack at row 11, living lines kept it there (1800-1886), the next attack told at 1908 and
+  // every line lost; lost at 2158
+  if (lx && x->o.lives && y->o.lives && !decF.under && garbageComing() && x->o.topAfter >= 0 && y->o.topAfter >= 0 &&
+      iabs(x->o.topAfter - y->o.topAfter) >= 2)
+    return (cmpKey = __LINE__, (x->o.topAfter - y->o.topAfter));
   if (lx) {
     // 2. (both live) the board's own chain kept before cut short: a chain the board is making is never stopped by a line that need not
     if (cutsShort(x) != cutsShort(y)) return (cmpKey = __LINE__, (cutsShort(x) ? 1 : -1));

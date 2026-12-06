@@ -602,10 +602,7 @@ static int cutsShort(const Judge *J) {
 #define FLAT_ROWS 2
 #define CHAOS_QUEUE_LIMIT 50   // (the chaos queue limit, as decide.c names it)
 #define QUEUE_LAST 6    // (run 105: pieces short of the queue's limit from which the top row is emptied whatever the lines' losses)
-#define QUEUE_ROOM 25   // (run 100: pieces short of the queue's limit from which the top row is kept empty)
-                        // (run 829: 25, was 15 -- runs 819-825 training_random games 4 and 8 lost to the queue, not the health: 825 g4
-                        // waiting 25+ from ~7500 and 35+ from ~12900, fifty at 20615 with health 12 left; g8 25+ from ~9400, 35+ from
-                        // ~11400, fifty at 19796; game 1 kept 5-16 all game)
+#define QUEUE_ROOM 15   // (run 100: pieces short of the queue's limit from which the top row is kept empty)
 #define GAP_CELLS 3   // (1'g: three empty cells under the garbage, a column half dug out, or three columns a row each)
 #define BREAK_WALK 20   // the actions a break's line is pressed in, as the allowance keeps them (an estimate: a few swaps and their walks)
 static int downtime(void) {
@@ -1072,6 +1069,14 @@ static int compareJudged(const Judge *x, const Judge *y) {
   if (decQ.b->ninc >= CHAOS_QUEUE_LIMIT - QUEUE_ROOM && x->o.j.topRow != y->o.j.topRow &&
       !x->o.dead && !y->o.dead && (x->o.lives || diesAt(x) >= rankSave) && (y->o.lives || diesAt(y) >= rankSave))
     return (cmpKey = __LINE__, (x->o.j.topRow ? 1 : -1));
+  // (run 830: and where both leave the top row taken, the one leaving the stack's top lower, garbage and all, of two lost within a break's
+  // time of each other or both living -- the way to the empty top row the queue drops on. Runs 819-829 training_random games 4 and 8:
+  // lost to fifty waiting with health left, the queue over 35 from ~9600 and ~14100 (829), every line leaving the top row taken -- the
+  // key above decided 0 decisions in either)
+  if (decQ.b->ninc >= CHAOS_QUEUE_LIMIT - QUEUE_ROOM && x->o.j.topRow && y->o.j.topRow && !x->o.dead && !y->o.dead &&
+      x->o.topAfter >= 0 && y->o.topAfter >= 0 && x->o.topAfter != y->o.topAfter &&
+      ((x->o.lives && y->o.lives) || (!x->o.lives && !y->o.lives && (lostOf(x) > lostOf(y) ? lostOf(x) - lostOf(y) : lostOf(y) - lostOf(x)) < rankSave)))
+    return (cmpKey = __LINE__, (x->o.topAfter - y->o.topAfter));
   // (run 117, CHAOS, ABOVE SIX COLOURS, NO CANYON DUG FOR NOTHING: under garbage, of two lines that break the same garbage -- none -- the
   // one that digs W or more empty cells more under the garbage (judge.c gapOf, against the board as it stands) goes after one that digs
   // under half of that, unless the other is lost a break's time sooner. Run 115 8 colours combo s5, 3959-4382: 5x and 6x chains breaking

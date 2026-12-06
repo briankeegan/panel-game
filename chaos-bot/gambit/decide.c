@@ -2440,7 +2440,11 @@ static Played playOf(const Read *R, int n) {
     // (run 167 at 6647, the top at row 10), a 6-wide slab landed on row 12 perched on one panel, and the waves after buried it at 7886)
     // (runs 170-171 tried it, 3/8 and 0/8 (from the start, then once garbage first landed): back to the ceiling)
     int32_t room = 1;
-    if (panelTop(decQ.b) + waiting <= h - room) { decWhy = __LINE__, P.line = 0; P.deferred = 0; chaosLetDrop++; }
+    // (run 831: from 25 waiting, the next piece fitting is enough -- fifty waiting is the loss, a piece over the ceiling only the health:
+    // runs 819-830 training_random games 4 and 8 lost to fifty waiting with health 2-12 left, the queue at 25+ for 10000+ frames, and the
+    // board left alone 0-4 times a game (letDrop) -- every waiting row had to fit, never so with 25 waiting)
+    int32_t need = queueNear ? (decQ.b->inc[0].height > 0 ? decQ.b->inc[0].height : 1) : waiting;
+    if (panelTop(decQ.b) + need <= h - room) { decWhy = __LINE__, P.line = 0; P.deferred = 0; chaosLetDrop++; }
   }
   // (runs 75-76 tried draining the queue under garbage -- the hold over lines breaking nothing from 25 waiting, then over any line from 40:
   // level 8 6/8 then 5/8, the queue still reaching fifty (CHAOS_QUEUE_LIMIT) with full health -- a hold does not quiet a board whose

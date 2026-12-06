@@ -1069,14 +1069,6 @@ static int compareJudged(const Judge *x, const Judge *y) {
   if (decQ.b->ninc >= CHAOS_QUEUE_LIMIT - QUEUE_ROOM && x->o.j.topRow != y->o.j.topRow &&
       !x->o.dead && !y->o.dead && (x->o.lives || diesAt(x) >= rankSave) && (y->o.lives || diesAt(y) >= rankSave))
     return (cmpKey = __LINE__, (x->o.j.topRow ? 1 : -1));
-  // (run 830: and where both leave the top row taken, the one leaving the stack's top lower, garbage and all, of two lost within a break's
-  // time of each other or both living -- the way to the empty top row the queue drops on. Runs 819-829 training_random games 4 and 8:
-  // lost to fifty waiting with health left, the queue over 35 from ~9600 and ~14100 (829), every line leaving the top row taken -- the
-  // key above decided 0 decisions in either)
-  if (decQ.b->ninc >= CHAOS_QUEUE_LIMIT - QUEUE_ROOM && x->o.j.topRow && y->o.j.topRow && !x->o.dead && !y->o.dead &&
-      x->o.topAfter >= 0 && y->o.topAfter >= 0 && x->o.topAfter != y->o.topAfter &&
-      ((x->o.lives && y->o.lives) || (!x->o.lives && !y->o.lives && (lostOf(x) > lostOf(y) ? lostOf(x) - lostOf(y) : lostOf(y) - lostOf(x)) < rankSave)))
-    return (cmpKey = __LINE__, (x->o.topAfter - y->o.topAfter));
   // (run 117, CHAOS, ABOVE SIX COLOURS, NO CANYON DUG FOR NOTHING: under garbage, of two lines that break the same garbage -- none -- the
   // one that digs W or more empty cells more under the garbage (judge.c gapOf, against the board as it stands) goes after one that digs
   // under half of that, unless the other is lost a break's time sooner. Run 115 8 colours combo s5, 3959-4382: 5x and 6x chains breaking

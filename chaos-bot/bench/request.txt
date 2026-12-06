@@ -2602,6 +2602,8 @@
 # run 830 -- FOCUS training_random (7/8, gate 798; games 4 and 8 lost to the queue) on run 828's bot + the queue near its limit, both leaving the top row taken: the lower top. Kept if no worse than 7/8
 # run 830 result: training_random 6/8, REJECTED.
 # run 831 -- FOCUS training_random (7/8, gate 798; games 4 and 8 lost to the queue) on run 828's bot + from 25 waiting the board left alone where the next piece fits. Kept if no worse than 7/8
+# run 831 result: training_random 6/8, REJECTED.
+# run 832 -- FOCUS training_random (7/8, gate 798; games 4 and 8 lost to the queue or the health) on run 828's bot + from 40 waiting the board left alone where the next piece fits. Kept if no worse than 7/8
 training_random 39 8 8 1 21600 10
 training_random 39 9 9 1 21600 10
 training_random 39 10 10 1 21600 10

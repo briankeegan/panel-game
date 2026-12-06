@@ -1069,6 +1069,13 @@ static int compareJudged(const Judge *x, const Judge *y) {
   if (decQ.b->ninc >= CHAOS_QUEUE_LIMIT - QUEUE_ROOM && x->o.j.topRow != y->o.j.topRow &&
       !x->o.dead && !y->o.dead && (x->o.lives || diesAt(x) >= rankSave) && (y->o.lives || diesAt(y) >= rankSave))
     return (cmpKey = __LINE__, (x->o.j.topRow ? 1 : -1));
+  // (run 833: and of two alike -- both living, or lost within a break's time of each other -- the one after which garbage can drop half a
+  // break's time sooner or more (judge.c dropAt: the line's end, its stop and shake after) -- stop time holds the queue back. Runs 819-832
+  // training_random games 4 and 8 lost to fifty waiting with health 11-12 left, living on stop time; run 832 left the board alone 50-57
+  // times a game and the queue still rose 33 to 47 over the last 5000 frames)
+  if (decQ.b->ninc >= CHAOS_QUEUE_LIMIT - QUEUE_ROOM && !x->o.dead && !y->o.dead && iabs(x->o.j.dropAt - y->o.j.dropAt) >= rankSave / 2 &&
+      ((x->o.lives && y->o.lives) || (!x->o.lives && !y->o.lives && (lostOf(x) > lostOf(y) ? lostOf(x) - lostOf(y) : lostOf(y) - lostOf(x)) < rankSave)))
+    return (cmpKey = __LINE__, (x->o.j.dropAt - y->o.j.dropAt));
   // (run 117, CHAOS, ABOVE SIX COLOURS, NO CANYON DUG FOR NOTHING: under garbage, of two lines that break the same garbage -- none -- the
   // one that digs W or more empty cells more under the garbage (judge.c gapOf, against the board as it stands) goes after one that digs
   // under half of that, unless the other is lost a break's time sooner. Run 115 8 colours combo s5, 3959-4382: 5x and 6x chains breaking

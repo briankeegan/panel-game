@@ -2554,6 +2554,8 @@
 # run 806 -- FOCUS 8 colours on run 805's bot: the line in progress (1'0) never kept judged dead over one that is not (rank.c).
 # run 806 result: 8 colours 5/8 (18:41-18:50 ET), KEPT (no worse than run 805's 5/8).
 # run 807 -- FOCUS 8 colours on run 806's bot: dig the backlog never puts a dead line over a live one (rank.c).
+# run 807 result: 8 colours 4/8 (18:51-19:00 ET), off (under run 806's 5/8) -- back to run 806's bot.
+# run 808 -- FOCUS 8 colours on run 806's bot: the focus key never puts a dead line over a live one (rank.c).
 chain_garbage 21 9 9 1 21600 10 colors=8
 combo_storm 21 9 9 1 21600 10 colors=8
 thicc_combo_storm 21 9 9 1 21600 10 colors=8

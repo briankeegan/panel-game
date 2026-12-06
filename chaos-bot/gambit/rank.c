@@ -1144,9 +1144,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
     int32_t bx = imax(0, x->apBroke) / W, by = imax(0, y->apBroke) / W;
     if (bx != by) {
       const Judge *dig = bx > by ? x : y, *other = dig == x ? y : x;
-      // (run 807: never a dig judged dead over a line that is not -- in run 806 this rule put a dead line over a live runner-up 83 times,
-      // the most of any key; the garbage a line breaks on its way to the top-out is no backlog dug)
-      if (lostOf(other) - lostOf(dig) < rankSave && !(dig->o.dead && !other->o.dead)) return (cmpKey = __LINE__, (dig == x ? -1 : 1));
+      if (lostOf(other) - lostOf(dig) < rankSave) return (cmpKey = __LINE__, (dig == x ? -1 : 1));
     }
   }
   // (CHAOS, STOP TIME IS A MAX, NOT A SUM: a new award only replaces what is left (checkMatches.lua awardStopTime), so panels cleared
@@ -1741,7 +1739,9 @@ static int compareJudged(const Judge *x, const Judge *y) {
     // (and a far line that breaks more garbage than the near one is not left for it: the near one is worked only where it breaks as much
     // -- the garbage broken for the walk decides, 1'' below)
     const Judge *nr = bx < by ? x : y, *fr = bx < by ? y : x;
-    if (bx != by && !(nr->apBroke > 0 && imax(0, nr->apBroke) < imax(0, fr->apBroke))) return (cmpKey = __LINE__, (bx - by));
+    // (run 808: never a nearer line judged dead over a farther one that is not -- in run 806 this key put a dead line over a live
+    // runner-up 29 times)
+    if (bx != by && !(nr->apBroke > 0 && imax(0, nr->apBroke) < imax(0, fr->apBroke)) && !(nr->o.dead && !fr->o.dead)) return (cmpKey = __LINE__, (bx - by));
   }
   // 1'0. THE LINE IN PROGRESS OVER ONE IT OUTLASTS AND OUTBREAKS (the owner: a move is wasted only where survival asks it): of two that
   // survive alike, the line the last decision was playing before another lost no later that breaks no more garbage -- every swap

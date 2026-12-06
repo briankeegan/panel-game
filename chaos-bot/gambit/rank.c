@@ -895,9 +895,7 @@ static int offMode(const Judge *J) {
   if (finishAsked() && !J->hold && J->apCombo >= 4 && J->apChainAll <= 2 && !J->outside) return 0;
   // (nor a line whose chain is the board's own falling, no longer -- every line on the board carries it: set 86 combo_storm 1, 3734: a break
   // kept to 576 put after the line in progress lost at 372, both on the board's own 5x)
-  // (run 826: in every mode, not only the finish -- run 814 Line Clear 15:6 s35, lost at the wall: holds put over setups on the board's
-  // own falling 7x-11x (1258-1292, 2547-2563, 3792-3839, 4927; k-mode 14 decisions), 62 holds against 27 in s36 that won)
-  if (!J->hold && J->apChainAll <= imax(2, aloneChain) && !(J->o.j.whole.combo >= 4 && J->outside)) return 0;
+  if (finishAsked() && !J->hold && J->apChainAll <= imax(2, aloneChain) && !(J->o.j.whole.combo >= 4 && J->outside)) return 0;
   return !J->hold && !J->o.dead && !J->lengthens && J->met < 0 && (chainReach(J) >= 2 || J->o.j.whole.combo >= 4);
 }
 #define FINISH_SAFE (2 * HORIZON)   // (frames from now a finish board is safe at: rank.c, key 1)

@@ -3045,21 +3045,25 @@ function projectPlan(G, seq, cursor) {
   // view, and at once whenever the page comes back into view (another tab, app or window). Through GitHub's API (fresh; an unchanged file is a 304 and does not count against the
   // 60 calls an hour GitHub allows a visitor); when GitHub refuses (that allowance can be shared by everyone behind one phone network),
   // through raw.githubusercontent.com for 10 minutes instead (up to 5 minutes old, but it never stops). Its "at" is refreshed every
-  // 5 minutes; older than 12, the bot is gone and the line is hidden. The opponent is named only where this page already names them.
+  // 5 minutes; older than 15 on an answer just read, the line says the bot is offline. The opponent is named only where this page already names them.
   (function () {
     if (document.documentElement.classList.contains('set-chaos')) return;
     const el = document.getElementById('gs-now'); if (!el) return;
     const API = 'https://api.github.com/repos/briankeegan/panel-game/contents/status/live-ranmaru.json?ref=bot-status';
     const RAW = 'https://raw.githubusercontent.com/briankeegan/panel-game/bot-status/status/live-ranmaru.json';
-    let st = null, apiAfter = 0, busy = false;
+    let st = null, readAt = 0, apiAfter = 0, busy = false;
     const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const mins = (s) => { const m = Math.floor(s / 60); return m < 1 ? 'just started' : m + ' min'; };
     function draw() {
       const now = Date.now() / 1000;
       if (!st) { el.hidden = true; return; }   // (only before the first answer: a failed read is tried again in 15 s)
       el.hidden = false;
-      // no word from the bot for 12 minutes (or a state it does not write): it is not in the lobby -- between bots, or down
-      if (!st.at || now - st.at > 720 || (st.state !== 'playing' && st.state !== 'lobby')) { el.classList.remove('on'); el.innerHTML = '<span class="gs-nd" aria-hidden="true"></span><span>Offline right now</span>'; return; }
+      // no word from the bot for 15 minutes (or a state it does not write): it is not in the lobby -- between bots, or down
+      // (OFFLINE only on an answer read just now: an answer this page read a while ago -- the tab in the background, the phone asleep --
+      // is old by itself, and is not news that the bot is gone. Until the fresh read comes back, the line stays as it was. And 15 minutes:
+      // the bot writes every 5, and the fallback copy can be 5 more behind.)
+      if (Date.now() - readAt > 90000) return;
+      if (!st.at || now - st.at > 900 || (st.state !== 'playing' && st.state !== 'lobby')) { el.classList.remove('on'); el.innerHTML = '<span class="gs-nd" aria-hidden="true"></span><span>Offline right now</span>'; return; }
       el.classList.toggle('on', st.state === 'playing');
       el.innerHTML = '<span class="gs-nd" aria-hidden="true"></span><span>' + (st.state === 'playing'
         ? (st.opp ? 'Playing <b>' + esc(st.opp) + '</b> now' : 'Playing a game now') + ' · ' + mins(now - st.since)
@@ -3082,7 +3086,7 @@ function projectPlan(G, seq, cursor) {
         const nx = await read();
         // a game just ended: it reaches the data in a minute or three, so the lists are read again then
         if (nx && st && st.state === 'playing' && nx.state !== 'playing' && window.__gamesAgain) [90, 180, 300].forEach((t) => setTimeout(window.__gamesAgain, t * 1000));
-        if (nx) st = nx;
+        if (nx) { st = nx; readAt = Date.now(); }
         else setTimeout(poll, 15000);   // no answer: try again soon rather than in 75 s
       } catch (e) { setTimeout(poll, 15000); /* offline: keep the last state, which ages out on its own, and try again soon */ }
       busy = false; draw();

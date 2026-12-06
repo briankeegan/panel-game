@@ -895,7 +895,9 @@ static int offMode(const Judge *J) {
   if (finishAsked() && !J->hold && J->apCombo >= 4 && J->apChainAll <= 2 && !J->outside) return 0;
   // (nor a line whose chain is the board's own falling, no longer -- every line on the board carries it: set 86 combo_storm 1, 3734: a break
   // kept to 576 put after the line in progress lost at 372, both on the board's own 5x)
-  if (finishAsked() && !J->hold && J->apChainAll <= imax(2, aloneChain) && !(J->o.j.whole.combo >= 4 && J->outside)) return 0;
+  // (run 826: in every mode, not only the finish -- run 814 Line Clear 15:6 s35, lost at the wall: holds put over setups on the board's
+  // own falling 7x-11x (1258-1292, 2547-2563, 3792-3839, 4927; k-mode 14 decisions), 62 holds against 27 in s36 that won)
+  if (!J->hold && J->apChainAll <= imax(2, aloneChain) && !(J->o.j.whole.combo >= 4 && J->outside)) return 0;
   return !J->hold && !J->o.dead && !J->lengthens && J->met < 0 && (chainReach(J) >= 2 || J->o.j.whole.combo >= 4);
 }
 #define FINISH_SAFE (2 * HORIZON)   // (frames from now a finish board is safe at: rank.c, key 1)
@@ -1909,10 +1911,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
   // stack's top two rows or more lower -- the next block told after it lands on what this one leaves. Gate 798 Challenge 11:6 s42: a
   // slab and four pieces told at 1787 over a stack at row 11, living lines kept it there (1800-1886), the next attack told at 1908 and
   // every line lost; lost at 2158
-  // (run 825: under garbage too -- runs 819-823 training_random game 4: the board at the top with 7-12 rows of panels under 1-9 of
-  // garbage for 17000 frames, living on stop time, every piece told after landing on a full board (823 g4 15399: one row of garbage,
-  // twelve of panels, two pieces told); lost at 15255-21552)
-  if (lx && x->o.lives && y->o.lives && garbageComing() && x->o.topAfter >= 0 && y->o.topAfter >= 0 &&
+  if (lx && x->o.lives && y->o.lives && !decF.under && garbageComing() && x->o.topAfter >= 0 && y->o.topAfter >= 0 &&
       iabs(x->o.topAfter - y->o.topAfter) >= 2)
     return (cmpKey = __LINE__, (x->o.topAfter - y->o.topAfter));
   if (lx) {

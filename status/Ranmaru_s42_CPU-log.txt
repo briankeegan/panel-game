@@ -1,17 +1,4 @@
-run 47665301004, as of 2026-12-06T15:58:36Z
-=== Bot 'Ranmaru_s42_CPU' (gambit, L10, cursor 4/12, unranked) is idle in the lobby on panelattack.com:49569 ===
-    Open your client, CHALLENGE 'Ranmaru_s42_CPU' in the lobby, and play — it auto-accepts.
-    Ctrl+C to stop.
-
-game about to start: both players are ready
-match opponent: Bowser
-match start: building the match (seed nil, stage nil, opponent ?)
-match start: the match is built
-match start: the match is started
-match start: gambit: creating the link
-match start: gambit: the link is created
-match start: gambit: the link is starting the match
-match start: gambit: the link has started the match
+run 47665301004, as of 2026-12-06T16:00:40Z
 both ready — match starting
 garbage landed: our stopWatch 575 clock 763, transits in flight before this frame {575}, opponent copy 1 frames behind, rollbacks so far 0
 opponent topped out: clock 780 stopWatch 592 stop 45 pre-stop 38 shake 44 health 1, top rows r12=gggggg r11=300000 r10=600000
@@ -149,6 +136,19 @@ match over — bot won (pace: worst 0.27 frames off schedule); waiting for a rem
 memory after match: rss 6166600 kB, threads 9, lua 42103 kB
 game about to start: both players are ready
 set over: the room is closed, back in the lobby
+game about to start: both players are ready
+match opponent: Digiral
+match start: building the match (seed nil, stage nil, opponent ?)
+match start: the match is built
+match start: the match is started
+match start: gambit: creating the link
+match start: gambit: the link is created
+match start: gambit: the link is starting the match
+match start: gambit: the link has started the match
+both ready — match starting
+garbage landed: our stopWatch 691 clock 879, transits in flight before this frame {691}, opponent copy 2 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1040 clock 1228, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1249 clock 1437, transits in flight before this frame {1249}, opponent copy 1 frames behind, rollbacks so far 0
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1796570094,"at":1796570094}
 live: {"state":"playing","opp":"Bowser","since":1796572171,"at":1796572171}
@@ -175,3 +175,4 @@ live: {"state":"lobby","opp":null,"since":1796572330,"at":1796572330}
 [publish] privacy: 2 games checked, 2 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] asked for the Cloudflare Pages copy
 [publish] published (attempt 1)
+live: {"state":"playing","opp":null,"since":1796572794,"at":1796572794}

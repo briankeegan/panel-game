@@ -1137,9 +1137,7 @@ static int compareJudged(const Judge *x, const Judge *y) {
   if (decF.under && !x->o.lives && !y->o.lives && shortOfPanels(x, y) && imax(0, x->apBroke) / W == imax(0, y->apBroke) / W &&
       lostOf(x) >= rankSave && lostOf(y) >= rankSave) {
     const Judge *keep = panelsLeft(x) > panelsLeft(y) ? x : y, *sp = keep == x ? y : x;
-    // (run 822: never more than one break's time -- runs 819-821 training_random s40 17731: a carry breaking 12 lost at 286 over an entry
-    // breaking 12 lost at 482, six panels dearer (two breaks' time asked); 15-26 such decisions in each lost game; lost at 17754)
-    if (lostOf(sp) - lostOf(keep) < imin(1, (panelsLeft(keep) - panelsLeft(sp)) / 3) * rankSave) return (cmpKey = __LINE__, (keep == x ? -1 : 1));
+    if (lostOf(sp) - lostOf(keep) < ((panelsLeft(keep) - panelsLeft(sp)) / 3) * rankSave) return (cmpKey = __LINE__, (keep == x ? -1 : 1));
   }
   // (CHAOS, DIG THE BACKLOG: under garbage with more queued, of two lines that both die, the one breaking more rows of garbage first,
   // unless the other lives a break's time (rankSave, read off the level) longer. Garbage broken is panels made and the backlog shrunk;
@@ -1533,6 +1531,14 @@ static int compareJudged(const Judge *x, const Judge *y) {
       !x->o.dead && !y->o.dead && x->apBroke <= 0 && y->apBroke <= 0 && x->o.j.clearedPanels != y->o.j.clearedPanels &&
       (lostOf(x) > lostOf(y) ? lostOf(x) - lostOf(y) : lostOf(y) - lostOf(x)) < rankSave)
     return (cmpKey = __LINE__, (x->o.j.clearedPanels < y->o.j.clearedPanels ? -1 : 1));
+  // (run 823: UNDER GARBAGE WITH MORE ON ITS WAY, ROOM FOR IT -- as 1c' for two that live: of two that both die, neither judged dead,
+  // breaking the same rows, lost within a break's time of each other, the one leaving the stack's top two rows or more lower. The loss
+  // read is the board with the garbage told so far; what comes after lands on what the line leaves. Runs 819-822 training_random games
+  // 4 and 8: lines judged lost 208-482 frames out, each lost 88-123 once the next piece was told (822 g4 17708-17748), lost 15255-21552)
+  if (!lx && !ly && decF.under && garbageComing() && !x->o.lives && !y->o.lives && !x->o.dead && !y->o.dead &&
+      imax(0, x->apBroke) / W == imax(0, y->apBroke) / W && x->o.topAfter >= 0 && y->o.topAfter >= 0 &&
+      iabs(x->o.topAfter - y->o.topAfter) >= 2 && (lostOf(x) > lostOf(y) ? lostOf(x) - lostOf(y) : lostOf(y) - lostOf(x)) < rankSave)
+    return (cmpKey = __LINE__, (x->o.topAfter - y->o.topAfter));
   if (!lx && !lostAlike(x, y) && !boughtWithPanels(x, y) && !goalNoSooner && lostOf(x) != lostOf(y)) return (cmpKey = __LINE__, (lostOf(y) > lostOf(x) ? 1 : -1));
   // (neither lives, lost alike, under garbage, the window short) OF TWO BREAKS, THE CHEAPER: the game allows 76 actions in 600 frames, a
   // block lands every 100-150 in factory and a break walks 15-25 -- once the window holds less than three breaks' walks, the break that

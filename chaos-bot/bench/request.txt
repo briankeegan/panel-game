@@ -2584,6 +2584,8 @@
 # run 821 -- FOCUS training_random (7/8, s40 17284 at gate 798) on run 818's bot + list before outside never a line in the list lost sooner than one outside it not dead. Kept if no worse than 7/8
 # run 821 result: training_random 5/8, REJECTED.
 # run 822 -- FOCUS training_random (7/8, s40 17284 at gate 798) on run 818's bot + the break that pays never asks more than one break's time. Kept if no worse than 7/8
+# run 822 result: training_random 6/8, REJECTED.
+# run 823 -- FOCUS training_random (7/8, s40 17284 at gate 798) on run 818's bot + under garbage with more on its way, of two dying lines alike the lower top. Kept if no worse than 7/8
 training_random 39 8 8 1 21600 10
 training_random 39 9 9 1 21600 10
 training_random 39 10 10 1 21600 10

@@ -1,5 +1,4 @@
-run 47665301004, as of 2026-12-06T16:11:04Z
-both ready — match starting
+run 47665301004, as of 2026-12-06T16:13:09Z
 garbage landed: our stopWatch 441 clock 629, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 682 clock 870, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 864 clock 1052, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
@@ -149,13 +148,8 @@ match against id: 12184
 match over — bot won (pace: worst 0.28 frames off schedule); waiting for a rematch
 memory after match: rss 8270904 kB, threads 9, lua 42262 kB
 game about to start: both players are ready
+set over: the room is closed, back in the lobby
 --- publish (the last 30 lines) ---
-[publish] privacy: 2 games checked, 2 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
-[publish] asked for the Cloudflare Pages copy
-[publish] published (attempt 1)
-live: {"state":"lobby","opp":null,"since":1796573216,"at":1796573216}
-live: {"state":"playing","opp":null,"since":1796573220,"at":1796573220}
-[publish] 14 games finished so far; between two games of a set; the last publish 60 s ago
 [publish] publishing the games so far (14 finished)
 [publish] run 47665301004: 1 games added (s42, c4559764, 14 new replays)
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
@@ -180,3 +174,9 @@ live: {"state":"playing","opp":null,"since":1796573371,"at":1796573371}
 [publish] asked for the Cloudflare Pages copy
 [publish] published (attempt 1)
 live: {"state":"lobby","opp":null,"since":1796573460,"at":1796573460}
+[publish] 18 games finished so far; between two games of a set; the last publish 60 s ago
+[publish] publishing the games so far (18 finished)
+[publish] run 47665301004: 1 games added (s42, c4559764, 18 new replays)
+[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 1)

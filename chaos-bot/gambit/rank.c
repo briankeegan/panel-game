@@ -1137,7 +1137,9 @@ static int compareJudged(const Judge *x, const Judge *y) {
   if (decF.under && !x->o.lives && !y->o.lives && shortOfPanels(x, y) && imax(0, x->apBroke) / W == imax(0, y->apBroke) / W &&
       lostOf(x) >= rankSave && lostOf(y) >= rankSave) {
     const Judge *keep = panelsLeft(x) > panelsLeft(y) ? x : y, *sp = keep == x ? y : x;
-    if (lostOf(sp) - lostOf(keep) < ((panelsLeft(keep) - panelsLeft(sp)) / 3) * rankSave) return (cmpKey = __LINE__, (keep == x ? -1 : 1));
+    // (run 822: never more than one break's time -- runs 819-821 training_random s40 17731: a carry breaking 12 lost at 286 over an entry
+    // breaking 12 lost at 482, six panels dearer (two breaks' time asked); 15-26 such decisions in each lost game; lost at 17754)
+    if (lostOf(sp) - lostOf(keep) < imin(1, (panelsLeft(keep) - panelsLeft(sp)) / 3) * rankSave) return (cmpKey = __LINE__, (keep == x ? -1 : 1));
   }
   // (CHAOS, DIG THE BACKLOG: under garbage with more queued, of two lines that both die, the one breaking more rows of garbage first,
   // unless the other lives a break's time (rankSave, read off the level) longer. Garbage broken is panels made and the backlog shrunk;
@@ -1974,14 +1976,12 @@ static int compareJudged(const Judge *x, const Judge *y) {
     // (lostAlike) the hold put first by the list is the board left to the frame it dies, the tower growing while a line that lives on waits
     // -- nor a line the judge finds dead on the way in the list over one outside it that is not, lost later: the list's ask is not met by a
     // line that dies before it ends (run 812 BALL chain_garbage 1, 14176: a break_line dead at 159 over an extend lost at 270)
-    // (run 821: nor any line in the list lost sooner, dead or not -- run 819 training_random s40 17494: a setup lost at 248, the stop's
-    // end, over a lineup outside it lost at 282; run 820 s40 17853-17875 setups and holds lost at the stop's end, lost at 17956)
     // -- but of two breaks lost alike that convert the same full rows (2'), the list decides: a combo or chain it does not ask for is the
     // one rule's last clear, after its entries and the three that breaks
     int sameBreak = decF.under && x->apBroke > 0 && y->apBroke > 0 && imax(0, x->apBroke) / W == imax(0, y->apBroke) / W;
     if (x->outside != y->outside && (sameBreak || (!(decF.under && x->apBroke > 0 && y->apBroke > 0) && !(decF.under && !x->spends && !y->spends))) &&
         !((x->hold || y->hold) && (lostOf(x) > lostOf(y) ? lostOf(x) - lostOf(y) : lostOf(y) - lostOf(x)) >= rankSave) &&
-        !(!(x->outside ? x : y)->o.dead && lostOf(x->outside ? x : y) > lostOf(x->outside ? y : x)))
+        !((x->outside ? y : x)->o.dead && !(x->outside ? x : y)->o.dead && lostOf(x->outside ? x : y) > lostOf(x->outside ? y : x)))
       return (cmpKey = __LINE__, (x->outside ? 1 : -1));
   }
   // 5a. TWO THAT LIVE: the list before the material -- a board that lives either way throws the attack the list asks, not the cheaper

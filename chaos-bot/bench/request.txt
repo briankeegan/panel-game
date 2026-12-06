@@ -2562,6 +2562,8 @@
 # run 810 -- FOCUS BALL (5/8 at gate 798) on run 808's bot + the plan kept's tower exception never for a dead line. Kept if no worse than 5/8.
 # run 810 result: BALL 7/8 (lost insane s33 3815), KEPT -- every mode 7/8 or better; BALL stays the focus (earliest loss).
 # run 811 -- BALL on run 810's bot + below the floor (or leaving it below), of two living lines the one keeping 3+ more panels first. Kept if no worse than 7/8.
+# run 811 result: BALL 7/8 (lost thicc s34 11175), KEPT. Every mode 7/8+; now each to 8/8, BALL first.
+# run 812 -- BALL on run 811's bot + the let-down's lower tower never a dead line's. Kept if no worse than 7/8.
 chain_garbage 33 9 9 1 21600 10 mode=4
 combo_storm 33 9 9 1 21600 10 mode=4
 thicc_combo_storm 33 9 9 1 21600 10 mode=4

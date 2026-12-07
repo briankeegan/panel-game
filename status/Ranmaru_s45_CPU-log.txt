@@ -1,4 +1,4 @@
-run 47741923127, as of 2026-12-07T07:15:21Z
+run 47741923127, as of 2026-12-07T07:17:26Z
 
 === Bot 'Ranmaru_s45_CPU' (gambit, L10, cursor 4/12, unranked) is idle in the lobby on panelattack.com:49569 ===
     Open your client, CHALLENGE 'Ranmaru_s45_CPU' in the lobby, and play — it auto-accepts.
@@ -139,6 +139,21 @@ opponent topped out: clock 9540 stopWatch 9352 stop 59 pre-stop 63 shake 0 healt
 opponent topped out: clock 9570 stopWatch 9382 stop 59 pre-stop 33 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 9600 stopWatch 9412 stop 59 pre-stop 3 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 garbage landed: our stopWatch 9640 clock 9828, transits in flight before this frame {}, opponent copy 197 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 10004 clock 10192, transits in flight before this frame {}, opponent copy 561 frames behind, rollbacks so far 0
+the server closed the room mid-game (Mastershadow's connection failed) at our clock 10222, the opponent's 9632
+set over: the room is closed, back in the lobby
+match against: Mastershadow
+REPLAY {"partial":true,"settings":{"replayVersion":3,"stacks":[{"inputs":"","stackType":1,"stackBehaviours":{"swapStallingMode":1,"swapStallingPunish":4,"passiveRaise":true,"allowManualRaise":true},"inputMethod":"controller","levelData":{"colors":6,"maxHealth":1,"adjacentDenialFrequency":1,"stop":{"
+match against id: 1086
+match over — bot unfinished (pace: worst 0.23 frames off schedule); waiting for a rematch
+memory after match: rss 4159888 kB, threads 9, lua 42865 kB
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1796613989,"at":1796613989}
 live: {"state":"playing","opp":"Mastershadow","since":1796627554,"at":1796627554}
+[publish] 1 games finished so far; the set is over; the last publish 13735 s ago
+[publish] publishing the games so far (1 finished)
+live: {"state":"lobby","opp":null,"since":1796627723,"at":1796627723}
+[publish] run 47741923127: 1 games added (s45, c4559764, 1 new replays)
+[publish] privacy: 1 games checked, 0 shown with the opponent's name, 1 made anonymous (1 players), 1 replays dropped
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 1)

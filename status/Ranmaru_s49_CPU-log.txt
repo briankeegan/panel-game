@@ -1,7 +1,30 @@
-run 47901938076, as of 2026-12-07T20:49:21Z
+run 47901938076, as of 2026-12-07T20:51:27Z
 
 === Bot 'Ranmaru_s49_CPU' (gambit, L10, cursor 4/12, unranked) is idle in the lobby on panelattack.com:49569 ===
     Open your client, CHALLENGE 'Ranmaru_s49_CPU' in the lobby, and play — it auto-accepts.
     Ctrl+C to stop.
+
+game about to start: both players are ready
+match opponent: PanelSmash
+match start: building the match (seed nil, stage nil, opponent ?)
+match start: the match is built
+match start: the match is started
+match start: gambit: creating the link
+match start: gambit: the link is created
+match start: gambit: the link is starting the match
+match start: gambit: the link has started the match
+both ready — match starting
+opponent topped out: clock 660 stopWatch 472 stop 106 pre-stop 39 shake 58 health 81, top rows r12=gggggg r11=040000 r10=010000
+opponent topped out: clock 660 stopWatch 472 stop 106 pre-stop 39 shake 58 health 81, top rows r12=gggggg r11=040000 r10=010000
+garbage landed: our stopWatch 528 clock 716, transits in flight before this frame {528}, opponent copy 2 frames behind, rollbacks so far 0
+opponent topped out: clock 720 stopWatch 532 stop 85 pre-stop 0 shake 0 health 81, top rows r12=gggggg r11=040000 r10=010000
+opponent topped out: clock 720 stopWatch 532 stop 85 pre-stop 0 shake 0 health 81, top rows r12=gggggg r11=040000 r10=010000
+opponent topped out: clock 750 stopWatch 562 stop 79 pre-stop 59 shake 0 health 81, top rows r12=gggggg r11=040000 r10=010000
+opponent topped out: clock 780 stopWatch 592 stop 79 pre-stop 29 shake 0 health 81, top rows r12=gggggg r11=040000 r10=010000
+opponent topped out: clock 870 stopWatch 682 stop 160 pre-stop 77 shake 0 health 81, top rows r12=gggggg r11=040000 r10=010000
+opponent topped out: clock 900 stopWatch 712 stop 160 pre-stop 47 shake 0 health 81, top rows r12=gggggg r11=040000 r10=010000
+opponent topped out: clock 930 stopWatch 742 stop 160 pre-stop 17 shake 0 health 81, top rows r12=gggggg r11=040000 r10=010000
+garbage landed: our stopWatch 832 clock 1020, transits in flight before this frame {832}, opponent copy 2 frames behind, rollbacks so far 0
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1796672652,"at":1796672652}
+live: {"state":"playing","opp":null,"since":1796676671,"at":1796676671}

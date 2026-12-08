@@ -292,6 +292,7 @@ static int canMatch(const Panel *p) {
 // =============================================================== the stack's questions
 #define DT_SPEED_INCREASE (15 * 60)
 static int hasActivePanels(Board *b) { return b->nActive > 0 || b->nPrevActive > 0; }
+static int forkOn;   // THE FORK'S RULES on (caForkRules, below): its stop, shake and swap timing where they differ from chaos
 static int swapQueued(Board *b) { return b->queuedSwapCol != 0 && b->queuedSwapRow != 0; }
 static int caQuiet(Board *b) {
   if (hasActivePanels(b) || swapQueued(b) || b->chainCounter) return 0;
@@ -362,7 +363,7 @@ static double shakeMarginFactor(Board *b) {
 }
 static double luaMin(double a, double b);
 static double luaMax(double a, double b);
-static int forkOn, fkFormula, fkCombo, fkChain, fkDanger, fkCoef, fkDangerCoef;
+static int fkFormula, fkCombo, fkChain, fkDanger, fkCoef, fkDangerCoef;
 void caForkRules(int on, int formula, int comboConstant, int chainConstant, int dangerConstant, int coefficient, int dangerCoefficient) {
   forkOn = on; fkFormula = formula; fkCombo = comboConstant; fkChain = chainConstant; fkDanger = dangerConstant; fkCoef = coefficient;
   fkDangerCoef = dangerCoefficient;
@@ -901,6 +902,13 @@ static void controls(Board *b) {
   else if (in & IN_RIGHT) dir = DIR_RIGHT;
   if (dir == b->cursorDirection) { if (b->curTimer != b->curWaitTime) b->curTimer++; }
   else { b->cursorDirection = dir; b->curTimer = 0; }
+  // (THE FORK: the swap key is read here but the swap is queued after the frame's physics, where the cursor has moved -- Stack:run's
+  // tryQueueSwap after applyCursorDirection -- so it is made the next frame; one already queued denies it, Stack:controls)
+  if (forkOn) {
+    if (b->swapThisFrame && swapQueued(b)) b->swapThisFrame = 0;
+    if ((in & IN_RAISE) && !b->preventManualRaise) { b->manualRaise = 1; b->manualRaiseYet = 0; }
+    return;
+  }
   if (b->swapThisFrame) tryQueueSwapPanels(b, P(b, b->curRow, b->curCol), P(b, b->curRow, b->curCol + 1));
   if (in & IN_RAISE) {
     if (b->topRow) b->manualRaise = 0;
@@ -971,7 +979,7 @@ void caRun(Board *b) {
   b->pressSwap = 0;
   b->swapDenied = 0;
   controls(b);
-  if (pressed && b->swapCount == queuedBefore) b->swapDenied = 1;
+  if (!forkOn && pressed && b->swapCount == queuedBefore) b->swapDenied = 1;
   // ---- simulate
   b->nlanded = 0;
   b->matchedThis = 0;
@@ -998,6 +1006,10 @@ void caRun(Board *b) {
   updateActivePanelCount(b);
   updateActiveGarbageCount(b);
   applyCursorDirection(b);
+  if (forkOn) {   // (the fork's swap, queued where the cursor now is: made next frame)
+    if (b->swapThisFrame) tryQueueSwapPanels(b, P(b, b->curRow, b->curCol), P(b, b->curRow, b->curCol + 1));
+    if (pressed && b->swapCount == queuedBefore) b->swapDenied = 1;
+  }
   if (b->allowManualRaise && b->manualRaise) {
     if (!b->riseLock) {
       b->stopTime = 0;

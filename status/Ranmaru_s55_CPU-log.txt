@@ -1,18 +1,4 @@
-run 48148861577, as of 2026-12-08T22:47:42Z
-match start: building the match (seed nil, stage nil, opponent ?)
-match start: the match is built
-match start: the match is started
-match start: gambit: creating the link
-match start: gambit: the link is created
-match start: gambit: the link is starting the match
-match start: gambit: the link has started the match
-both ready — match starting
-garbage landed: our stopWatch 488 clock 676, transits in flight before this frame {488}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 611 clock 799, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 681 clock 869, transits in flight before this frame {681}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 1179 clock 1367, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 1185 clock 1373, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 1190 clock 1378, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+run 48148861577, as of 2026-12-08T22:49:47Z
 garbage landed: our stopWatch 1202 clock 1390, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 1681 clock 1869, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 1687 clock 1875, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
@@ -149,8 +135,21 @@ match over — bot won (pace: worst 0.21 frames off schedule); waiting for a rem
 memory after match: rss 7808984 kB, threads 9, lua 42331 kB
 game about to start: both players are ready
 set over: the room is closed, back in the lobby
+game about to start: both players are ready
+match opponent: Azyyy
+match start: building the match (seed nil, stage nil, opponent ?)
+match start: the match is built
+match start: the match is started
+match start: gambit: creating the link
+match start: gambit: the link is created
+match start: gambit: the link is starting the match
+match start: gambit: the link has started the match
+both ready — match starting
+garbage landed: our stopWatch 501 clock 689, transits in flight before this frame {501}, opponent copy 1 frames behind, rollbacks so far 0
+opponent topped out: clock 690 stopWatch 502 stop 0 pre-stop 0 shake 60 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+garbage landed: our stopWatch 509 clock 697, transits in flight before this frame {}, opponent copy 4 frames behind, rollbacks so far 0
+opponent topped out: clock 720 stopWatch 532 stop 0 pre-stop 0 shake 30 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 --- publish (the last 30 lines) ---
-[publish] publishing the games so far (14 finished)
 live: {"state":"lobby","opp":null,"since":1796769222,"at":1796769222}
 [publish] run 48148861577: 1 games added (s55, c4559764, 14 new replays)
 live: {"state":"playing","opp":"Azyyy","since":1796769226,"at":1796769226}
@@ -180,3 +179,4 @@ live: {"state":"lobby","opp":null,"since":1796769626,"at":1796769626}
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] asked for the Cloudflare Pages copy
 [publish] published (attempt 1)
+live: {"state":"playing","opp":"Azyyy","since":1796770176,"at":1796770176}

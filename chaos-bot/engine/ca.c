@@ -83,6 +83,7 @@ static void onPop(Board *b, Panel *p) {
     if (b->panelsCleared % b->shockFrequency == 0) b->metalPanelsQueued = imin(b->metalPanelsQueued + 1, b->shockCap);
   }
 }
+static int forkOn;   // THE FORK'S RULES on (caForkRules, below): its stop, shake and swap timing where they differ from chaos
 static int32_t shakeFor(Board *b, int32_t width, int32_t height);
 // Stack.onLand / Stack.onGarbageLand
 static void onLand(Board *b, Panel *p) {
@@ -93,7 +94,7 @@ static void onLand(Board *b, Panel *p) {
     if (!seen) {
       b->landedThis = 1;
       b->shakeTimeOnFrame = imax(imax(b->shakeTimeOnFrame, p->f[SHAKETIME]), b->peakShakeTime);
-      b->peakShakeTime = imin(b->shakeTimeOnFrame, b->peakShakeTime);
+      b->peakShakeTime = forkOn ? imax(b->shakeTimeOnFrame, b->peakShakeTime) : imin(b->shakeTimeOnFrame, b->peakShakeTime);   // (the fork keeps the peak: max)
       if (b->nlanded < MAXLANDED) b->landed[b->nlanded++] = p->f[GARBAGEID]; else b->err |= ERR_LANDED;
     }
     // the panel's shake: renewed under the modern and chaos queues (it shakes again if it lands again), spent under classic
@@ -292,7 +293,6 @@ static int canMatch(const Panel *p) {
 // =============================================================== the stack's questions
 #define DT_SPEED_INCREASE (15 * 60)
 static int hasActivePanels(Board *b) { return b->nActive > 0 || b->nPrevActive > 0; }
-static int forkOn;   // THE FORK'S RULES on (caForkRules, below): its stop, shake and swap timing where they differ from chaos
 static int swapQueued(Board *b) { return b->queuedSwapCol != 0 && b->queuedSwapRow != 0; }
 static int caQuiet(Board *b) {
   if (hasActivePanels(b) || swapQueued(b) || b->chainCounter) return 0;
@@ -788,7 +788,7 @@ static void checkMatches(Board *b) {
       for (i = 0; i < garbage.n; i++) if (CR(garbage.at[i]) <= b->height) onScreen++;
       matchGarbagePanels(b, &garbage, b->fFLASH + b->fFACE + b->fPOP * comboSize + b->fGARBAGE_POP * onScreen, isChainLink, onScreen);
     }
-    int32_t preStop = b->fFLASH + b->fFACE + b->fPOP * comboSize + b->fGARBAGE_POP * onScreen + (hit ? b->fGARBAGE_HOVER : 0);
+    int32_t preStop = b->fFLASH + b->fFACE + b->fPOP * comboSize + b->fGARBAGE_POP * onScreen + (hit && !forkOn ? b->fGARBAGE_HOVER : 0);   // (the fork's: no hover)
     b->preStopTime = imax(b->preStopTime, preStop);
     awardStopTime(b, isChainLink, comboSize, metalCount);
     if (isChainLink || comboSize > 3 || metalCount > 0) pushGarbage(b, isChainLink, comboSize, metalCount);
@@ -917,7 +917,7 @@ static void controls(Board *b) {
 }
 // Stack:updateSpeed
 static void updateSpeed(Board *b) {
-  if (b->stopWatch != b->nextSpeedIncreaseClock) return;
+  if ((forkOn ? b->clock : b->stopWatch) != b->nextSpeedIncreaseClock) return;   // (the fork times it on the match's clock)
   b->speed = imin(b->speed + 1, 99);
   b->nextSpeedIncreaseClock += DT_SPEED_INCREASE;
   if (b->marginTime > 1) b->health = imax(1, (int32_t)__builtin_floor(b->health * 0.9));

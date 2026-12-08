@@ -66,7 +66,7 @@ jobs:
       - name: Fight
         run: |
           eval "$(luarocks path --local --lua-version 5.1)"
-          set -u
+          set -u +e   # (the bots end on the timeout, exit 124: not a failure)
           read -r MIN LEVEL < <(grep -v '^#' chaosbot/chaos-bot/bench/fight.txt | grep . | head -1)
           SECS=$(( ${MIN:-30} * 60 )); export PA_LEVEL=${LEVEL:-10}
           # each name logs in to an existing account (the server renames it at login)

@@ -183,7 +183,7 @@ static uint32_t qhOf(const FQuestion *q, const Board *b) {
   QH(&q->at, (const char *)&q->nages - (const char *)&q->at);
   QH(&q->nages, sizeof q->nages); QH(q->ages, (unsigned long)imax(0, imin(q->nages, 512)) * sizeof q->ages[0]); QH(&q->window, sizeof q->window); QH(&q->noRaise, sizeof q->noRaise);
   QH(q->arr, (unsigned long)imax(0, imin(q->narr, MAXARRIVALS)) * sizeof q->arr[0]);
-  QH(b, BOARD_HEAD); QH(b->inc, (unsigned long)b->ninc * sizeof(Incoming)); QH(b->p, (unsigned long)b->nrows * sizeof(Panel) * (W + 1));
+  QH(b, (unsigned long)&((Board *)0)->riseSix); QH(b->inc, (unsigned long)b->ninc * sizeof(Incoming)); QH(b->p, (unsigned long)b->nrows * sizeof(Panel) * (W + 1));
   #undef QH
   return h;
 }

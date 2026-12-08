@@ -115,7 +115,7 @@ static void fillList(List *L) {
   for (int i = 0; i < L->n && at < 0; i++) if (L->aim[i].chain.op == OP_FILL) at = i;
   if (at < 0) { fillN = NOT_ASKED; return; }
   int32_t top = theOpp.has && theOpp.topKnown ? theOpp.top : 0, free = FILL_ROWS - top, stop = theOpp.stopKnown ? imax(0, theOpp.stop) : 0;
-  int32_t perRow = decQ.b->speed >= 1 && decQ.b->speed <= 99 ? 16 * SPEED_TO_RISE_TIME[decQ.b->speed - 1] : 120, nmax = 0;   // (chaos: a step's frames x 16)
+  int32_t perRow = decQ.b->speed >= 1 && decQ.b->speed <= 99 ? 16 * caRiseFrames(decQ.b->speed) : 120, nmax = 0;   // (chaos: a step's frames x 16)
   for (int n = MAXCHAIN; n >= 3 && !nmax; n--) { int32_t risen = imax(0, FILL_FLIGHT + FILL_LINK * (n - 1) - stop) / perRow; if (n - 1 <= free - risen - 1) nmax = n; }
   List out; memset(&out, 0, sizeof out);
   for (int n = imax(3, nmax); n >= 3 && out.n < MAXAIMS; n--) { Aim a; memset(&a, 0, sizeof a); a.chain.op = OP_EQ; a.chain.n = n; a.chain.near = 1; a.brk = -1; out.aim[out.n++] = a; }
@@ -2756,7 +2756,7 @@ static void pvCheckIn(int32_t skip) {
 #define PV(k, a, bb) do { pvKind = (k); pvV[0] = (a); pvV[1] = (bb); return; } while (0)
   if (p->clock != b->clock) PV(5, p->clock, b->clock);
   if (p->nrows != b->nrows) PV(6, p->nrows, b->nrows);
-  if (p->riseTimer != b->riseTimer) PV(11, (int32_t)(p->riseTimer * 1000), (int32_t)(b->riseTimer * 1000));
+  if (p->riseTimer != b->riseTimer || p->riseSix != b->riseSix) PV(11, (int32_t)((p->riseTimer + p->riseSix / 16.0) * 1000), (int32_t)((b->riseTimer + b->riseSix / 16.0) * 1000));
 #undef PV
   // (every field of the stack's head, as the host loads it -- pa.c HEAD: 10 its index there, riseTimer first -- but the count of rows
   // and breaks dealt unseen, which the host does not keep)

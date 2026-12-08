@@ -904,6 +904,12 @@ static void updateSpeed(Board *b) {
     b->shakeMargin = imax(1, (int32_t)__builtin_floor(b->shakeMargin * 0.95));
   }
 }
+// THE RISE TABLE IS THE GAME'S (caRiseTable, from its consts.lua at the match's start): the chaos build's whole frames, the fork's
+// sixteenths (x/16). Kept in sixteenths; 0 is unset, levels.h's then.
+static int32_t RISE16[99];
+static int32_t rise16(int speed) { int i = bound(1, speed, 99) - 1; return RISE16[i] > 0 ? RISE16[i] : SPEED_TO_RISE_TIME[i] * 16; }
+void caRiseTable(const double *t, int n) { for (int i = 0; i < 99; i++) RISE16[i] = i < n && t[i] > 0 ? (int32_t)(t[i] * 16 + 0.5) : 0; }
+static void riseSet(Board *b, int32_t t16) { int32_t six = ((t16 % 16) + 16) % 16; b->riseTimer = (t16 - six) / 16; b->riseSix = six; }
 // Stack:advancePassiveRaise
 static void advancePassiveRaise(Board *b) {
   if (b->manualRaise) {
@@ -913,12 +919,13 @@ static void advancePassiveRaise(Board *b) {
   if (b->stopTime == 0 && !b->riseLock) {
     if (b->topRow) { b->health--; b->ev[EV_HEALTHLOST]++; }
     else {
-      b->riseTimer--;
-      if (b->riseTimer <= 0) {
+      int32_t t16 = b->riseTimer * 16 + b->riseSix - 16;   // (rise_timer - 1, in sixteenths)
+      if (t16 <= 0) {
         b->displacement--;
         if (b->displacement == 0) { b->preventManualRaise = 0; b->topCurRow = b->height; newRow(b); }
-        b->riseTimer += SPEED_TO_RISE_TIME[b->speed - 1];
+        t16 += rise16(b->speed);
       }
+      riseSet(b, t16);
     }
   }
 }
@@ -981,7 +988,7 @@ void caRun(Board *b) {
         b->hasRisen = 1;
         b->displacement--;
         if (b->displacement == 1) {
-          b->manualRaise = 0; b->riseTimer = 1;
+          b->manualRaise = 0; b->riseTimer = 1; b->riseSix = 0;
           if (!b->preventManualRaise) b->score += 1;
           b->preventManualRaise = 1;
         }
@@ -1032,7 +1039,7 @@ void caInit(Board *b, int level, int gameMode, int marginTime, int chaosMode, in
   b->shakeMargin = 200;
   b->health = (gameMode % 2 == 0 || gameMode == 5) ? 1 : b->maxHealth;
   b->displacement = 16;
-  b->riseTimer = SPEED_TO_RISE_TIME[b->speed - 1];
+  riseSet(b, rise16(b->speed));
   b->curWaitTime = 20; b->cursorDirection = CD_NULL; b->curRow = 7; b->curCol = 3; b->topCurRow = 12;
   b->stopWatch = NUL;
   b->colorCount = b->colors = 6; b->stopWatchIsRunning = 1; b->cursorLock = NUL; b->hi = MAXROWS;
@@ -1056,7 +1063,8 @@ int caCanSwap(Board *b, int row, int col) {
   if (row < 1 || row > b->height || col < 1 || col >= W) return 0;
   return canSwapPanels(b, P(b, row, col), P(b, row, col + 1), &cost);
 }
-int caRiseFrames(int speed) { return SPEED_TO_RISE_TIME[bound(1, speed, 99) - 1]; }
+int caRiseFrames(int speed) { return (rise16(speed) + 8) / 16; }
+double caRiseTime(int speed) { return rise16(speed) / 16.0; }
 
 // the column the next piece `width` wide drops at, without turning the index (Stack.getGarbageSpawnColumn's answer)
 int caSpawnColumn(const Board *b, int width) {

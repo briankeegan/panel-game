@@ -147,7 +147,7 @@ EXPORT(nb_load) int nb_load(Board *b) {
   int k = 0, i, r, c, f;
   const int32_t *x = ioBody;
   b->nRowFeed = b->rowFeedAt = b->nBrkFeed = b->brkFeedAt = 0;
-  b->riseTimer = ioHead[k++];
+  { double v = ioHead[k++]; int32_t t16 = v == v ? (int32_t)__builtin_floor(v * 16 + 0.5) : 0, six = ((t16 % 16) + 16) % 16; b->riseTimer = (t16 - six) / 16; b->riseSix = six; }
 #define LOAD1(fl, n) b->fl = fromD(ioHead[k++]);
   HEAD(LOAD1)
   int err = 0;
@@ -176,7 +176,7 @@ EXPORT(nb_load) int nb_load(Board *b) {
 EXPORT(nb_save) int nb_save(Board *b) {
   int k = 0, i, r, c, f;
   int32_t *x = ioBody;
-  ioHead[k++] = b->riseTimer;
+  ioHead[k++] = b->riseTimer + b->riseSix / 16.0;
 #define SAVE1(fl, n) ioHead[k++] = toD(b->fl);
   HEAD(SAVE1)
   for (r = 0; r < b->nrows; r++) for (c = 1; c <= W; c++) for (f = 0; f < NF; f++) *x++ = b->p[r][c].f[f];
@@ -265,7 +265,9 @@ EXPORT(nb_drain_in) int nb_drain_in(Board *b, int most) {
 // the shake a slab of `count` cells lands with, the chaos margin left out (Stack:GetShakeTime clamped as dropGarbage clamps it)
 EXPORT(nb_shake_frames) int nb_shake_frames(int count) { int s = 18 + 2 * count; return count <= 0 ? 0 : s > 82 ? 82 : s; }
 // frames a row takes to rise one of its sixteen steps at `speed` (the chaos table is in frames a step)
-EXPORT(nb_rise_time) double nb_rise_time(int speed) { return (double)SPEED_TO_RISE_TIME[bound(1, speed, 99) - 1]; }
+EXPORT(nb_rise_time) double nb_rise_time(int speed) { return caRiseTime(speed); }
+// the game's rise table (GambitNative, from its consts.lua): frames a displacement step at each speed -- the fork's in sixteenths
+EXPORT(nb_rise_table) void nb_rise_table(const double *t, int n) { caRiseTable(t, n); }
 
 // ---- what the search needs from this engine (search.h)
 // ---- what the search needs from this engine (search.h)

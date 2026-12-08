@@ -113,6 +113,9 @@ typedef struct Board {
   int32_t dropColumnIndex[7];            // [width], 1-based as the Lua keeps them
   Stall stall[MAXSTALL];
   int32_t landed[MAXLANDED];
+  // FORK: the rise timer's sixteenths of a frame past riseTimer (the fork's SPEED_TO_RISE_TIME is in sixteenths, consts.lua x/16; the
+  // chaos build's in whole frames, so 0 there always). Last in the head: the question's hash (native.c qhOf) stops before it.
+  int32_t riseSix;
   // the queue and the panels last, so a copy takes the ninc queued and the nrows rows and nothing past them
   Incoming inc[MAXINC];
   Panel p[MAXROWS][W + 1];
@@ -138,7 +141,9 @@ int caFeedRow(Board *b, const int32_t *c);
 int caFeedBreak(Board *b, const int32_t *c);
 int caToppedOut(Board *b);
 int caCanSwap(Board *b, int row, int col);
-int caRiseFrames(int speed);             // frames per displacement step at `speed`
+int caRiseFrames(int speed);
+double caRiseTime(int speed);            // a displacement step's frames at `speed`, sixteenths kept (the game's table)
+void caRiseTable(const double *t, int n);   // the game's SPEED_TO_RISE_TIME (consts.lua), frames a step; unset: levels.h's             // frames per displacement step at `speed`
 void caSentReset(Board *b);
 int caSpawnColumn(const Board *b, int width);
 int caShake(Board *b, int width, int height);

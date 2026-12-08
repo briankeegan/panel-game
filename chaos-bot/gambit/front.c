@@ -329,7 +329,7 @@ static int differQ(const Board *w, const Board *g, char *why, int cap, int queue
   DIFF1(cursorDirection) DIFF1(metalPanelsQueued) DIFF1(garbageCreatedCount) DIFF1(highestGarbageIdMatched) DIFF1(gameOverClock)
   DIFF1(panelsCleared) DIFF1(swapCount)
 #undef DIFF1
-  if (w->riseTimer != g->riseTimer) { snprintf(why, (unsigned long)cap, "stack.riseTimer"); return 1; }
+  if (w->riseTimer != g->riseTimer || w->riseSix != g->riseSix) { snprintf(why, (unsigned long)cap, "stack.riseTimer"); return 1; }
   int sameQ = w->ninc == g->ninc;
   for (int i = 0; sameQ && i < w->ninc; i++) sameQ = sameInc(&w->inc[i], &g->inc[i]);
   if (queue && !sameQ && !heldBack(w, g)) {

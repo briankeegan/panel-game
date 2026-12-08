@@ -118,7 +118,7 @@ static void readBoard(Node *n, Board *b) {
   n->keyn = k; n->hash = h; n->garb = g; n->top = top;
   n->pos0 = b->curRow; n->pos1 = b->curCol;
   n->stopTime = b->stopTime; n->preStopTime = b->preStopTime; n->shakeTime = b->shakeTime;
-  n->displacement = b->displacement; n->riseTimer = b->riseTimer; n->speed = b->speed;
+  n->displacement = b->displacement; n->riseTimer = b->riseTimer + b->riseSix / 16.0; n->speed = b->speed;
   n->held = b->stopTime + b->preStopTime + b->shakeTime;
   n->brk = NODE_BREAKS(b);
 }

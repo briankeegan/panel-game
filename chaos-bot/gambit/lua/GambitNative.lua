@@ -36,6 +36,7 @@ double *nb_io_head(void);
 int32_t *nb_io_body(void);
 int nb_nhead(void);
 const char *nb_head_name(int i);
+void nb_rise_table(const double *t, int n);
 int gn_setup(int reaction, int swapGap, int cursor, int ahead, int gap, int jitter, int planHealth, const char *logPath);
 int32_t *gn_io(void);
 int gn_rules(int n);
@@ -114,6 +115,15 @@ local function open()
   for i = 0, NH - 1 do HI[ffi.string(C.nb_head_name(i))] = i end
   H, Bd = C.nb_io_head(), C.nb_io_body()
   configure()
+  -- THE GAME'S RISE TABLE (its consts.lua SPEED_TO_RISE_TIME: the chaos build's whole frames, the fork's sixteenths), so the engine rises
+  -- the stack as this game does (ca.c caRiseTable); a game without one leaves the engine's own
+  local okc, consts = pcall(require, "common.engine.consts")
+  local rt = okc and type(consts) == "table" and consts.SPEED_TO_RISE_TIME
+  if type(rt) == "table" then
+    local t = ffi.new("double[99]")
+    for i = 1, 99 do t[i - 1] = tonumber(rt[i]) or 0 end
+    C.nb_rise_table(t, 99)
+  end
 end
 open()
 local played = false   -- (the instance open has had a match)

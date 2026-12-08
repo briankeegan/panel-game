@@ -1,4 +1,4 @@
-run 47947348637, as of 2026-12-08T03:33:08Z
+run 47947348637, as of 2026-12-08T03:35:13Z
 
 === Bot 'Ranmaru_s50_CPU' (gambit, L10, cursor 4/12, unranked) is idle in the lobby on panelattack.com:49569 ===
     Open your client, CHALLENGE 'Ranmaru_s50_CPU' in the lobby, and play — it auto-accepts.
@@ -72,6 +72,36 @@ match over — bot won (pace: worst 0.16 frames off schedule); waiting for a rem
 memory after match: rss 5462024 kB, threads 9, lua 41930 kB
 game about to start: both players are ready
 set over: the room is closed, back in the lobby
+game about to start: both players are ready
+match opponent: Jdawson
+match start: building the match (seed nil, stage nil, opponent ?)
+match start: the match is built
+match start: the match is started
+match start: gambit: creating the link
+match start: gambit: the link is created
+match start: gambit: the link is starting the match
+match start: gambit: the link has started the match
+both ready — match starting
+garbage landed: our stopWatch 495 clock 683, transits in flight before this frame {495}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 741 clock 929, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 857 clock 1045, transits in flight before this frame {857}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1749 clock 1937, transits in flight before this frame {1749}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 2506 clock 2694, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 3009 clock 3197, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 3015 clock 3203, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 3126 clock 3314, transits in flight before this frame {3126}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 3654 clock 3842, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 3976 clock 4164, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 4244 clock 4432, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 4801 clock 4989, transits in flight before this frame {4812}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 5349 clock 5537, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 5354 clock 5542, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 5382 clock 5570, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 5386 clock 5574, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+opponent topped out: clock 5640 stopWatch 5452 stop 0 pre-stop 0 shake 64 health 31, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 5670 stopWatch 5482 stop 0 pre-stop 347 shake 34 health 31, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 5700 stopWatch 5512 stop 0 pre-stop 317 shake 4 health 31, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 5730 stopWatch 5542 stop 0 pre-stop 287 shake 0 health 31, top rows r12=gggggg r11=gggggg r10=gggggg
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1796687291,"at":1796687291}
 live: {"state":"playing","opp":"litenang","since":1796691017,"at":1796691017}
@@ -90,3 +120,4 @@ live: {"state":"lobby","opp":null,"since":1796697150,"at":1796697150}
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] asked for the Cloudflare Pages copy
 [publish] published (attempt 1)
+live: {"state":"playing","opp":"Jdawson","since":1796700818,"at":1796700818}

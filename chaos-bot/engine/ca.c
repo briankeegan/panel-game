@@ -362,7 +362,15 @@ static double shakeMarginFactor(Board *b) {
 }
 static double luaMin(double a, double b);
 static double luaMax(double a, double b);
+static int forkOn, fkFormula, fkCombo, fkChain, fkDanger, fkCoef, fkDangerCoef;
+void caForkRules(int on, int formula, int comboConstant, int chainConstant, int dangerConstant, int coefficient, int dangerCoefficient) {
+  forkOn = on; fkFormula = formula; fkCombo = comboConstant; fkChain = chainConstant; fkDanger = dangerConstant; fkCoef = coefficient;
+  fkDangerCoef = dangerCoefficient;
+}
+// the fork's shake: by the block's panels, Stack.lua GARBAGE_SIZE_TO_SHAKE_FRAMES (its last for anything bigger)
+static const int FORK_SHAKE[24] = { 18, 18, 18, 18, 24, 42, 42, 42, 42, 42, 42, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 76 };
 static int32_t shakeFor(Board *b, int32_t width, int32_t height) {
+  if (forkOn) { int32_t n = width * height; return n <= 0 ? 18 : n > 24 ? FORK_SHAKE[23] : FORK_SHAKE[n - 1]; }
   // math.max(18, math.min(82, math.ceil(shake * margin))): the margin is never NaN (shake_margin >= 1)
   return (int32_t)luaMax(18, luaMin(82, __builtin_ceil((double)(18 + width * height * 2) * shakeMarginFactor(b))));
 }
@@ -697,6 +705,16 @@ static void matchGarbagePanels(Board *b, Cells *g, int32_t matchTime, int isChai
 // (a double: at the chaos margin's last step, garbage_margin is 0 and the stop time NaN or -inf, as in the Lua)
 static double calculateStopTime(Board *b, int32_t comboSize, int toppedOut, int isChain, int32_t chainCounter, int32_t metalCount) {
   double t = 0;
+  if (forkOn) {   // (the fork's Stack:calculateStopTime: formula 1 modern, 2 classic; no metal term)
+    if (comboSize > 3 || isChain) {
+      int modern = fkFormula != 2;
+      if (toppedOut && isChain) t = modern ? fkDanger + ((chainCounter > 4 ? 6 : chainCounter) - 1) * fkDangerCoef : fkDanger;
+      else if (toppedOut) t = modern ? fkCoef * (comboSize < 9 ? 2 : 3) + fkChain : fkDanger;
+      else if (isChain) t = modern ? fkCoef * imin(chainCounter, 13) + fkChain : fkChain;
+      else t = modern ? fkCoef * comboSize + fkCombo : fkCombo;
+    }
+    return t;
+  }
   int32_t chainSize = chainCounter - 2;   // chain_counter is never nil here
   int state = toppedOut && isChain ? 3 : toppedOut ? 2 : isChain ? 1 : 0;
   if (comboSize == 3 && metalCount == 3) t = 20 * metalCount;

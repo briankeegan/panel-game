@@ -37,6 +37,7 @@ int32_t *nb_io_body(void);
 int nb_nhead(void);
 const char *nb_head_name(int i);
 void nb_rise_table(const double *t, int n);
+void nb_fork_rules(int on, int formula, int combo, int chain, int danger, int coef, int dcoef);
 int gn_setup(int reaction, int swapGap, int cursor, int ahead, int gap, int jitter, int planHealth, const char *logPath);
 int32_t *gn_io(void);
 int gn_rules(int n);
@@ -146,6 +147,14 @@ end
 -- (the stack loaded once before play, so the first frame does not pay for the first load: the library's functions bound, the tables made)
 function GambitNative:startMatch(stack, match)
   self.match, self.stack, self.frames = match, stack, 0
+  -- (THE FORK'S RULES, where they differ from chaos -- its stop formula and constants, its shake table -- when the stack is the fork's:
+  -- ca.c caForkRules; a chaos stack plays the chaos rules as always)
+  if stack and stack.levelData and not B.isChaos(stack) then
+    local st = stack.levelData.stop or {}
+    C.nb_fork_rules(1, st.formula or 1, st.comboConstant or 0, st.chainConstant or 0, st.dangerConstant or 0, st.coefficient or 0, st.dangerCoefficient or 0)
+  else
+    C.nb_fork_rules(0, 0, 0, 0, 0, 0, 0)
+  end
   -- (a match's clock starts again at 0: budgets of its own, or the last match's presses, frames ahead of this one's clock, never leave
   -- the window)
   if self.ownThinking then self.thinking = ThinkBudget.standard() end

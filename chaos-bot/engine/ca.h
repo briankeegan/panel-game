@@ -143,7 +143,10 @@ int caToppedOut(Board *b);
 int caCanSwap(Board *b, int row, int col);
 int caRiseFrames(int speed);
 double caRiseTime(int speed);            // a displacement step's frames at `speed`, sixteenths kept (the game's table)
-void caRiseTable(const double *t, int n);   // the game's SPEED_TO_RISE_TIME (consts.lua), frames a step; unset: levels.h's             // frames per displacement step at `speed`
+void caRiseTable(const double *t, int n);
+// THE FORK'S RULES where they differ from chaos (bramp/multi-player: checkMatches.lua Stack:calculateStopTime, Stack.lua
+// GARBAGE_SIZE_TO_SHAKE_FRAMES): on = 1 when the game is the fork's, its level's stop constants as LevelData has them; 0 = chaos
+void caForkRules(int on, int formula, int comboConstant, int chainConstant, int dangerConstant, int coefficient, int dangerCoefficient);   // the game's SPEED_TO_RISE_TIME (consts.lua), frames a step; unset: levels.h's             // frames per displacement step at `speed`
 void caSentReset(Board *b);
 int caSpawnColumn(const Board *b, int width);
 int caShake(Board *b, int width, int height);

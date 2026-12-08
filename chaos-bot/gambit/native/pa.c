@@ -268,6 +268,8 @@ EXPORT(nb_shake_frames) int nb_shake_frames(int count) { int s = 18 + 2 * count;
 EXPORT(nb_rise_time) double nb_rise_time(int speed) { return caRiseTime(speed); }
 // the game's rise table (GambitNative, from its consts.lua): frames a displacement step at each speed -- the fork's in sixteenths
 EXPORT(nb_rise_table) void nb_rise_table(const double *t, int n) { caRiseTable(t, n); }
+// the fork's rules on (GambitNative, when the stack is not chaos's): its level's stop constants (ca.c caForkRules)
+EXPORT(nb_fork_rules) void nb_fork_rules(int on, int formula, int combo, int chain, int danger, int coef, int dcoef) { caForkRules(on, formula, combo, chain, danger, coef, dcoef); }
 
 // ---- what the search needs from this engine (search.h)
 // ---- what the search needs from this engine (search.h)

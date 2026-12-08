@@ -11,40 +11,56 @@ local function nint(v) if v == nil then return NUL end return v end
 local DIRS = { up = 0, down = 1, left = 2, right = 3 }
 -- The board's scalars, by pa.c's HEAD names, each handed to put(name, value) (nil: the Lua's nil, not handed). Nothing is made: a frame
 -- that builds no table leaves the collector nothing to do inside it.
+-- (FORK: the same bot plays the fork's stack (bramp/multi-player, the Bramp server), which has none of the chaos settings: there each
+-- one is the plain versus game's -- normal mode, margin off, no chaos drops, the queue chains first then the widest (queue type 1),
+-- the stop base the level's chain constant -- and the fork's own names stand in for the chaos ones: stopWatch for game_stopwatch,
+-- levelData.colors for color_count, the top row read off the panels. Chaos is told by game_stopwatch, which only its stack has.)
+function M.isChaos(a) return a.game_stopwatch ~= nil end
+local function topRowTaken(a)
+  local row = a.panels and a.panels[a.height or 12]
+  if not row then return false end
+  for c = 1, a.width or 6 do local p = row[c]; if p and p.color and p.color ~= 0 then return true end end
+  return false
+end
 function M.head(a, put)
   -- the chaos v3 stack's own fields (reference/chaos-v3/common/engine/Stack.lua), under the names gambit/native/pa.c's HEAD reads
-  local ld, fc, bh, q = a.levelData, a.levelData.frameConstants, a.behaviours, a.incomingGarbage
+  local ld, fc, bh, q = a.levelData, a.levelData.frameConstants, a.behaviours, a.incomingGarbage or {}
+  local st, chaos = ld.stop or {}, M.isChaos(a)
+  -- (the fork's stand-in, used only off chaos: on chaos every field goes in as it was, nil and all)
+  local function f(v, x) if chaos or v ~= nil then return v end return x end
   put("riseTimer", a.rise_timer)
   put("levelData.maxHealth", ld.maxHealth); put("levelData.shockFrequency", ld.shockFrequency); put("levelData.shockCap", ld.shockCap)
   put("frames.HOVER", fc.HOVER); put("frames.GARBAGE_HOVER", fc.GARBAGE_HOVER); put("frames.FLASH", fc.FLASH)
-  put("frames.FACE", fc.FACE); put("frames.POP", fc.POP); put("frames.GARBAGE_POP", fc.GARBAGE_POP)
-  put("levelData.stop.BaseConstant", ld.stop.BaseConstant)
-  put("game_mode", a.game_mode); put("margin_time", a.margin_time); put("chaos_mode", a.chaos_mode)
-  put("incoming.GarbageQueueType", q.GarbageQueueType); put("incoming.ChaosMode", q.ChaosMode)
-  put("incoming.illegalStuffIsAllowed", q.illegalStuffIsAllowed)
+  put("frames.FACE", fc.FACE); put("frames.POP", fc.POP); put("frames.GARBAGE_POP", f(fc.GARBAGE_POP, fc.POP))
+  put("levelData.stop.BaseConstant", f(st.BaseConstant, st.chainConstant or st.comboConstant))
+  put("game_mode", f(a.game_mode, 1)); put("margin_time", f(a.margin_time, 1)); put("chaos_mode", f(a.chaos_mode, 0))
+  put("incoming.GarbageQueueType", f(q.GarbageQueueType, 1)); put("incoming.ChaosMode", f(q.ChaosMode, 0))
+  put("incoming.illegalStuffIsAllowed", f(q.illegalStuffIsAllowed, false))
   put("behaviours.passiveRaise", bh.passiveRaise); put("behaviours.allowManualRaise", bh.allowManualRaise)
   put("behaviours.swapStallingMode", bh.swapStallingMode); put("behaviours.swapStallingPunish", bh.swapStallingPunish)
   put("behaviours.startTimersWithSwapCount", bh.startTimersWithSwapCount or 0)
   put("height", a.height); put("panelsCreatedCount", a.panelsCreatedCount); put("speed", a.speed)
-  put("nextSpeedIncreaseClock", a.nextSpeedIncreaseClock); put("clock", a.clock); put("game_stopwatch", a.game_stopwatch)
+  put("nextSpeedIncreaseClock", a.nextSpeedIncreaseClock); put("clock", a.clock)
+  put("game_stopwatch", chaos and a.game_stopwatch or a.stopWatch)
   put("displacement", a.displacement); put("rise_lock", a.rise_lock); put("has_risen", a.has_risen)
   put("manual_raise", a.manual_raise); put("manual_raise_yet", a.manual_raise_yet); put("prevent_manual_raise", a.prevent_manual_raise)
   put("swapThisFrame", a.swapThisFrame); put("stop_time", a.stop_time); put("pre_stop_time", a.pre_stop_time)
   put("shake_time", a.shake_time); put("prev_shake_time", a.prev_shake_time); put("shake_time_on_frame", a.shake_time_on_frame)
-  put("peak_shake_time", a.peak_shake_time or 0); put("health", a.health); put("panels_in_top_row", a.panels_in_top_row)
-  put("chain_counter", a.chain_counter); put("clear_counter", a.clear_counter); put("has_all_clear", a.has_all_clear)
+  put("peak_shake_time", a.peak_shake_time or 0); put("health", a.health)
+  if chaos then put("panels_in_top_row", a.panels_in_top_row) else put("panels_in_top_row", topRowTaken(a)) end
+  put("chain_counter", a.chain_counter); put("clear_counter", f(a.clear_counter, 0)); put("has_all_clear", f(a.has_all_clear, false))
   put("n_active_panels", a.n_active_panels); put("n_prev_active_panels", a.n_prev_active_panels)
-  put("n_active_garbage", a.n_active_garbage); put("n_prev_active_garbage", a.n_prev_active_garbage)
-  put("garbage_landed_this_frame", a.garbage_landed_this_frame); put("garbage_landed_last_frame", a.garbage_landed_last_frame)
-  put("garbage_matched_this_frame", a.garbage_matched_this_frame); put("swappingPanelCount", a.swappingPanelCount)
+  put("n_active_garbage", f(a.n_active_garbage, 0)); put("n_prev_active_garbage", f(a.n_prev_active_garbage, 0))
+  put("garbage_landed_this_frame", f(a.garbage_landed_this_frame, false)); put("garbage_landed_last_frame", f(a.garbage_landed_last_frame, false))
+  put("garbage_matched_this_frame", f(a.garbage_matched_this_frame, false)); put("swappingPanelCount", a.swappingPanelCount)
   put("panels_cleared", a.panels_cleared); put("metalPanelsQueued", a.metalPanelsQueued)
-  put("garbage_panels_cleared", a.garbage_panels_cleared); put("cur_row", a.cur_row); put("cur_col", a.cur_col)
+  put("garbage_panels_cleared", f(a.garbage_panels_cleared, 0)); put("cur_row", a.cur_row); put("cur_col", a.cur_col)
   put("top_cur_row", a.top_cur_row); put("queuedSwapRow", a.queuedSwapRow); put("queuedSwapColumn", a.queuedSwapColumn)
   put("swapCount", a.swapCount); put("cur_timer", a.cur_timer); put("cur_wait_time", a.cur_wait_time or 20)
   put("cursorDirection", a.cursorDirection == nil and -1 or DIRS[a.cursorDirection])
   put("garbageCreatedCount", a.garbageCreatedCount); put("highestGarbageIdMatched", a.highestGarbageIdMatched)
-  put("game_over_clock", a.game_over_clock or 0); put("margin_time_counter", a.margin_time_counter)
-  put("shake_margin", a.shake_margin); put("color_count", a.color_count)
+  put("game_over_clock", a.game_over_clock or 0); put("margin_time_counter", f(a.margin_time_counter, 0))
+  put("shake_margin", f(a.shake_margin, 200)); put("color_count", f(a.color_count, ld.colors or 6))
 end
 
 local STATES = { normal = 0, dimmed = 1, swapping = 2, matched = 3, popping = 4, popped = 5, hovering = 6, falling = 7,

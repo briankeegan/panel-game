@@ -1,0 +1,105 @@
+# THE CHAOS BOT AGAINST GAMBIT ON THE BRAMP SERVER (104.156.250.136:49569, the fork's game -- bramp/multi-player's client and bot/).
+# The generic Gambit (GameCreator's latest main, its gambit.json profile, as bot/fight.sh builds it) sits in the lobby; the chaos bot
+# (chaos-bot/gambit of this branch, its chaos.words) logs in beside it and challenges it, rematching until the time is up. One bot,
+# the same code as on the chaos build: its board reader takes the fork's stack as it is (chaos-bot/gambit/lua/board.lua).
+# Started by a push that changes chaos-bot/bench/fight.txt: its first line that is not a # is "MINUTES LEVEL".
+# The Bramp server refuses new names: each name takes over an account saved on bramp/multi-player (bot/identities), as its fight does.
+name: chaos-bot fight
+on:
+  push:
+    branches: [ccr-9ee25bfb-744765]
+    paths: ['chaos-bot/bench/fight.txt']
+concurrency:
+  group: chaos-bot-fight
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  fight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      HOST: 104.156.250.136
+      PORT: '49569'
+      GAMBIT_NAME: Ranmaru_CPU
+      GAMBIT_ACCOUNT: Ranmaru_CPU
+      CHAOS_NAME: Chaos_CPU
+      CHAOS_ACCOUNT: Gambit_100
+    steps:
+      - name: The fork (client, bot/, the saved accounts)
+        uses: actions/checkout@v4
+        with:
+          ref: bramp/multi-player
+      - name: The chaos bot (this branch)
+        uses: actions/checkout@v4
+        with:
+          path: chaosbot
+          sparse-checkout: chaos-bot
+      - name: GameCreator (the generic Gambit, latest main)
+        uses: actions/checkout@v4
+        with:
+          repository: briankeegan/GameCreator
+          path: GameCreator
+          sparse-checkout: games/the-game
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Lua toolchain
+        run: |
+          for k in 1 2 3; do
+            sudo apt-get update && sudo apt-get install -y -o Acquire::Retries=3 luajit luarocks liblua5.1-0-dev build-essential unzip libreadline-dev clang && break
+            sleep 10
+          done
+          luarocks install --local luasocket --lua-version 5.1
+          luarocks install --local luafilesystem --lua-version 5.1
+          luarocks install --local luautf8 --lua-version 5.1
+      - name: Build both bots
+        run: |
+          set -eu
+          G=GameCreator/games/the-game/ai
+          "$G/gambit/build.sh" native > gambit-build.log 2>&1 || { cat gambit-build.log; exit 1; }
+          GC_SURVIVOR_PROFILE="$G/eval/survivor-profiles/gambit.json" node "$G/gambit/words.js" > gambit.words
+          chaosbot/chaos-bot/gambit/build.sh native > chaos-build.log 2>&1 || { cat chaos-build.log; exit 1; }
+          echo "::notice::Gambit: GameCreator $(git -C GameCreator log -1 --format='%h %s' | cut -c1-100)"
+          echo "::notice::chaos bot: $(git -C chaosbot log -1 --format='%h %s' | cut -c1-100)"
+          lscpu | sed -n 's/^Model name: *//p' | head -1
+      - name: Fight
+        run: |
+          eval "$(luarocks path --local --lua-version 5.1)"
+          set -u
+          read -r MIN LEVEL < <(grep -v '^#' chaosbot/chaos-bot/bench/fight.txt | grep . | head -1)
+          SECS=$(( ${MIN:-30} * 60 )); export PA_LEVEL=${LEVEL:-10}
+          # each name logs in to an existing account (the server renames it at login)
+          cp "bot/identities/${GAMBIT_ACCOUNT}_${HOST}.txt" "bot/identities/${GAMBIT_NAME}_${HOST}.txt" 2>/dev/null || true
+          cp "bot/identities/${CHAOS_ACCOUNT}_${HOST}.txt" "bot/identities/${CHAOS_NAME}_${HOST}.txt"
+          echo "fight: $GAMBIT_NAME (Gambit, GameCreator main) in the lobby, $CHAOS_NAME (the chaos bot) challenges it; level $PA_LEVEL, $MIN min"
+          GC_EVAL_DIR="$PWD/GameCreator/games/the-game/ai/eval" GC_GAMBIT_WORDS="$PWD/gambit.words" GC_GAMBIT_LOG="$PWD/gambit-$GAMBIT_NAME.log" \
+            PA_CHALLENGE="" timeout "$SECS" luajit bot/playBot.lua "$HOST" "$PORT" "$GAMBIT_NAME" 4 12 gambit > "fight-$GAMBIT_NAME.log" 2>&1 &
+          A=$!
+          sleep 5
+          GC_EVAL_DIR="$PWD/chaosbot/chaos-bot/profiles" GC_GAMBIT_WORDS="$PWD/chaosbot/chaos-bot/profiles/chaos.words" GC_GAMBIT_LOG="$PWD/gambit-$CHAOS_NAME.log" \
+            PA_CHALLENGE="$GAMBIT_NAME" timeout "$SECS" luajit bot/playBot.lua "$HOST" "$PORT" "$CHAOS_NAME" 4 12 gambit 2>&1 | tee "fight-$CHAOS_NAME.log"
+          rc=${PIPESTATUS[0]}
+          wait $A; ra=$?
+          echo "exit: $CHAOS_NAME $rc, $GAMBIT_NAME $ra (124 = the time ran out, as it should)"
+          [ $rc -eq 0 ] || [ $rc -eq 124 ] || tail -40 "fight-$CHAOS_NAME.log"
+          [ $ra -eq 0 ] || [ $ra -eq 124 ] || tail -40 "fight-$GAMBIT_NAME.log"
+      - name: Result
+        if: always()
+        run: |
+          {
+            echo "## chaos bot ($CHAOS_NAME) vs Gambit ($GAMBIT_NAME) on $HOST:$PORT"
+            for n in "$CHAOS_NAME" "$GAMBIT_NAME"; do
+              f="fight-$n.log"; [ -f "$f" ] || continue
+              echo "$n: $(grep -c 'match over — bot won' "$f") won, $(grep -c 'match over — bot lost' "$f") lost, $(grep -c 'match over' "$f") matches, $(grep -c 'BOT TICK ERROR' "$f") tick errors"
+            done
+            echo '```'; grep -h "match over\|match mode\|ERROR\|error" fight-*.log | tail -40; echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chaos-fight
+          path: |
+            fight-*.log
+            gambit-*.log
+            *-build.log

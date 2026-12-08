@@ -183,7 +183,7 @@ function GambitNative:load(a)
     end
   end
   local l3 = ThinkBudget.now()
-  local off = (a.clock or 0) - (a.stopWatch or a.clock or 0)   -- (chaos: the queue told on the stopwatch, as the telegraph is)
+  local off = B.isChaos(a) and (a.clock or 0) - (a.stopWatch or a.clock or 0) or 0   -- (chaos: the queue told on the stopwatch, as the telegraph is; the fork's is already)
   for j = from, #inc do x = B.putIncoming(inc[j], Bd, x, off) end
   for i = 1, #stall do x = B.putStall(stall[i], Bd, x) end
   for i = 1, #landed do Bd[x] = landed[i]; x = x + 1 end
@@ -286,7 +286,7 @@ local function viewTelegraph(self, T, x, view, me)
 end
 function GambitNative:telegraph(sources, me, view)
   local T, x = C.gn_tele(), 1
-  local off = (me.clock or 0) - (me.stopWatch or me.clock or 0)
+  local off = B.isChaos(me) and (me.clock or 0) - (me.stopWatch or me.clock or 0) or 0
   local n = 0
   for _, src in ipairs(sources or EMPTY) do
     local q = src.outgoingGarbage

@@ -1,4 +1,4 @@
-run 48014337482, as of 2026-12-08T09:54:42Z
+run 48014337482, as of 2026-12-08T09:56:47Z
 garbage landed: our stopWatch 4417 clock 4605, transits in flight before this frame {}, opponent copy 0 frames behind, rollbacks so far 0
 opponent topped out: clock 4620 stopWatch 4432 stop 37 pre-stop 46 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 4620 stopWatch 4432 stop 37 pre-stop 46 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
@@ -150,12 +150,6 @@ memory after match: rss 8164612 kB, threads 9, lua 42299 kB
 game about to start: both players are ready
 set over: the room is closed, back in the lobby
 --- publish (the last 30 lines) ---
-live: {"state":"playing","opp":"Mastershadow","since":1796720024,"at":1796720024}
-[publish] run 48014337482: 1 games added (s52, c4559764, 1 new replays)
-[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
-[publish] asked for the Cloudflare Pages copy
-[publish] published (attempt 1)
-live: {"state":"lobby","opp":null,"since":1796720117,"at":1796720117}
 [publish] 2 games finished so far; the set is over; the last publish 90 s ago
 [publish] publishing the games so far (2 finished)
 [publish] run 48014337482: 1 games added (s52, c4559764, 2 new replays)
@@ -180,3 +174,9 @@ live: {"state":"playing","opp":"H4ZAR6_","since":1796723587,"at":1796723587}
 live: {"state":"lobby","opp":null,"since":1796723628,"at":1796723628}
 live: {"state":"playing","opp":"H4ZAR6_","since":1796723633,"at":1796723633}
 live: {"state":"lobby","opp":null,"since":1796723659,"at":1796723659}
+[publish] 6 games finished so far; the set is over; the last publish 61 s ago
+[publish] publishing the games so far (6 finished)
+[publish] run 48014337482: 2 games added (s52, c4559764, 6 new replays)
+[publish] privacy: 2 games checked, 2 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 1)

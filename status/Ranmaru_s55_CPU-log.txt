@@ -1,19 +1,4 @@
-run 48148861577, as of 2026-12-08T21:24:04Z
-
-=== Bot 'Ranmaru_s55_CPU' (gambit, L10, cursor 4/12, unranked) is idle in the lobby on panelattack.com:49569 ===
-    Open your client, CHALLENGE 'Ranmaru_s55_CPU' in the lobby, and play — it auto-accepts.
-    Ctrl+C to stop.
-
-game about to start: both players are ready
-match opponent: Jdawson
-match start: building the match (seed nil, stage nil, opponent ?)
-match start: the match is built
-match start: the match is started
-match start: gambit: creating the link
-match start: gambit: the link is created
-match start: gambit: the link is starting the match
-match start: gambit: the link has started the match
-both ready — match starting
+run 48148861577, as of 2026-12-08T21:26:09Z
 opponent topped out: clock 690 stopWatch 502 stop 152 pre-stop 64 shake 39 health 31, top rows r12=gggggg r11=gggggg r10=400000
 opponent topped out: clock 720 stopWatch 532 stop 152 pre-stop 34 shake 9 health 31, top rows r12=gggggg r11=gggggg r10=400000
 opponent topped out: clock 750 stopWatch 562 stop 152 pre-stop 54 shake 49 health 31, top rows r12=gggggg r11=gggggg r10=gggggg
@@ -128,15 +113,43 @@ match over — bot won (pace: worst 0.19 frames off schedule); waiting for a rem
 memory after match: rss 5989208 kB, threads 9, lua 41834 kB
 game about to start: both players are ready
 set over: the room is closed, back in the lobby
+game about to start: both players are ready
+match opponent: Jdawson
+match start: building the match (seed nil, stage nil, opponent ?)
+match start: the match is built
+match start: the match is started
+match start: gambit: creating the link
+match start: gambit: the link is created
+match start: gambit: the link is starting the match
+match start: gambit: the link has started the match
+both ready — match starting
+REPLAY {"inputs":[["A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","
+engine rolled our stack back 0 times for late garbage this match
+match against: Jdawson
+match against id: 10592
+match over — bot won (pace: worst 0.20 frames off schedule); waiting for a rematch
+memory after match: rss 5996920 kB, threads 9, lua 41705 kB
+game about to start: both players are ready
+set over: the room is closed, back in the lobby
+game about to start: both players are ready
+match opponent: Jdawson
+match start: building the match (seed nil, stage nil, opponent ?)
+match start: the match is built
+match start: the match is started
+match start: gambit: creating the link
+match start: gambit: the link is created
+match start: gambit: the link is starting the match
+match start: gambit: the link has started the match
+both ready — match starting
+REPLAY {"inputs":[["A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","
+engine rolled our stack back 0 times for late garbage this match
+match against: Jdawson
+match against id: 10592
+match over — bot won (pace: worst 0.16 frames off schedule); waiting for a rematch
+memory after match: rss 5996344 kB, threads 9, lua 41518 kB
+game about to start: both players are ready
+set over: the room is closed, back in the lobby
 --- publish (the last 30 lines) ---
-[publish] run 48148861577: 1 games added (s55, c4559764, 1 new replays)
-[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
-[publish] asked for the Cloudflare Pages copy
-[publish] published (attempt 1)
-live: {"state":"playing","opp":"Jdawson","since":1796764624,"at":1796764624}
-[publish] 2 games finished so far; between two games of a set; the last publish 1021 s ago
-[publish] publishing the games so far (2 finished)
-live: {"state":"lobby","opp":null,"since":1796764653,"at":1796764653}
 [publish] run 48148861577: 1 games added (s55, c4559764, 2 new replays)
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 live: {"state":"playing","opp":"Jdawson","since":1796764658,"at":1796764658}
@@ -159,3 +172,11 @@ live: {"state":"lobby","opp":null,"since":1796764778,"at":1796764778}
 [publish] privacy: 2 games checked, 2 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] asked for the Cloudflare Pages copy
 [publish] published (attempt 1)
+live: {"state":"playing","opp":"Jdawson","since":1796765145,"at":1796765145}
+live: {"state":"lobby","opp":null,"since":1796765149,"at":1796765149}
+live: {"state":"playing","opp":"Jdawson","since":1796765154,"at":1796765154}
+live: {"state":"lobby","opp":null,"since":1796765159,"at":1796765159}
+[publish] 7 games finished so far; the set is over; the last publish 360 s ago
+[publish] publishing the games so far (7 finished)
+[publish] run 48148861577: 2 games added (s55, c4559764, 7 new replays)
+[publish] privacy: 2 games checked, 2 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped

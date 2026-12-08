@@ -1,4 +1,4 @@
-run 48148861577, as of 2026-12-08T21:26:09Z
+run 48148861577, as of 2026-12-08T21:28:14Z
 opponent topped out: clock 690 stopWatch 502 stop 152 pre-stop 64 shake 39 health 31, top rows r12=gggggg r11=gggggg r10=400000
 opponent topped out: clock 720 stopWatch 532 stop 152 pre-stop 34 shake 9 health 31, top rows r12=gggggg r11=gggggg r10=400000
 opponent topped out: clock 750 stopWatch 562 stop 152 pre-stop 54 shake 49 health 31, top rows r12=gggggg r11=gggggg r10=gggggg
@@ -150,8 +150,6 @@ memory after match: rss 5996344 kB, threads 9, lua 41518 kB
 game about to start: both players are ready
 set over: the room is closed, back in the lobby
 --- publish (the last 30 lines) ---
-[publish] run 48148861577: 1 games added (s55, c4559764, 2 new replays)
-[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 live: {"state":"playing","opp":"Jdawson","since":1796764658,"at":1796764658}
 [publish] asked for the Cloudflare Pages copy
 [publish] published (attempt 1)
@@ -180,3 +178,5 @@ live: {"state":"lobby","opp":null,"since":1796765159,"at":1796765159}
 [publish] publishing the games so far (7 finished)
 [publish] run 48148861577: 2 games added (s55, c4559764, 7 new replays)
 [publish] privacy: 2 games checked, 2 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 1)

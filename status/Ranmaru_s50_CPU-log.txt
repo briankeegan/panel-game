@@ -1,7 +1,34 @@
-run 47947348637, as of 2026-12-08T00:48:38Z
+run 47947348637, as of 2026-12-08T00:50:43Z
 
 === Bot 'Ranmaru_s50_CPU' (gambit, L10, cursor 4/12, unranked) is idle in the lobby on panelattack.com:49569 ===
     Open your client, CHALLENGE 'Ranmaru_s50_CPU' in the lobby, and play — it auto-accepts.
     Ctrl+C to stop.
+
+game about to start: both players are ready
+match opponent: litenang
+match start: building the match (seed nil, stage nil, opponent ?)
+match start: the match is built
+match start: the match is started
+match start: gambit: creating the link
+match start: gambit: the link is created
+match start: gambit: the link is starting the match
+match start: gambit: the link has started the match
+both ready — match starting
+garbage landed: our stopWatch 250 clock 438, transits in flight before this frame {250}, opponent copy 1 frames behind, rollbacks so far 0
+the server closed the room mid-game (litenang logged out) at our clock 553, the opponent's 548
+set over: the room is closed, back in the lobby
+match against: litenang
+REPLAY {"partial":true,"settings":{"metadata":{"gameModeName":"VS","ranked":false,"completed":false,"stacks":[{"wins":0,"name":"Ranmaru_s50_CPU","characterId":"pa_characters_dragon","level":10,"panelId":"panelhd_basic_mizunoketsuban","stackIndex":1,"publicId":12076},{"wins":0,"name":"litenang","char
+match against id: 856
+match over — bot unfinished (pace: worst 0.13 frames off schedule); waiting for a rematch
+memory after match: rss 3468424 kB, threads 9, lua 38666 kB
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1796687291,"at":1796687291}
+live: {"state":"playing","opp":"litenang","since":1796691017,"at":1796691017}
+live: {"state":"lobby","opp":null,"since":1796691027,"at":1796691027}
+[publish] 1 games finished so far; the set is over; the last publish 3738 s ago
+[publish] publishing the games so far (1 finished)
+[publish] run 47947348637: 1 games added (s50, c4559764, 1 new replays)
+[publish] privacy: 1 games checked, 0 shown with the opponent's name, 1 made anonymous (1 players), 1 replays dropped
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 1)

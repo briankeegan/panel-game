@@ -1,4 +1,4 @@
-run 48226870311, as of 2026-12-09T07:17:29Z
+run 48226870311, as of 2026-12-09T07:19:34Z
 
 === Bot 'Ranmaru_s57_CPU' (gambit, L10, cursor 4/12, unranked) is idle in the lobby on panelattack.com:49569 ===
     Open your client, CHALLENGE 'Ranmaru_s57_CPU' in the lobby, and play — it auto-accepts.
@@ -65,7 +65,37 @@ match against id: 6775
 match over — bot won (pace: worst 0.50 frames off schedule); waiting for a rematch
 memory after match: rss 6036492 kB, threads 9, lua 40792 kB
 game about to start: both players are ready
+match opponent: Spyda1221
+match start: building the match (seed nil, stage nil, opponent ?)
+match start: the match is built
+match start: the match is started
+match start: gambit: creating the link
+match start: gambit: the link is created
+match start: gambit: the link is starting the match
+match start: gambit: the link has started the match
+both ready — match starting
+the server closed the room mid-game (Spyda1221 logged out) at our clock 450, the opponent's 442
+set over: the room is closed, back in the lobby
+match against: Spyda1221
+REPLAY {"settings":{"engineVersion":"049","panelSource":{"seed":5243655,"sourceType":3,"shockEnabled":true},"metadata":{"timestamp":1796800661,"gameModeName":"VS","ranked":false,"completed":false,"stageId":"panel-attack-magellan-day","stacks":[{"panelId":"panelhd_basic_mizunoketsuban","name":"Ranmar
+match against id: 6775
+match over — bot unfinished (pace: worst 0.18 frames off schedule); waiting for a rematch
+memory after match: rss 6225832 kB, threads 9, lua 41330 kB
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1796789743,"at":1796789743}
 live: {"state":"playing","opp":"Spyda1221","since":1796800551,"at":1796800551}
 live: {"state":"lobby","opp":null,"since":1796800645,"at":1796800645}
+[publish] 1 games finished so far; between two games of a set; the last publish 10914 s ago
+[publish] publishing the games so far (1 finished)
+[publish] run 48226870311: 1 games added (s57, c4559764, 1 new replays)
+[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
+live: {"state":"playing","opp":"Spyda1221","since":1796800664,"at":1796800664}
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 1)
+live: {"state":"lobby","opp":null,"since":1796800672,"at":1796800672}
+[publish] 2 games finished so far; the set is over; the last publish 60 s ago
+[publish] publishing the games so far (2 finished)
+[publish] run 48226870311: 1 games added (s57, c4559764, 2 new replays)
+[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 1)

@@ -1,20 +1,4 @@
-run 48226870311, as of 2026-12-09T07:23:45Z
-
-=== Bot 'Ranmaru_s57_CPU' (gambit, L10, cursor 4/12, unranked) is idle in the lobby on panelattack.com:49569 ===
-    Open your client, CHALLENGE 'Ranmaru_s57_CPU' in the lobby, and play — it auto-accepts.
-    Ctrl+C to stop.
-
-12/09/26 06:16:41.252  WARN:the connection was closed while trying to stream data
-disconnected from the server
-
-=== Bot 'Ranmaru_s57_CPU' (gambit, L10, cursor 4/12, unranked) is idle in the lobby on panelattack.com:49569 ===
-    Open your client, CHALLENGE 'Ranmaru_s57_CPU' in the lobby, and play — it auto-accepts.
-    Ctrl+C to stop.
-
-game about to start: both players are ready
-match opponent: Spyda1221
-match start: building the match (seed nil, stage nil, opponent ?)
-match start: the match is built
+run 48226870311, as of 2026-12-09T07:25:50Z
 match start: the match is started
 match start: gambit: creating the link
 match start: gambit: the link is created
@@ -137,9 +121,35 @@ garbage landed: our stopWatch 607 clock 795, transits in flight before this fram
 garbage landed: our stopWatch 827 clock 1015, transits in flight before this frame {827}, opponent copy 2 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 1426 clock 1614, transits in flight before this frame {1426}, opponent copy 2 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 1900 clock 2088, transits in flight before this frame {}, opponent copy 2 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 2032 clock 2220, transits in flight before this frame {2032}, opponent copy 2 frames behind, rollbacks so far 0
+REPLAY {"settings":{"engineVersion":"049","panelSource":{"seed":2076460,"sourceType":3,"shockEnabled":true},"metadata":{"timestamp":1796800988,"gameModeName":"VS","ranked":false,"completed":false,"stageId":"pa_stages_wind","stacks":[{"panelId":"panelhd_basic_mizunoketsuban","name":"Ranmaru_s57_CPU",
+engine rolled our stack back 0 times for late garbage this match
+match against: Panel_silver_CPU
+match against id: 12090
+match over — bot won (pace: worst 0.22 frames off schedule); waiting for a rematch
+memory after match: rss 6614288 kB, threads 9, lua 42092 kB
+game about to start: both players are ready
+set over: the room is closed, back in the lobby
+game about to start: both players are ready
+match opponent: Spyda1221
+match start: building the match (seed nil, stage nil, opponent ?)
+match start: the match is built
+match start: the match is started
+match start: gambit: creating the link
+match start: gambit: the link is created
+match start: gambit: the link is starting the match
+match start: gambit: the link has started the match
+both ready — match starting
+garbage landed: our stopWatch 461 clock 649, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 469 clock 657, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+opponent topped out: clock 750 stopWatch 562 stop 0 pre-stop 0 shake 65 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 780 stopWatch 592 stop 0 pre-stop 0 shake 56 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+garbage landed: our stopWatch 885 clock 1073, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 891 clock 1079, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1210 clock 1398, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1284 clock 1472, transits in flight before this frame {1331,1338}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1331 clock 1519, transits in flight before this frame {1331,1338}, opponent copy 1 frames behind, rollbacks so far 0
 --- publish (the last 30 lines) ---
-live: {"state":"lobby","opp":null,"since":1796789743,"at":1796789743}
-live: {"state":"playing","opp":"Spyda1221","since":1796800551,"at":1796800551}
 live: {"state":"lobby","opp":null,"since":1796800645,"at":1796800645}
 [publish] 1 games finished so far; between two games of a set; the last publish 10914 s ago
 [publish] publishing the games so far (1 finished)
@@ -162,3 +172,11 @@ live: {"state":"playing","opp":null,"since":1796800908,"at":1796800908}
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] asked for the Cloudflare Pages copy
 [publish] published (attempt 1)
+live: {"state":"lobby","opp":null,"since":1796801027,"at":1796801027}
+[publish] 4 games finished so far; the set is over; the last publish 60 s ago
+[publish] publishing the games so far (4 finished)
+[publish] run 48226870311: 1 games added (s57, c4559764, 4 new replays)
+[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 1)
+live: {"state":"playing","opp":"Spyda1221","since":1796801119,"at":1796801119}

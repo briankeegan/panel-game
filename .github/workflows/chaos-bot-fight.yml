@@ -17,7 +17,7 @@ permissions:
 jobs:
   fight:
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 300
     env:
       HOST: 104.156.250.136
       PORT: '49569'
@@ -74,11 +74,11 @@ jobs:
           cp "bot/identities/${CHAOS_ACCOUNT}_${HOST}.txt" "bot/identities/${CHAOS_NAME}_${HOST}.txt"
           echo "fight: $GAMBIT_NAME (Gambit, GameCreator main) in the lobby, $CHAOS_NAME (the chaos bot) challenges it; level $PA_LEVEL, $MIN min"
           GC_EVAL_DIR="$PWD/GameCreator/games/the-game/ai/eval" GC_GAMBIT_WORDS="$PWD/gambit.words" GC_GAMBIT_LOG="$PWD/gambit-$GAMBIT_NAME.log" \
-            PA_CHALLENGE="" timeout "$SECS" luajit bot/playBot.lua "$HOST" "$PORT" "$GAMBIT_NAME" 4 12 gambit > "fight-$GAMBIT_NAME.log" 2>&1 &
+            FIGHT_STATS="$PWD/stats-$GAMBIT_NAME.jsonl" PA_CHALLENGE="" timeout "$SECS" luajit -e "dofile('chaosbot/chaos-bot/fight/stats.lua')" bot/playBot.lua "$HOST" "$PORT" "$GAMBIT_NAME" 4 12 gambit > "fight-$GAMBIT_NAME.log" 2>&1 &
           A=$!
           sleep 5
           GC_EVAL_DIR="$PWD/chaosbot/chaos-bot/profiles" GC_GAMBIT_WORDS="$PWD/chaosbot/chaos-bot/profiles/chaos.words" GC_GAMBIT_LOG="$PWD/gambit-$CHAOS_NAME.log" \
-            PA_CHALLENGE="$GAMBIT_NAME" timeout "$SECS" luajit bot/playBot.lua "$HOST" "$PORT" "$CHAOS_NAME" 4 12 gambit 2>&1 | tee "fight-$CHAOS_NAME.log"
+            FIGHT_STATS="$PWD/stats-$CHAOS_NAME.jsonl" PA_CHALLENGE="$GAMBIT_NAME" timeout "$SECS" luajit -e "dofile('chaosbot/chaos-bot/fight/stats.lua')" bot/playBot.lua "$HOST" "$PORT" "$CHAOS_NAME" 4 12 gambit 2>&1 | tee "fight-$CHAOS_NAME.log"
           rc=${PIPESTATUS[0]}
           wait $A; ra=$?
           echo "exit: $CHAOS_NAME $rc, $GAMBIT_NAME $ra (124 = the time ran out, as it should)"
@@ -94,12 +94,28 @@ jobs:
               echo "$n: $(grep -c 'match over — bot won' "$f") won, $(grep -c 'match over — bot lost' "$f") lost, $(grep -c 'match over' "$f") matches, $(grep -c 'BOT TICK ERROR' "$f") tick errors"
             done
             echo '```'; grep -h "match over\|match mode\|ERROR\|error" fight-*.log | tail -40; echo '```'
+            for n in "$CHAOS_NAME" "$GAMBIT_NAME"; do
+              f="stats-$n.jsonl"; [ -f "$f.cur" ] && cat "$f.cur" >> "$f"
+              [ -f "$f" ] || continue
+              echo "### $n per game"; echo '```'
+              node -e 'for (const l of require("fs").readFileSync(process.argv[1],"utf8").split("\n").filter(Boolean)) { const g=JSON.parse(l);
+                console.log(`#${g.game} ${(g.frames/3600).toFixed(1)}min score ${g.score} ${g.ended||"running"} combos ${JSON.stringify(g.combos)} chains ${JSON.stringify(g.chains)} topped ${(g.toppedFrames/60).toFixed(1)}s (longest ${(g.longestTop/60).toFixed(1)}s, ${g.topSpells}x) minHP ${g.minHealth}`) }' "$f"
+              echo '```'
+            done
           } | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chaos-fight-stats
+          path: |
+            stats-*.jsonl
+            fight-*.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: chaos-fight
           path: |
+            stats-*.jsonl
             fight-*.log
             gambit-*.log
             *-build.log

@@ -1,7 +1,31 @@
-run 48193430477, as of 2026-12-09T00:42:33Z
+run 48193430477, as of 2026-12-09T00:44:38Z
 
 === Bot 'Ranmaru_s56_CPU' (gambit, L10, cursor 4/12, unranked) is idle in the lobby on panelattack.com:49569 ===
     Open your client, CHALLENGE 'Ranmaru_s56_CPU' in the lobby, and play — it auto-accepts.
     Ctrl+C to stop.
+
+game about to start: both players are ready
+match opponent: litenang
+match start: building the match (seed nil, stage nil, opponent ?)
+match start: the match is built
+match start: the match is started
+match start: gambit: creating the link
+match start: gambit: the link is created
+match start: gambit: the link is starting the match
+match start: gambit: the link has started the match
+both ready — match starting
+garbage landed: our stopWatch 475 clock 663, transits in flight before this frame {475}, opponent copy 2 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 482 clock 670, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 487 clock 675, transits in flight before this frame {}, opponent copy 2 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 913 clock 1101, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 919 clock 1107, transits in flight before this frame {}, opponent copy 2 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1231 clock 1419, transits in flight before this frame {}, opponent copy 2 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1239 clock 1427, transits in flight before this frame {}, opponent copy 2 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1428 clock 1616, transits in flight before this frame {1462}, opponent copy 2 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1462 clock 1650, transits in flight before this frame {1462}, opponent copy 2 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1468 clock 1656, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1799 clock 1987, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1804 clock 1992, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1796775191,"at":1796775191}
+live: {"state":"playing","opp":"litenang","since":1796777045,"at":1796777045}

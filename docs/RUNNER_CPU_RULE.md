@@ -1,3 +1,22 @@
+# Runner CPU rule
+
+**Since 2026-12-09: a deploy's new bot plays only on a Xeon 6975P-C** (`PLAY_CPU_MODELS: 6975P-C` in
+`.github/workflows/bot-prod-smoke-test.yml`). Any other model stops at the runner check, before anything is built or connected, and the
+deploy re-runs the run on another runner, with no limit on the tries; the old bot keeps the lobby until the new one is up.
+
+Why: on one Gambit commit (c4559764), 477 decided games from Dec 2 to Dec 9, the bot's worst lag behind its frame schedule per game:
+
+| CPU | games | median | worst | games over 1 frame behind |
+|---|---|---|---|---|
+| Xeon 6975P-C | 215 | 0.25 | 0.38 | 0% |
+| AMD EPYC 9V45 | 222 | 0.26 | 22.6 | 6.3% |
+| Xeon 6973P-C | 28 | 0.22 | 3.2 | 7.1% |
+
+(Losses were 5 in 477, too few to tell the models apart, and none came in a game the bot fell behind.) About one runner in six is a
+6975P-C, so a restart takes some six tries. Every try is logged in `status/runner-cpu.log` on `bot-status`.
+
+The older rule below (skip only the slow models) is kept for the record; `SLOW_CPU_MODELS` is no longer what decides.
+
 # Runner CPU rule: skip slow runner models
 
 Applies to every workflow that plays games. Written down Nov 28, 2026.

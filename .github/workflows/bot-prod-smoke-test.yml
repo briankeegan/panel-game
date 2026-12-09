@@ -133,8 +133,14 @@ env:
   # RUNNER CPU MODELS a deploy's new bot will not play on (GitHub hands out several; each decision gets the same wall-clock time, so a slower
   # model searches less and loses more -- gambit-24, 43 runs, losses against what each model's own runs predicted: 8573C 1.73x, 7763 1.46x,
   # 9V74 1.33x; 6975P-C 0.78x, 9V45 0.56x). Model NUMBERS, matched as whole words, never a vendor or brand word ("Platinum" would also catch
-  # the 8370C, 0 losses in 24). A model not named plays.
+  # the 8370C, 0 losses in 24).
+  # (kept for the record and the notice; the rule is PLAY_CPU_MODELS below)
   SLOW_CPU_MODELS: 8573C 7763 9V74
+  # THE ONE MODEL A DEPLOY'S NEW BOT PLAYS ON (the owner, 2026-12-09): on one Gambit commit (c4559764, 477 games, Dec 2-9) the Xeon 6975P-C
+  # never fell even half a frame behind its schedule (worst 0.38 in 215 games), where the EPYC 9V45 fell over a frame behind in 6% of its
+  # games (up to 22) and the 6973P-C in 7%. Any other model is skipped at once and the run re-run, with no limit on the tries (about one
+  # runner in six is a 6975P-C: some six tries a restart), the old bot keeping the lobby meanwhile.
+  PLAY_CPU_MODELS: 6975P-C
   # THE CHAOS BUILD (chaos9520's fork of Panel Attack, its own server): a third server, upstream-protocol like the beta one (network
   # 005), with its own bot -- Gambit rebuilt on the chaos engine (chaos-bot/ on CHAOS_BOT_REF of this repo). The game is the v3 test
   # build, pinned by commit AND checksum (chaos-bot/game/fetch.sh), and the bot is a named commit, never a branch tip: bot=chaos with
@@ -235,7 +241,7 @@ jobs:
       # nothing is played or counted -- and says "skipped" in its status; the deploy, which is waiting for it, re-runs it on another runner
       # (the same run, so the old bot keeps the lobby meanwhile), as many times as it takes: a deployed bot never plays on a slow model.
       # Any other run (a bot started by hand, the chaos bot) always plays. The model goes to cpu.txt and the run's notice either way.
-      - name: Runner check (slow CPU models)
+      - name: Runner check (only the CPU model a deployed bot plays on)
         id: cpucheck
         if: ${{ env.MODE == 'live' }}
         env:
@@ -245,8 +251,9 @@ jobs:
           set -u
           model=$(lscpu | sed -n 's/^Model name: *//p' | head -1)
           echo "$model" > "$GITHUB_WORKSPACE/cpu.txt"; echo "RUNNER_CPU=$model" >> "$GITHUB_ENV"
-          slow=""; for m in $SLOW_CPU_MODELS; do printf '%s\n' "$model" | grep -qiw -- "$m" && slow=$m; done
-          echo "::notice::runner CPU: $model (attempt $ATTEMPT)${slow:+ -- a slow model ($slow)}"
+          # (not one of PLAY_CPU_MODELS: "slow" here means not the model a deployed bot plays on)
+          slow="not ${PLAY_CPU_MODELS// / or }"; for m in $PLAY_CPU_MODELS; do printf '%s\n' "$model" | grep -qiw -- "$m" && slow=""; done
+          echo "::notice::runner CPU: $model (attempt $ATTEMPT)${slow:+ -- skipped: $slow}"
           # Every check, played or skipped, adds one line to status/runner-cpu.log on bot-status (kept, never overwritten).
           if [ -z "$slow" ]; then verdict=played; elif [ "${STANDBY:-}" != 1 ]; then verdict="played (slow, not a deploy)"; else verdict=skipped; fi
           line=$(printf '%s  %-9s run %s attempt %s  %s  %s' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$verdict" "$GITHUB_RUN_ID" "$ATTEMPT" "$BOT_NAME" "$model")

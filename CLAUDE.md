@@ -193,9 +193,9 @@ here" is never the answer — check the workflows first.
   that the chaos page (`/chaos/`) is unaffected, before publishing. A page change goes live with `mode: stats-rebuild` (it rebuilds
   the page from the newest `dashboard/` and copies it to Cloudflare); `mode: ranmaru-site` only re-copies the page already built.
 
-- **Runner CPU rule:** a deploy never puts the bot on a slow runner CPU model (Xeon 8573C, EPYC 7763, EPYC 9V74): the new
-  bot checks `lscpu` first and the deploy re-runs it until it lands on a fast one, with no cap, while the old bot keeps the
-  lobby. Rule, numbers and how the workflow applies it: `docs/RUNNER_CPU_RULE.md`.
+- **Runner CPU rule:** a deployed bot plays ONLY on a Xeon 6975P-C (`PLAY_CPU_MODELS` in the workflow): any other runner is stopped
+  at once, before it builds or connects, and the deploy re-runs it until it lands on one, with no limit, while the old bot keeps the
+  lobby. Why and how: `docs/RUNNER_CPU_RULE.md`.
 
 ## Who fights who: `bot/fight.sh` / `mode: fight`
 

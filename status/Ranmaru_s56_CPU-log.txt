@@ -1,4 +1,4 @@
-run 48193430477, as of 2026-12-09T00:46:43Z
+run 48193430477, as of 2026-12-09T00:48:48Z
 
 === Bot 'Ranmaru_s56_CPU' (gambit, L10, cursor 4/12, unranked) is idle in the lobby on panelattack.com:49569 ===
     Open your client, CHALLENGE 'Ranmaru_s56_CPU' in the lobby, and play — it auto-accepts.
@@ -98,6 +98,7 @@ match against id: 856
 match over — bot won (pace: worst 0.84 frames off schedule); waiting for a rematch
 memory after match: rss 4744268 kB, threads 9, lua 44354 kB
 game about to start: both players are ready
+set over: the room is closed, back in the lobby
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1796775191,"at":1796775191}
 live: {"state":"playing","opp":"litenang","since":1796777045,"at":1796777045}
@@ -110,3 +111,9 @@ live: {"state":"playing","opp":"litenang","since":1796777149,"at":1796777149}
 [publish] asked for the Cloudflare Pages copy
 [publish] published (attempt 1)
 live: {"state":"lobby","opp":null,"since":1796777199,"at":1796777199}
+[publish] 2 games finished so far; the set is over; the last publish 60 s ago
+[publish] publishing the games so far (2 finished)
+[publish] run 48193430477: 1 games added (s56, c4559764, 2 new replays)
+[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 1)

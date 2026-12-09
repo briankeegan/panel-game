@@ -22,6 +22,7 @@ ap.add_argument("--max-mb", type=float, default=900, help="keep the replays unde
 ap.add_argument("--sizes", default="", help="a file of 'bytes name' lines for the replays already on the page, when they are not all on disk")
 ap.add_argument("--redo", action="store_true", help="process a run that is already on the page again: its games and replays are replaced (the games keep their times)")
 ap.add_argument("--gc", default="", help="a GameCreator checkout, to read rank.c at the log's commit (the rule a decision names); the GitHub API is used when blank")
+ap.add_argument("--cpu-log", default="", help="status/runner-cpu.log (bot-status): the runner type of runs played before games carried it")
 ap.add_argument("--prune-out", default="", help="a file to list the replays that were removed but were not on disk")
 a = ap.parse_args()
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -106,7 +107,8 @@ for line in open(log, errors="ignore"):
     if "match over —" in line:
         # W won, L lost, D a draw, U cut short (the room closed or the game was aborted before it ended); A: nothing to keep
         r = "W" if "bot won" in line else "L" if "bot lost" in line else "D" if "bot draw" in line else "U" if ("bot unfinished" in line or "bot aborted" in line) else "A"
-        games.append(dict(r=r, opp=opp, mode=mode, rep=rep, top=sum(1 for l in cur if l.startswith("opponent topped out")) * 30, land=sum(1 for l in cur if l.startswith("garbage landed")), fl=notes, pid=pid))
+        pc = re.search(r"pace: worst ([\d.]+) frames", line)
+        games.append(dict(pace=float(pc.group(1)) if pc else None, r=r, opp=opp, mode=mode, rep=rep, top=sum(1 for l in cur if l.startswith("opponent topped out")) * 30, land=sum(1 for l in cur if l.startswith("garbage landed")), fl=notes, pid=pid))
         cur, rep, notes, pid = [], None, [], None
 for i_, g_ in enumerate(games): g_["raw"] = i_      # its place among all the games of the run: the decision log has one block per game, in the same order
 n_raw = len(games)
@@ -137,6 +139,20 @@ if not sha and a.job_log and os.path.exists(a.job_log):      # the commit is onl
         m = re.search(r"Gambit built from GameCreator ([0-9a-f]{7,40})\b", line)
         if m: sha = m.group(1)[:8]; break
 if not sha: sha = a.sha[:8]
+# THE RUNNER TYPE (its CPU model) each game was played on, from the run's CPU check: losses and timing can then be compared by runner
+def cpu_short(m): return re.sub(r"^(Intel|AMD) | CPU @.*| \d+-Core Processor.*", "", re.sub(r"\((R|TM)\)", "", m.strip())).strip()
+cpu = ""
+if a.job_log and os.path.exists(a.job_log):
+    for line in open(a.job_log, errors="ignore"):
+        mc = re.search(r"runner CPU: (.+?) \(attempt \d+\)", line)
+        if mc and "$model" not in line: cpu = cpu_short(mc.group(1))     # the last check is the runner that played
+cpu_of = {}                      # older runs: from the log every CPU check writes (the run that played is the one marked played)
+if a.cpu_log and os.path.exists(a.cpu_log):
+    for line in open(a.cpu_log, errors="ignore"):
+        mc = re.match(r"\S+\s+played\S*\s+run (\d+) attempt \d+\s+\S+\s+(.+)", line)
+        if mc: cpu_of[mc.group(1)] = cpu_short(mc.group(2))
+if not cpu: cpu = cpu_of.get(a.run_id, "")
+if not cpu and a.partial: cpu = cpu_short(os.environ.get("RUNNER_CPU", ""))   # a run still going publishes from its own runner (cpucheck sets it)
 m = re.search(r"[_-]p(\d+)[_-]", a.title) or re.search(r"\bp(\d+)\b", a.title)
 nm = re.search(r"Ranmaru_([A-Za-z0-9]+)_CPU", a.title)
 # (another bot's name -- the chaos bot's, Chaos_CPU -- is its own label: the part after the title's last " · ")
@@ -200,6 +216,8 @@ for gi, g in enumerate(games):
     row = dict(sha=sha, bot=bot, date=date, opp=g["opp"], mode=g.get("mode"), res=g["r"], secs=round(n / 60) if n else None,
                top=min(100, round(100 * g["top"] / n)) if n else None, land=g["land"], at=times[gi], run=a.run_id)
     if g.get("pid"): row["pid"] = g["pid"]
+    if cpu: row["cpu"] = cpu
+    if g.get("pace") is not None: row["pace"] = g["pace"]     # worst frames off schedule in the game (over ~1 means the runner fell behind)
     if x and n and (not a.partial or a.engine):         # (a run still going makes its replays too, on the engine the bot plays on)
         nrep += 1; rid = "r%d" % nrep
         tmp = os.path.join(a.data, rid + "_in.json"); json.dump(x, open(tmp, "w"))
@@ -329,6 +347,8 @@ if not a.partial:
             if r.get("replay") in ids: del r["replay"]
         if a.prune_out: open(a.prune_out, "a").write("".join(PRE + n + "\n" for n in gone))
         print("pruned %d old replays, %.0f MB kept" % (len(gone), total / 1e6))
+for r in rows:                   # games from before this was recorded get their runner type from the CPU log
+    if "cpu" not in r and r.get("run") in cpu_of: r["cpu"] = cpu_of[r["run"]]
 rows.sort(key=lambda r: r.get("at") or (r.get("date", "") + "T00:00:00Z"))
 vers.sort(key=lambda q: q.get("start") or "")
 save("games.json", rows); save("versions.json", vers)

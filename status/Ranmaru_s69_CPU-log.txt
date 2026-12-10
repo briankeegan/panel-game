@@ -1,11 +1,4 @@
-run 48638876527, as of 2026-12-10T22:16:16Z
-garbage landed: our stopWatch 60386 clock 60574, transits in flight before this frame {}, opponent copy 2 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 60390 clock 60578, transits in flight before this frame {}, opponent copy 2 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 60405 clock 60593, transits in flight before this frame {}, opponent copy 2 frames behind, rollbacks so far 0
-opponent topped out: clock 60600 stopWatch 60412 stop 0 pre-stop 22 shake 0 health 1, top rows r12=gggggg r11=0ggggg r10=ggggg0
-opponent topped out: clock 60630 stopWatch 60442 stop 90 pre-stop 99 shake 0 health 1, top rows r12=000060 r11=024330 r10=043110
-opponent topped out: clock 60630 stopWatch 60442 stop 90 pre-stop 99 shake 0 health 1, top rows r12=000060 r11=024330 r10=043110
-opponent topped out: clock 60660 stopWatch 60472 stop 90 pre-stop 69 shake 0 health 1, top rows r12=000060 r11=024330 r10=043110
+run 48638876527, as of 2026-12-10T22:18:21Z
 opponent topped out: clock 60690 stopWatch 60502 stop 90 pre-stop 53 shake 0 health 1, top rows r12=000060 r11=024330 r10=043110
 opponent topped out: clock 60720 stopWatch 60532 stop 90 pre-stop 23 shake 0 health 1, top rows r12=000060 r11=024330 r10=043110
 opponent topped out: clock 60750 stopWatch 60562 stop 92 pre-stop 48 shake 0 health 1, top rows r12=000060 r11=004030 r10=003010
@@ -149,6 +142,13 @@ game about to start: both players are ready
 set over: the room is closed, back in the lobby
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["PanelSmash","playing"],["Yyza","lobby"]],"rooms":[{"names":["CPU_UP_Bronze","PanelSmash"]
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["PanelSmash","playing"]],"rooms":[{"names":["CPU_UP_Bronze","PanelSmash"],"wins":[15,8],"s
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","character select"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["PanelSmash","character select"]],"rooms":[{"names":["CPU_UP_Bronze","PanelSmash"
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["PanelSmash","playing"]],"rooms":[{"names":["CPU_UP_Bronze","PanelSmash"],"wins":[15,9],"s
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["PanelSmash","playing"],["bramp","lobby"]],"rooms":[{"names":["CPU_UP_Bronze","PanelSmash"
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["PanelSmash","playing"],["bramp","character select"]],"rooms":[{"names":["CPU_J
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["PanelSmash","playing"],["bramp","lobby"]],"rooms":[{"names":["CPU_UP_Bronze","PanelSmash"
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","character select"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["PanelSmash","playing"],["bramp","character select"]],"rooms":[{"names":["CPU_J
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["PanelSmash","playing"],["bramp","playing"]],"rooms":[{"names":["CPU_JB_Platinum","bramp
 --- publish (the last 30 lines) ---
 live: {"state":"playing","opp":"Yyza","since":1796939180,"at":1796939180,"others":{"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["PanelSmash","playi
 [publish] 5 games finished so far; the set is over; the last publish 541 s ago

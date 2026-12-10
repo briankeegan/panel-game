@@ -227,7 +227,8 @@ end
 
 -- WHO ELSE IS ON THE SERVER, said whenever it changes, as JSON for the stats page's live line (dashboard/live_now.sh reads the newest):
 --   lobby now: {"players":[["Mako","lobby"],["Serra","playing"]],"rooms":[{"names":["Serra","Kai"],"wins":[2,1],"state":"playing"}]}
--- players: everyone else and their state; rooms: each room without us in it, its players and their wins this set (when the server says).
+-- players: everyone else and their state; rooms: each room without us in it, its players, their wins this set and when the game on now
+-- started (start, epoch seconds), when the server says.
 -- The server re-sends the lobby on every settings change, so only a change is printed.
 function BotClient:noteLobby()
   local list, byId, rooms = {}, {}, {}
@@ -247,13 +248,22 @@ function BotClient:noteLobby()
         names[i] = n; wins[i] = type(r.wins) == "table" and tonumber(r.wins[i]) or nil
       end
       if #names > 0 and not mine then
-        rooms[#rooms + 1] = { names = names, wins = (#wins == #names) and wins or nil, state = r.state and tostring(r.state) or nil }
+        -- (start: when the game being played began, as epoch seconds; the server sends it as a UTC date table, only while a game is on)
+        local t, start = r.gameStartTime, nil
+        if type(t) == "table" and tonumber(t.year) and tonumber(t.month) and tonumber(t.day) then
+          local y, m = tonumber(t.year), tonumber(t.month); if m <= 2 then y = y - 1 end
+          local era = math.floor(y / 400); local yoe = y - era * 400
+          local doy = math.floor((153 * (m + (m > 2 and -3 or 9)) + 2) / 5) + tonumber(t.day) - 1
+          local days = era * 146097 + yoe * 365 + math.floor(yoe / 4) - math.floor(yoe / 100) + doy - 719468
+          start = days * 86400 + (tonumber(t.hour) or 0) * 3600 + (tonumber(t.min) or 0) * 60 + (tonumber(t.sec) or 0)
+        end
+        rooms[#rooms + 1] = { names = names, wins = (#wins == #names) and wins or nil, state = r.state and tostring(r.state) or nil, start = start }
       end
     end
   end
   table.sort(rooms, function(x, y) return x.names[1] < y.names[1] end)
   local ok, enc = pcall(require("common.lib.dkjson").encode, { players = list, rooms = rooms },
-    { keyorder = { "players", "rooms", "names", "wins", "state" } })
+    { keyorder = { "players", "rooms", "names", "wins", "state", "start" } })
   if ok and enc and enc ~= self.lastLobbyLine then
     self.lastLobbyLine = enc
     print("lobby now: " .. enc)

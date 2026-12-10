@@ -1,12 +1,4 @@
-run 48457303355, as of 2026-12-10T03:26:34Z
-opponent topped out: clock 8760 stopWatch 8572 stop 90 pre-stop 62 shake 0 health 1, top rows r12=516000 r11=gggggg r10=023532
-opponent topped out: clock 8790 stopWatch 8602 stop 92 pre-stop 36 shake 0 health 1, top rows r12=516000 r11=gggggg r10=023502
-opponent topped out: clock 8820 stopWatch 8632 stop 92 pre-stop 6 shake 0 health 1, top rows r12=516000 r11=gggggg r10=000502
-garbage landed: our stopWatch 8865 clock 9053, transits in flight before this frame {8865}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 9090 stopWatch 8902 stop 37 pre-stop 0 shake 27 health 1, top rows r12=gggg00 r11=gggggg r10=gggggg
-opponent topped out: clock 9120 stopWatch 8932 stop 7 pre-stop 0 shake 0 health 1, top rows r12=gggg00 r11=gggggg r10=gggggg
-REPLAY {"mine":1,"settings":{"panelSource":{"sourceType":3,"seed":3588888,"shockEnabled":true},"metadata":{"gameModeName":"VS","ranked":false,"stageId":"ppl_pu2","completed":false,"stacks":[{"characterId":"pa_characters_dragon","name":"Ranmaru_s64_CPU","wins":12,"level":10,"panelId":"panelhd_basic_m
-engine rolled our stack back 0 times for late garbage this match
+run 48457303355, as of 2026-12-10T03:28:39Z
 match against: Zanon
 match against id: 11973
 match over — bot won (pace: worst 0.26 frames off schedule); waiting for a rematch
@@ -149,6 +141,14 @@ lobby now: {"players":[["Azyyy","spectating"],["CPU_JB_Gold","character select"]
 lobby now: {"players":[["Azyyy","spectating"],["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["Jdawson","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","playing"],["Zanon","playing"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Platinum"],"wins":[2,3],"s
 lobby now: {"players":[["Azyyy","spectating"],["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["Jdawson","character select"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","playing"],["Zanon","character select"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Platinum
 lobby now: {"players":[["Azyyy","spectating"],["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["Jdawson","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","playing"],["Zanon","playing"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Platinum"],"wins":[2,3],"s
+lobby now: {"players":[["Azyyy","spectating"],["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","character select"],["Jdawson","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","character select"],["Zanon","playing"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Platinum
+lobby now: {"players":[["Azyyy","spectating"],["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"],["Zanon","playing"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Platinum"],"wins":[2,3],"state
+lobby now: {"players":[["Azyyy","spectating"],["CPU_JB_Gold","character select"],["CPU_JB_Platinum","character select"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"],["Zanon","playing"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Platinum"],"
+lobby now: {"players":[["Azyyy","spectating"],["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"],["Zanon","playing"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Platinum"],"wins":[2,4],"state
+lobby now: {"players":[["Azyyy","spectating"],["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["Jdawson","character select"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"],["Zanon","character select"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Platinum"],"
+lobby now: {"players":[["Azyyy","spectating"],["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"],["Zanon","playing"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Platinum"],"wins":[2,4],"state
+lobby now: {"players":[["Azyyy","spectating"],["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["Jdawson","character select"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"],["Zanon","character select"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Platinum"],"
+lobby now: {"players":[["Azyyy","spectating"],["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"],["Zanon","playing"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Platinum"],"wins":[2,4],"state
 --- publish (the last 30 lines) ---
 live: {"state":"playing","opp":"Zanon","since":1796871688,"at":1796871688,"others":{"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["Jdawson","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","playing"],["Zanon","lobby"],["bramp","playing"]],
 [publish] 10 games finished so far; between two games of a set; the last publish 76 s ago

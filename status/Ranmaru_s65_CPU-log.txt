@@ -1,10 +1,4 @@
-run 48490200949, as of 2026-12-10T10:49:29Z
-garbage landed: our stopWatch 11164 clock 11352, transits in flight before this frame {11189}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 11168 clock 11356, transits in flight before this frame {11189}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 11370 stopWatch 11182 stop 60 pre-stop 20 shake 0 health 1, top rows r12=0ggggg r11=gggg00 r10=00gggg
-opponent topped out: clock 11430 stopWatch 11242 stop 36 pre-stop 43 shake 0 health 1, top rows r12=0gggg0 r11=000200 r10=043430
-opponent topped out: clock 11460 stopWatch 11272 stop 36 pre-stop 13 shake 0 health 1, top rows r12=0gggg0 r11=000200 r10=043430
-opponent topped out: clock 11490 stopWatch 11302 stop 33 pre-stop 45 shake 0 health 1, top rows r12=0gggg0 r11=000200 r10=043430
+run 48490200949, as of 2026-12-10T10:51:34Z
 opponent topped out: clock 11520 stopWatch 11332 stop 33 pre-stop 15 shake 0 health 1, top rows r12=0gggg0 r11=000200 r10=043430
 garbage landed: our stopWatch 11482 clock 11670, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 11486 clock 11674, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
@@ -149,6 +143,12 @@ lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Platinum","lo
 lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Panel_bronze_CPU","lobby"],["Panel_copper_CPU","lobby"],["Panel_silver_CPU","lobby"],["encorebf","playing"]],"rooms":[{"names":["CPU_JB_Gold","encorebf"],"wins":[0,0],"state":"playing"}]}
 lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Panel_bronze_CPU","lobby"],["Panel_copper_CPU","lobby"],["Panel_silver_CPU","lobby"],["encorebf","character select"]],"rooms":[{"names":["CPU_JB_Gold","encorebf"],"wins":[0,1],"state":"c
 lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Panel_bronze_CPU","lobby"],["Panel_copper_CPU","lobby"],["Panel_silver_CPU","lobby"],["encorebf","playing"]],"rooms":[{"names":["CPU_JB_Gold","encorebf"],"wins":[0,1],"state":"playing"}]}
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Panel_bronze_CPU","lobby"],["Panel_copper_CPU","lobby"],["Panel_silver_CPU","lobby"],["encorebf","character select"]],"rooms":[{"names":["CPU_JB_Gold","encorebf"],"wins":[1,1],"state":"c
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Panel_bronze_CPU","lobby"],["Panel_copper_CPU","lobby"],["Panel_silver_CPU","lobby"],["encorebf","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","character select"],["CPU_JB_Silver","lobby"],["Panel_bronze_CPU","lobby"],["Panel_copper_CPU","lobby"],["Panel_silver_CPU","lobby"],["encorebf","character select"]],"rooms":[{"names":["CPU_JB_Platinum","encorebf"],"wins":[0,0],"state
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["Panel_bronze_CPU","lobby"],["Panel_copper_CPU","lobby"],["Panel_silver_CPU","lobby"],["encorebf","playing"]],"rooms":[{"names":["CPU_JB_Platinum","encorebf"],"wins":[0,0],"state":"playing"}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","character select"],["CPU_JB_Silver","lobby"],["Panel_bronze_CPU","lobby"],["Panel_copper_CPU","lobby"],["Panel_silver_CPU","lobby"],["encorebf","character select"]],"rooms":[{"names":["CPU_JB_Platinum","encorebf"],"wins":[1,0],"state
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["Panel_bronze_CPU","lobby"],["Panel_copper_CPU","lobby"],["Panel_silver_CPU","lobby"],["encorebf","playing"]],"rooms":[{"names":["CPU_JB_Platinum","encorebf"],"wins":[1,0],"state":"playing"}]}
 --- publish (the last 30 lines) ---
 [publish] publishing the games so far (13 finished)
 live: {"state":"lobby","opp":null,"since":1796896277,"at":1796896277,"others":{"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["Panel_bronze_CPU","lobby"],["Panel_copper_CPU","lobby"],["Panel_silver_CPU","lobby"],["Union","playing"],["javi","lobby"]],"room

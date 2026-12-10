@@ -385,8 +385,12 @@ html.set-chaos .gs h1 { color: var(--set-accent); }
 .gs-pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--color-ok); box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-ok) 50%, transparent); }
 @media (prefers-reduced-motion: no-preference) { .gs-pulse { animation: gs-pulse 2.4s ease-out infinite; } }
 /* WHAT RANMARU IS DOING NOW (dashboard/live_now.sh writes it; the page reads it every 75 s): under the green dot */
-.gs-now { display: flex; align-items: center; gap: 8px; margin: -2px 0 10px; font-size: var(--cds-font-size-body); color: var(--color-fg-muted); }
+.gs-now { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; margin: -2px 0 10px; font-size: var(--cds-font-size-body); color: var(--color-fg-muted); }
 .gs-now[hidden] { display: none; }
+/* who else is on the server, under the lobby line: lined up with the text, not the dot */
+.gs-now .gs-who { flex-basis: 100%; padding-left: 16px; font-size: var(--cds-font-size-caption); line-height: 1.45; overflow-wrap: anywhere; }
+.gs-now .gs-who span + span::before { content: ' · '; }
+@media (max-width: 600px) { .gs-now .gs-who > span { display: block; } .gs-now .gs-who span + span::before { content: none; } }   /* phones: one group a line, no dangling dots */
 .gs-now b { color: var(--color-fg); font-weight: 600; }
 .gs-now .gs-nd { flex: none; width: 8px; height: 8px; border-radius: 50%; background: color-mix(in srgb, var(--color-fg) 35%, transparent); }
 .gs-now.on .gs-nd { background: var(--color-ok); }
@@ -1205,10 +1209,6 @@ html.set-chaos #sec-brain, html.set-chaos .gs-nav a[href="#sec-brain"] { display
         if (S.n < 30) take.append(document.createTextNode('. Under 30 games, so too few to call'));
       }
       take.append(document.createTextNode('.'));
-      if (!pickedV) {
-        const lv = vers.slice().reverse().map((v) => Object.assign({}, v, stat(byOpp.filter((g) => g.sha === v.sha)))).find((v) => v.n > 0);
-        if (lv) { take.append(document.createTextNode(' The newest version (' + lv.label + ') has won ' + lv.w + ' of ' + lv.n + ' (' + fmtPct(lv.rate) + ').')); }
-      }
     }
 
     // KPIs
@@ -3067,7 +3067,17 @@ function projectPlan(G, seq, cursor) {
       el.classList.toggle('on', st.state === 'playing');
       el.innerHTML = '<span class="gs-nd" aria-hidden="true"></span><span>' + (st.state === 'playing'
         ? (st.opp ? 'Playing <b>' + esc(st.opp) + '</b> now' : 'Playing a game now') + ' · ' + mins(now - st.since)
-        : 'In the lobby, waiting for a challenge') + '</span>';
+        : 'In the lobby, waiting for a challenge') + '</span>' + (st.state === 'lobby' ? who(st.others) : '');
+    }
+    // EVERYONE ELSE ON THE SERVER while Ranmaru waits (the bot's own list, bot/BotClient.lua noteLobby): who is in the lobby, who is playing,
+    // and who is in a room choosing (character select, spectating). Nothing when the bot has not sent a list (an older bot).
+    function who(o) {
+      if (!Array.isArray(o)) return '';
+      if (!o.length) return '<span class="gs-who"><span>Nobody else is online</span></span>';
+      const g = { lobby: [], playing: [], room: [] };
+      o.forEach((p) => { const s_ = String(p[1] || '').toLowerCase(); (s_ === 'lobby' ? g.lobby : s_ === 'playing' ? g.playing : g.room).push(esc(p[0])); });
+      const part = (label, l) => l.length ? '<span>' + label + ': <b>' + l.join('</b>, <b>') + '</b></span>' : '';
+      return '<span class="gs-who">' + part('Also in the lobby', g.lobby) + part('Playing', g.playing) + part('In a room', g.room) + '</span>';
     }
     async function read() {
       if (Date.now() >= apiAfter) {

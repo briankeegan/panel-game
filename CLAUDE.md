@@ -193,6 +193,11 @@ here" is never the answer — check the workflows first.
   that the chaos page (`/chaos/`) is unaffected, before publishing. A page change goes live with `mode: stats-rebuild` (it rebuilds
   the page from the newest `dashboard/` and copies it to Cloudflare); `mode: ranmaru-site` only re-copies the page already built.
 
+- **The deployed bot's lobby name is `CPU_BRAMP_GM`** (since 2026-12-10): one name, one account, no number. A deploy's new bot
+  waits logged out, then logs in under the same name as the old one leaves (`bot/playBot.lua` retries "same name twice" for 3 min).
+  Status files are per run (`status/<name>-<run id>.txt` on bot-status), so the old and new bot never share one. In the stats
+  data its games have `bot: "GM"`; builds are told apart by `sha`. Older bots were `Ranmaru_p#_CPU` / `Ranmaru_s#_CPU`.
+
 - **Runner CPU rule:** a deployed bot plays ONLY on a Xeon 6975P-C (`PLAY_CPU_MODELS` in the workflow): any other runner is stopped
   at once, before it builds or connects, and the deploy re-runs it until it lands on one, with no limit, while the old bot keeps the
   lobby. Why and how: `docs/RUNNER_CPU_RULE.md`.

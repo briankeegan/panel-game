@@ -57,9 +57,9 @@ on:
           - gambit-w80
           - chaos
       name:
-        description: '4. That bot''s name in the lobby (letters, digits, _; 16 max). A # is the next number: ranmaru-deploy swaps between the two saved accounts and renames one, so Ranmaru_p#_CPU gives p7, then p8, ... On the Bramp server the names in a fight take over existing accounts, so any name works'
+        description: '4. That bot''s name in the lobby (letters, digits, _; 16 max). A # is the next number: ranmaru-deploy swaps between the two saved accounts and renames one, so Ranmaru_p#_CPU gives p7, then p8, ... (the deployed bot is CPU_BRAMP_GM: one name, one account) On the Bramp server the names in a fight take over existing accounts, so any name works'
         required: false
-        default: 'Ranmaru_p#_CPU'
+        default: 'CPU_BRAMP_GM'
       opponent:
         description: '5. Fight only: the second Gambit, who challenges the first'
         required: true
@@ -202,7 +202,7 @@ jobs:
           if [ "$BOT" = chaos ] || [ '${{ env.SERVER_EFF }}' = "$CHAOS_SERVER" ]; then
             [ "$BOT" = chaos ] && [ '${{ env.SERVER_EFF }}' = "$CHAOS_SERVER" ] || { echo "::error::bot=chaos goes with server=$CHAOS_SERVER, and only it plays there"; exit 1; }
             [ '${{ env.MODE }}' = live ] || { echo "::error::the chaos bot runs as mode: versus-player for now (deploy / stop / fight come once it has played the real server)"; exit 1; }
-            case '${{ env.BOT_NAME }}' in *'#'*|Ranmaru*) echo "::error::name the chaos bot (not the Ranmaru default), e.g. Chaos_CPU"; exit 1;; esac
+            case '${{ env.BOT_NAME }}' in *'#'*|Ranmaru*|CPU_BRAMP*) echo "::error::name the chaos bot (not the Ranmaru default), e.g. Chaos_CPU"; exit 1;; esac
             kind=gambit; chaos=1
           fi
           [ -n "$profile" ] || profile=survivor-profiles/gambit.json
@@ -219,7 +219,8 @@ jobs:
           cat > "$RUNNER_TEMP/status-loop.sh" <<'LOOP'
           #!/usr/bin/env bash
           repo="$1"; run="$2"; name="$3"; job_parent="$4"
-          key=$(printf '%s' "$name" | tr -c 'A-Za-z0-9_-' '_'); path="status/$key.txt"
+          # (one status file per RUN, status/<name>-<run>.txt: a deploy's new bot has the old one's name, and must not read its heartbeat)
+          key=$(printf '%s' "$name" | tr -c 'A-Za-z0-9_-' '_')-$run; path="status/$key.txt"
           while kill -0 "$job_parent" 2>/dev/null; do
             step=$(gh api "repos/$repo/actions/runs/$run/jobs" --jq '[.jobs[] | select(.name=="Run the bot")][0].steps[] | select(.status=="in_progress") | .name' 2>/dev/null | head -n 1)
             # the state says where setup is (setup, standby, login); once the bot's own heartbeat takes over (launched), this stops
@@ -270,7 +271,7 @@ jobs:
           echo "skipped runner: $model (attempt $ATTEMPT)" >> "$GITHUB_STEP_SUMMARY"
           # the status the deploy reads: "bot wrote: <now> skipped" (written here at once; the setup status loop would take up to a minute)
           echo skipped > "$RUNNER_TEMP/bot-state"
-          key=$(printf '%s' "$BOT_NAME" | tr -c 'A-Za-z0-9_-' '_'); path="status/$key.txt"
+          key=$(printf '%s' "$BOT_NAME" | tr -c 'A-Za-z0-9_-' '_')-$GITHUB_RUN_ID; path="status/$key.txt"
           body=$(printf 'run %s\nbot %s\nbot wrote: %s skipped\nrunner: %s (attempt %s)\nsent: %s\n' "$GITHUB_RUN_ID" "$BOT_NAME" "$(date +%s)" "$model" "$ATTEMPT" "$(date -u +%Y-%m-%dT%H:%M:%SZ)")
           for k in 1 2 3; do
             sha=$(gh api "repos/$GITHUB_REPOSITORY/contents/$path?ref=bot-status" --jq .sha 2>/dev/null || true)
@@ -650,7 +651,7 @@ jobs:
                 date -u +%s > "$RUNNER_TEMP/restart-deploy"
                 echo "$why: starting a deploy of the latest code to take over after the current game"
                 GH_TOKEN="$GH_TOKEN" gh workflow run bot-prod-smoke-test.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" \
-                  -f mode=ranmaru-deploy -f server="$BOT_HOST:$BOT_PORT" -f bot=gambit -f name='Ranmaru_p#_CPU' -f advanced=force \
+                  -f mode=ranmaru-deploy -f server="$BOT_HOST:$BOT_PORT" -f bot=gambit -f name='CPU_BRAMP_GM' -f advanced=force \
                   || echo "$why: the deploy could not be started (the fallback below takes over in 40 minutes)"
               fi
               if [ -e "$RUNNER_TEMP/restart-deploy" ] && [ ! -e "$RUNNER_TEMP/planned-restart" ] && [ $(( $(date -u +%s) - $(cat "$RUNNER_TEMP/restart-deploy") )) -ge 2400 ] \
@@ -711,7 +712,7 @@ jobs:
           # with the time it was written. A frozen bot shows an old time while the run still looks alive. Never fails the run.
           if [ "$kind" = gambit ]; then
             ( parent=$$; export GH_TOKEN="$GH_TOKEN"; repo="$GITHUB_REPOSITORY"
-              key=$(printf '%s' "$name" | tr -c 'A-Za-z0-9_-' '_'); path="status/$key.txt"
+              key=$(printf '%s' "$name" | tr -c 'A-Za-z0-9_-' '_')-$GITHUB_RUN_ID; path="status/$key.txt"
               gh api "repos/$repo/git/ref/heads/bot-status" >/dev/null 2>&1 || gh api -X POST "repos/$repo/git/refs" -f ref=refs/heads/bot-status -f sha="$GITHUB_SHA" >/dev/null 2>&1 || true
               # put FILE CONTENT: write a file on bot-status, reusing the sha the last write returned (2 calls per beat, not 4); only
               # when that write is refused (no file yet, or the sha moved) is the sha looked up and the write tried once more
@@ -1018,8 +1019,8 @@ jobs:
           if printf '%s\n' "$runs" | awk -F'\t' -v me="$mine" -v s="live · ${SERVER_EFF} · " '$1!=me && $2=="up" && index($4,s)==1 {f=1} END{exit !f}'; then echo "another bot is already running on ${SERVER_EFF}: not restarting"; exit 0; fi
           echo "the bot ended on its own after $((ran / 60)) min, and nothing else is up: starting ${BOT_NAME} again"
           # the deploy path gives the NEXT number (Ranmaru_p#_CPU -> p7, p8, ...), so the restart is named by the build's number, not the old name
-          # one naming scheme everywhere: Ranmaru_p#_CPU gives the next number (the letter moves to q after 99)
-          gh workflow run bot-prod-smoke-test.yml --repo "$GITHUB_REPOSITORY" --ref "${{ github.ref_name }}" -f mode=ranmaru-deploy -f server="${SERVER_EFF}" -f bot="${BOT_KIND}" -f name='Ranmaru_p#_CPU' -f advanced=force && echo "Restarted with the next number after it ended on its own." >> "$GITHUB_STEP_SUMMARY"
+          # one name everywhere since 2026-12-10: CPU_BRAMP_GM (no number in the lobby; before, Ranmaru_p#_CPU took the next number)
+          gh workflow run bot-prod-smoke-test.yml --repo "$GITHUB_REPOSITORY" --ref "${{ github.ref_name }}" -f mode=ranmaru-deploy -f server="${SERVER_EFF}" -f bot="${BOT_KIND}" -f name='CPU_BRAMP_GM' -f advanced=force && echo "Restarted with the next number after it ended on its own." >> "$GITHUB_STEP_SUMMARY"
 
       - name: Fail if the run failed
         if: steps.smoke.outcome == 'failure' || steps.largegarbage.outcome == 'failure' || steps.live.outcome == 'failure' || steps.fight.outcome == 'failure'
@@ -1069,7 +1070,7 @@ jobs:
           set -u
           repo="${{ github.repository }}"
           . .github/scripts/runs.sh   # (this workflow's runs, unfiltered; a bot is up when RUN_ALIVE says so)
-          line=$(wf_runs_json 7 | jq -r ".workflow_runs[] | select($RUN_ALIVE) | .display_title" | grep -E "^live · $SERVER · [A-Za-z0-9_]*[a-z][0-9]+_[A-Za-z0-9_]*$" | head -n 1 || true)
+          line=$(wf_runs_json 7 | jq -r ".workflow_runs[] | select($RUN_ALIVE) | .display_title" | grep -E "^live · $SERVER · ([A-Za-z0-9_]*[a-z][0-9]+_[A-Za-z0-9_]*|CPU_BRAMP_GM)$" | head -n 1 || true)
           if [ -z "$line" ]; then
             echo "No numbered bot is deployed on $SERVER: nothing to do." >> "$GITHUB_STEP_SUMMARY"; echo "SKIP=1" >> "$GITHUB_ENV"; exit 0
           fi
@@ -1182,7 +1183,7 @@ jobs:
           [ -n "$id" ] || { echo "::error::the new bot's run did not appear: the old bots are left alone"; exit 1; }
           # the old bots leave only once the NEW bot is confirmed up: its status says idle or starting, written in the last 5 minutes.
           # If that never happens, the old bots are left alone (the step fails; nothing is asked to leave).
-          key=$(printf '%s' "$NEWNAME" | tr -c 'A-Za-z0-9_-' '_'); up=""; waited=0; setupRuns=0
+          key=$(printf '%s' "$NEWNAME" | tr -c 'A-Za-z0-9_-' '_')-$id; up=""; waited=0; setupRuns=0     # (the new run's own status file)
           # (30 minutes of waiting for it to come up; the time it spends finding a fast runner does not count -- there is no limit on that)
           while [ "$waited" -lt 180 ]; do
             read -r e st < <(gh api "repos/$repo/contents/status/$key.txt?ref=bot-status" --jq .content 2>/dev/null | base64 -d 2>/dev/null | sed -n 's/^bot wrote: \([0-9][0-9]*\) \([a-z]*\).*/\1 \2/p') || true   # no status yet is not an error: the loop keeps waiting
@@ -1377,7 +1378,7 @@ jobs:
               done
             done
             # this workflow's own finished runs (not every workflow's: pushes and page builds would push the bot runs out of the first 100)
-            runs=$({ for pg in 1 2 3 4 5; do gh api "repos/$repo/actions/workflows/bot-prod-smoke-test.yml/runs?per_page=100&page=$pg" --jq '.workflow_runs[] | select(.status == "completed") | select(.display_title | test("^live · .* · [A-Za-z0-9_]*_[a-z][0-9]+_") or startswith("live · '"$CHAOS_SERVER"' · ")) | [.id, .display_title, .run_started_at, .updated_at, .created_at] | @tsv'; done
+            runs=$({ for pg in 1 2 3 4 5; do gh api "repos/$repo/actions/workflows/bot-prod-smoke-test.yml/runs?per_page=100&page=$pg" --jq '.workflow_runs[] | select(.status == "completed") | select(.display_title | test("^live · .* · ([A-Za-z0-9_]*_[a-z][0-9]+_|CPU_BRAMP_GM$)") or startswith("live · '"$CHAOS_SERVER"' · ")) | [.id, .display_title, .run_started_at, .updated_at, .created_at] | @tsv'; done
                    # (a run in redo.txt is read by its id: it may be older than the 500 newest runs, and GitHub's filtered lists lag)
                    for rid in $redo_ids; do gh api "repos/$repo/actions/runs/$rid" --jq '[.id, .display_title, .run_started_at, .updated_at, .created_at] | @tsv' 2>/dev/null; done; } | sort -u | sort -t$'\t' -k5 | cut -f1-4)
             todo=0

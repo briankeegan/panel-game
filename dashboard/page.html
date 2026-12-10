@@ -3071,7 +3071,7 @@ function projectPlan(G, seq, cursor) {
         : 'In the lobby, waiting for a challenge') + '</span>' + (st.state === 'lobby' ? who(st.others) : '');
     }
     // EVERYONE ELSE ON THE SERVER while Ranmaru waits (the bot's own list, bot/BotClient.lua noteLobby), one group a line: the players in the
-    // lobby, the CPUs in the lobby (any name with "CPU" in it), the games being played with the score of the set so far, and who is watching.
+    // lobby (CPUs -- any name with "CPU" in it -- left out: they show only when they play), the games being played with the score of the set so far, and who is watching.
     // Nothing when the bot has not sent a list (an older bot).
     function who(o) {
       if (Array.isArray(o)) o = { players: o };              // (the first bots with this sent the players alone)
@@ -3088,15 +3088,15 @@ function projectPlan(G, seq, cursor) {
       });
       const games = rooms.map((r) => {
         const nm = r.names || [], w = Array.isArray(r.wins) && r.wins.length === nm.length ? r.wins : null;
-        // (mid-game: "in a game" and how long it has run, from the server's start time; between games of a set, nothing)
+        // (mid-game: how long it has run, from the server's start time, e.g. "(1 min+)"; between games of a set, nothing)
         const el_ = r.start ? Date.now() / 1000 - r.start : -1;
-        const choosing = String(r.state || '').toLowerCase() !== 'playing' ? '' : ' <small>(in a game' + (el_ >= 0 && el_ < 3600 ? (el_ < 60 ? ', just started' : ', ' + Math.floor(el_ / 60) + ' min') : '') + ')</small>';
+        const choosing = String(r.state || '').toLowerCase() !== 'playing' ? '' : (el_ >= 0 && el_ < 3600 ? ' <small>(' + (el_ < 60 ? '<1 min' : Math.floor(el_ / 60) + ' min+') + ')</small>' : '');
         if (nm.length === 1) return b(nm[0]) + ' <small>(waiting in a room)</small>';
         if (nm.length === 2 && w) return b(nm[0]) + ' ' + (w[0] || 0) + '–' + (w[1] || 0) + ' ' + b(nm[1]) + choosing;
         return nm.map(b).join(' vs ') + choosing;
       });
       const line = (label, l, sep) => l.length ? '<span>' + label + ': ' + l.join(sep || ', ') + '</span>' : '';
-      const out = line('Players in the lobby', people) + line('CPUs in the lobby', cpus) + (games.length ? '<span>Games:' + games.map((g) => '<span class="gs-g">' + g + '</span>').join('') + '</span>' : '') + line('Playing', playing) + line('Watching', watching);
+      const out = line('Players in the lobby', people) + (games.length ? '<span>Games:' + games.map((g) => '<span class="gs-g">' + g + '</span>').join('') + '</span>' : '') + line('Playing', playing) + line('Watching', watching);
       return '<span class="gs-who">' + (out || '<span>Nobody else is online</span>') + '</span>';
     }
     async function read() {

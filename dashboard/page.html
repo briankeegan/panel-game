@@ -3088,7 +3088,9 @@ function projectPlan(G, seq, cursor) {
       });
       const games = rooms.map((r) => {
         const nm = r.names || [], w = Array.isArray(r.wins) && r.wins.length === nm.length ? r.wins : null;
-        const choosing = String(r.state || '').toLowerCase() === 'character select' ? ' <small>(choosing)</small>' : '';
+        // (mid-game: "in a game" and how long it has run, from the server's start time; between games of a set, nothing)
+        const el_ = r.start ? Date.now() / 1000 - r.start : -1;
+        const choosing = String(r.state || '').toLowerCase() !== 'playing' ? '' : ' <small>(in a game' + (el_ >= 0 && el_ < 3600 ? (el_ < 60 ? ', just started' : ', ' + Math.floor(el_ / 60) + ' min') : '') + ')</small>';
         if (nm.length === 1) return b(nm[0]) + ' <small>(waiting in a room)</small>';
         if (nm.length === 2 && w) return b(nm[0]) + ' ' + (w[0] || 0) + '–' + (w[1] || 0) + ' ' + b(nm[1]) + choosing;
         return nm.map(b).join(' vs ') + choosing;

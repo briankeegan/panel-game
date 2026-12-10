@@ -54,7 +54,7 @@ try:
     if isinstance(d, list): d = {"players": d}          # (the first bots with this said the players alone)
     pl = [[str(a), str(b)] for a, b in (d.get("players") or [])][:80]
     rm = d.get("rooms") or []; rm = rm if isinstance(rm, list) else []
-    rm = [{k: v for k, v in (("names", [str(n) for n in r.get("names", [])][:4]), ("wins", r.get("wins")), ("state", r.get("state"))) if v is not None}
+    rm = [{k: v for k, v in (("names", [str(n) for n in r.get("names", [])][:4]), ("wins", r.get("wins")), ("state", r.get("state")), ("start", r.get("start"))) if v is not None}
           for r in rm if isinstance(r, dict) and r.get("names")][:30]
     print(json.dumps({"players": pl, "rooms": rm}, separators=(",", ":")))
 except Exception: print("null")' 2>/dev/null); lob=${lob:-null}

@@ -1,21 +1,4 @@
-run 48590875567, as of 2026-12-10T19:57:12Z
-opponent topped out: clock 40020 stopWatch 39832 stop 57 pre-stop 0 shake 0 health 1, top rows r12=000165 r11=465432 r10=121624
-opponent topped out: clock 40050 stopWatch 39862 stop 90 pre-stop 32 shake 0 health 1, top rows r12=000165 r11=465432 r10=121624
-opponent topped out: clock 40080 stopWatch 39892 stop 90 pre-stop 2 shake 0 health 1, top rows r12=000165 r11=465432 r10=121624
-opponent topped out: clock 40110 stopWatch 39922 stop 62 pre-stop 0 shake 0 health 1, top rows r12=000165 r11=465432 r10=121624
-opponent topped out: clock 40140 stopWatch 39952 stop 62 pre-stop 79 shake 0 health 1, top rows r12=000165 r11=465432 r10=121624
-opponent topped out: clock 40170 stopWatch 39982 stop 62 pre-stop 49 shake 0 health 1, top rows r12=000165 r11=465432 r10=121624
-opponent topped out: clock 40200 stopWatch 40012 stop 62 pre-stop 19 shake 0 health 1, top rows r12=000165 r11=465432 r10=121624
-opponent topped out: clock 40230 stopWatch 40042 stop 51 pre-stop 0 shake 0 health 1, top rows r12=000165 r11=465432 r10=121624
-opponent topped out: clock 40260 stopWatch 40072 stop 60 pre-stop 128 shake 21 health 1, top rows r12=gggggg r11=000165 r10=465432
-opponent topped out: clock 40290 stopWatch 40102 stop 60 pre-stop 98 shake 0 health 1, top rows r12=gggggg r11=000165 r10=465432
-opponent topped out: clock 40320 stopWatch 40132 stop 60 pre-stop 68 shake 0 health 1, top rows r12=gggggg r11=000165 r10=465432
-opponent topped out: clock 40350 stopWatch 40162 stop 60 pre-stop 38 shake 0 health 1, top rows r12=gggggg r11=000165 r10=465432
-opponent topped out: clock 40380 stopWatch 40192 stop 60 pre-stop 8 shake 0 health 1, top rows r12=gggggg r11=000165 r10=465432
-garbage landed: our stopWatch 40202 clock 40390, transits in flight before this frame {40214}, opponent copy 2 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 40208 clock 40396, transits in flight before this frame {40214}, opponent copy 2 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 40213 clock 40401, transits in flight before this frame {40214}, opponent copy 2 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 40218 clock 40406, transits in flight before this frame {}, opponent copy 2 frames behind, rollbacks so far 0
+run 48590875567, as of 2026-12-10T19:59:17Z
 opponent topped out: clock 40410 stopWatch 40222 stop 38 pre-stop 0 shake 0 health 1, top rows r12=gggggg r11=000100 r10=000400
 garbage landed: our stopWatch 40233 clock 40421, transits in flight before this frame {}, opponent copy 2 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 40250 clock 40438, transits in flight before this frame {}, opponent copy 2 frames behind, rollbacks so far 0
@@ -149,6 +132,23 @@ lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["C
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["Mako","playing"],["Panel_bronze_CPU","lobby"],["Panel_copper_CPU","lobby"],["Panel_silver_CPU","lobby"],["ZachsAFK","playing"]],"rooms":[{"names":["CPU_JB_Platinum","Mako"],"wins":[4,1],"state"
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","character select"],["Mako","playing"],["Panel_bronze_CPU","lobby"],["Panel_copper_CPU","lobby"],["Panel_silver_CPU","lobby"],["ZachsAFK","character select"]],"rooms":[{"names":["CPU_JB_Platinum","Mako"],"w
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["Mako","playing"],["Panel_bronze_CPU","lobby"],["Panel_copper_CPU","lobby"],["Panel_silver_CPU","lobby"],["ZachsAFK","playing"]],"rooms":[{"names":["CPU_JB_Platinum","Mako"],"wins":[4,1],"state"
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","character select"],["Mako","playing"],["Panel_bronze_CPU","lobby"],["Panel_copper_CPU","lobby"],["Panel_silver_CPU","lobby"],["ZachsAFK","character select"]],"rooms":[{"names":["CPU_JB_Platinum","Mako"],"w
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["Mako","playing"],["Panel_bronze_CPU","lobby"],["Panel_copper_CPU","lobby"],["Panel_silver_CPU","lobby"],["ZachsAFK","playing"]],"rooms":[{"names":["CPU_JB_Platinum","Mako"],"wins":[4,1],"state"
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","character select"],["Mako","playing"],["Panel_bronze_CPU","lobby"],["Panel_copper_CPU","lobby"],["Panel_silver_CPU","lobby"],["ZachsAFK","character select"]],"rooms":[{"names":["CPU_JB_Platinum","Mako"],"w
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["Mako","playing"],["Panel_bronze_CPU","lobby"],["Panel_copper_CPU","lobby"],["Panel_silver_CPU","lobby"],["ZachsAFK","lobby"]],"rooms":[{"names":["CPU_JB_Platinum","Mako"],"wins":[4,1],"state":"pl
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","character select"],["CPU_JB_Silver","lobby"],["Mako","character select"],["Panel_bronze_CPU","lobby"],["Panel_copper_CPU","lobby"],["Panel_silver_CPU","lobby"],["ZachsAFK","lobby"]],"rooms":[{"names":["CPU_JB_Platinum","Mako"],"wins"
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["Mako","playing"],["Panel_bronze_CPU","lobby"],["Panel_copper_CPU","lobby"],["Panel_silver_CPU","lobby"],["ZachsAFK","lobby"]],"rooms":[{"names":["CPU_JB_Platinum","Mako"],"wins":[5,1],"state":"pl
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["Mako","playing"],["Panel_bronze_CPU","lobby"],["Panel_copper_CPU","character select"],["Panel_silver_CPU","lobby"],["ZachsAFK","character select"]],"rooms":[{"names":["CPU_JB_Platinum","Mako"],"w
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["Mako","playing"],["Panel_bronze_CPU","lobby"],["Panel_copper_CPU","lobby"],["Panel_silver_CPU","lobby"],["ZachsAFK","lobby"]],"rooms":[{"names":["CPU_JB_Platinum","Mako"],"wins":[5,1],"state":"pl
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["Mako","playing"],["Panel_bronze_CPU","character select"],["Panel_copper_CPU","lobby"],["Panel_silver_CPU","lobby"],["ZachsAFK","character select"]],"rooms":[{"names":["CPU_JB_Platinum","Mako"],"w
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["Mako","playing"],["Panel_bronze_CPU","character select"],["Panel_copper_CPU","lobby"],["Panel_silver_CPU","lobby"],["Union","lobby"],["ZachsAFK","character select"]],"rooms":[{"names":["CPU_JB_Pl
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["Mako","playing"],["Panel_bronze_CPU","lobby"],["Panel_copper_CPU","lobby"],["Panel_silver_CPU","lobby"],["Union","lobby"],["ZachsAFK","lobby"]],"rooms":[{"names":["CPU_JB_Platinum","Mako"],"wins"
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["Mako","playing"],["Panel_bronze_CPU","lobby"],["Panel_copper_CPU","character select"],["Panel_silver_CPU","lobby"],["Union","lobby"],["ZachsAFK","character select"]],"rooms":[{"names":["CPU_JB_Pl
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["Mako","playing"],["Panel_copper_CPU","character select"],["Panel_silver_CPU","lobby"],["Union","lobby"],["ZachsAFK","character select"]],"rooms":[{"names":["CPU_JB_Platinum","Mako"],"wins":[5,1],
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["Mako","playing"],["Panel_copper_CPU","playing"],["Panel_silver_CPU","lobby"],["Union","lobby"],["ZachsAFK","playing"]],"rooms":[{"names":["CPU_JB_Platinum","Mako"],"wins":[5,1],"state":"playing",
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["Mako","playing"],["Panel_copper_CPU","playing"],["Panel_silver_CPU","lobby"],["Union","spectating"],["ZachsAFK","playing"]],"rooms":[{"names":["CPU_JB_Platinum","Mako"],"wins":[5,1],"state":"play
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["Mako","playing"],["Panel_copper_CPU","playing"],["Panel_silver_CPU","lobby"],["Union","lobby"],["ZachsAFK","playing"]],"rooms":[{"names":["CPU_JB_Platinum","Mako"],"wins":[5,1],"state":"playing",
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["Mako","playing"],["Panel_copper_CPU","playing"],["Panel_silver_CPU","lobby"],["ZachsAFK","playing"]],"rooms":[{"names":["CPU_JB_Platinum","Mako"],"wins":[5,1],"state":"playing","start":1796932715
 --- publish (the last 30 lines) ---
 live: {"state":"playing","opp":"Yyza","since":1796929775,"at":1796929775,"others":{"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["Panel_bronze_CPU","lobby"],["Panel_copper_CPU","lobby"],["Panel_silver_CPU","lobby"],["Yyza","lobby"]],"rooms":[{"names":[
 [publish] 10 games finished so far; the set is over; the last publish 436 s ago

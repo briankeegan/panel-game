@@ -389,8 +389,9 @@ html.set-chaos .gs h1 { color: var(--set-accent); }
 .gs-now[hidden] { display: none; }
 /* who else is on the server, under the lobby line: lined up with the text, not the dot */
 .gs-now .gs-who { flex-basis: 100%; padding-left: 16px; font-size: var(--cds-font-size-caption); line-height: 1.45; overflow-wrap: anywhere; }
-.gs-now .gs-who span + span::before { content: ' · '; }
-@media (max-width: 600px) { .gs-now .gs-who > span { display: block; } .gs-now .gs-who span + span::before { content: none; } }   /* phones: one group a line, no dangling dots */
+.gs-now .gs-who > span { display: block; }   /* one group a line */
+.gs-now .gs-who small { font-size: 1em; color: var(--color-fg-muted); }
+.gs-now .gs-who .gs-g { display: block; padding-left: 12px; }   /* each game on its own line, under "Games:" */
 .gs-now b { color: var(--color-fg); font-weight: 600; }
 .gs-now .gs-nd { flex: none; width: 8px; height: 8px; border-radius: 50%; background: color-mix(in srgb, var(--color-fg) 35%, transparent); }
 .gs-now.on .gs-nd { background: var(--color-ok); }
@@ -3069,15 +3070,32 @@ function projectPlan(G, seq, cursor) {
         ? (st.opp ? 'Playing <b>' + esc(st.opp) + '</b> now' : 'Playing a game now') + ' · ' + mins(now - st.since)
         : 'In the lobby, waiting for a challenge') + '</span>' + (st.state === 'lobby' ? who(st.others) : '');
     }
-    // EVERYONE ELSE ON THE SERVER while Ranmaru waits (the bot's own list, bot/BotClient.lua noteLobby): who is in the lobby, who is playing,
-    // and who is in a room choosing (character select, spectating). Nothing when the bot has not sent a list (an older bot).
+    // EVERYONE ELSE ON THE SERVER while Ranmaru waits (the bot's own list, bot/BotClient.lua noteLobby), one group a line: the players in the
+    // lobby, the CPUs in the lobby (any name with "CPU" in it), the games being played with the score of the set so far, and who is watching.
+    // Nothing when the bot has not sent a list (an older bot).
     function who(o) {
-      if (!Array.isArray(o)) return '';
-      if (!o.length) return '<span class="gs-who"><span>Nobody else is online</span></span>';
-      const g = { lobby: [], playing: [], room: [] };
-      o.forEach((p) => { const s_ = String(p[1] || '').toLowerCase(); (s_ === 'lobby' ? g.lobby : s_ === 'playing' ? g.playing : g.room).push(esc(p[0])); });
-      const part = (label, l) => l.length ? '<span>' + label + ': <b>' + l.join('</b>, <b>') + '</b></span>' : '';
-      return '<span class="gs-who">' + part('Also in the lobby', g.lobby) + part('Playing', g.playing) + part('In a room', g.room) + '</span>';
+      if (Array.isArray(o)) o = { players: o };              // (the first bots with this sent the players alone)
+      if (!o || !Array.isArray(o.players)) return '';
+      const isCpu = (n) => /cpu/i.test(n), b = (n) => '<b>' + esc(n) + '</b>';
+      const rooms = Array.isArray(o.rooms) ? o.rooms : [], inRoom = new Set();
+      rooms.forEach((r) => (r.names || []).forEach((n) => inRoom.add(n)));
+      const people = [], cpus = [], watching = [], playing = [];
+      o.players.forEach(([n, st]) => {
+        st = String(st || '').toLowerCase();
+        if (st === 'lobby') (isCpu(n) ? cpus : people).push(b(n));
+        else if (st === 'spectating') watching.push(b(n));
+        else if (!inRoom.has(n)) playing.push(b(n));          // (in a game, but the bot sent no rooms)
+      });
+      const games = rooms.map((r) => {
+        const nm = r.names || [], w = Array.isArray(r.wins) && r.wins.length === nm.length ? r.wins : null;
+        const choosing = String(r.state || '').toLowerCase() === 'character select' ? ' <small>(choosing)</small>' : '';
+        if (nm.length === 1) return b(nm[0]) + ' <small>(waiting in a room)</small>';
+        if (nm.length === 2 && w) return b(nm[0]) + ' ' + (w[0] || 0) + '–' + (w[1] || 0) + ' ' + b(nm[1]) + choosing;
+        return nm.map(b).join(' vs ') + choosing;
+      });
+      const line = (label, l, sep) => l.length ? '<span>' + label + ': ' + l.join(sep || ', ') + '</span>' : '';
+      const out = line('Players in the lobby', people) + line('CPUs in the lobby', cpus) + (games.length ? '<span>Games:' + games.map((g) => '<span class="gs-g">' + g + '</span>').join('') + '</span>' : '') + line('Playing', playing) + line('Watching', watching);
+      return '<span class="gs-who">' + (out || '<span>Nobody else is online</span>') + '</span>';
     }
     async function read() {
       if (Date.now() >= apiAfter) {

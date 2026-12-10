@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # WHAT THE BOT IS DOING NOW, for the stats page's line under the green dot (usage: live_now.sh BOT_STEP_PID).
 # Runs beside a lobby bot and writes status/live-<set>.json on the bot-status branch:
-#   {"state":"playing"|"lobby","opp":"Serra"|null,"since":<epoch>,"at":<epoch>,"others":[["Mako","lobby"],["Serra","playing"]]}
+#   {"state":"playing"|"lobby","opp":"Serra"|null,"since":<epoch>,"at":<epoch>,"others":{"players":[["Mako","lobby"]],"rooms":[{"names":["Serra","Kai"],"wins":[2,1],"state":"playing"}]}}
 # - written when the state or the opponent changes (a game starts or ends), and every REFRESH seconds so the page can tell a bot that
 #   is gone (an "at" older than ~10 minutes) from one that is waiting;
 # - the opponent's name only where the stats page already shows that player by name (a row of the published games.json with that
@@ -49,7 +49,14 @@ while kill -0 "$parent" 2>/dev/null; do
   else state=lobby; opp=null; fi
   # (the newest list of the others on the server, checked as JSON; null when the bot has not said one)
   lob=$(grep "lobby now: " "$log" 2>/dev/null | tail -n 1 | sed 's/.*lobby now: //' | python3 -c 'import json,sys
-try: l = json.loads(sys.stdin.read()); print(json.dumps([[str(a), str(b)] for a, b in l][:60], separators=(",", ":")))
+try:
+    d = json.loads(sys.stdin.read())
+    if isinstance(d, list): d = {"players": d}          # (the first bots with this said the players alone)
+    pl = [[str(a), str(b)] for a, b in (d.get("players") or [])][:80]
+    rm = d.get("rooms") or []; rm = rm if isinstance(rm, list) else []
+    rm = [{k: v for k, v in (("names", [str(n) for n in r.get("names", [])][:4]), ("wins", r.get("wins")), ("state", r.get("state"))) if v is not None}
+          for r in rm if isinstance(r, dict) and r.get("names")][:30]
+    print(json.dumps({"players": pl, "rooms": rm}, separators=(",", ":")))
 except Exception: print("null")' 2>/dev/null); lob=${lob:-null}
   key="$state $opp"
   if [ "$key" != "$last" ]; then since=$now; fi

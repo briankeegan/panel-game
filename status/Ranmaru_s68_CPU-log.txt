@@ -1,9 +1,4 @@
-run 48590875567, as of 2026-12-10T17:39:11Z
-opponent topped out: clock 2910 stopWatch 2722 stop 0 pre-stop 0 shake 49 health 31, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 2970 stopWatch 2782 stop 0 pre-stop 0 shake 0 health 21, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 2970 stopWatch 2782 stop 0 pre-stop 0 shake 0 health 21, top rows r12=gggggg r11=gggggg r10=gggggg
-REPLAY {"mine":1,"settings":{"replayVersion":3,"garbageFlows":[{"recipients":[2],"source":1},{"recipients":[1],"source":2}],"engineVersion":"049","metadata":{"timestamp":1796922757,"gameModeName":"VS","ranked":false,"stageId":"pa_stages_wind","stacks":[{"characterId":"pa_characters_dragon","stackInd
-engine rolled our stack back 0 times for late garbage this match
+run 48590875567, as of 2026-12-10T17:41:17Z
 match against: antimora1
 match against id: 11300
 match over — bot won (pace: worst 0.23 frames off schedule); waiting for a rematch
@@ -149,6 +144,11 @@ lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["PanelSmash","playing"],["Panel_bronze_CPU","playing"],["Panel_copper_CPU","lobby"]],"rooms":[{"names":["Panel_bronze_CPU","PanelSmash"],"wins":[3,3],"state":"playing","start":1796924167}]}
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["PanelSmash","character select"],["Panel_bronze_CPU","character select"],["Panel_copper_CPU","lobby"]],"rooms":[{"names":["Panel_bronze_CPU","PanelSmash"],"wins":[4,3],"state":"character select"}]}
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["PanelSmash","playing"],["Panel_bronze_CPU","playing"],["Panel_copper_CPU","lobby"]],"rooms":[{"names":["Panel_bronze_CPU","PanelSmash"],"wins":[4,3],"state":"playing","start":1796924199}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["PanelSmash","character select"],["Panel_bronze_CPU","character select"],["Panel_copper_CPU","lobby"]],"rooms":[{"names":["Panel_bronze_CPU","PanelSmash"],"wins":[5,3],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["PanelSmash","playing"],["Panel_bronze_CPU","playing"],["Panel_copper_CPU","lobby"]],"rooms":[{"names":["Panel_bronze_CPU","PanelSmash"],"wins":[5,3],"state":"playing","start":1796924383}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["PanelSmash","character select"],["Panel_bronze_CPU","character select"],["Panel_copper_CPU","lobby"]],"rooms":[{"names":["Panel_bronze_CPU","PanelSmash"],"wins":[5,3],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["PanelSmash","playing"],["Panel_bronze_CPU","playing"],["Panel_copper_CPU","lobby"]],"rooms":[{"names":["Panel_bronze_CPU","PanelSmash"],"wins":[5,3],"state":"playing","start":1796924410}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["PanelSmash","character select"],["Panel_bronze_CPU","character select"],["Panel_copper_CPU","lobby"]],"rooms":[{"names":["Panel_bronze_CPU","PanelSmash"],"wins":[5,4],"state":"character select"}]}
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1796919619,"at":1796919619,"others":null}
 live: {"state":"playing","opp":"antimora1","since":1796922604,"at":1796922604,"others":{"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["PanelSmash","playing"],["Panel_bronze_CPU","playing"],["Panel_copper_CPU","lobby"],["antimora1","lobby"]],"rooms":[{"name

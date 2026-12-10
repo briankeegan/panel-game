@@ -1,19 +1,4 @@
-run 48590875567, as of 2026-12-10T18:31:27Z
-opponent topped out: clock 8640 stopWatch 8452 stop 60 pre-stop 139 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
-opponent topped out: clock 8700 stopWatch 8512 stop 60 pre-stop 79 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
-opponent topped out: clock 8730 stopWatch 8542 stop 60 pre-stop 49 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
-garbage landed: our stopWatch 8552 clock 8740, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 8760 stopWatch 8572 stop 60 pre-stop 19 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
-garbage landed: our stopWatch 8737 clock 8925, transits in flight before this frame {}, opponent copy 2 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 8807 clock 8995, transits in flight before this frame {8807}, opponent copy 2 frames behind, rollbacks so far 0
-opponent topped out: clock 9480 stopWatch 9292 stop 60 pre-stop 70 shake 38 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 9540 stopWatch 9352 stop 60 pre-stop 10 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-garbage landed: our stopWatch 9358 clock 9546, transits in flight before this frame {}, opponent copy 2 frames behind, rollbacks so far 0
-opponent topped out: clock 9570 stopWatch 9382 stop 60 pre-stop 30 shake 54 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-garbage landed: our stopWatch 9399 clock 9587, transits in flight before this frame {9418}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 9403 clock 9591, transits in flight before this frame {9418}, opponent copy 2 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 9669 clock 9857, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 9673 clock 9861, transits in flight before this frame {}, opponent copy 2 frames behind, rollbacks so far 0
+run 48590875567, as of 2026-12-10T18:33:33Z
 garbage landed: our stopWatch 9975 clock 10163, transits in flight before this frame {}, opponent copy 2 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 9981 clock 10169, transits in flight before this frame {}, opponent copy 2 frames behind, rollbacks so far 0
 opponent topped out: clock 10170 stopWatch 9982 stop 38 pre-stop 199 shake 58 health 1, top rows r12=gggggg r11=gggggg r10=ggggg0
@@ -149,6 +134,21 @@ memory after match: rss 9119544 kB, threads 9, lua 45200 kB
 game about to start: both players are ready
 game about to start: both players are ready
 game about to start: both players are ready
+game about to start: both players are ready
+game about to start: both players are ready
+nobody started a game in 60 s: leaving the room, back to the lobby
+set over: the room is closed, back in the lobby
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","playing"],["Panel_bronze_CPU","playing"],["Panel_copper_CPU","lobby"],["Panel_silver_CPU","playing"],["Yyza","lobby"]],"rooms":[{"names":["Panel_bronze_CPU","CPU_JB_Gold"],"wins":[0,2],"state":"playing","s
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","character select"],["Panel_bronze_CPU","playing"],["Panel_copper_CPU","lobby"],["Panel_silver_CPU","character select"],["Yyza","lobby"]],"rooms":[{"names":["Panel_bronze_CPU","CPU_JB_Gold"],"wins":[0,2],"s
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","playing"],["Panel_bronze_CPU","playing"],["Panel_copper_CPU","lobby"],["Panel_silver_CPU","playing"],["Yyza","lobby"]],"rooms":[{"names":["Panel_bronze_CPU","CPU_JB_Gold"],"wins":[0,2],"state":"playing","s
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","character select"],["Panel_bronze_CPU","playing"],["Panel_copper_CPU","lobby"],["Panel_silver_CPU","character select"],["Yyza","lobby"]],"rooms":[{"names":["Panel_bronze_CPU","CPU_JB_Gold"],"wins":[0,2],"s
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","character select"],["Panel_bronze_CPU","character select"],["Panel_copper_CPU","lobby"],["Panel_silver_CPU","character select"],["Yyza","lobby"]],"rooms":[{"names":["Panel_bronze_CPU","CPU_JB_Gold
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Panel_bronze_CPU","character select"],["Panel_copper_CPU","lobby"],["Panel_silver_CPU","lobby"],["Yyza","lobby"]],"rooms":[{"names":["Panel_bronze_CPU","CPU_JB_Gold"],"wins":[0,3],"state
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Panel_bronze_CPU","playing"],["Panel_copper_CPU","lobby"],["Panel_silver_CPU","lobby"],["Yyza","lobby"]],"rooms":[{"names":["Panel_bronze_CPU","CPU_JB_Gold"],"wins":[0,3],"state":"playing","start
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","character select"],["Panel_bronze_CPU","playing"],["Panel_copper_CPU","lobby"],["Panel_silver_CPU","character select"],["Yyza","lobby"]],"rooms":[{"names":["Panel_bronze_CPU","CPU_JB_Gold"],"wins":[0,3],"s
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","playing"],["Panel_bronze_CPU","playing"],["Panel_copper_CPU","lobby"],["Panel_silver_CPU","playing"],["Yyza","lobby"]],"rooms":[{"names":["Panel_bronze_CPU","CPU_JB_Gold"],"wins":[0,3],"state":"playing","s
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","playing"],["Panel_bronze_CPU","character select"],["Panel_copper_CPU","lobby"],["Panel_silver_CPU","playing"],["Yyza","lobby"]],"rooms":[{"names":["Panel_bronze_CPU","CPU_JB_Gold"],"wins":[0,4],"s
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","playing"],["Panel_bronze_CPU","playing"],["Panel_copper_CPU","lobby"],["Panel_silver_CPU","playing"],["Yyza","lobby"]],"rooms":[{"names":["Panel_bronze_CPU","CPU_JB_Gold"],"wins":[0,4],"state":"playing","s
 --- publish (the last 30 lines) ---
 [publish] run 48590875567: 1 games added (s68, c4559764, 4 new replays)
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped

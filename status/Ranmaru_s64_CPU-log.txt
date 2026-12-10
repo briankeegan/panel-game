@@ -1,12 +1,4 @@
-run 48457303355, as of 2026-12-10T05:21:16Z
-REPLAY {"mine":1,"settings":{"panelSource":{"sourceType":3,"seed":570644,"shockEnabled":true},"metadata":{"gameModeName":"VS","ranked":false,"stageId":"pa_stages_wind","completed":false,"stacks":[{"characterId":"pa_characters_dragon","name":"Ranmaru_s64_CPU","wins":13,"level":10,"panelId":"panelhd_b
-engine rolled our stack back 0 times for late garbage this match
-match against: Azyyy
-match against id: 6179
-match over — bot won (pace: worst 0.26 frames off schedule); waiting for a rematch
-memory after match: rss 8648528 kB, threads 9, lua 41068 kB
-game about to start: both players are ready
-match opponent: Azyyy
+run 48457303355, as of 2026-12-10T05:23:20Z
 match start: building the match (seed nil, stage nil, opponent ?)
 match start: the match is built
 match start: the match is started
@@ -149,6 +141,14 @@ lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Platinum","lo
 lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Silver"],"wins":[3,3],"state":"playing"}]}
 lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","character select"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Silver"],"wins":[3,4],"state":"character select"}]}
 lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Silver"],"wins":[3,4],"state":"playing"}]}
+lobby now: {"players":[["Asch","lobby"],["CPU_JB_Gold","playing"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Silver"],"wins":[3,4],"state":"playing"}]}
+lobby now: {"players":[["Asch","lobby"],["CPU_JB_Gold","playing"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"],["Tenebomb","lobby"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Silver"],"wins":[3,4],"state":"playing"}]}
+lobby now: {"players":[["Asch","character select"],["CPU_JB_Gold","playing"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"],["Tenebomb","character select"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Silver"],"wins":[3,4],"state":"play
+lobby now: {"players":[["Asch","playing"],["CPU_JB_Gold","playing"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"],["Tenebomb","playing"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Silver"],"wins":[3,4],"state":"playing"},{"names":["T
+lobby now: {"players":[["Asch","playing"],["CPU_JB_Gold","character select"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","character select"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"],["Tenebomb","playing"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Silver"],"wins":[4,4],"state":"char
+lobby now: {"players":[["Asch","playing"],["CPU_JB_Gold","playing"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"],["Tenebomb","playing"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Silver"],"wins":[4,4],"state":"playing"},{"names":["T
+lobby now: {"players":[["Asch","playing"],["CPU_JB_Gold","character select"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","character select"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"],["Tenebomb","playing"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Silver"],"wins":[5,4],"state":"char
+lobby now: {"players":[["Asch","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"],["Tenebomb","playing"]],"rooms":[{"names":["Tenebomb","Asch"],"wins":[0,0],"state":"playing"}]}
 --- publish (the last 30 lines) ---
 live: {"state":"playing","opp":"Azyyy","since":1796875139,"at":1796875139,"others":{"players":[["Azyyy","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"],["Zanon","playing"]],"rooms":
 [publish] 26 games finished so far; between two games of a set; the last publish 135 s ago

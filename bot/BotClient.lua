@@ -225,6 +225,22 @@ function BotClient:noteOpponentLevel(level)
   end
 end
 
+-- WHO ELSE IS ON THE SERVER, said whenever it changes: every other player's name and state ("lobby", "playing", ...), as JSON,
+-- e.g. lobby now: [["Mako","lobby"],["Serra","playing"]]. The stats page's live line shows it (dashboard/live_now.sh reads the newest).
+-- The server re-sends the lobby on every settings change, so only a change of names or states is printed.
+function BotClient:noteLobby()
+  local list = {}
+  for _, p in pairs(self.lobbyPlayers or {}) do
+    if type(p) == "table" and p.name and p.name ~= self.name then list[#list + 1] = { tostring(p.name), tostring(p.state or "?") } end
+  end
+  table.sort(list, function(x, y) return x[1] < y[1] end)
+  local ok, enc = pcall(require("common.lib.dkjson").encode, list)
+  if ok and enc and enc ~= self.lastLobbyLine then
+    self.lastLobbyLine = enc
+    print("lobby now: " .. (#list == 0 and "[]" or enc))
+  end
+end
+
 -- The set is closed (the room is gone): back to the usual level.
 function BotClient:endSet()
   -- (logged once per set: the stats page is published when the bot is back in the lobby; the room-closed message and our own leaving both land here)
@@ -240,6 +256,7 @@ function BotClient:dispatch(msg)
     self.oppInputs[#self.oppInputs + 1] = msg[OPP_PREFIX]
   elseif msg.lobbyStateV2 then
     self.lobbyPlayers = msg.content and msg.content.players
+    self:noteLobby()
   elseif msg.create_room then
     self.roomNumber = msg.roomNumber
     self.players = msg.players
@@ -280,6 +297,7 @@ function BotClient:dispatch(msg)
       for _, n in ipairs({ r.a, r.b }) do list[#list + 1] = { name = n, state = "playing", publicId = ids[n] and ids[n].publicId } end
     end
     self.lobbyPlayers = list
+    self:noteLobby()
   elseif msg.game_request then
     -- NETWORK 005: a challenge names its sender and receiver; answering is challenging the sender back (no game modes: always VS)
     local gr = msg.game_request

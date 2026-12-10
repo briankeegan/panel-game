@@ -1,6 +1,4 @@
-run 48543515020, as of 2026-12-10T15:04:16Z
-lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Panel_bronze_CPU","lobby"],["Panel_copper_CPU","lobby"],["Robibtas3","playing"],["bramp","playing"]],"rooms":[{"names":["bramp","Robibtas3"],"wins":[2,2],"state":"playing","start":1796911170}]}
-lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Panel_bronze_CPU","character select"],["Panel_copper_CPU","lobby"],["Robibtas3","playing"],["bramp","playing"]],"rooms":[{"names":["Panel_bronze_CPU","CPU_JB_Gold"],"wins":[0,0],"state":
+run 48543515020, as of 2026-12-10T15:06:21Z
 lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Panel_bronze_CPU","playing"],["Panel_copper_CPU","lobby"],["Robibtas3","playing"],["bramp","playing"]],"rooms":[{"names":["Panel_bronze_CPU","CPU_JB_Gold"],"wins":[0,0],"state":"playing","start":
 lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Panel_bronze_CPU","character select"],["Panel_copper_CPU","lobby"],["Robibtas3","playing"],["bramp","playing"]],"rooms":[{"names":["Panel_bronze_CPU","CPU_JB_Gold"],"wins":[1,0],"state":
 lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Panel_bronze_CPU","playing"],["Panel_copper_CPU","lobby"],["Robibtas3","playing"],["bramp","playing"]],"rooms":[{"names":["Panel_bronze_CPU","CPU_JB_Gold"],"wins":[1,0],"state":"playing","start":
@@ -148,6 +146,8 @@ lobby now: {"players":[["Andrej","character select"],["CPU_JB_Gold","lobby"],["C
 lobby now: {"players":[["Andrej","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Panel_bronze_CPU","playing"],["Panel_copper_CPU","lobby"]],"rooms":[{"names":["Panel_bronze_CPU","Andrej"],"wins":[2,2],"state":"playing","start":1796914760}]}
 lobby now: {"players":[["Andrej","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Panel_bronze_CPU","character select"],["Panel_copper_CPU","lobby"]],"rooms":[{"names":["Panel_bronze_CPU","Andrej"],"wins":[3,2],"state":"character select"}]}
 lobby now: {"players":[["Andrej","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Panel_bronze_CPU","lobby"],["Panel_copper_CPU","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Panel_bronze_CPU","lobby"],["Panel_copper_CPU","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Panel_bronze_CPU","lobby"],["Panel_copper_CPU","lobby"],["lobby_bot","lobby"]],"rooms":[]}
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Panel_bronze_CPU","lobby"],["Panel_copper_CPU","lobby"]],"rooms":[]}
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1796905033,"at":1796905033,"others":null}

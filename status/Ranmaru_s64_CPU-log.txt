@@ -1,10 +1,4 @@
-run 48457303355, as of 2026-12-10T04:22:55Z
-match start: gambit: creating the link
-match start: gambit: the link is created
-match start: gambit: the link is starting the match
-match start: gambit: the link has started the match
-both ready — match starting
-garbage landed: our stopWatch 481 clock 669, transits in flight before this frame {481}, opponent copy 1 frames behind, rollbacks so far 0
+run 48457303355, as of 2026-12-10T04:24:59Z
 garbage landed: our stopWatch 883 clock 1071, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 888 clock 1076, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 1243 clock 1431, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
@@ -149,6 +143,12 @@ lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["KillGore","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"]],"rooms":[{"names":["KillGore","Jdawson"],"wins":[4,17],"state":"playing"}]}
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","character select"],["KillGore","character select"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"]],"rooms":[{"names":["KillGore","Jdawson"],"wins":[4,18],"state":"character sel
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["KillGore","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"]],"rooms":[{"names":["KillGore","Jdawson"],"wins":[4,18],"state":"playing"}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","character select"],["KillGore","character select"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"]],"rooms":[{"names":["KillGore","Jdawson"],"wins":[4,19],"state":"character sel
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["KillGore","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"]],"rooms":[{"names":["KillGore","Jdawson"],"wins":[4,19],"state":"playing"}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","character select"],["KillGore","character select"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"]],"rooms":[{"names":["KillGore","Jdawson"],"wins":[4,20],"state":"character sel
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["KillGore","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"]],"rooms":[{"names":["KillGore","Jdawson"],"wins":[4,20],"state":"playing"}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["KillGore","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"],["lobby_bot","lobby"]],"rooms":[{"names":["KillGore","Jdawson"],"wins":[4,20],"state":"playing"}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["KillGore","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"]],"rooms":[{"names":["KillGore","Jdawson"],"wins":[4,20],"state":"playing"}]}
 --- publish (the last 30 lines) ---
 live: {"state":"playing","opp":"Azyyy","since":1796875139,"at":1796875139,"others":{"players":[["Azyyy","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"],["Zanon","playing"]],"rooms":
 [publish] 26 games finished so far; between two games of a set; the last publish 135 s ago

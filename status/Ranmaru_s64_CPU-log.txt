@@ -1,21 +1,4 @@
-run 48457303355, as of 2026-12-10T06:36:08Z
-match over — bot won (pace: worst 0.31 frames off schedule); waiting for a rematch
-memory after match: rss 9238752 kB, threads 9, lua 40553 kB
-game about to start: both players are ready
-set over: the room is closed, back in the lobby
-lobby now: {"players":[["Azyyy","playing"],["Blastr","playing"],["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","playing"],["exit12","lobby"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Silver"],"wins":[1,1],"state":"
-lobby now: {"players":[["Azyyy","character select"],["Blastr","playing"],["CPU_JB_Gold","playing"],["CPU_JB_Platinum","character select"],["CPU_JB_Silver","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","playing"],["exit12","lobby"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Silver"],"win
-lobby now: {"players":[["Azyyy","playing"],["Blastr","playing"],["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","playing"],["exit12","lobby"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Silver"],"wins":[1,1],"state":"
-lobby now: {"players":[["Azyyy","playing"],["Blastr","character select"],["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","character select"],["exit12","lobby"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Silver"],"win
-lobby now: {"players":[["Azyyy","playing"],["Blastr","playing"],["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","playing"],["exit12","lobby"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Silver"],"wins":[1,1],"state":"
-game about to start: both players are ready
-match opponent: exit12
-match start: building the match (seed nil, stage nil, opponent ?)
-match start: the match is built
-match start: the match is started
-match start: gambit: creating the link
-match start: gambit: the link is created
-match start: gambit: the link is starting the match
+run 48457303355, as of 2026-12-10T06:38:13Z
 match start: gambit: the link has started the match
 both ready — match starting
 garbage landed: our stopWatch 519 clock 707, transits in flight before this frame {519}, opponent copy 2 frames behind, rollbacks so far 0
@@ -149,6 +132,23 @@ lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Platinum","lo
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Panel_bronze_CPU","lobby"]],"rooms":[]}
 lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","character select"],["Panel_bronze_CPU","lobby"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Silver"],"wins":[0,0],"state":"character select"}]}
 lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","playing"],["Panel_bronze_CPU","lobby"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Silver"],"wins":[0,0],"state":"playing"}]}
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","playing"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Silver"],"wins":[0,0],"state":"playing"}]}
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","playing"],["Panel_bronze_CPU","lobby"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Silver"],"wins":[0,0],"state":"playing"}]}
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Silver"],"wins":[0,0],"state":"playing"}]}
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","character select"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Silver"],"wins":[0,1],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Silver"],"wins":[0,1],"state":"playing"}]}
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","playing"],["Panel_bronze_CPU","character select"],["Panel_silver_CPU","character select"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Silver"],"wins":[0,1],"state":"playing"},{"names":["Panel_silver_CPU","Pa
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","playing"],["Panel_silver_CPU","lobby"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Silver"],"wins":[0,1],"state":"playing"}]}
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Silver"],"wins":[0,1],"state":"playing"}]}
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","playing"],["Panel_bronze_CPU","character select"],["Panel_silver_CPU","character select"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Silver"],"wins":[0,1],"state":"playing"},{"names":["Panel_silver_CPU","Pa
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","playing"],["Panel_bronze_CPU","playing"],["Panel_silver_CPU","playing"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Silver"],"wins":[0,1],"state":"playing"},{"names":["Panel_silver_CPU","Panel_bronze_CPU"],"
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","playing"],["Panel_bronze_CPU","playing"],["Panel_copper_CPU","lobby"],["Panel_silver_CPU","playing"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Silver"],"wins":[0,1],"state":"playing"},{"names":["Panel_silv
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","playing"],["Panel_bronze_CPU","character select"],["Panel_copper_CPU","lobby"],["Panel_silver_CPU","character select"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Silver"],"wins":[0,1],"state":"playing"},{"n
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","playing"],["Panel_bronze_CPU","playing"],["Panel_copper_CPU","lobby"],["Panel_silver_CPU","playing"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Silver"],"wins":[0,1],"state":"playing"},{"names":["Panel_silv
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","character select"],["Panel_bronze_CPU","playing"],["Panel_copper_CPU","lobby"],["Panel_silver_CPU","playing"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Silver"],"wins":[1,1],"state":"character sel
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","playing"],["Panel_bronze_CPU","playing"],["Panel_copper_CPU","lobby"],["Panel_silver_CPU","playing"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Silver"],"wins":[1,1],"state":"playing"},{"names":["Panel_silv
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","playing"],["Panel_bronze_CPU","character select"],["Panel_copper_CPU","lobby"],["Panel_silver_CPU","character select"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Silver"],"wins":[1,1],"state":"playing"},{"n
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","playing"],["Panel_bronze_CPU","lobby"],["Panel_copper_CPU","lobby"],["Panel_silver_CPU","lobby"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Silver"],"wins":[1,1],"state":"playing"}]}
 --- publish (the last 30 lines) ---
 [publish] 29 games finished so far; between two games of a set; the last publish 75 s ago
 [publish] publishing the games so far (29 finished)

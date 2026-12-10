@@ -1,12 +1,4 @@
-run 48457303355, as of 2026-12-10T05:33:44Z
-opponent topped out: clock 3240 stopWatch 3052 stop 58 pre-stop 0 shake 60 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 3270 stopWatch 3082 stop 60 pre-stop 379 shake 30 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-garbage landed: our stopWatch 3099 clock 3287, transits in flight before this frame {3099}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 3300 stopWatch 3112 stop 60 pre-stop 349 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 3330 stopWatch 3142 stop 60 pre-stop 319 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 3360 stopWatch 3172 stop 60 pre-stop 289 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 3390 stopWatch 3202 stop 60 pre-stop 259 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-garbage landed: our stopWatch 3209 clock 3397, transits in flight before this frame {3209}, opponent copy 1 frames behind, rollbacks so far 0
+run 48457303355, as of 2026-12-10T05:35:49Z
 opponent topped out: clock 3420 stopWatch 3232 stop 60 pre-stop 229 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 3450 stopWatch 3262 stop 60 pre-stop 199 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 3480 stopWatch 3292 stop 60 pre-stop 169 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
@@ -149,6 +141,14 @@ lobby now: {"players":[["Blastr","playing"],["CPU_JB_Gold","character select"],[
 lobby now: {"players":[["Blastr","playing"],["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"],["Tenebomb","lobby"]],"rooms":[{"names":["CPU_JB_Platinum","Blastr"],"wins":[0,0],"state":"playing"},{"names":["CP
 lobby now: {"players":[["Blastr","character select"],["CPU_JB_Gold","playing"],["CPU_JB_Platinum","character select"],["CPU_JB_Silver","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"],["Tenebomb","lobby"]],"rooms":[{"names":["CPU_JB_Platinum","Blastr"],"wins":[1,0],"state":"chara
 lobby now: {"players":[["Blastr","playing"],["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"],["Tenebomb","lobby"]],"rooms":[{"names":["CPU_JB_Platinum","Blastr"],"wins":[1,0],"state":"playing"},{"names":["CP
+lobby now: {"players":[["Blastr","playing"],["CPU_JB_Gold","character select"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","character select"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"],["Tenebomb","lobby"]],"rooms":[{"names":["CPU_JB_Platinum","Blastr"],"wins":[1,0],"state":"playi
+lobby now: {"players":[["Blastr","playing"],["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"],["Tenebomb","lobby"]],"rooms":[{"names":["CPU_JB_Platinum","Blastr"],"wins":[1,0],"state":"playing"},{"names":["CP
+lobby now: {"players":[["Blastr","playing"],["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"],["Tenebomb","lobby"],["lobby_bot","lobby"]],"rooms":[{"names":["CPU_JB_Platinum","Blastr"],"wins":[1,0],"state":"p
+lobby now: {"players":[["Blastr","playing"],["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"],["Tenebomb","lobby"]],"rooms":[{"names":["CPU_JB_Platinum","Blastr"],"wins":[1,0],"state":"playing"},{"names":["CP
+lobby now: {"players":[["Blastr","character select"],["CPU_JB_Gold","playing"],["CPU_JB_Platinum","character select"],["CPU_JB_Silver","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"],["Tenebomb","lobby"]],"rooms":[{"names":["CPU_JB_Platinum","Blastr"],"wins":[1,1],"state":"chara
+lobby now: {"players":[["Blastr","lobby"],["CPU_JB_Gold","playing"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"],["Tenebomb","lobby"]],"rooms":[{"names":["CPU_JB_Silver","CPU_JB_Gold"],"wins":[1,3],"state":"playing"}]}
+lobby now: {"players":[["Azyyy","lobby"],["Blastr","lobby"],["CPU_JB_Gold","playing"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"],["Tenebomb","lobby"]],"rooms":[{"names":["CPU_JB_Silver","CPU_JB_Gold"],"wins":[1,3],"state":"playin
+lobby now: {"players":[["Azyyy","character select"],["Blastr","character select"],["CPU_JB_Gold","playing"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"],["Tenebomb","lobby"]],"rooms":[{"names":["Azyyy","Blastr"],"wins":[0,0],"state
 --- publish (the last 30 lines) ---
 live: {"state":"playing","opp":"Azyyy","since":1796875139,"at":1796875139,"others":{"players":[["Azyyy","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"],["Zanon","playing"]],"rooms":
 [publish] 26 games finished so far; between two games of a set; the last publish 135 s ago

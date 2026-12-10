@@ -32,6 +32,17 @@ local bot = BotClient({
 })
 
 local ok, err = bot:login()
+-- THE SAME NAME, A HANDOVER: a deploy's new bot logs in under the old one's name (CPU_BRAMP_GM: one name, one account), and the
+-- server refuses a name that is still connected ("Cannot login with the same name twice") until the old bot has gone -- a few
+-- seconds after its last game. Try again every 3 s, for up to 3 minutes.
+for _ = 1, 60 do
+  if ok or not tostring(err):find("same name twice") then break end
+  print("login: the name is still connected (the old bot is leaving): trying again in 3 s")
+  local sk = bot.gameplay and (bot.gameplay.socket or (bot.gameplay.tcpClient and bot.gameplay.tcpClient.socket))
+  if sk then pcall(function() sk:close() end) end      -- (the refused connection: a fresh one is made for the next try)
+  require("socket").sleep(3)
+  ok, err = bot:login()
+end
 if not ok then
   print("login failed: " .. tostring(err))
   if tostring(err):find("version") or tostring(err):find("update your game") then

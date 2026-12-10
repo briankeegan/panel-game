@@ -1,8 +1,4 @@
-run 48590875567, as of 2026-12-10T19:32:06Z
-opponent topped out: clock 36060 stopWatch 35872 stop 60 pre-stop 106 shake 19 health 1, top rows r12=000ggg r11=gggggg r10=gggggg
-garbage landed: our stopWatch 35893 clock 36081, transits in flight before this frame {35893}, opponent copy 2 frames behind, rollbacks so far 0
-opponent topped out: clock 36090 stopWatch 35902 stop 60 pre-stop 76 shake 0 health 1, top rows r12=000ggg r11=gggggg r10=gggggg
-garbage landed: our stopWatch 36124 clock 36312, transits in flight before this frame {36136}, opponent copy 2 frames behind, rollbacks so far 0
+run 48590875567, as of 2026-12-10T19:34:11Z
 garbage landed: our stopWatch 36128 clock 36316, transits in flight before this frame {36136}, opponent copy 2 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 36132 clock 36320, transits in flight before this frame {36136}, opponent copy 2 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 36521 clock 36709, transits in flight before this frame {36535}, opponent copy 2 frames behind, rollbacks so far 0
@@ -148,6 +144,10 @@ lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU
 lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Platinum","character select"],["CPU_JB_Silver","playing"],["DeluxeFlame","playing"],["Panel_bronze_CPU","lobby"],["Panel_copper_CPU","lobby"],["Panel_silver_CPU","lobby"]],"rooms":[{"names":["CPU_JB_Platinum","CPU_JB_Gold"],"wins":[0
 lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["DeluxeFlame","playing"],["Panel_bronze_CPU","lobby"],["Panel_copper_CPU","lobby"],["Panel_silver_CPU","lobby"]],"rooms":[{"names":["CPU_JB_Platinum","CPU_JB_Gold"],"wins":[0,0],"state":"playi
 lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Platinum","character select"],["CPU_JB_Silver","playing"],["DeluxeFlame","playing"],["Panel_bronze_CPU","lobby"],["Panel_copper_CPU","lobby"],["Panel_silver_CPU","lobby"]],"rooms":[{"names":["CPU_JB_Platinum","CPU_JB_Gold"],"wins":[1
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["DeluxeFlame","playing"],["Panel_bronze_CPU","lobby"],["Panel_copper_CPU","lobby"],["Panel_silver_CPU","lobby"]],"rooms":[{"names":["CPU_JB_Platinum","CPU_JB_Gold"],"wins":[1,0],"state":"playi
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","character select"],["DeluxeFlame","character select"],["Panel_bronze_CPU","lobby"],["Panel_copper_CPU","lobby"],["Panel_silver_CPU","lobby"]],"rooms":[{"names":["CPU_JB_Platinum","CPU_JB_Gold"],"wins":[1
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["DeluxeFlame","playing"],["Panel_bronze_CPU","lobby"],["Panel_copper_CPU","lobby"],["Panel_silver_CPU","lobby"]],"rooms":[{"names":["CPU_JB_Platinum","CPU_JB_Gold"],"wins":[1,0],"state":"playi
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","character select"],["DeluxeFlame","character select"],["Panel_bronze_CPU","lobby"],["Panel_copper_CPU","lobby"],["Panel_silver_CPU","lobby"]],"rooms":[{"names":["CPU_JB_Platinum","CPU_JB_Gold"],"wins":[1
 lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["DeluxeFlame","playing"],["Panel_bronze_CPU","lobby"],["Panel_copper_CPU","lobby"],["Panel_silver_CPU","lobby"]],"rooms":[{"names":["CPU_JB_Platinum","CPU_JB_Gold"],"wins":[1,0],"state":"playi
 --- publish (the last 30 lines) ---
 live: {"state":"playing","opp":"Yyza","since":1796929775,"at":1796929775,"others":{"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["Panel_bronze_CPU","lobby"],["Panel_copper_CPU","lobby"],["Panel_silver_CPU","lobby"],["Yyza","lobby"]],"rooms":[{"names":[

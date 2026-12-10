@@ -1,4 +1,4 @@
-run 48543515020, as of 2026-12-10T12:58:55Z
+run 48543515020, as of 2026-12-10T13:01:00Z
 lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["Panel_bronze_CPU","lobby"],["Panel_copper_CPU","lobby"]],"rooms":[{"names":["CPU_JB_Platinum","CPU_JB_Gold"],"wins":[1,1],"state":"playing","start":1796905023}]}
 
 === Bot 'Ranmaru_s67_CPU' (gambit, L10, cursor 4/12, unranked) is idle in the lobby on panelattack.com:49569 ===
@@ -91,5 +91,10 @@ lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Platinum","ch
 lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["Panel_bronze_CPU","lobby"],["Panel_copper_CPU","lobby"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Platinum"],"wins":[0,1],"state":"playing","start":1796907345}]}
 lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Platinum","character select"],["CPU_JB_Silver","lobby"],["Panel_bronze_CPU","lobby"],["Panel_copper_CPU","lobby"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Platinum"],"wins":[0,2],"state":"character select"}]}
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Panel_bronze_CPU","lobby"],["Panel_copper_CPU","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Nivlakk94","lobby"],["Panel_bronze_CPU","lobby"],["Panel_copper_CPU","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Nivlakk94","character select"],["Panel_bronze_CPU","lobby"],["Panel_copper_CPU","lobby"]],"rooms":[{"names":["Nivlakk94"],"wins":[0],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Nivlakk94","playing"],["Panel_bronze_CPU","lobby"],["Panel_copper_CPU","lobby"]],"rooms":[{"names":["Nivlakk94"],"wins":[0],"state":"playing","start":1796907620}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Nivlakk94","character select"],["Panel_bronze_CPU","lobby"],["Panel_copper_CPU","lobby"]],"rooms":[{"names":["Nivlakk94"],"wins":[1],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Nivlakk94","playing"],["Panel_bronze_CPU","lobby"],["Panel_copper_CPU","lobby"]],"rooms":[{"names":["Nivlakk94"],"wins":[1],"state":"playing","start":1796907652}]}
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1796905033,"at":1796905033,"others":null}

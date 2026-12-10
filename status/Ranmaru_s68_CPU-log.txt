@@ -1,10 +1,4 @@
-run 48590875567, as of 2026-12-10T17:20:21Z
-opponent topped out: clock 2190 stopWatch 2002 stop 43 pre-stop 66 shake 0 health 31, top rows r12=gggggg r11=gggggg r10=152345
-opponent topped out: clock 2190 stopWatch 2002 stop 43 pre-stop 66 shake 0 health 31, top rows r12=gggggg r11=gggggg r10=152345
-opponent topped out: clock 2190 stopWatch 2002 stop 43 pre-stop 66 shake 0 health 31, top rows r12=gggggg r11=gggggg r10=152345
-opponent topped out: clock 2220 stopWatch 2032 stop 43 pre-stop 36 shake 0 health 31, top rows r12=gggggg r11=gggggg r10=152345
-opponent topped out: clock 2250 stopWatch 2062 stop 43 pre-stop 6 shake 0 health 31, top rows r12=gggggg r11=gggggg r10=152345
-opponent topped out: clock 2280 stopWatch 2092 stop 19 pre-stop 0 shake 4 health 31, top rows r12=ggg000 r11=gggggg r10=gggggg
+run 48590875567, as of 2026-12-10T17:22:27Z
 opponent topped out: clock 2280 stopWatch 2092 stop 19 pre-stop 0 shake 4 health 31, top rows r12=ggg000 r11=gggggg r10=gggggg
 opponent topped out: clock 2280 stopWatch 2092 stop 19 pre-stop 0 shake 4 health 31, top rows r12=ggg000 r11=gggggg r10=gggggg
 opponent topped out: clock 2280 stopWatch 2092 stop 19 pre-stop 0 shake 4 health 31, top rows r12=ggg000 r11=gggggg r10=gggggg
@@ -149,6 +143,12 @@ lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["PanelSmash","lobby"],["Panel_bronze_CPU","lobby"],["Panel_copper_CPU","lobby"]],"rooms":[]}
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["PanelSmash","character select"],["Panel_bronze_CPU","lobby"],["Panel_copper_CPU","character select"]],"rooms":[{"names":["Panel_copper_CPU","PanelSmash"],"wins":[0,0],"state":"character select"}]}
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["PanelSmash","playing"],["Panel_bronze_CPU","lobby"],["Panel_copper_CPU","playing"]],"rooms":[{"names":["Panel_copper_CPU","PanelSmash"],"wins":[0,0],"state":"playing","start":1796923195}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["PanelSmash","character select"],["Panel_bronze_CPU","lobby"],["Panel_copper_CPU","character select"]],"rooms":[{"names":["Panel_copper_CPU","PanelSmash"],"wins":[0,1],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["PanelSmash","lobby"],["Panel_bronze_CPU","lobby"],["Panel_copper_CPU","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["PanelSmash","character select"],["Panel_bronze_CPU","character select"],["Panel_copper_CPU","lobby"]],"rooms":[{"names":["Panel_bronze_CPU","PanelSmash"],"wins":[0,0],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["PanelSmash","playing"],["Panel_bronze_CPU","playing"],["Panel_copper_CPU","lobby"]],"rooms":[{"names":["Panel_bronze_CPU","PanelSmash"],"wins":[0,0],"state":"playing","start":1796923255}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["PanelSmash","character select"],["Panel_bronze_CPU","character select"],["Panel_copper_CPU","lobby"]],"rooms":[{"names":["Panel_bronze_CPU","PanelSmash"],"wins":[1,0],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["PanelSmash","playing"],["Panel_bronze_CPU","playing"],["Panel_copper_CPU","lobby"]],"rooms":[{"names":["Panel_bronze_CPU","PanelSmash"],"wins":[1,0],"state":"playing","start":1796923308}]}
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1796919619,"at":1796919619,"others":null}
 live: {"state":"playing","opp":"antimora1","since":1796922604,"at":1796922604,"others":{"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["PanelSmash","playing"],["Panel_bronze_CPU","playing"],["Panel_copper_CPU","lobby"],["antimora1","lobby"]],"rooms":[{"name

@@ -1,13 +1,4 @@
-run 48457303355, as of 2026-12-10T06:34:03Z
-opponent topped out: clock 3270 stopWatch 3082 stop 0 pre-stop 0 shake 0 health 117, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 3300 stopWatch 3112 stop 0 pre-stop 0 shake 0 health 87, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 3330 stopWatch 3142 stop 0 pre-stop 0 shake 0 health 67, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 3360 stopWatch 3172 stop 0 pre-stop 0 shake 0 health 45, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 3390 stopWatch 3202 stop 0 pre-stop 0 shake 0 health 20, top rows r12=gggggg r11=gggggg r10=gggggg
-REPLAY {"mine":1,"settings":{"panelSource":{"sourceType":3,"seed":2035627,"shockEnabled":true},"metadata":{"gameModeName":"VS","ranked":false,"stageId":"pa_stages_wind","completed":false,"stacks":[{"characterId":"pa_characters_dragon","name":"Ranmaru_s64_CPU","wins":0,"level":10,"panelId":"panelhd_b
-engine rolled our stack back 0 times for late garbage this match
-match against: exit12
-match against id: 10076
+run 48457303355, as of 2026-12-10T06:36:08Z
 match over — bot won (pace: worst 0.31 frames off schedule); waiting for a rematch
 memory after match: rss 9238752 kB, threads 9, lua 40553 kB
 game about to start: both players are ready
@@ -149,6 +140,15 @@ lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU
 lobby now: {"players":[["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"]],"rooms":[]}
 lobby now: {"players":[["CPU_JB_Silver","lobby"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"]],"rooms":[]}
 lobby now: {"players":[["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","character select"]],"rooms":[{"names":["Panel_silver_CPU","CPU_JB_Gold"],"wins":[0,0],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","character select"],["lobby_bot","lobby"]],"rooms":[{"names":["Panel_silver_CPU","CPU_JB_Gold"],"wins":[0,0],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","character select"]],"rooms":[{"names":["Panel_silver_CPU","CPU_JB_Gold"],"wins":[0,0],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Panel_bronze_CPU","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","character select"],["Panel_bronze_CPU","lobby"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Silver"],"wins":[0,0],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","playing"],["Panel_bronze_CPU","lobby"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Silver"],"wins":[0,0],"state":"playing"}]}
 --- publish (the last 30 lines) ---
 [publish] 29 games finished so far; between two games of a set; the last publish 75 s ago
 [publish] publishing the games so far (29 finished)

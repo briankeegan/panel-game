@@ -225,19 +225,38 @@ function BotClient:noteOpponentLevel(level)
   end
 end
 
--- WHO ELSE IS ON THE SERVER, said whenever it changes: every other player's name and state ("lobby", "playing", ...), as JSON,
--- e.g. lobby now: [["Mako","lobby"],["Serra","playing"]]. The stats page's live line shows it (dashboard/live_now.sh reads the newest).
--- The server re-sends the lobby on every settings change, so only a change of names or states is printed.
+-- WHO ELSE IS ON THE SERVER, said whenever it changes, as JSON for the stats page's live line (dashboard/live_now.sh reads the newest):
+--   lobby now: {"players":[["Mako","lobby"],["Serra","playing"]],"rooms":[{"names":["Serra","Kai"],"wins":[2,1],"state":"playing"}]}
+-- players: everyone else and their state; rooms: each room without us in it, its players and their wins this set (when the server says).
+-- The server re-sends the lobby on every settings change, so only a change is printed.
 function BotClient:noteLobby()
-  local list = {}
-  for _, p in pairs(self.lobbyPlayers or {}) do
-    if type(p) == "table" and p.name and p.name ~= self.name then list[#list + 1] = { tostring(p.name), tostring(p.state or "?") } end
+  local list, byId, rooms = {}, {}, {}
+  for id, p in pairs(self.lobbyPlayers or {}) do
+    if type(p) == "table" and p.name then
+      byId[tostring(p.publicId or id)] = tostring(p.name)
+      if p.name ~= self.name then list[#list + 1] = { tostring(p.name), tostring(p.state or "?") } end
+    end
   end
   table.sort(list, function(x, y) return x[1] < y[1] end)
-  local ok, enc = pcall(require("common.lib.dkjson").encode, list)
+  for _, r in pairs(self.lobbyRooms or {}) do
+    if type(r) == "table" and type(r.players) == "table" then
+      local names, wins, mine = {}, {}, false
+      for i, id in ipairs(r.players) do
+        local n = byId[tostring(id)] or (type(id) == "string" and id) or "?"   -- (NETWORK 005 rooms name their players)
+        if n == self.name then mine = true end
+        names[i] = n; wins[i] = type(r.wins) == "table" and tonumber(r.wins[i]) or nil
+      end
+      if #names > 0 and not mine then
+        rooms[#rooms + 1] = { names = names, wins = (#wins == #names) and wins or nil, state = r.state and tostring(r.state) or nil }
+      end
+    end
+  end
+  table.sort(rooms, function(x, y) return x.names[1] < y.names[1] end)
+  local ok, enc = pcall(require("common.lib.dkjson").encode, { players = list, rooms = rooms },
+    { keyorder = { "players", "rooms", "names", "wins", "state" } })
   if ok and enc and enc ~= self.lastLobbyLine then
     self.lastLobbyLine = enc
-    print("lobby now: " .. (#list == 0 and "[]" or enc))
+    print("lobby now: " .. enc)
   end
 end
 
@@ -256,6 +275,7 @@ function BotClient:dispatch(msg)
     self.oppInputs[#self.oppInputs + 1] = msg[OPP_PREFIX]
   elseif msg.lobbyStateV2 then
     self.lobbyPlayers = msg.content and msg.content.players
+    self.lobbyRooms = msg.content and msg.content.rooms
     self:noteLobby()
   elseif msg.create_room then
     self.roomNumber = msg.roomNumber
@@ -293,10 +313,13 @@ function BotClient:dispatch(msg)
     -- with public ids only for players on the leaderboard. Kept in the 006 shape the rest of the bot reads.
     local ids, list = msg.players or {}, {}
     for _, n in ipairs(msg.unpaired) do list[#list + 1] = { name = n, state = "lobby", publicId = ids[n] and ids[n].publicId } end
+    local rooms = {}
     for _, r in ipairs(msg.spectatable or {}) do
       for _, n in ipairs({ r.a, r.b }) do list[#list + 1] = { name = n, state = "playing", publicId = ids[n] and ids[n].publicId } end
+      rooms[#rooms + 1] = { players = { r.a, r.b }, state = r.state }
     end
     self.lobbyPlayers = list
+    self.lobbyRooms = rooms
     self:noteLobby()
   elseif msg.game_request then
     -- NETWORK 005: a challenge names its sender and receiver; answering is challenging the sender back (no game modes: always VS)

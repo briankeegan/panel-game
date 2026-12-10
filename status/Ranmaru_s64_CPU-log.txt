@@ -1,9 +1,4 @@
-run 48457303355, as of 2026-12-10T04:08:18Z
-garbage landed: our stopWatch 11688 clock 11876, transits in flight before this frame {11746}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 11693 clock 11881, transits in flight before this frame {11746}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 12121 clock 12309, transits in flight before this frame {12167}, opponent copy 0 frames behind, rollbacks so far 0
-opponent topped out: clock 12450 stopWatch 12262 stop 0 pre-stop 24 shake 40 health 1, top rows r12=gggggg r11=gggggg r10=040000
-garbage landed: our stopWatch 12270 clock 12458, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+run 48457303355, as of 2026-12-10T04:10:24Z
 opponent topped out: clock 12480 stopWatch 12292 stop 0 pre-stop 0 shake 10 health 1, top rows r12=gggggg r11=gggggg r10=040000
 REPLAY {"mine":1,"settings":{"panelSource":{"sourceType":3,"seed":9624437,"shockEnabled":true},"metadata":{"gameModeName":"VS","ranked":false,"stageId":"pa_stages_ice","completed":false,"stacks":[{"characterId":"pa_characters_dragon","name":"Ranmaru_s64_CPU","wins":12,"level":10,"panelId":"panelhd_b
 engine rolled our stack back 0 times for late garbage this match
@@ -149,6 +144,11 @@ set over: the room is closed, back in the lobby
 lobby now: {"players":[["Azyyy","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["KillGore","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"]],"rooms":[{"names":["KillGore","Jdawson"],"wins":[3,11],"state":"playing"}]}
 lobby now: {"players":[["Azyyy","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","character select"],["KillGore","character select"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"]],"rooms":[{"names":["KillGore","Jdawson"],"wins":[3,12],"sta
 lobby now: {"players":[["Azyyy","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["KillGore","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"]],"rooms":[{"names":["KillGore","Jdawson"],"wins":[3,12],"state":"playing"}]}
+lobby now: {"players":[["Azyyy","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","character select"],["KillGore","character select"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"]],"rooms":[{"names":["KillGore","Jdawson"],"wins":[4,12],"sta
+lobby now: {"players":[["Azyyy","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["KillGore","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"]],"rooms":[{"names":["KillGore","Jdawson"],"wins":[4,12],"state":"playing"}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["KillGore","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"]],"rooms":[{"names":["KillGore","Jdawson"],"wins":[4,12],"state":"playing"}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","character select"],["KillGore","character select"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"]],"rooms":[{"names":["KillGore","Jdawson"],"wins":[4,13],"state":"character sel
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["KillGore","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"]],"rooms":[{"names":["KillGore","Jdawson"],"wins":[4,13],"state":"playing"}]}
 --- publish (the last 30 lines) ---
 live: {"state":"playing","opp":"Azyyy","since":1796875139,"at":1796875139,"others":{"players":[["Azyyy","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"],["Zanon","playing"]],"rooms":
 [publish] 26 games finished so far; between two games of a set; the last publish 135 s ago

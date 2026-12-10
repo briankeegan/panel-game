@@ -1510,7 +1510,10 @@ jobs:
     concurrency:
       # (the data copy and the page copy each have their own: a data copy never cancels a page copy)
       group: ranmaru-site-sync-${{ inputs.advanced == 'data' && 'data' || inputs.advanced == 'page' && 'page' || inputs.advanced == 'preview' && 'preview' || 'all' }}
-      cancel-in-progress: true
+      # NOT cancel-in-progress: a copy takes ~3 min and a quick opponent ends a game a minute, so each copy cancelled the one running and
+      # none finished (2026-12-09 23:46 to 00:22, 16 in a row). Now the running copy finishes; GitHub keeps only the NEWEST waiting one
+      # (it cancels older waiting ones), and that one copies everything published by the time it starts.
+      cancel-in-progress: false
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

@@ -433,7 +433,7 @@ html.set-chaos .gs h1 { color: var(--set-accent); }
 .gs-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--color-fg-muted); margin-bottom: 8px; }
 .gs-pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--color-ok); box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-ok) 50%, transparent); }
 @media (prefers-reduced-motion: no-preference) { .gs-pulse { animation: gs-pulse 2.4s ease-out infinite; } }
-/* WHAT RANMARU IS DOING NOW (dashboard/live_now.sh writes it; the page reads it every 75 s): under the green dot */
+/* WHAT RANMARU IS DOING NOW (dashboard/live_now.sh writes it; the page reads it every 30 s): under the green dot */
 .gs-now { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; margin: -2px 0 10px; font-size: var(--cds-font-size-body); color: var(--color-fg-muted); }
 .gs-now[hidden] { display: none; }
 /* who else is on the server, under the lobby line: lined up with the text, not the dot */
@@ -3090,7 +3090,7 @@ function projectPlan(G, seq, cursor) {
     window.__gamesAgain = again;
   })();
 
-  // WHAT RANMARU IS DOING NOW: status/live-ranmaru.json on the bot-status branch (dashboard/live_now.sh), read every 75 s while the tab is in
+  // WHAT RANMARU IS DOING NOW: status/live-ranmaru.json on the bot-status branch (dashboard/live_now.sh), read every 30 s while the tab is in
   // view, and at once whenever the page comes back into view (another tab, app or window). Through GitHub's API (fresh; an unchanged file is a 304 and does not count against the
   // 60 calls an hour GitHub allows a visitor); when GitHub refuses (that allowance can be shared by everyone behind one phone network),
   // through raw.githubusercontent.com for 10 minutes instead (up to 5 minutes old, but it never stops). Its "at" is refreshed every
@@ -3146,11 +3146,11 @@ function projectPlan(G, seq, cursor) {
         // a game just ended: it reaches the data in a minute or three, so the lists are read again then
         if (nx && st && st.state === 'playing' && nx.state !== 'playing' && window.__gamesAgain) [90, 180, 300].forEach((t) => setTimeout(window.__gamesAgain, t * 1000));
         if (nx) { st = nx; readAt = Date.now(); }
-        else setTimeout(poll, 15000);   // no answer: try again soon rather than in 75 s
+        else setTimeout(poll, 15000);   // no answer: try again soon rather than in 30 s
       } catch (e) { setTimeout(poll, 15000); /* offline: keep the last state, which ages out on its own, and try again soon */ }
       busy = false; draw();
     }
-    poll(); setInterval(poll, 75000); setInterval(draw, 15000);
+    poll(); setInterval(poll, 30000); setInterval(draw, 15000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
     window.addEventListener('pageshow', poll); window.addEventListener('focus', poll);
   })();

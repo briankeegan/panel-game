@@ -1,28 +1,4 @@
-run 48457303355, as of 2026-12-10T03:05:41Z
-garbage landed: our stopWatch 4690 clock 4878, transits in flight before this frame {4690}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 5375 clock 5563, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 6000 stopWatch 5812 stop 0 pre-stop 6 shake 76 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 6030 stopWatch 5842 stop 0 pre-stop 0 shake 60 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-garbage landed: our stopWatch 5860 clock 6048, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 5867 clock 6055, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 6060 stopWatch 5872 stop 0 pre-stop 0 shake 30 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-garbage landed: our stopWatch 5873 clock 6061, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-REPLAY {"mine":1,"settings":{"panelSource":{"sourceType":3,"seed":5331229,"shockEnabled":true},"metadata":{"gameModeName":"VS","ranked":false,"stageId":"ppl_pu2","completed":false,"stacks":[{"characterId":"pa_characters_dragon","name":"Ranmaru_s64_CPU","wins":9,"level":10,"panelId":"panelhd_basic_mi
-engine rolled our stack back 0 times for late garbage this match
-match against: Zanon
-match against id: 11973
-match over — bot won (pace: worst 0.27 frames off schedule); waiting for a rematch
-memory after match: rss 7574336 kB, threads 9, lua 42129 kB
-game about to start: both players are ready
-match opponent: Zanon
-match start: building the match (seed nil, stage nil, opponent ?)
-match start: the match is built
-match start: the match is started
-match start: gambit: creating the link
-match start: gambit: the link is created
-match start: gambit: the link is starting the match
-match start: gambit: the link has started the match
-both ready — match starting
+run 48457303355, as of 2026-12-10T03:07:45Z
 garbage landed: our stopWatch 467 clock 655, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 655 clock 843, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 768 clock 956, transits in flight before this frame {768}, opponent copy 1 frames behind, rollbacks so far 0
@@ -149,14 +125,31 @@ opponent topped out: clock 8760 stopWatch 8572 stop 90 pre-stop 62 shake 0 healt
 opponent topped out: clock 8790 stopWatch 8602 stop 92 pre-stop 36 shake 0 health 1, top rows r12=516000 r11=gggggg r10=023502
 opponent topped out: clock 8820 stopWatch 8632 stop 92 pre-stop 6 shake 0 health 1, top rows r12=516000 r11=gggggg r10=000502
 garbage landed: our stopWatch 8865 clock 9053, transits in flight before this frame {8865}, opponent copy 1 frames behind, rollbacks so far 0
+opponent topped out: clock 9090 stopWatch 8902 stop 37 pre-stop 0 shake 27 health 1, top rows r12=gggg00 r11=gggggg r10=gggggg
+opponent topped out: clock 9120 stopWatch 8932 stop 7 pre-stop 0 shake 0 health 1, top rows r12=gggg00 r11=gggggg r10=gggggg
+REPLAY {"mine":1,"settings":{"panelSource":{"sourceType":3,"seed":3588888,"shockEnabled":true},"metadata":{"gameModeName":"VS","ranked":false,"stageId":"ppl_pu2","completed":false,"stacks":[{"characterId":"pa_characters_dragon","name":"Ranmaru_s64_CPU","wins":12,"level":10,"panelId":"panelhd_basic_m
+engine rolled our stack back 0 times for late garbage this match
+match against: Zanon
+match against id: 11973
+match over — bot won (pace: worst 0.26 frames off schedule); waiting for a rematch
+memory after match: rss 7780088 kB, threads 9, lua 42488 kB
+game about to start: both players are ready
+set over: the room is closed, back in the lobby
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","playing"],["Zanon","lobby"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Platinum"],"wins":[1,3],"state":"playing"},{"names":[
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["Jdawson","character select"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","character select"],["Zanon","lobby"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Platinum"],"wins":[1,3],"state":"pl
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["Jdawson","lobby"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","lobby"],["Zanon","lobby"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Platinum"],"wins":[1,3],"state":"playing"}]}
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","character select"],["Jdawson","lobby"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","character select"],["Zanon","lobby"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Platinum"],"wins":[1,3],"state":"pl
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["Jdawson","lobby"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","playing"],["Zanon","lobby"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Platinum"],"wins":[1,3],"state":"playing"},{"names":[
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["Jdawson","character select"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","playing"],["Zanon","character select"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Platinum"],"wins":[1,3],"state"
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["Jdawson","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","playing"],["Zanon","playing"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Platinum"],"wins":[1,3],"state":"playing"},{"name
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["Jdawson","lobby"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","playing"],["Zanon","lobby"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Platinum"],"wins":[1,3],"state":"playing"},{"names":[
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["Jdawson","character select"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","playing"],["Zanon","character select"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Platinum"],"wins":[1,3],"state"
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["Jdawson","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","playing"],["Zanon","playing"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Platinum"],"wins":[1,3],"state":"playing"},{"name
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","character select"],["Jdawson","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","character select"],["Zanon","playing"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Platinum"],"wins":[1,3],"state"
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["Jdawson","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","playing"],["Zanon","playing"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Platinum"],"wins":[1,3],"state":"playing"},{"name
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["Jdawson","character select"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","playing"],["Zanon","character select"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Platinum"],"wins":[1,3],"state"
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["Jdawson","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","playing"],["Zanon","playing"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Platinum"],"wins":[1,3],"state":"playing"},{"name
 --- publish (the last 30 lines) ---
-[publish] 9 games finished so far; between two games of a set; the last publish 60 s ago
-[publish] publishing the games so far (9 finished)
-[publish] run 48457303355: 1 games added (s64, c4559764, 9 new replays)
-[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
-[publish] asked for the Cloudflare Pages copy
-[publish] published (attempt 1)
-live: {"state":"lobby","opp":null,"since":1796871683,"at":1796871683,"others":{"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["Jdawson","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","playing"],["Zanon","lobby"],["bramp","playing"]],"room
 live: {"state":"playing","opp":"Zanon","since":1796871688,"at":1796871688,"others":{"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["Jdawson","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","playing"],["Zanon","lobby"],["bramp","playing"]],
 [publish] 10 games finished so far; between two games of a set; the last publish 76 s ago
 [publish] publishing the games so far (10 finished)
@@ -177,6 +170,13 @@ live: {"state":"playing","opp":"Zanon","since":1796871793,"at":1796871793,"other
 [publish] 12 games finished so far; between two games of a set; the last publish 60 s ago
 [publish] publishing the games so far (12 finished)
 [publish] run 48457303355: 1 games added (s64, c4559764, 12 new replays)
+[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 1)
+live: {"state":"lobby","opp":null,"since":1796871945,"at":1796871945,"others":{"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["Jdawson","playing"],["Panel_bronze_CPU","lobby"],["Panel_silver_CPU","playing"],["Zanon","lobby"],["bramp","playing"]],"room
+[publish] 13 games finished so far; the set is over; the last publish 120 s ago
+[publish] publishing the games so far (13 finished)
+[publish] run 48457303355: 1 games added (s64, c4559764, 13 new replays)
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] asked for the Cloudflare Pages copy
 [publish] published (attempt 1)

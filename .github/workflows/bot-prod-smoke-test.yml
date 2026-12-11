@@ -1124,6 +1124,9 @@ jobs:
         run: |
           set -eu
           host=${SERVER%%:*}
+          # THE DEPLOYED BOT IS CPU_BRAMP_GM (2026-12-10): an old numbered Ranmaru name (Ranmaru_p#_CPU, kept in a saved command) is
+          # taken as CPU_BRAMP_GM, so no deploy can bring a numbered name back to the lobby (two did on 2026-12-11: s71, s72)
+          case "$NAME" in Ranmaru*'#'*) echo "::notice::$NAME is the old numbered name: deploying as CPU_BRAMP_GM"; NAME=CPU_BRAMP_GM;; esac
           new="$NAME"; extra="standby"
           case "$NAME" in
             *'#'*)

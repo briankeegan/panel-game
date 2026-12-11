@@ -1,6 +1,4 @@
-run 48762789104, as of 2026-12-11T10:54:23Z
-opponent topped out: clock 2220 stopWatch 2032 stop 92 pre-stop 23 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-garbage landed: our stopWatch 2146 clock 2334, transits in flight before this frame {2146}, opponent copy 1 frames behind, rollbacks so far 0
+run 48762789104, as of 2026-12-11T10:56:27Z
 opponent topped out: clock 2760 stopWatch 2572 stop 45 pre-stop 0 shake 20 health 1, top rows r12=ggggg0 r11=ggg000 r10=gggggg
 opponent topped out: clock 2790 stopWatch 2602 stop 60 pre-stop 84 shake 0 health 1, top rows r12=ggggg0 r11=ggg000 r10=gggggg
 garbage landed: our stopWatch 2628 clock 2816, transits in flight before this frame {2628}, opponent copy 1 frames behind, rollbacks so far 0
@@ -148,6 +146,8 @@ match over — bot won (pace: worst 0.35 frames off schedule); waiting for a rem
 memory after match: rss 8028216 kB, threads 9, lua 46855 kB
 game about to start: both players are ready
 set over: the room is closed, back in the lobby
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["lobby_bot","lobby"]],"rooms":[]}
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"]],"rooms":[]}
 --- publish (the last 30 lines) ---
 [publish] published (attempt 1)

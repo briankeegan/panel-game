@@ -1,15 +1,4 @@
-run 48794335730, as of 2026-12-11T16:36:42Z
-opponent topped out: clock 5340 stopWatch 5152 stop 0 pre-stop 136 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 5370 stopWatch 5182 stop 0 pre-stop 106 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 5400 stopWatch 5212 stop 0 pre-stop 76 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 5430 stopWatch 5242 stop 0 pre-stop 46 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 5490 stopWatch 5302 stop 92 pre-stop 92 shake 0 health 1, top rows r12=643632 r11=232121 r10=126565
-opponent topped out: clock 5520 stopWatch 5332 stop 92 pre-stop 62 shake 0 health 1, top rows r12=643632 r11=232121 r10=126565
-opponent topped out: clock 5550 stopWatch 5362 stop 92 pre-stop 32 shake 0 health 1, top rows r12=643632 r11=232121 r10=126565
-opponent topped out: clock 5550 stopWatch 5362 stop 92 pre-stop 32 shake 0 health 1, top rows r12=643632 r11=232121 r10=126565
-opponent topped out: clock 5580 stopWatch 5392 stop 92 pre-stop 2 shake 0 health 1, top rows r12=643632 r11=232121 r10=126565
-opponent topped out: clock 5640 stopWatch 5452 stop 94 pre-stop 31 shake 0 health 1, top rows r12=600000 r11=200000 r10=100000
-opponent topped out: clock 5670 stopWatch 5482 stop 94 pre-stop 1 shake 0 health 1, top rows r12=600000 r11=200000 r10=100000
+run 48794335730, as of 2026-12-11T16:38:47Z
 opponent topped out: clock 5730 stopWatch 5542 stop 35 pre-stop 0 shake 16 health 1, top rows r12=gggggg r11=600000 r10=200000
 garbage landed: our stopWatch 5553 clock 5741, transits in flight before this frame {5553}, opponent copy 1 frames behind, rollbacks so far 0
 opponent topped out: clock 5760 stopWatch 5572 stop 5 pre-stop 0 shake 0 health 1, top rows r12=gggggg r11=600000 r10=200000
@@ -149,6 +138,17 @@ lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Rody","lobby"]],"rooms":[]}
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Rody","lobby"],["Rody2","lobby"]],"rooms":[]}
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Rody","character select"],["Rody2","character select"]],"rooms":[{"names":["Rody","Rody2"],
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Rody","character select"],["Rody2","character select"],["lobby_bot","lobby"]],"rooms":[{"na
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Rody","character select"],["Rody2","character select"]],"rooms":[{"names":["Rody","Rody2"],
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Rody","playing"],["Rody2","playing"]],"rooms":[{"names":["Rody","Rody2"],"wins":[0,0],"stat
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Rody","character select"],["Rody2","character select"]],"rooms":[{"names":["Rody","Rody2"],
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Rody","lobby"],["Rody2","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Rody2","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Rody","lobby"]],"rooms":[]}
+lobby now: {"players":[["ART_CPU","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Rody","lobby"]],"rooms":[]}
+lobby now: {"players":[["ART_CPU","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Rody","lobby"],["Rody2","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Rody","lobby"],["Rody2","lobby"]],"rooms":[]}
 --- publish (the last 30 lines) ---
 live: {"state":"playing","opp":"Zanon","since":1796998152,"at":1796998152,"others":{"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Zanon","lob
 [publish] 1 games finished so far; between two games of a set; the last publish 1531 s ago

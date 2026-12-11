@@ -1,27 +1,4 @@
-run 48697462325, as of 2026-12-11T03:40:07Z
-garbage landed: our stopWatch 3454 clock 3642, transits in flight before this frame {3454}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 3787 clock 3975, transits in flight before this frame {3787}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 4500 stopWatch 4312 stop 0 pre-stop 0 shake 50 health 1, top rows r12=gggggg r11=gggggg r10=006140
-opponent topped out: clock 4530 stopWatch 4342 stop 60 pre-stop 165 shake 20 health 1, top rows r12=gggggg r11=gggggg r10=006140
-opponent topped out: clock 4560 stopWatch 4372 stop 60 pre-stop 135 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=006140
-opponent topped out: clock 4590 stopWatch 4402 stop 60 pre-stop 105 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=006140
-opponent topped out: clock 4620 stopWatch 4432 stop 60 pre-stop 75 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=006140
-opponent topped out: clock 4650 stopWatch 4462 stop 60 pre-stop 45 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=006140
-opponent topped out: clock 4680 stopWatch 4492 stop 60 pre-stop 15 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=006140
-opponent topped out: clock 4710 stopWatch 4522 stop 45 pre-stop 0 shake 57 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 4740 stopWatch 4552 stop 26 pre-stop 48 shake 27 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 4770 stopWatch 4582 stop 26 pre-stop 18 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-garbage landed: our stopWatch 4589 clock 4777, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 4606 clock 4794, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 4611 clock 4799, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 4890 stopWatch 4702 stop 0 pre-stop 0 shake 22 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 4920 stopWatch 4732 stop 0 pre-stop 131 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 4950 stopWatch 4762 stop 0 pre-stop 101 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 4980 stopWatch 4792 stop 0 pre-stop 71 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 5010 stopWatch 4822 stop 0 pre-stop 41 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 5040 stopWatch 4852 stop 0 pre-stop 11 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-garbage landed: our stopWatch 5472 clock 5660, transits in flight before this frame {5472}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 6659 clock 6847, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+run 48697462325, as of 2026-12-11T03:42:12Z
 garbage landed: our stopWatch 7280 clock 7468, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 7283 clock 7471, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 8203 clock 8391, transits in flight before this frame {8203}, opponent copy 1 frames behind, rollbacks so far 0
@@ -149,8 +126,30 @@ lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Platinum","lo
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Z26_HUMAN","lobby"],["litenang","paused"]],"rooms":[{"names":["litenang"],"wins":[0],"state
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","character select"],["CPU_UP_Bronze","character select"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Z26_HUMAN","lobby"],["litenang","paused"]],"rooms":[{"names":["CPU_UP
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Z26_HUMAN","lobby"],["litenang","paused"]],"rooms":[{"names":["CPU_UP_Bronze","CPU_JB_S
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["litenang","paused"]],"rooms":[{"names":["CPU_UP_Bronze","CPU_JB_Silver"],"wins":[0,0],"
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["litenang","paused"],["z26_low_plat","lobby"]],"rooms":[{"names":["CPU_UP_Bronze","CPU_J
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","character select"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["litenang","paused"],["z26_low_plat","character select"]],"rooms":[{"names":[
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["litenang","paused"],["z26_low_plat","playing"]],"rooms":[{"names":["CPU_JB_Platinum",
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Spyda1221","lobby"],["litenang","paused"],["z26_low_plat","playing"]],"rooms":[{"name
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","character select"],["CPU_UP_Bronze","character select"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Spyda1221","lobby"],["litenang","paused"],["z26_low_plat","playing"
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Spyda1221","lobby"],["litenang","paused"],["z26_low_plat","playing"]],"rooms":[{"names":[
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Spyda1221","spectating"],["litenang","paused"],["z26_low_plat","playing"]],"rooms":[{"nam
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Spyda1221","lobby"],["litenang","paused"],["z26_low_plat","playing"]],"rooms":[{"names":[
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Spyda1221","spectating"],["litenang","paused"],["z26_low_plat","playing"]],"rooms":[{"nam
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","character select"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Spyda1221","spectating"],["litenang","paused"],["z26_low_plat","character select
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Spyda1221","spectating"],["litenang","paused"],["z26_low_plat","playing"]],"rooms":[{"nam
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Spyda1221","lobby"],["litenang","paused"],["z26_low_plat","playing"]],"rooms":[{"names":[
+game about to start: both players are ready
+match opponent: Spyda1221
+match start: building the match (seed nil, stage nil, opponent ?)
+match start: the match is built
+match start: the match is started
+match start: gambit: creating the link
+match start: gambit: the link is created
+match start: gambit: the link is starting the match
+match start: gambit: the link has started the match
+both ready — match starting
 --- publish (the last 30 lines) ---
-[publish] 14 games finished so far; between two games of a set; the last publish 76 s ago
 [publish] publishing the games so far (14 finished)
 [publish] run 48697462325: 1 games added (GM, c4559764, 14 new replays)
 live: {"state":"playing","opp":"Zanon","since":1796958778,"at":1796958778,"others":{"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Z26_HUMAN","p
@@ -180,3 +179,4 @@ live: {"state":"playing","opp":"Zanon","since":1796958900,"at":1796958900,"other
 live: {"state":"lobby","opp":null,"since":1796959062,"at":1796959062,"others":{"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Z26_HUMAN","playin
 [publish] asked for the Cloudflare Pages copy
 [publish] published (attempt 1)
+live: {"state":"playing","opp":"Spyda1221","since":1796960524,"at":1796960524,"others":{"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Spyda1221","l

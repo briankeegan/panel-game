@@ -1,41 +1,4 @@
-run 48697462325, as of 2026-12-11T02:33:27Z
-    Open your client, CHALLENGE 'CPU_BRAMP_GM' in the lobby, and play — it auto-accepts.
-    Ctrl+C to stop.
-
-lobby now: {"players":[["Binby","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","character select"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["CptnRedstoneFt10","lobby"],["litenang","paused"
-lobby now: {"players":[["Binby","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["CptnRedstoneFt10","lobby"],["litenang","paused"]],"rooms":[{"names":[
-lobby now: {"players":[["Binby","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","character select"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["CptnRedstoneFt10","lobby"],["litenang","paused"
-lobby now: {"players":[["Binby","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["CptnRedstoneFt10","lobby"],["litenang","paused"]],"rooms":[{"name
-lobby now: {"players":[["Binby","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","character select"],["CPU_JB_Silver","character select"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["CptnRedstoneFt10","lobby"],["litenang","paused"
-lobby now: {"players":[["Binby","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["CptnRedstoneFt10","lobby"],["litenang","paused"]],"rooms":[{"name
-lobby now: {"players":[["Binby","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["CptnRedstoneFt10","spectating"],["litenang","paused"]],"rooms":[{
-lobby now: {"players":[["Binby","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","character select"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["CptnRedstoneFt10","spectating"],["litenang","pa
-lobby now: {"players":[["Binby","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","character select"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["CptnRedstoneFt10","lobby"],["litenang","paused"
-lobby now: {"players":[["Binby","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","character select"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["litenang","paused"]],"rooms":[{"names":["CPU_JB
-lobby now: {"players":[["Binby","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["litenang","paused"]],"rooms":[{"names":["CPU_JB_Platinum","CPU_JB
-lobby now: {"players":[["Binby","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["CptnRedstoneFt10","lobby"],["litenang","paused"]],"rooms":[{"name
-game about to start: both players are ready
-match opponent: CptnRedstoneFt10
-match start: building the match (seed nil, stage nil, opponent ?)
-match start: the match is built
-match start: the match is started
-match start: gambit: creating the link
-match start: gambit: the link is created
-match start: gambit: the link is starting the match
-match start: gambit: the link has started the match
-both ready — match starting
-opponent topped out: clock 690 stopWatch 502 stop 68 pre-stop 7 shake 58 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-garbage landed: our stopWatch 673 clock 861, transits in flight before this frame {673}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 988 clock 1176, transits in flight before this frame {988}, opponent copy 2 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 1040 clock 1228, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 1044 clock 1232, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 1048 clock 1236, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 1985 clock 2173, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 2084 clock 2272, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 2711 clock 2899, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 3090 stopWatch 2902 stop 27 pre-stop 0 shake 0 health 1, top rows r12=ggggg0 r11=gggggg r10=gggggg
-garbage landed: our stopWatch 3099 clock 3287, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 3691 clock 3879, transits in flight before this frame {}, opponent copy 2 frames behind, rollbacks so far 0
+run 48697462325, as of 2026-12-11T02:35:32Z
 REPLAY {"settings":{"stacks":[{"stackType":1,"inputs":"","inputMethod":"controller","levelData":{"frameConstants":{"POP":7,"HOVER":6,"GARBAGE_HOVER":4,"FLASH":28,"FACE":10},"speedIncreaseMode":1,"shockFrequency":41,"shockCap":3,"startingSpeed":32,"maxHealth":1,"adjacentDenialFrequency":1,"colors":6,
 engine rolled our stack back 0 times for late garbage this match
 match against: CptnRedstoneFt10
@@ -149,6 +112,43 @@ garbage landed: our stopWatch 3829 clock 4017, transits in flight before this fr
 garbage landed: our stopWatch 3836 clock 4024, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 3993 clock 4181, transits in flight before this frame {3993}, opponent copy 1 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 4031 clock 4219, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 4456 clock 4644, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 4469 clock 4657, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 4627 clock 4815, transits in flight before this frame {4627}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 5005 clock 5193, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 5079 clock 5267, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 5335 clock 5523, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 5945 clock 6133, transits in flight before this frame {5955}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 5949 clock 6137, transits in flight before this frame {5955}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 5986 clock 6174, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+REPLAY {"settings":{"stacks":[{"stackType":1,"inputs":"","inputMethod":"controller","levelData":{"frameConstants":{"POP":7,"HOVER":6,"GARBAGE_HOVER":4,"FLASH":28,"FACE":10},"speedIncreaseMode":1,"shockFrequency":41,"shockCap":3,"startingSpeed":32,"maxHealth":1,"adjacentDenialFrequency":1,"colors":6,
+engine rolled our stack back 0 times for late garbage this match
+match against: CptnRedstoneFt10
+match against id: 4928
+match over — bot won (pace: worst 0.33 frames off schedule); waiting for a rematch
+memory after match: rss 5681144 kB, threads 9, lua 42965 kB
+game about to start: both players are ready
+match opponent: CptnRedstoneFt10
+match start: building the match (seed nil, stage nil, opponent ?)
+match start: the match is built
+match start: the match is started
+match start: gambit: creating the link
+match start: gambit: the link is created
+match start: gambit: the link is starting the match
+match start: gambit: the link has started the match
+both ready — match starting
+garbage landed: our stopWatch 482 clock 670, transits in flight before this frame {482}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 549 clock 737, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 553 clock 741, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1396 clock 1584, transits in flight before this frame {1396}, opponent copy 2 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1937 clock 2125, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 2221 clock 2409, transits in flight before this frame {}, opponent copy 2 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 2924 clock 3112, transits in flight before this frame {}, opponent copy 2 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 3061 clock 3249, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 3972 clock 4160, transits in flight before this frame {4012}, opponent copy 2 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 3977 clock 4165, transits in flight before this frame {4012}, opponent copy 2 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 4572 clock 4760, transits in flight before this frame {}, opponent copy 2 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 5012 clock 5200, transits in flight before this frame {5058}, opponent copy 1 frames behind, rollbacks so far 0
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1796956035,"at":1796956035,"others":{"players":[["Binby","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],
 live: {"state":"playing","opp":"CptnRedstoneFt10","since":1796956138,"at":1796956138,"others":{"players":[["Binby","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_S
@@ -169,6 +169,14 @@ live: {"state":"playing","opp":"CptnRedstoneFt10","since":1796956276,"at":179695
 [publish] 3 games finished so far; between two games of a set; the last publish 60 s ago
 [publish] publishing the games so far (3 finished)
 [publish] run 48697462325: 1 games added (GM, c4559764, 3 new replays)
+[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 1)
+live: {"state":"lobby","opp":null,"since":1796956438,"at":1796956438,"others":{"players":[["Binby","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],
+live: {"state":"playing","opp":"CptnRedstoneFt10","since":1796956442,"at":1796956442,"others":{"players":[["Binby","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_S
+[publish] 4 games finished so far; between two games of a set; the last publish 76 s ago
+[publish] publishing the games so far (4 finished)
+[publish] run 48697462325: 1 games added (GM, c4559764, 4 new replays)
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] asked for the Cloudflare Pages copy
 [publish] published (attempt 1)

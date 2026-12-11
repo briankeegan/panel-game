@@ -1,17 +1,4 @@
-run 48697462325, as of 2026-12-11T02:56:20Z
-opponent topped out: clock 9480 stopWatch 9292 stop 0 pre-stop 0 shake 4 health 1, top rows r12=gggggg r11=gggggg r10=ggg000
-REPLAY {"settings":{"stacks":[{"stackType":1,"inputs":"","inputMethod":"controller","levelData":{"frameConstants":{"POP":7,"HOVER":6,"GARBAGE_HOVER":4,"FLASH":28,"FACE":10},"speedIncreaseMode":1,"shockFrequency":41,"shockCap":3,"startingSpeed":32,"maxHealth":1,"adjacentDenialFrequency":1,"colors":6,
-engine rolled our stack back 0 times for late garbage this match
-match against: CptnRedstoneFt10
-match against id: 4928
-match over — bot won (pace: worst 0.32 frames off schedule); waiting for a rematch
-memory after match: rss 6225328 kB, threads 9, lua 43931 kB
-game about to start: both players are ready
-match opponent: CptnRedstoneFt10
-match start: building the match (seed nil, stage nil, opponent ?)
-match start: the match is built
-match start: the match is started
-match start: gambit: creating the link
+run 48697462325, as of 2026-12-11T02:58:25Z
 match start: gambit: the link is created
 match start: gambit: the link is starting the match
 match start: gambit: the link has started the match
@@ -149,6 +136,19 @@ lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],[
 lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Kevin123","playing"],["Z26_HUMAN","playing"],["litenang","paused"]],"rooms":[{"name
 lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Kevin123","playing"],["Z26_HUMAN","playing"],["litenang","paused"],["lobby_bot","lo
 lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Kevin123","playing"],["Z26_HUMAN","playing"],["litenang","paused"]],"rooms":[{"name
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","character select"],["Kevin123","character select"],["Z26_HUMAN","playing"],["litenang","paused"
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Kevin123","playing"],["Z26_HUMAN","playing"],["litenang","paused"]],"rooms":[{"name
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","character select"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Kevin123","playing"],["Z26_HUMAN","playing"],["litenang","paused"
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Kevin123","playing"],["Z26_HUMAN","playing"],["litenang","paused"]],"rooms":[{"names":[
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","character select"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Kevin123","playing"],["Z26_HUMAN","playing"],["litenang","paused"
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Kevin123","playing"],["Z26_HUMAN","playing"],["litenang","paused"]],"rooms":[{"name
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","character select"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Kevin123","playing"],["Z26_HUMAN","character select"],["litenang","paused"
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","character select"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","character select"],["Kevin123","character select"],["Z26_HUMAN","character select"],["
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","character select"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Kevin123","playing"],["Z26_HUMAN","character select"],["litenang","paused"
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Kevin123","playing"],["Z26_HUMAN","playing"],["litenang","paused"]],"rooms":[{"name
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Kevin123","playing"],["Yyza","lobby"],["Z26_HUMAN","playing"],["litenang","paused"]
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Kevin123","playing"],["Z26_HUMAN","playing"],["litenang","paused"]],"rooms":[{"name
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","character select"],["Kevin123","character select"],["Z26_HUMAN","playing"],["litenang","paused"
 --- publish (the last 30 lines) ---
 [publish] published (attempt 1)
 live: {"state":"lobby","opp":null,"since":1796956438,"at":1796956438,"others":{"players":[["Binby","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],

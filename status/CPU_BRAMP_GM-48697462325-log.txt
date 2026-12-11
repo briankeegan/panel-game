@@ -1,12 +1,4 @@
-run 48697462325, as of 2026-12-11T03:31:48Z
-garbage landed: our stopWatch 1862 clock 2050, transits in flight before this frame {1862}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 2070 stopWatch 1882 stop 0 pre-stop 0 shake 61 health 1, top rows r12=gggggg r11=0gggg0 r10=gggg00
-opponent topped out: clock 2100 stopWatch 1912 stop 0 pre-stop 0 shake 31 health 1, top rows r12=gggggg r11=0gggg0 r10=gggg00
-opponent topped out: clock 2130 stopWatch 1942 stop 0 pre-stop 0 shake 1 health 1, top rows r12=gggggg r11=0gggg0 r10=gggg00
-REPLAY {"settings":{"stacks":[{"stackType":1,"inputs":"","inputMethod":"controller","levelData":{"frameConstants":{"POP":7,"HOVER":6,"GARBAGE_HOVER":4,"FLASH":28,"FACE":10},"speedIncreaseMode":1,"shockFrequency":41,"shockCap":3,"startingSpeed":32,"maxHealth":1,"adjacentDenialFrequency":1,"colors":6,
-engine rolled our stack back 0 times for late garbage this match
-match against: Zanon
-match against id: 11973
+run 48697462325, as of 2026-12-11T03:33:53Z
 match over — bot won (pace: worst 0.27 frames off schedule); waiting for a rematch
 memory after match: rss 7828628 kB, threads 9, lua 42571 kB
 game about to start: both players are ready
@@ -148,6 +140,14 @@ lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],[
 lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","character select"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Z26_HUMAN","playing"],["charliefoxtwo","character select"],["litenang","pa
 lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Z26_HUMAN","playing"],["charliefoxtwo","playing"],["litenang","paused"]],"rooms":[{
 lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","character select"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Z26_HUMAN","playing"],["charliefoxtwo","playing"],["litenang","pa
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Z26_HUMAN","playing"],["charliefoxtwo","playing"],["litenang","paused"]],"rooms":[{
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","character select"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Z26_HUMAN","playing"],["charliefoxtwo","character select"],["litenang","pa
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Z26_HUMAN","playing"],["charliefoxtwo","playing"],["litenang","paused"]],"rooms":[{
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","character select"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Z26_HUMAN","playing"],["charliefoxtwo","character select"],["litenang","pa
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Z26_HUMAN","playing"],["charliefoxtwo","playing"],["litenang","paused"]],"rooms":[{
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","character select"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Z26_HUMAN","character select"],["charliefoxtwo","playing"],["litenang","pa
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Z26_HUMAN","playing"],["charliefoxtwo","playing"],["litenang","paused"]],"rooms":[{
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","character select"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Z26_HUMAN","playing"],["charliefoxtwo","character select"],["litenang","pa
 lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Z26_HUMAN","playing"],["charliefoxtwo","playing"],["litenang","paused"]],"rooms":[{
 --- publish (the last 30 lines) ---
 [publish] 14 games finished so far; between two games of a set; the last publish 76 s ago

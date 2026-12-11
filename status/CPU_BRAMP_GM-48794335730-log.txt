@@ -1,20 +1,4 @@
-run 48794335730, as of 2026-12-11T16:40:52Z
-match against id: 11973
-match over — bot won (pace: worst 0.22 frames off schedule); waiting for a rematch
-memory after match: rss 6183424 kB, threads 9, lua 42529 kB
-game about to start: both players are ready
-match opponent: Zanon
-match start: building the match (seed nil, stage nil, opponent ?)
-match start: the match is built
-match start: the match is started
-match start: gambit: creating the link
-match start: gambit: the link is created
-match start: gambit: the link is starting the match
-match start: gambit: the link has started the match
-both ready — match starting
-garbage landed: our stopWatch 256 clock 444, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 1230 stopWatch 1042 stop 54 pre-stop 0 shake 58 health 1, top rows r12=gggggg r11=gggggg r10=600000
-opponent topped out: clock 1260 stopWatch 1072 stop 24 pre-stop 0 shake 28 health 1, top rows r12=gggggg r11=gggggg r10=600000
+run 48794335730, as of 2026-12-11T16:42:57Z
 opponent topped out: clock 1290 stopWatch 1102 stop 19 pre-stop 34 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=600000
 garbage landed: our stopWatch 1109 clock 1297, transits in flight before this frame {1109}, opponent copy 1 frames behind, rollbacks so far 0
 opponent topped out: clock 1320 stopWatch 1132 stop 19 pre-stop 4 shake 55 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
@@ -149,8 +133,23 @@ lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","character select"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Rody","lobby"],["Rody2","lobby"],["sigmund_sph_lv10","character select"]],"rooms
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Rody","lobby"],["Rody2","lobby"],["sigmund_sph_lv10","playing"]],"rooms":[{"names":["CPU_
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Rody","character select"],["Rody2","character select"],["sigmund_sph_lv10","playing"]],"r
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Rody","playing"],["Rody2","playing"],["sigmund_sph_lv10","playing"]],"rooms":[{"names":["
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Robibtas3","lobby"],["Rody","playing"],["Rody2","playing"],["sigmund_sph_lv10","playing"]
+game about to start: both players are ready
+match opponent: Robibtas3
+match start: building the match (seed nil, stage nil, opponent ?)
+match start: the match is built
+match start: the match is started
+match start: gambit: creating the link
+match start: gambit: the link is created
+match start: gambit: the link is starting the match
+match start: gambit: the link has started the match
+both ready — match starting
+garbage landed: our stopWatch 765 clock 953, transits in flight before this frame {765}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1140 clock 1328, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1847 clock 2035, transits in flight before this frame {1887}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 2479 clock 2667, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
 --- publish (the last 30 lines) ---
-live: {"state":"playing","opp":"Zanon","since":1796998152,"at":1796998152,"others":{"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Zanon","lob
 [publish] 1 games finished so far; between two games of a set; the last publish 1531 s ago
 [publish] publishing the games so far (1 finished)
 [publish] run 48794335730: 1 games added (GM, 43a66956, 1 new replays)
@@ -180,3 +179,4 @@ live: {"state":"lobby","opp":null,"since":1796998337,"at":1796998337,"others":{"
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] asked for the Cloudflare Pages copy
 [publish] published (attempt 1)
+live: {"state":"playing","opp":null,"since":1797007332,"at":1797007332,"others":{"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Robibtas3","lobby"],

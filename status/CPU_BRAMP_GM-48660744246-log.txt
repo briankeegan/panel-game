@@ -1,13 +1,4 @@
-run 48660744246, as of 2026-12-11T01:14:20Z
-match start: gambit: the link is starting the match
-match start: gambit: the link has started the match
-both ready — match starting
-garbage landed: our stopWatch 509 clock 697, transits in flight before this frame {509}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 720 stopWatch 532 stop 0 pre-stop 0 shake 53 health 1, top rows r12=gggggg r11=gggggg r10=000600
-opponent topped out: clock 750 stopWatch 562 stop 60 pre-stop 55 shake 23 health 1, top rows r12=gggggg r11=gggggg r10=000600
-garbage landed: our stopWatch 581 clock 769, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 780 stopWatch 592 stop 60 pre-stop 25 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=000600
-opponent topped out: clock 810 stopWatch 622 stop 55 pre-stop 0 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=000600
+run 48660744246, as of 2026-12-11T01:16:25Z
 opponent topped out: clock 840 stopWatch 652 stop 60 pre-stop 49 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=000600
 opponent topped out: clock 870 stopWatch 682 stop 60 pre-stop 19 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=000600
 opponent topped out: clock 900 stopWatch 712 stop 49 pre-stop 0 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=000600
@@ -149,6 +140,15 @@ lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],[
 lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["SharperDev","playing"]],"rooms":[{"names":["CPU_JB_Platinum","CPU_JB_Gold"],"wins":[2
 lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","character select"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["SharperDev","character select"]],"rooms":[{"names":["CPU_JB_Platinum","CPU_J
 lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["SharperDev","playing"]],"rooms":[{"names":["CPU_JB_Platinum","CPU_JB_Gold"],"wins":[2
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","character select"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["SharperDev","character select"]],"rooms":[{"names":["CPU_JB_Platinum","CPU_J
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["SharperDev","lobby"]],"rooms":[{"names":["CPU_JB_Platinum","CPU_JB_Gold"],"wins":[2,1],
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Platinum","character select"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["SharperDev","lobby"]],"rooms":[{"names":["CPU_JB_Platinum","CPU_JB_Go
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["SharperDev","lobby"]],"rooms":[{"names":["CPU_JB_Platinum","CPU_JB_Gold"],"wins":[3,1],
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"]],"rooms":[{"names":["CPU_JB_Platinum","CPU_JB_Gold"],"wins":[3,1],"state":"playing","star
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["SharperDev","lobby"]],"rooms":[{"names":["CPU_JB_Platinum","CPU_JB_Gold"],"wins":[3,1],
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"]],"rooms":[{"names":["CPU_JB_Platinum","CPU_JB_Gold"],"wins":[3,1],"state":"playing","star
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["lobby_bot","lobby"]],"rooms":[{"names":["CPU_JB_Platinum","CPU_JB_Gold"],"wins":[3,1],"
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"]],"rooms":[{"names":["CPU_JB_Platinum","CPU_JB_Gold"],"wins":[3,1],"state":"playing","star
 --- publish (the last 30 lines) ---
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] asked for the Cloudflare Pages copy

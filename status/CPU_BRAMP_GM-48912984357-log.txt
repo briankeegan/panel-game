@@ -1,9 +1,4 @@
-run 48912984357, as of 2026-12-12T04:57:39Z
-garbage landed: our stopWatch 13630 clock 13818, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 13634 clock 13822, transits in flight before this frame {}, opponent copy 0 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 13887 clock 14075, transits in flight before this frame {}, opponent copy 0 frames behind, rollbacks so far 0
-opponent topped out: clock 14310 stopWatch 14122 stop 20 pre-stop 0 shake 58 health 1, top rows r12=gggggg r11=gggggg r10=000313
-opponent topped out: clock 14340 stopWatch 14152 stop 0 pre-stop 0 shake 28 health 1, top rows r12=gggggg r11=gggggg r10=000313
+run 48912984357, as of 2026-12-12T04:59:43Z
 opponent topped out: clock 14340 stopWatch 14152 stop 0 pre-stop 0 shake 28 health 1, top rows r12=gggggg r11=gggggg r10=000313
 opponent topped out: clock 14370 stopWatch 14182 stop 0 pre-stop 130 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=000313
 opponent topped out: clock 14370 stopWatch 14182 stop 0 pre-stop 130 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=000313
@@ -149,6 +144,11 @@ match against id: 1086
 match over — bot unfinished (pace: worst 0.23 frames off schedule); waiting for a rematch
 memory after match: rss 9284208 kB, threads 9, lua 32465 kB
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Tai","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Tai","lobby"],["lobby_bot","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Tai","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Tai","lobby"],["encorebf","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Tai","character select"],["encorebf","character select"]],"rooms":[{"names":["Tai","encorebf"],"wins":[0,0],"state":"
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Tai","playing"],["encorebf","playing"]],"rooms":[{"names":["Tai","encorebf"],"wins":[0,0],"state":"playing","start":1
 --- publish (the last 30 lines) ---
 [publish] publishing the games so far (22 finished)
 [publish] run 48912984357: 1 games added (GM, 8cd42c85, 22 new replays)

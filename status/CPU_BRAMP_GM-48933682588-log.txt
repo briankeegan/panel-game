@@ -1,9 +1,4 @@
-run 48933682588, as of 2026-12-12T09:00:27Z
-garbage landed: our stopWatch 1548 clock 1736, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 1740 stopWatch 1552 stop 92 pre-stop 60 shake 0 health 35, top rows r12=ggg000 r11=gggggg r10=gggggg
-opponent topped out: clock 1770 stopWatch 1582 stop 92 pre-stop 30 shake 0 health 35, top rows r12=ggg000 r11=gggggg r10=gggggg
-opponent topped out: clock 1800 stopWatch 1612 stop 92 pre-stop 0 shake 0 health 35, top rows r12=514000 r11=gggggg r10=gggggg
-opponent topped out: clock 1830 stopWatch 1642 stop 140 pre-stop 71 shake 0 health 35, top rows r12=514000 r11=gggggg r10=gggggg
+run 48933682588, as of 2026-12-12T09:02:31Z
 opponent topped out: clock 1860 stopWatch 1672 stop 140 pre-stop 41 shake 0 health 35, top rows r12=514000 r11=gggggg r10=gggggg
 opponent topped out: clock 1920 stopWatch 1732 stop 121 pre-stop 0 shake 27 health 51, top rows r12=gggggg r11=514000 r10=gggggg
 opponent topped out: clock 1950 stopWatch 1762 stop 91 pre-stop 0 shake 0 health 51, top rows r12=gggggg r11=514000 r10=gggggg
@@ -149,6 +144,11 @@ lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["C
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Krab_Attack","character select"],["PotatoesAreYum","character select"]],"rooms":[{"name
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","character select"],["CPU_JB_Silver","character select"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Krab_Attack","character select"],["PotatoesAreYum","character select"
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Krab_Attack","character select"],["PotatoesAreYum","character select"]],"rooms":[{"names":[
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Krab_Attack","playing"],["PotatoesAreYum","playing"]],"rooms":[{"names":["PotatoesAreYum","
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","character select"],["CPU_JB_Silver","character select"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Krab_Attack","playing"],["PotatoesAreYum","playing"]],"rooms":[{"name
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Krab_Attack","playing"],["PotatoesAreYum","playing"]],"rooms":[{"names":["CPU_JB_Platin
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Krab_Attack","character select"],["PotatoesAreYum","character select"]],"rooms":[{"name
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Krab_Attack","playing"],["PotatoesAreYum","playing"]],"rooms":[{"names":["CPU_JB_Platin
 --- publish (the last 30 lines) ---
 live: {"state":"playing","opp":"Tai","since":1797062755,"at":1797062755,"others":{"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Krab_Attack","pla
 [publish] 3 games finished so far; between two games of a set; the last publish 135 s ago

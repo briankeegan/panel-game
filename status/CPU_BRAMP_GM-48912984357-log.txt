@@ -1,6 +1,4 @@
-run 48912984357, as of 2026-12-12T04:24:27Z
-opponent topped out: clock 6960 stopWatch 6772 stop 186 pre-stop 0 shake 0 health 47, top rows r12=gggggg r11=gggggg r10=gggggg
-garbage landed: our stopWatch 6929 clock 7117, transits in flight before this frame {6929}, opponent copy 1 frames behind, rollbacks so far 0
+run 48912984357, as of 2026-12-12T04:26:32Z
 opponent topped out: clock 7200 stopWatch 7012 stop 145 pre-stop 0 shake 17 health 51, top rows r12=000ggg r11=gggggg r10=gggggg
 opponent topped out: clock 7230 stopWatch 7042 stop 115 pre-stop 0 shake 0 health 51, top rows r12=000ggg r11=gggggg r10=gggggg
 opponent topped out: clock 7260 stopWatch 7072 stop 102 pre-stop 68 shake 0 health 51, top rows r12=000ggg r11=gggggg r10=gggggg
@@ -149,13 +147,9 @@ game about to start: both players are ready
 set over: the room is closed, back in the lobby
 lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","playing"],["Rinku","lobby"]],"rooms":[{"names":["CPU_JB_Gold","Jdawson"],"wins":[7,0],"state":"playin
 lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","playing"]],"rooms":[{"names":["CPU_JB_Gold","Jdawson"],"wins":[7,0],"state":"playing","start":1797049
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","character select"]],"rooms":[{"names":["CPU_JB_Gold","Jdawson"],"wins":[8,0],"state":"charac
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"]],"rooms":[{"names":["CPU_JB_Platinum","CPU_JB_Silver"],"wins":[2,0],"state":"playing","start":1797049227}]}
 --- publish (the last 30 lines) ---
-live: {"state":"playing","opp":"Rinku","since":1797048859,"at":1797048859,"others":{"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","lobby"],["Rinku","lobby"]],"roo
-live: {"state":"lobby","opp":null,"since":1797048931,"at":1797048931,"others":{"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","playing"],["Rinku","lobby"]],"room
-[publish] 16 games finished so far; the set is over; the last publish 180 s ago
-[publish] publishing the games so far (16 finished)
-[publish] run 48912984357: 1 games added (GM, 8cd42c85, 16 new replays)
-[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] asked for the Cloudflare Pages copy
 [publish] published (attempt 1)
 live: {"state":"playing","opp":"Rinku","since":1797049055,"at":1797049055,"others":{"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Rinku","lobby"]],"rooms":[{"names":["CPU_
@@ -180,3 +174,9 @@ live: {"state":"playing","opp":"Rinku","since":1797049221,"at":1797049221,"other
 [publish] asked for the Cloudflare Pages copy
 [publish] published (attempt 1)
 live: {"state":"lobby","opp":null,"since":1797049450,"at":1797049450,"others":{"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Rinku","lobby"]],"rooms":[{"names":["CPU_JB_Pl
+[publish] 20 games finished so far; the set is over; the last publish 60 s ago
+[publish] publishing the games so far (20 finished)
+[publish] run 48912984357: 1 games added (GM, 8cd42c85, 20 new replays)
+[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 1)

@@ -1,9 +1,4 @@
-run 48901900624, as of 2026-12-12T00:39:28Z
-opponent topped out: clock 2940 stopWatch 2752 stop 16 pre-stop 128 shake 2 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 2970 stopWatch 2782 stop 16 pre-stop 98 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 3000 stopWatch 2812 stop 16 pre-stop 68 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 3030 stopWatch 2842 stop 16 pre-stop 38 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 3060 stopWatch 2872 stop 16 pre-stop 8 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+run 48901900624, as of 2026-12-12T00:41:32Z
 opponent topped out: clock 3360 stopWatch 3172 stop 56 pre-stop 0 shake 18 health 1, top rows r12=00gggg r11=ggg000 r10=gggggg
 opponent topped out: clock 3390 stopWatch 3202 stop 26 pre-stop 0 shake 16 health 1, top rows r12=ggggg0 r11=00gggg r10=ggg000
 opponent topped out: clock 3420 stopWatch 3232 stop 0 pre-stop 0 shake 0 health 1, top rows r12=ggggg0 r11=00gggg r10=ggg000
@@ -149,6 +144,11 @@ lobby now: {"players":[["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU
 lobby now: {"players":[["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","playing"],["Jdawson","character select"],["Tai","playing"],["Union","character select"]],"rooms":[{"names":["Jdawson","Union"],"wins":[3,0],"state":"character
 lobby now: {"players":[["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","character select"],["Jdawson","character select"],["Tai","character select"],["Union","character select"]],"rooms":[{"names":["Jdawson","Union"],"wins":[3,0],
 lobby now: {"players":[["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","playing"],["Jdawson","character select"],["Tai","playing"],["Union","character select"]],"rooms":[{"names":["Jdawson","Union"],"wins":[3,0],"state":"character
+lobby now: {"players":[["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","playing"],["Jdawson","playing"],["Tai","playing"],["Union","playing"]],"rooms":[{"names":["Jdawson","Union"],"wins":[3,0],"state":"playing","start":1797035969
+lobby now: {"players":[["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","character select"],["Jdawson","playing"],["Tai","character select"],["Union","playing"]],"rooms":[{"names":["Jdawson","Union"],"wins":[3,0],"state":"playing",
+lobby now: {"players":[["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","playing"],["Jdawson","playing"],["Tai","playing"],["Union","playing"]],"rooms":[{"names":["Jdawson","Union"],"wins":[3,0],"state":"playing","start":1797035969
+lobby now: {"players":[["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","character select"],["Jdawson","playing"],["Tai","character select"],["Union","playing"]],"rooms":[{"names":["Jdawson","Union"],"wins":[3,0],"state":"playing",
+lobby now: {"players":[["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","playing"],["Jdawson","playing"],["Tai","playing"],["Union","playing"]],"rooms":[{"names":["Jdawson","Union"],"wins":[3,0],"state":"playing","start":1797035969
 --- publish (the last 30 lines) ---
 [publish] published (attempt 1)
 live: {"state":"lobby","opp":null,"since":1797034172,"at":1797034172,"others":{"players":[["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","lobby"]],"rooms":[]}}

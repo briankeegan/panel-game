@@ -1,19 +1,4 @@
-run 49017649753, as of 2026-12-12T22:57:29Z
-match start: gambit: the link is created
-match start: gambit: the link is starting the match
-match start: gambit: the link has started the match
-both ready — match starting
-garbage landed: our stopWatch 828 clock 1016, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 833 clock 1021, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 1638 clock 1826, transits in flight before this frame {1638}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 1830 stopWatch 1642 stop 38 pre-stop 0 shake 36 health 1, top rows r12=gggggg r11=gggggg r10=ggg000
-garbage landed: our stopWatch 2857 clock 3045, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 3514 clock 3702, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 3810 stopWatch 3622 stop 0 pre-stop 35 shake 46 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 3840 stopWatch 3652 stop 0 pre-stop 5 shake 16 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 3870 stopWatch 3682 stop 90 pre-stop 63 shake 49 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 3900 stopWatch 3712 stop 90 pre-stop 33 shake 19 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 3930 stopWatch 3742 stop 90 pre-stop 3 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+run 49017649753, as of 2026-12-12T22:59:33Z
 garbage landed: our stopWatch 3963 clock 4151, transits in flight before this frame {3972}, opponent copy 1 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 4287 clock 4475, transits in flight before this frame {4295}, opponent copy 1 frames behind, rollbacks so far 0
 opponent topped out: clock 5130 stopWatch 4942 stop 9 pre-stop 0 shake 28 health 1, top rows r12=000ggg r11=gggggg r10=gggggg
@@ -149,6 +134,21 @@ lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],[
 lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["hiyah","character select"]],"rooms":[{"names":["CPU_JB_Gold","hiyah"],"wins":[2,0],"state":"character select"},{"names":["CPU_JB_Platinum","Jdawson"],"wins":[0,0]
 lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["hiyah","playing"]],"rooms":[{"names":["CPU_JB_Gold","hiyah"],"wins":[2,0],"state":"playing","start":1797116208},{"names":["CPU_JB_Platinum","Jdawson"],"wins":[0,0],"state"
 lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","character select"],["CPU_JB_Silver","lobby"],["Jdawson","character select"],["hiyah","playing"]],"rooms":[{"names":["CPU_JB_Gold","hiyah"],"wins":[2,0],"state":"playing","start":1797116208},{"names":["CPU_JB_Platinum","Jdawson"],"w
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","lobby"],["hiyah","playing"]],"rooms":[{"names":["CPU_JB_Gold","hiyah"],"wins":[2,0],"state":"playing","start":1797116208}]}
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","character select"],["CPU_JB_Silver","lobby"],["Jdawson","character select"],["hiyah","playing"]],"rooms":[{"names":["CPU_JB_Gold","hiyah"],"wins":[2,0],"state":"playing","start":1797116208},{"names":["CPU_JB_Platinum","Jdawson"],"w
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["hiyah","playing"]],"rooms":[{"names":["CPU_JB_Gold","hiyah"],"wins":[2,0],"state":"playing","start":1797116208},{"names":["CPU_JB_Platinum","Jdawson"],"wins":[0,0],"state"
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["hiyah","character select"]],"rooms":[{"names":["CPU_JB_Gold","hiyah"],"wins":[3,0],"state":"character select"},{"names":["CPU_JB_Platinum","Jdawson"],"wins":[0,0]
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["hiyah","playing"]],"rooms":[{"names":["CPU_JB_Gold","hiyah"],"wins":[3,0],"state":"playing","start":1797116274},{"names":["CPU_JB_Platinum","Jdawson"],"wins":[0,0],"state"
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["hiyah","character select"]],"rooms":[{"names":["CPU_JB_Gold","hiyah"],"wins":[3,1],"state":"character select"},{"names":["CPU_JB_Platinum","Jdawson"],"wins":[0,0]
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["hiyah","playing"]],"rooms":[{"names":["CPU_JB_Gold","hiyah"],"wins":[3,1],"state":"playing","start":1797116319},{"names":["CPU_JB_Platinum","Jdawson"],"wins":[0,0],"state"
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["hiyah","playing"],["lobby_bot","lobby"]],"rooms":[{"names":["CPU_JB_Gold","hiyah"],"wins":[3,1],"state":"playing","start":1797116319},{"names":["CPU_JB_Platinum","Jdawson"
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["hiyah","playing"]],"rooms":[{"names":["CPU_JB_Gold","hiyah"],"wins":[3,1],"state":"playing","start":1797116319},{"names":["CPU_JB_Platinum","Jdawson"],"wins":[0,0],"state"
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["hiyah","character select"]],"rooms":[{"names":["CPU_JB_Gold","hiyah"],"wins":[4,1],"state":"character select"},{"names":["CPU_JB_Platinum","Jdawson"],"wins":[0,0]
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Platinum","character select"],["CPU_JB_Silver","lobby"],["Jdawson","character select"],["hiyah","character select"]],"rooms":[{"names":["CPU_JB_Gold","hiyah"],"wins":[4,1],"state":"character select"},{"names":["CPU_JB_Platinum","Jdaw
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","character select"],["CPU_JB_Silver","lobby"],["Jdawson","character select"],["hiyah","playing"]],"rooms":[{"names":["CPU_JB_Gold","hiyah"],"wins":[4,1],"state":"playing","start":1797116339},{"names":["CPU_JB_Platinum","Jdawson"],"w
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","lobby"],["hiyah","playing"]],"rooms":[{"names":["CPU_JB_Gold","hiyah"],"wins":[4,1],"state":"playing","start":1797116339}]}
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","character select"],["CPU_JB_Silver","lobby"],["Jdawson","character select"],["hiyah","playing"]],"rooms":[{"names":["CPU_JB_Gold","hiyah"],"wins":[4,1],"state":"playing","start":1797116339},{"names":["CPU_JB_Platinum","Jdawson"],"w
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["hiyah","playing"]],"rooms":[{"names":["CPU_JB_Gold","hiyah"],"wins":[4,1],"state":"playing","start":1797116339}]}
 --- publish (the last 30 lines) ---
 live: {"state":"playing","opp":"hiyah","since":1797115694,"at":1797115694,"others":{"players":[["Jdawson","lobby"],["hiyah","lobby"]],"rooms":[]}}
 [publish] 11 games finished so far; between two games of a set; the last publish 60 s ago

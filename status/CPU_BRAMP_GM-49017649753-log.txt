@@ -1,8 +1,4 @@
-run 49017649753, as of 2026-12-12T23:07:51Z
-match start: gambit: the link is created
-match start: gambit: the link is starting the match
-match start: gambit: the link has started the match
-both ready — match starting
+run 49017649753, as of 2026-12-12T23:09:55Z
 opponent topped out: clock 870 stopWatch 682 stop 24 pre-stop 43 shake 52 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 900 stopWatch 712 stop 24 pre-stop 13 shake 22 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 garbage landed: our stopWatch 712 clock 900, transits in flight before this frame {712}, opponent copy 1 frames behind, rollbacks so far 0
@@ -149,6 +145,10 @@ lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Platinum","lo
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Union","lobby"],["hiyah","lobby"]],"rooms":[]}
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Union","lobby"],["UnionPhone","lobby"],["hiyah","lobby"]],"rooms":[]}
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Union","character select"],["UnionPhone","lobby"],["hiyah","character select"]],"rooms":[{"names":["Union","hiyah"],"wins":[0,0],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Union","character select"],["UnionPhone","spectating"],["hiyah","character select"]],"rooms":[{"names":["Union","hiyah"],"wins":[0,0],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Union","playing"],["UnionPhone","spectating"],["hiyah","playing"]],"rooms":[{"names":["Union","hiyah"],"wins":[0,0],"state":"playing","start":1797116876}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Union","playing"],["UnionPhone","spectating"],["hiyah","playing"],["lobby_bot","lobby"]],"rooms":[{"names":["Union","hiyah"],"wins":[0,0],"state":"playing","start":1797116876}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Union","playing"],["UnionPhone","spectating"],["hiyah","playing"]],"rooms":[{"names":["Union","hiyah"],"wins":[0,0],"state":"playing","start":1797116876}]}
 --- publish (the last 30 lines) ---
 live: {"state":"playing","opp":"hiyah","since":1797115694,"at":1797115694,"others":{"players":[["Jdawson","lobby"],["hiyah","lobby"]],"rooms":[]}}
 [publish] 11 games finished so far; between two games of a set; the last publish 60 s ago

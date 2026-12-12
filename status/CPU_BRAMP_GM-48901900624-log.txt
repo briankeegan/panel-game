@@ -1,7 +1,4 @@
-run 48901900624, as of 2026-12-12T00:18:42Z
-match over — bot won (pace: worst 0.23 frames off schedule); waiting for a rematch
-memory after match: rss 6685032 kB, threads 9, lua 43024 kB
-game about to start: both players are ready
+run 48901900624, as of 2026-12-12T00:20:47Z
 match opponent: Dexirian
 match start: building the match (seed nil, stage nil, opponent ?)
 match start: the match is built
@@ -149,6 +146,9 @@ lobby now: {"players":[["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU
 lobby now: {"players":[["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","playing"],["Tai","playing"]],"rooms":[{"names":["Tai","Dexirian"],"wins":[5,1],"state":"playing","start":1797034694}]}
 lobby now: {"players":[["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","character select"],["Tai","character select"]],"rooms":[{"names":["Tai","Dexirian"],"wins":[5,2],"state":"character select"}]}
 lobby now: {"players":[["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","playing"],["Tai","playing"]],"rooms":[{"names":["Tai","Dexirian"],"wins":[5,2],"state":"playing","start":1797034720}]}
+lobby now: {"players":[["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","playing"],["Jdawson","lobby"],["Tai","playing"]],"rooms":[{"names":["Tai","Dexirian"],"wins":[5,2],"state":"playing","start":1797034720}]}
+lobby now: {"players":[["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","character select"],["Jdawson","lobby"],["Tai","character select"]],"rooms":[{"names":["Tai","Dexirian"],"wins":[6,2],"state":"character select"}]}
+lobby now: {"players":[["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","playing"],["Jdawson","lobby"],["Tai","playing"]],"rooms":[{"names":["Tai","Dexirian"],"wins":[6,2],"state":"playing","start":1797034773}]}
 --- publish (the last 30 lines) ---
 [publish] published (attempt 1)
 live: {"state":"lobby","opp":null,"since":1797034172,"at":1797034172,"others":{"players":[["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","lobby"]],"rooms":[]}}

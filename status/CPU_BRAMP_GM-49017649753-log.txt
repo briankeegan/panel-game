@@ -1,21 +1,4 @@
-run 49017649753, as of 2026-12-12T22:53:20Z
-game about to start: both players are ready
-match opponent: hiyah
-match start: building the match (seed nil, stage nil, opponent ?)
-match start: the match is built
-match start: the match is started
-match start: gambit: creating the link
-match start: gambit: the link is created
-match start: gambit: the link is starting the match
-match start: gambit: the link has started the match
-both ready — match starting
-opponent topped out: clock 810 stopWatch 622 stop 16 pre-stop 0 shake 55 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 840 stopWatch 652 stop 0 pre-stop 0 shake 25 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-garbage landed: our stopWatch 669 clock 857, transits in flight before this frame {669}, opponent copy 2 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 674 clock 862, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 870 stopWatch 682 stop 0 pre-stop 44 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 900 stopWatch 712 stop 0 pre-stop 14 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-REPLAY {"inputs":[["A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","
+run 49017649753, as of 2026-12-12T22:55:25Z
 engine rolled our stack back 0 times for late garbage this match
 match against: hiyah
 match against id: 11964
@@ -149,9 +132,24 @@ match against id: 11964
 match over — bot won (pace: worst 0.21 frames off schedule); waiting for a rematch
 memory after match: rss 8950236 kB, threads 9, lua 42080 kB
 game about to start: both players are ready
+game about to start: both players are ready
+game about to start: both players are ready
+game about to start: both players are ready
+game about to start: both players are ready
+nobody started a game in 60 s: leaving the room, back to the lobby
+set over: the room is closed, back in the lobby
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["hiyah","lobby"]],"rooms":[{"names":["CPU_JB_Platinum","Jdawson"],"wins":[1,0],"state":"playing","start":1797116017}]}
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["hiyah","character select"]],"rooms":[{"names":["CPU_JB_Gold","hiyah"],"wins":[0,0],"state":"character select"},{"names":["CPU_JB_Platinum","Jdawson"],"wins":[1,0]
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["hiyah","playing"]],"rooms":[{"names":["CPU_JB_Gold","hiyah"],"wins":[0,0],"state":"playing","start":1797116067},{"names":["CPU_JB_Platinum","Jdawson"],"wins":[1,0],"state"
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","character select"],["CPU_JB_Silver","lobby"],["Jdawson","character select"],["hiyah","playing"]],"rooms":[{"names":["CPU_JB_Gold","hiyah"],"wins":[0,0],"state":"playing","start":1797116067},{"names":["CPU_JB_Platinum","Jdawson"],"w
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["hiyah","playing"]],"rooms":[{"names":["CPU_JB_Gold","hiyah"],"wins":[0,0],"state":"playing","start":1797116067},{"names":["CPU_JB_Platinum","Jdawson"],"wins":[2,0],"state"
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["Mako","lobby"],["hiyah","playing"]],"rooms":[{"names":["CPU_JB_Gold","hiyah"],"wins":[0,0],"state":"playing","start":1797116067},{"names":["CPU_JB_Platinum","Jdawson"],"wi
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["hiyah","playing"]],"rooms":[{"names":["CPU_JB_Gold","hiyah"],"wins":[0,0],"state":"playing","start":1797116067},{"names":["CPU_JB_Platinum","Jdawson"],"wins":[2,0],"state"
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","character select"],["CPU_JB_Silver","lobby"],["Jdawson","character select"],["hiyah","playing"]],"rooms":[{"names":["CPU_JB_Gold","hiyah"],"wins":[0,0],"state":"playing","start":1797116067},{"names":["CPU_JB_Platinum","Jdawson"],"w
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","lobby"],["hiyah","playing"]],"rooms":[{"names":["CPU_JB_Gold","hiyah"],"wins":[0,0],"state":"playing","start":1797116067}]}
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","character select"],["CPU_JB_Silver","lobby"],["Jdawson","character select"],["hiyah","playing"]],"rooms":[{"names":["CPU_JB_Gold","hiyah"],"wins":[0,0],"state":"playing","start":1797116067},{"names":["CPU_JB_Platinum","Jdawson"],"w
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["hiyah","playing"]],"rooms":[{"names":["CPU_JB_Gold","hiyah"],"wins":[0,0],"state":"playing","start":1797116067},{"names":["CPU_JB_Platinum","Jdawson"],"wins":[0,0],"state"
 --- publish (the last 30 lines) ---
-[publish] published (attempt 1)
-live: {"state":"lobby","opp":null,"since":1797115681,"at":1797115681,"others":{"players":[["Jdawson","lobby"],["hiyah","lobby"]],"rooms":[]}}
 live: {"state":"playing","opp":"hiyah","since":1797115694,"at":1797115694,"others":{"players":[["Jdawson","lobby"],["hiyah","lobby"]],"rooms":[]}}
 [publish] 11 games finished so far; between two games of a set; the last publish 60 s ago
 [publish] publishing the games so far (11 finished)
@@ -180,3 +178,5 @@ live: {"state":"lobby","opp":null,"since":1797115993,"at":1797115993,"others":{"
 [publish] publishing the games so far (14 finished)
 [publish] run 49017649753: 1 games added (GM, aea44a55, 14 new replays)
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 1)

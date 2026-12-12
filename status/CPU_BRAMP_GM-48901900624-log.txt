@@ -1,10 +1,4 @@
-run 48901900624, as of 2026-12-12T00:41:32Z
-opponent topped out: clock 3360 stopWatch 3172 stop 56 pre-stop 0 shake 18 health 1, top rows r12=00gggg r11=ggg000 r10=gggggg
-opponent topped out: clock 3390 stopWatch 3202 stop 26 pre-stop 0 shake 16 health 1, top rows r12=ggggg0 r11=00gggg r10=ggg000
-opponent topped out: clock 3420 stopWatch 3232 stop 0 pre-stop 0 shake 0 health 1, top rows r12=ggggg0 r11=00gggg r10=ggg000
-garbage landed: our stopWatch 3255 clock 3443, transits in flight before this frame {3255}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 3450 stopWatch 3262 stop 0 pre-stop 72 shake 0 health 1, top rows r12=ggggg0 r11=00gggg r10=ggg000
-opponent topped out: clock 3480 stopWatch 3292 stop 0 pre-stop 42 shake 0 health 1, top rows r12=ggggg0 r11=00gggg r10=ggg000
+run 48901900624, as of 2026-12-12T00:43:36Z
 garbage landed: our stopWatch 3308 clock 3496, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
 opponent topped out: clock 3510 stopWatch 3322 stop 0 pre-stop 12 shake 0 health 1, top rows r12=ggggg0 r11=00gggg r10=ggg000
 opponent topped out: clock 3600 stopWatch 3412 stop 60 pre-stop 4 shake 48 health 1, top rows r12=gggggg r11=ggggg0 r10=00gggg
@@ -149,6 +143,12 @@ lobby now: {"players":[["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU
 lobby now: {"players":[["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","playing"],["Jdawson","playing"],["Tai","playing"],["Union","playing"]],"rooms":[{"names":["Jdawson","Union"],"wins":[3,0],"state":"playing","start":1797035969
 lobby now: {"players":[["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","character select"],["Jdawson","playing"],["Tai","character select"],["Union","playing"]],"rooms":[{"names":["Jdawson","Union"],"wins":[3,0],"state":"playing",
 lobby now: {"players":[["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","playing"],["Jdawson","playing"],["Tai","playing"],["Union","playing"]],"rooms":[{"names":["Jdawson","Union"],"wins":[3,0],"state":"playing","start":1797035969
+lobby now: {"players":[["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","playing"],["Jdawson","character select"],["Tai","playing"],["Union","character select"]],"rooms":[{"names":["Jdawson","Union"],"wins":[4,0],"state":"character
+lobby now: {"players":[["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","character select"],["Jdawson","character select"],["Tai","character select"],["Union","character select"]],"rooms":[{"names":["Jdawson","Union"],"wins":[4,0],
+lobby now: {"players":[["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","playing"],["Jdawson","character select"],["Tai","playing"],["Union","character select"]],"rooms":[{"names":["Jdawson","Union"],"wins":[4,0],"state":"character
+lobby now: {"players":[["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","playing"],["Jdawson","playing"],["Tai","playing"],["Union","playing"]],"rooms":[{"names":["Jdawson","Union"],"wins":[4,0],"state":"playing","start":1797036153
+lobby now: {"players":[["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","character select"],["Jdawson","playing"],["Tai","character select"],["Union","playing"]],"rooms":[{"names":["Jdawson","Union"],"wins":[4,0],"state":"playing",
+lobby now: {"players":[["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","playing"],["Jdawson","playing"],["Tai","playing"],["Union","playing"]],"rooms":[{"names":["Jdawson","Union"],"wins":[4,0],"state":"playing","start":1797036153
 --- publish (the last 30 lines) ---
 [publish] published (attempt 1)
 live: {"state":"lobby","opp":null,"since":1797034172,"at":1797034172,"others":{"players":[["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","lobby"]],"rooms":[]}}

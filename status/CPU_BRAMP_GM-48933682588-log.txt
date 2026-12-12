@@ -1,16 +1,4 @@
-run 48933682588, as of 2026-12-12T08:14:54Z
-garbage landed: our stopWatch 5163 clock 5351, transits in flight before this frame {5215}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 5168 clock 5356, transits in flight before this frame {5215}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 5215 clock 5403, transits in flight before this frame {5215}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 5736 clock 5924, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 6030 stopWatch 5842 stop 0 pre-stop 0 shake 49 health 1, top rows r12=gggggg r11=gggggg r10=000135
-opponent topped out: clock 6060 stopWatch 5872 stop 60 pre-stop 144 shake 19 health 1, top rows r12=gggggg r11=gggggg r10=000135
-opponent topped out: clock 6090 stopWatch 5902 stop 60 pre-stop 114 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=000135
-opponent topped out: clock 6090 stopWatch 5902 stop 60 pre-stop 114 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=000135
-opponent topped out: clock 6120 stopWatch 5932 stop 60 pre-stop 84 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=000035
-opponent topped out: clock 6120 stopWatch 5932 stop 60 pre-stop 84 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=000035
-opponent topped out: clock 6150 stopWatch 5962 stop 60 pre-stop 54 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=000035
-opponent topped out: clock 6210 stopWatch 6022 stop 90 pre-stop 46 shake 0 health 1, top rows r12=gggggg r11=000041 r10=001035
+run 48933682588, as of 2026-12-12T08:16:59Z
 opponent topped out: clock 6300 stopWatch 6112 stop 51 pre-stop 54 shake 0 health 1, top rows r12=gggggg r11=000041 r10=000035
 garbage landed: our stopWatch 6155 clock 6343, transits in flight before this frame {6159}, opponent copy 1 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 6159 clock 6347, transits in flight before this frame {6159}, opponent copy 1 frames behind, rollbacks so far 0
@@ -149,6 +137,18 @@ lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","lobby"],["C
 lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","character select"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Krab_Attack","playing"],["PotatoesAreYum","playing"]],"rooms":[{"name
 lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Krab_Attack","playing"],["PotatoesAreYum","playing"]],"rooms":[{"names":["CPU_JB_Silver
 lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Krab_Attack","character select"],["PotatoesAreYum","character select"]],"rooms":[{"name
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","character select"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Krab_Attack","character select"],["PotatoesAreYum","character select"
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","character select"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Krab_Attack","playing"],["PotatoesAreYum","playing"]],"rooms":[{"name
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Krab_Attack","playing"],["PotatoesAreYum","playing"]],"rooms":[{"names":["PotatoesAreYum","
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","character select"],["CPU_JB_Silver","character select"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Krab_Attack","playing"],["PotatoesAreYum","playing"]],"rooms":[{"name
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Krab_Attack","playing"],["PotatoesAreYum","playing"]],"rooms":[{"names":["CPU_JB_Platin
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Krab_Attack","character select"],["PotatoesAreYum","character select"]],"rooms":[{"name
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Krab_Attack","playing"],["PotatoesAreYum","playing"]],"rooms":[{"names":["CPU_JB_Platin
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Krab_Attack","character select"],["PotatoesAreYum","character select"]],"rooms":[{"name
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Krab_Attack","lobby"]],"rooms":[{"names":["CPU_JB_Platinum","CPU_JB_Silver"],"wins":[0,
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Krab_Attack","spectating"]],"rooms":[{"names":["CPU_JB_Platinum","CPU_JB_Silver"],"wins
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","character select"],["CPU_JB_Silver","character select"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Krab_Attack","spectating"]],"rooms":[{"names":["CPU_JB_Platinum","CPU
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Krab_Attack","spectating"]],"rooms":[{"names":["CPU_JB_Platinum","CPU_JB_Silver"],"wins
 --- publish (the last 30 lines) ---
 [publish] 1 games finished so far; the set is over; the last publish 1366 s ago
 [publish] publishing the games so far (1 finished)

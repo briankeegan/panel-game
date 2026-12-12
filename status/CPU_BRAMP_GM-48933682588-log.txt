@@ -1,9 +1,4 @@
-run 48933682588, as of 2026-12-12T05:45:40Z
-match opponent: encorebf
-match start: building the match (seed nil, stage nil, opponent ?)
-match start: the match is built
-match start: the match is started
-match start: gambit: creating the link
+run 48933682588, as of 2026-12-12T05:47:45Z
 match start: gambit: the link is created
 match start: gambit: the link is starting the match
 match start: gambit: the link has started the match
@@ -149,6 +144,11 @@ lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Newcomer","lobby"],["JamBox","playing"],["Phate","playing"]],"rooms":[{"names":["Phate","JamBox"],"wins":[14,2],"state":"playing","start":1797054291}]}
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Newcomer","lobby"],["JamBox","character select"],["Phate","character select"]],"rooms":[{"names":["Phate","JamBox"],"wins":[15,2],"state":"character select"}]}
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Newcomer","lobby"],["JamBox","playing"],["Phate","playing"]],"rooms":[{"names":["Phate","JamBox"],"wins":[15,2],"state":"playing","start":1797054339}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Newcomer","lobby"],["JamBox","character select"],["Phate","character select"]],"rooms":[{"names":["Phate","JamBox"],"wins":[16,2],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Newcomer","lobby"],["JamBox","playing"],["Phate","playing"]],"rooms":[{"names":["Phate","JamBox"],"wins":[16,2],"state":"playing","start":1797054383}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Newcomer","lobby"],["JamBox","character select"],["Phate","character select"]],"rooms":[{"names":["Phate","JamBox"],"wins":[17,2],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Newcomer","lobby"],["JamBox","playing"],["Phate","playing"]],"rooms":[{"names":["Phate","JamBox"],"wins":[17,2],"state":"playing","start":1797054429}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Newcomer","lobby"],["JamBox","character select"],["Phate","character select"]],"rooms":[{"names":["Phate","JamBox"],"wins":[17,3],"state":"character select"}]}
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1797051851,"at":1797051851,"others":{"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Tai","playing"],["encorebf","playing"]],"rooms":[{
 live: {"state":"playing","opp":null,"since":1797053198,"at":1797053198,"others":{"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Newcomer","lobby"],["JamBox","playing"],["Phate","lobby"],["encorebf","lobby"]],"rooms":[{"na

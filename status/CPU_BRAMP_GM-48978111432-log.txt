@@ -1,6 +1,4 @@
-run 48978111432, as of 2026-12-12T15:10:02Z
-garbage landed: our stopWatch 1576 clock 1764, transits in flight before this frame {1576}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 1800 stopWatch 1612 stop 0 pre-stop 0 shake 44 health 41, top rows r12=gggggg r11=gggggg r10=gggg00
+run 48978111432, as of 2026-12-12T15:12:06Z
 opponent topped out: clock 1830 stopWatch 1642 stop 85 pre-stop 119 shake 14 health 41, top rows r12=gggggg r11=gggggg r10=gggg00
 opponent topped out: clock 1860 stopWatch 1672 stop 85 pre-stop 89 shake 0 health 41, top rows r12=gggggg r11=gggggg r10=gggg00
 opponent topped out: clock 1890 stopWatch 1702 stop 85 pre-stop 59 shake 0 health 41, top rows r12=gggggg r11=gggggg r10=gggg00
@@ -149,6 +147,8 @@ lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["MabPa","playing"],["Phate","playing"]],"rooms":[{"names":["Phate","MabPa"],"wins":[0,0],"state":"playing","start":179
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["MabPa","character select"],["Phate","character select"]],"rooms":[{"names":["Phate","MabPa"],"wins":[1,0],"state":"ch
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["MabPa","playing"],["Phate","playing"]],"rooms":[{"names":["Phate","MabPa"],"wins":[1,0],"state":"playing","start":179
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["MabPa","character select"],["Phate","character select"]],"rooms":[{"names":["Phate","MabPa"],"wins":[1,1],"state":"ch
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["MabPa","playing"],["Phate","playing"]],"rooms":[{"names":["Phate","MabPa"],"wins":[1,1],"state":"playing","start":179
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1797081600,"at":1797081600,"others":null}
 live: {"state":"playing","opp":"MabPa","since":1797085630,"at":1797085630,"others":{"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","playing"],["MabPa","lobby"],["Tremmy","playing"]],"

@@ -1,12 +1,4 @@
-run 48912984357, as of 2026-12-12T02:40:40Z
-opponent topped out: clock 36900 stopWatch 36712 stop 200 pre-stop 0 shake 0 health 121, top rows r12=gggggg r11=gggggg r10=000004
-opponent topped out: clock 36930 stopWatch 36742 stop 170 pre-stop 0 shake 31 health 121, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 36960 stopWatch 36772 stop 140 pre-stop 0 shake 1 health 121, top rows r12=gggggg r11=gggggg r10=gggggg
-garbage landed: our stopWatch 36774 clock 36962, transits in flight before this frame {36787}, opponent copy 0 frames behind, rollbacks so far 0
-opponent topped out: clock 36990 stopWatch 36802 stop 110 pre-stop 0 shake 0 health 121, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 37020 stopWatch 36832 stop 80 pre-stop 0 shake 0 health 121, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 37050 stopWatch 36862 stop 69 pre-stop 72 shake 0 health 121, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 37080 stopWatch 36892 stop 69 pre-stop 42 shake 0 health 121, top rows r12=gggggg r11=gggggg r10=gggggg
+run 48912984357, as of 2026-12-12T02:42:44Z
 garbage landed: our stopWatch 36910 clock 37098, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
 opponent topped out: clock 37110 stopWatch 36922 stop 69 pre-stop 12 shake 0 health 121, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 37140 stopWatch 36952 stop 51 pre-stop 0 shake 0 health 121, top rows r12=gggggg r11=gggggg r10=gggggg
@@ -149,6 +141,14 @@ lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","character s
 lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Jdawson","playing"],["SharperDev","playing"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Silver"],"wins":[0,0],
 lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","character select"],["Jdawson","playing"],["SharperDev","character select"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Silv
 lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Jdawson","playing"],["SharperDev","playing"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Silver"],"wins":[0,0],
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","character select"],["Jdawson","playing"],["SharperDev","character select"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Silv
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Jdawson","playing"],["SharperDev","playing"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Silver"],"wins":[0,0],
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","character select"],["Jdawson","playing"],["SharperDev","character select"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Silv
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Jdawson","playing"],["SharperDev","playing"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Silver"],"wins":[0,0],
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","character select"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Jdawson","character select"],["SharperDev","playing"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Silv
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","character select"],["CPU_JB_Silver","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Jdawson","character select"],["SharperDev","playing"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Silver"],"wins":[0,0],"state":
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","character select"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Jdawson","character select"],["SharperDev","playing"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Silv
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","character select"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","character select"],["Jdawson","character select"],["SharperDev","character select"]],"rooms":[{"names":["CPU_JB_
 --- publish (the last 30 lines) ---
 [publish] publishing the games so far (2 finished)
 [publish] run 48912984357: 1 games added (GM, 8cd42c85, 2 new replays)

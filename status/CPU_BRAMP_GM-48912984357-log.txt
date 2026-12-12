@@ -1,10 +1,4 @@
-run 48912984357, as of 2026-12-12T03:03:30Z
-opponent topped out: clock 3030 stopWatch 2842 stop 0 pre-stop 0 shake 7 health 73, top rows r12=gggggg r11=053000 r10=221520
-opponent topped out: clock 3060 stopWatch 2872 stop 0 pre-stop 0 shake 0 health 49, top rows r12=gggggg r11=053000 r10=221520
-opponent topped out: clock 3090 stopWatch 2902 stop 0 pre-stop 0 shake 0 health 23, top rows r12=gggggg r11=053000 r10=221520
-REPLAY {"mine":1,"settings":{"engineVersion":"049","panelSource":{"sourceType":3,"seed":3450651,"shockEnabled":true},"stacks":[{"stackType":1,"inputMethod":"controller","levelData":{"speedIncreaseMode":1,"startingSpeed":32,"shockFrequency":41,"shockCap":3,"colors":6,"maxHealth":1,"adjacentDenialFreq
-engine rolled our stack back 0 times for late garbage this match
-match against: Buffalo
+run 48912984357, as of 2026-12-12T03:05:35Z
 match against id: 11460
 match over — bot won (pace: worst 0.31 frames off schedule); waiting for a rematch
 memory after match: rss 8844768 kB, threads 9, lua 44711 kB
@@ -149,6 +143,12 @@ lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","lobby"],["C
 lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["SolVee","playing"],["Union","playing"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Silver"],"wins":[1,0],"state":"p
 lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","character select"],["CPU_UP_Bronze","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["SolVee","playing"],["Union","playing"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Silver"],"wins
 lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["SolVee","playing"],["Union","playing"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Silver"],"wins":[1,1],"state":"p
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["SolVee","character select"],["Union","character select"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Silver"],"wins
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["SolVee","playing"],["Union","playing"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Silver"],"wins":[1,1],"state":"p
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","character select"],["CPU_UP_Bronze","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["SolVee","playing"],["Union","playing"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Silver"],"wins
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["SolVee","playing"],["Union","playing"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Silver"],"wins":[1,2],"state":"p
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["SolVee","character select"],["Union","character select"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Silver"],"wins
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["SolVee","playing"],["Union","playing"]],"rooms":[{"names":["CPU_JB_Gold","CPU_JB_Silver"],"wins":[1,2],"state":"p
 --- publish (the last 30 lines) ---
 [publish] publishing the games so far (2 finished)
 [publish] run 48912984357: 1 games added (GM, 8cd42c85, 2 new replays)

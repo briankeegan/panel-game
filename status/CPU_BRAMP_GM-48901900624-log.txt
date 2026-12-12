@@ -1,16 +1,4 @@
-run 48901900624, as of 2026-12-12T00:20:47Z
-match opponent: Dexirian
-match start: building the match (seed nil, stage nil, opponent ?)
-match start: the match is built
-match start: the match is started
-match start: gambit: creating the link
-match start: gambit: the link is created
-match start: gambit: the link is starting the match
-match start: gambit: the link has started the match
-both ready — match starting
-garbage landed: our stopWatch 373 clock 561, transits in flight before this frame {431}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 381 clock 569, transits in flight before this frame {431}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 431 clock 619, transits in flight before this frame {431}, opponent copy 1 frames behind, rollbacks so far 0
+run 48901900624, as of 2026-12-12T00:22:51Z
 opponent topped out: clock 660 stopWatch 472 stop 22 pre-stop 7 shake 56 health 1, top rows r12=gggggg r11=gggggg r10=000062
 opponent topped out: clock 690 stopWatch 502 stop 22 pre-stop 34 shake 26 health 1, top rows r12=gggggg r11=gggggg r10=000002
 opponent topped out: clock 720 stopWatch 532 stop 22 pre-stop 4 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=000002
@@ -149,6 +137,18 @@ lobby now: {"players":[["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU
 lobby now: {"players":[["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","playing"],["Jdawson","lobby"],["Tai","playing"]],"rooms":[{"names":["Tai","Dexirian"],"wins":[5,2],"state":"playing","start":1797034720}]}
 lobby now: {"players":[["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","character select"],["Jdawson","lobby"],["Tai","character select"]],"rooms":[{"names":["Tai","Dexirian"],"wins":[6,2],"state":"character select"}]}
 lobby now: {"players":[["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","playing"],["Jdawson","lobby"],["Tai","playing"]],"rooms":[{"names":["Tai","Dexirian"],"wins":[6,2],"state":"playing","start":1797034773}]}
+lobby now: {"players":[["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","character select"],["Dexirian","playing"],["Jdawson","character select"],["Tai","playing"]],"rooms":[{"names":["CPU_UP_Silver","Jdawson"],"wins":[0,0],"state":"character select"},
+lobby now: {"players":[["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","character select"],["Dexirian","character select"],["Jdawson","character select"],["Tai","character select"]],"rooms":[{"names":["CPU_UP_Silver","Jdawson"],"wins":[0,0],"state":"c
+lobby now: {"players":[["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Dexirian","character select"],["Jdawson","playing"],["Tai","character select"]],"rooms":[{"names":["CPU_UP_Silver","Jdawson"],"wins":[0,0],"state":"playing","start":17
+lobby now: {"players":[["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Dexirian","playing"],["Jdawson","playing"],["Tai","playing"]],"rooms":[{"names":["CPU_UP_Silver","Jdawson"],"wins":[0,0],"state":"playing","start":1797034856},{"names"
+lobby now: {"players":[["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","character select"],["Dexirian","playing"],["Jdawson","character select"],["Tai","playing"]],"rooms":[{"names":["CPU_UP_Silver","Jdawson"],"wins":[1,0],"state":"character select"},
+lobby now: {"players":[["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Dexirian","playing"],["Jdawson","playing"],["Tai","playing"]],"rooms":[{"names":["CPU_UP_Silver","Jdawson"],"wins":[1,0],"state":"playing","start":1797034866},{"names"
+lobby now: {"players":[["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","character select"],["Dexirian","playing"],["Jdawson","character select"],["Tai","playing"]],"rooms":[{"names":["CPU_UP_Silver","Jdawson"],"wins":[1,1],"state":"character select"},
+lobby now: {"players":[["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Dexirian","playing"],["Jdawson","playing"],["Tai","playing"]],"rooms":[{"names":["CPU_UP_Silver","Jdawson"],"wins":[1,1],"state":"playing","start":1797034921},{"names"
+lobby now: {"players":[["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Dexirian","character select"],["Jdawson","playing"],["Tai","character select"]],"rooms":[{"names":["CPU_UP_Silver","Jdawson"],"wins":[1,1],"state":"playing","start":17
+lobby now: {"players":[["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Dexirian","playing"],["Jdawson","playing"],["Tai","playing"]],"rooms":[{"names":["CPU_UP_Silver","Jdawson"],"wins":[1,1],"state":"playing","start":1797034921},{"names"
+lobby now: {"players":[["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","character select"],["Dexirian","playing"],["Jdawson","character select"],["Tai","playing"]],"rooms":[{"names":["CPU_UP_Silver","Jdawson"],"wins":[2,1],"state":"character select"},
+lobby now: {"players":[["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Dexirian","playing"],["Jdawson","playing"],["Tai","playing"]],"rooms":[{"names":["CPU_UP_Silver","Jdawson"],"wins":[2,1],"state":"playing","start":1797034945},{"names"
 --- publish (the last 30 lines) ---
 [publish] published (attempt 1)
 live: {"state":"lobby","opp":null,"since":1797034172,"at":1797034172,"others":{"players":[["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","lobby"]],"rooms":[]}}

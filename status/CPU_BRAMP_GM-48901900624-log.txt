@@ -1,10 +1,4 @@
-run 48901900624, as of 2026-12-12T00:14:33Z
-garbage landed: our stopWatch 5211 clock 5399, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 5400 stopWatch 5212 stop 60 pre-stop 20 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
-garbage landed: our stopWatch 5219 clock 5407, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 5226 clock 5414, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 5233 clock 5421, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 5239 clock 5427, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+run 48901900624, as of 2026-12-12T00:16:37Z
 garbage landed: our stopWatch 5245 clock 5433, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 5250 clock 5438, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 5255 clock 5443, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
@@ -149,6 +143,12 @@ set over: the room is closed, back in the lobby
 lobby now: {"players":[["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","lobby"],["Tai","lobby"]],"rooms":[]}
 lobby now: {"players":[["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","character select"],["Tai","character select"]],"rooms":[{"names":["Tai","Dexirian"],"wins":[0,0],"state":"character select"}]}
 lobby now: {"players":[["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","playing"],["Tai","playing"]],"rooms":[{"names":["Tai","Dexirian"],"wins":[0,0],"state":"playing","start":1797034440}]}
+lobby now: {"players":[["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","character select"],["Tai","character select"]],"rooms":[{"names":["Tai","Dexirian"],"wins":[1,0],"state":"character select"}]}
+lobby now: {"players":[["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","playing"],["Tai","playing"]],"rooms":[{"names":["Tai","Dexirian"],"wins":[1,0],"state":"playing","start":1797034521}]}
+lobby now: {"players":[["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","character select"],["Tai","character select"]],"rooms":[{"names":["Tai","Dexirian"],"wins":[2,0],"state":"character select"}]}
+lobby now: {"players":[["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","playing"],["Tai","playing"]],"rooms":[{"names":["Tai","Dexirian"],"wins":[2,0],"state":"playing","start":1797034551}]}
+lobby now: {"players":[["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","character select"],["Tai","character select"]],"rooms":[{"names":["Tai","Dexirian"],"wins":[3,0],"state":"character select"}]}
+lobby now: {"players":[["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","playing"],["Tai","playing"]],"rooms":[{"names":["Tai","Dexirian"],"wins":[3,0],"state":"playing","start":1797034589}]}
 --- publish (the last 30 lines) ---
 [publish] published (attempt 1)
 live: {"state":"lobby","opp":null,"since":1797034172,"at":1797034172,"others":{"players":[["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","lobby"]],"rooms":[]}}

@@ -1,8 +1,4 @@
-run 49017649753, as of 2026-12-12T23:24:25Z
-match opponent: hiyah
-match start: building the match (seed nil, stage nil, opponent ?)
-match start: the match is built
-match start: the match is started
+run 49017649753, as of 2026-12-12T23:26:30Z
 match start: gambit: creating the link
 match start: gambit: the link is created
 match start: gambit: the link is starting the match
@@ -149,6 +145,10 @@ lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Mako","spectating"],["Union","playing"],["hiyah","playing"]],"rooms":[{"names":["Union","hiyah"],"wins":[3,10],"state":"playing","start":1797117711}]}
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Mako","spectating"],["Union","character select"],["hiyah","character select"]],"rooms":[{"names":["Union","hiyah"],"wins":[3,11],"state":"character select"}]}
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Mako","spectating"],["Union","playing"],["hiyah","playing"]],"rooms":[{"names":["Union","hiyah"],"wins":[3,11],"state":"playing","start":1797117752}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Mako","spectating"],["Union","character select"],["hiyah","character select"]],"rooms":[{"names":["Union","hiyah"],"wins":[4,11],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Mako","spectating"],["Union","playing"],["hiyah","playing"]],"rooms":[{"names":["Union","hiyah"],"wins":[4,11],"state":"playing","start":1797117884}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Mako","spectating"],["Union","character select"],["hiyah","character select"]],"rooms":[{"names":["Union","hiyah"],"wins":[4,12],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["Mako","spectating"],["Union","playing"],["hiyah","playing"]],"rooms":[{"names":["Union","hiyah"],"wins":[4,12],"state":"playing","start":1797117954}]}
 --- publish (the last 30 lines) ---
 live: {"state":"playing","opp":"hiyah","since":1797115694,"at":1797115694,"others":{"players":[["Jdawson","lobby"],["hiyah","lobby"]],"rooms":[]}}
 [publish] 11 games finished so far; between two games of a set; the last publish 60 s ago

@@ -1,12 +1,4 @@
-run 49107992018, as of 2026-12-13T13:48:13Z
-opponent topped out: clock 19980 stopWatch 19792 stop 4 pre-stop 82 shake 20 health 1, top rows r12=gggggg r11=0gggg0 r10=gggggg
-opponent topped out: clock 20010 stopWatch 19822 stop 4 pre-stop 52 shake 0 health 1, top rows r12=gggggg r11=0gggg0 r10=gggggg
-opponent topped out: clock 20040 stopWatch 19852 stop 4 pre-stop 22 shake 0 health 1, top rows r12=gggggg r11=0gggg0 r10=gggggg
-opponent topped out: clock 20340 stopWatch 20152 stop 7 pre-stop 0 shake 0 health 1, top rows r12=00gggg r11=0gggg0 r10=gggg00
-REPLAY {"mine":1,"settings":{"garbageFlows":[{"source":1,"recipients":[2]},{"source":2,"recipients":[1]}],"stacks":[{"inputMethod":"controller","levelData":{"shockFrequency":41,"shockCap":3,"colors":6,"maxHealth":1,"adjacentDenialFrequency":1,"stop":{"dangerConstant":88,"coefficient":2,"dangerCoeffi
-engine rolled our stack back 0 times for late garbage this match
-match against: javi
-match against id: 10757
+run 49107992018, as of 2026-12-13T13:50:18Z
 match over — bot won (pace: worst 0.28 frames off schedule); waiting for a rematch
 memory after match: rss 6602772 kB, threads 9, lua 45687 kB
 game about to start: both players are ready
@@ -146,6 +138,14 @@ lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Cycro","playing"],["javi","character select"]],"rooms":[{"names":["CPU_UP_Bronze","Cycro"]
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","character select"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Cycro","character select"],["javi","character select"]],"rooms":[{"names":["CPU_U
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Cycro","playing"],["javi","character select"]],"rooms":[{"names":["CPU_UP_Bronze","Cycro"]
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Cycro","playing"],["javi","playing"]],"rooms":[{"names":["CPU_UP_Bronze","Cycro"],"wins":[
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","character select"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Cycro","character select"],["javi","playing"]],"rooms":[{"names":["CPU_UP_Bronze"
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Cycro","playing"],["javi","playing"]],"rooms":[{"names":["CPU_UP_Bronze","Cycro"],"wins":[
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Cycro","playing"],["javi","character select"]],"rooms":[{"names":["CPU_UP_Bronze","Cycro"]
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","character select"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Cycro","character select"],["javi","character select"]],"rooms":[{"names":["CPU_U
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","character select"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Cycro","character select"],["javi","playing"]],"rooms":[{"names":["CPU_UP_Bronze"
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Cycro","playing"],["javi","playing"]],"rooms":[{"names":["CPU_UP_Bronze","Cycro"],"wins":[
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Cycro","playing"],["javi","playing"],["lobby_bot","lobby"]],"rooms":[{"names":["CPU_UP_Bro
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Cycro","playing"],["javi","playing"]],"rooms":[{"names":["CPU_UP_Bronze","Cycro"],"wins":[
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","character select"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Cycro","character select"],["javi","playing"]],"rooms":[{"names":["CPU_UP_Bronze"
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Cycro","playing"],["javi","playing"]],"rooms":[{"names":["CPU_UP_Bronze","Cycro"],"wins":[

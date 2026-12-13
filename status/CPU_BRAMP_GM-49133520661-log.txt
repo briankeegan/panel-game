@@ -1,4 +1,4 @@
-run 49133520661, as of 2026-12-13T18:00:24Z
+run 49133520661, as of 2026-12-13T18:02:29Z
 opponent topped out: clock 4140 stopWatch 3952 stop 90 pre-stop 41 shake 58 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 4170 stopWatch 3982 stop 90 pre-stop 11 shake 28 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 4200 stopWatch 4012 stop 71 pre-stop 0 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
@@ -150,12 +150,6 @@ lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["H2O","lobby"],["warlordmadara363","lobby"]],"rooms":[]}
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["warlordmadara363","lobby"]],"rooms":[]}
 --- publish (the last 30 lines) ---
-[publish] 9 games finished so far; between two games of a set; the last publish 60 s ago
-[publish] publishing the games so far (9 finished)
-[publish] run 49133520661: 1 games added (GM, 6fad3305, 9 new replays)
-[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
-[publish] asked for the Cloudflare Pages copy
-[publish] published (attempt 1)
 live: {"state":"lobby","opp":null,"since":1797184579,"at":1797184579,"others":{"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["H2O","lobby"]],"rooms":[]
 live: {"state":"playing","opp":null,"since":1797184584,"at":1797184584,"others":{"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["H2O","lobby"]],"rooms":
 live: {"state":"playing","opp":"H2O","since":1797184625,"at":1797184625,"others":{"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["H2O","lobby"]],"rooms"
@@ -180,3 +174,9 @@ live: {"state":"playing","opp":"H2O","since":1797184761,"at":1797184761,"others"
 [publish] asked for the Cloudflare Pages copy
 [publish] published (attempt 1)
 live: {"state":"lobby","opp":null,"since":1797184801,"at":1797184801,"others":{"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["H2O","lobby"]],"rooms":[]
+[publish] 13 games finished so far; the set is over; the last publish 60 s ago
+[publish] publishing the games so far (13 finished)
+[publish] run 49133520661: 1 games added (GM, 6fad3305, 13 new replays)
+[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 1)

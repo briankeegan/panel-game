@@ -1,17 +1,4 @@
-run 49159667334, as of 2026-12-13T23:44:35Z
-engine rolled our stack back 0 times for late garbage this match
-match against: Tai
-match against id: 7012
-match over — bot won (pace: worst 0.30 frames off schedule); waiting for a rematch
-memory after match: rss 9558716 kB, threads 9, lua 40496 kB
-game about to start: both players are ready
-match opponent: Tai
-match start: building the match (seed nil, stage nil, opponent ?)
-match start: the match is built
-match start: the match is started
-match start: gambit: creating the link
-match start: gambit: the link is created
-match start: gambit: the link is starting the match
+run 49159667334, as of 2026-12-13T23:46:39Z
 match start: gambit: the link has started the match
 both ready — match starting
 garbage landed: our stopWatch 207 clock 395, transits in flight before this frame {207}, opponent copy 1 frames behind, rollbacks so far 0
@@ -149,6 +136,19 @@ lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["LAZGamer","playing"],["MArt1And00m3r","playing"],["Sacro14871","playing"]],"rooms":[{"name
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","character select"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["LAZGamer","playing"],["MArt1And00m3r","playing"],["Sacro14871","character select"
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["LAZGamer","playing"],["MArt1And00m3r","playing"],["Sacro14871","playing"]],"rooms":[{"name
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["LAZGamer","playing"],["MArt1And00m3r","playing"],["PuzzleLeagueGBA","lobby"],["Sacro14871"
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["LAZGamer","playing"],["MArt1And00m3r","playing"],["PuzzleLeagueGBA","spectating"],["Sacro1
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["LAZGamer","playing"],["MArt1And00m3r","playing"],["PuzzleLeagueGBA","lobby"],["Sacro14871"
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["LAZGamer","playing"],["MArt1And00m3r","playing"],["PuzzleLeagueGBA","spectating"],["Sacro1
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","character select"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["LAZGamer","playing"],["MArt1And00m3r","playing"],["PuzzleLeagueGBA","spectating"]
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["LAZGamer","playing"],["MArt1And00m3r","playing"],["PuzzleLeagueGBA","spectating"],["Sacro1
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["LAZGamer","playing"],["MArt1And00m3r","playing"],["PuzzleLeagueGBA","lobby"],["Sacro14871"
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["LAZGamer","playing"],["MArt1And00m3r","playing"],["Sacro14871","playing"]],"rooms":[{"name
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["CptnRedstoneFt10","lobby"],["LAZGamer","playing"],["MArt1And00m3r","playing"],["Sacro14871
+lobby now: {"players":[["CPU_JB_Diamond","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["CptnRedstoneFt10","character select"],["LAZGamer","playing"],["MArt1And00m3r","
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["CptnRedstoneFt10","playing"],["LAZGamer","playing"],["MArt1And00m3r","playing"],["Sacro1
+lobby now: {"players":[["CPU_JB_Diamond","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["CptnRedstoneFt10","character select"],["LAZGamer","playing"],["MArt1And00m3r","
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["CptnRedstoneFt10","playing"],["LAZGamer","playing"],["MArt1And00m3r","playing"],["Sacro1
 --- publish (the last 30 lines) ---
 [publish] published (attempt 1)
 live: {"state":"lobby","opp":null,"since":1797200989,"at":1797200989,"others":{"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["PuzzleLeagueGBA","spect

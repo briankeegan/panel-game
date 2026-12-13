@@ -1,9 +1,4 @@
-run 49133520661, as of 2026-12-13T19:27:37Z
-REPLAY {"settings":{"stacks":[{"stackBehaviours":{"passiveRaise":true,"allowManualRaise":true,"swapStallingMode":1,"swapStallingPunish":4},"stackType":1,"levelData":{"adjacentDenialFrequency":1,"stop":{"formula":1,"comboConstant":22,"chainConstant":56,"dangerConstant":88,"coefficient":2,"dangerCoeff
-engine rolled our stack back 0 times for late garbage this match
-match against: Dyalon
-match against id: 5208
-match over — bot won (pace: worst 0.23 frames off schedule); waiting for a rematch
+run 49133520661, as of 2026-12-13T19:29:42Z
 memory after match: rss 9551584 kB, threads 9, lua 43314 kB
 game about to start: both players are ready
 set over: the room is closed, back in the lobby
@@ -149,6 +144,11 @@ lobby now: {"players":[["CPU_JB_Diamond","character select"],["CPU_JB_Gold","lob
 lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","playing"],["MArt1And00m3r","playing"],["Tai","playing"],["javi","playing"]],"room
 lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","playing"],["MArt1And00m3r","playing"],["Tai","playing"],["javi","character select
 lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","playing"],["MArt1And00m3r","playing"],["Tai","playing"],["javi","playing"]],"room
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","character select"],["MArt1And00m3r","playing"],["Tai","character select"],["javi"
+lobby now: {"players":[["CPU_JB_Diamond","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","character select"],["MArt1And00m3r","character select"],["Tai","characte
+lobby now: {"players":[["CPU_JB_Diamond","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","playing"],["MArt1And00m3r","character select"],["Tai","playing"],["javi"
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","playing"],["MArt1And00m3r","playing"],["Tai","playing"],["javi","playing"]],"room
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","playing"],["MArt1And00m3r","playing"],["Tai","playing"],["javi","character select
 --- publish (the last 30 lines) ---
 live: {"state":"playing","opp":"Dyalon","since":1797187453,"at":1797187453,"others":{"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_Spyda","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby
 [publish] 26 games finished so far; between two games of a set; the last publish 60 s ago

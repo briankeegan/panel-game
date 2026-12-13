@@ -1,10 +1,4 @@
-run 49107992018, as of 2026-12-13T13:56:31Z
-both ready — match starting
-opponent topped out: clock 480 stopWatch 292 stop 0 pre-stop 54 shake 26 health 1, top rows r12=gggggg r11=100000 r10=520000
-garbage landed: our stopWatch 315 clock 503, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 510 stopWatch 322 stop 0 pre-stop 24 shake 0 health 1, top rows r12=gggggg r11=100000 r10=520000
-opponent topped out: clock 540 stopWatch 352 stop 0 pre-stop 0 shake 0 health 1, top rows r12=gggggg r11=100000 r10=520000
-opponent topped out: clock 570 stopWatch 382 stop 60 pre-stop 45 shake 0 health 1, top rows r12=gggggg r11=100000 r10=520000
+run 49107992018, as of 2026-12-13T13:58:35Z
 opponent topped out: clock 600 stopWatch 412 stop 60 pre-stop 15 shake 0 health 1, top rows r12=gggggg r11=100000 r10=520000
 opponent topped out: clock 630 stopWatch 442 stop 90 pre-stop 52 shake 0 health 1, top rows r12=gggggg r11=100000 r10=520000
 opponent topped out: clock 660 stopWatch 472 stop 90 pre-stop 22 shake 0 health 1, top rows r12=gggggg r11=100000 r10=520000
@@ -149,6 +143,12 @@ lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Cycro","playing"],["javi","character select"]],"rooms":[{"names":["CPU_UP_Bronze","Cycro"]
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Cycro","playing"],["javi","playing"]],"rooms":[{"names":["CPU_UP_Bronze","Cycro"],"wins":[
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","character select"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Cycro","character select"],["javi","playing"]],"rooms":[{"names":["CPU_UP_Bronze"
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Cycro","playing"],["javi","playing"]],"rooms":[{"names":["CPU_UP_Bronze","Cycro"],"wins":[
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Cycro","playing"],["javi","character select"]],"rooms":[{"names":["CPU_UP_Bronze","Cycro"]
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Cycro","playing"],["javi","playing"]],"rooms":[{"names":["CPU_UP_Bronze","Cycro"],"wins":[
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","character select"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Cycro","character select"],["javi","playing"]],"rooms":[{"names":["CPU_UP_Bronze"
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Cycro","playing"],["javi","playing"]],"rooms":[{"names":["CPU_UP_Bronze","Cycro"],"wins":[
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Cycro","playing"],["Yyza","lobby"],["javi","playing"]],"rooms":[{"names":["CPU_UP_Bronze",
 --- publish (the last 30 lines) ---
 live: {"state":"playing","opp":"javi","since":1797168788,"at":1797168788,"others":{"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["MabPa","playing"],[
 [publish] 5 games finished so far; between two games of a set; the last publish 61 s ago

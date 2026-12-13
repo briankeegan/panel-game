@@ -1,10 +1,4 @@
-run 49107992018, as of 2026-12-13T14:17:16Z
-opponent topped out: clock 4980 stopWatch 4792 stop 88 pre-stop 13 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=000000
-opponent topped out: clock 5010 stopWatch 4822 stop 71 pre-stop 0 shake 60 health 1, top rows r12=0gggg0 r11=gggggg r10=gggggg
-opponent topped out: clock 5040 stopWatch 4852 stop 41 pre-stop 0 shake 30 health 1, top rows r12=0gggg0 r11=gggggg r10=gggggg
-garbage landed: our stopWatch 4874 clock 5062, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 5070 stopWatch 4882 stop 11 pre-stop 0 shake 0 health 1, top rows r12=0gggg0 r11=gggggg r10=gggggg
-opponent topped out: clock 5100 stopWatch 4912 stop 7 pre-stop 145 shake 0 health 1, top rows r12=0gggg0 r11=gggggg r10=gggggg
+run 49107992018, as of 2026-12-13T14:19:21Z
 opponent topped out: clock 5130 stopWatch 4942 stop 7 pre-stop 115 shake 0 health 1, top rows r12=0gggg0 r11=gggggg r10=gggggg
 opponent topped out: clock 5160 stopWatch 4972 stop 7 pre-stop 85 shake 0 health 1, top rows r12=0gggg0 r11=gggggg r10=gggggg
 opponent topped out: clock 5190 stopWatch 5002 stop 7 pre-stop 55 shake 0 health 1, top rows r12=0gggg0 r11=gggggg r10=gggggg
@@ -149,6 +143,12 @@ lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Cycro","playing"]],"rooms":[{"names":["CPU_UP_Bronze","Cycro"],"wins":[7,8],"state":"playi
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","character select"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Cycro","character select"]],"rooms":[{"names":["CPU_UP_Bronze","Cycro"],"wins":[7
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Cycro","playing"]],"rooms":[{"names":["CPU_UP_Bronze","Cycro"],"wins":[7,9],"state":"playi
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","character select"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Cycro","character select"]],"rooms":[{"names":["CPU_UP_Bronze","Cycro"],"wins":[7
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Cycro","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","character select"],["Cycro","character select"]],"rooms":[{"names":["CPU_UP_Silver","Cycro"],"wins":[0
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["Cycro","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"]],"rooms":[]}
 --- publish (the last 30 lines) ---
 live: {"state":"playing","opp":"javi","since":1797168788,"at":1797168788,"others":{"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["MabPa","playing"],[
 [publish] 5 games finished so far; between two games of a set; the last publish 61 s ago

@@ -1,9 +1,4 @@
-run 49042578272, as of 2026-12-13T03:18:44Z
-match start: the match is started
-match start: gambit: creating the link
-match start: gambit: the link is created
-match start: gambit: the link is starting the match
-match start: gambit: the link has started the match
+run 49042578272, as of 2026-12-13T03:20:48Z
 both ready — match starting
 garbage landed: our stopWatch 251 clock 439, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 258 clock 446, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
@@ -149,6 +144,11 @@ lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","character sel
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["PDR_Lava","playing"]],"rooms":[{"names":["CPU_JB_Platinum","PDR_Lava"],"wins":[0,1],"stat
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","character select"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["PDR_Lava","character select"]],"rooms":[{"names":["CPU_JB_Platinum","PDR_Lava"],
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["PDR_Lava","playing"]],"rooms":[{"names":["CPU_JB_Platinum","PDR_Lava"],"wins":[1,1],"stat
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["PDR_Lava","playing"],["lobby_bot","lobby"]],"rooms":[{"names":["CPU_JB_Platinum","PDR_Lav
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["PDR_Lava","playing"]],"rooms":[{"names":["CPU_JB_Platinum","PDR_Lava"],"wins":[1,1],"stat
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","character select"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["PDR_Lava","character select"]],"rooms":[{"names":["CPU_JB_Platinum","PDR_Lava"],
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["PDR_Lava","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"]],"rooms":[]}
 --- publish (the last 30 lines) ---
 live: {"state":"playing","opp":"Spyda1221","since":1797127453,"at":1797127453,"others":{"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Spyda1221",
 live: {"state":"lobby","opp":null,"since":1797127577,"at":1797127577,"others":{"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Spyda1221","lobby"]]

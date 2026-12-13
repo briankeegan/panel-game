@@ -1,14 +1,4 @@
-run 49133520661, as of 2026-12-13T18:58:35Z
-opponent topped out: clock 8640 stopWatch 8452 stop 58 pre-stop 0 shake 39 health 1, top rows r12=gggggg r11=015000 r10=043241
-opponent topped out: clock 8700 stopWatch 8512 stop 60 pre-stop 89 shake 0 health 1, top rows r12=gggggg r11=015000 r10=043241
-opponent topped out: clock 8730 stopWatch 8542 stop 60 pre-stop 59 shake 0 health 1, top rows r12=gggggg r11=015000 r10=043241
-opponent topped out: clock 8790 stopWatch 8602 stop 60 pre-stop 51 shake 0 health 1, top rows r12=gggggg r11=015000 r10=043241
-opponent topped out: clock 8790 stopWatch 8602 stop 60 pre-stop 51 shake 0 health 1, top rows r12=gggggg r11=015000 r10=043241
-opponent topped out: clock 8880 stopWatch 8692 stop 21 pre-stop 0 shake 42 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 8910 stopWatch 8722 stop 60 pre-stop 61 shake 12 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 8940 stopWatch 8752 stop 60 pre-stop 31 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 8970 stopWatch 8782 stop 60 pre-stop 64 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 8970 stopWatch 8782 stop 60 pre-stop 64 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+run 49133520661, as of 2026-12-13T19:00:40Z
 opponent topped out: clock 9000 stopWatch 8812 stop 60 pre-stop 34 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 garbage landed: our stopWatch 8826 clock 9014, transits in flight before this frame {}, opponent copy 0 frames behind, rollbacks so far 0
 opponent topped out: clock 9030 stopWatch 8842 stop 60 pre-stop 4 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
@@ -149,13 +139,17 @@ match against id: 5208
 match over — bot won (pace: worst 0.23 frames off schedule); waiting for a rematch
 memory after match: rss 9551584 kB, threads 9, lua 43314 kB
 game about to start: both players are ready
+set over: the room is closed, back in the lobby
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_Spyda","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","lobby"],["MArt1And00m3r","playing"],["Tai","lobby"]],"rooms
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_Spyda","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","character select"],["MArt1And00m3r","playing"],["Tai","char
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_Spyda","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","playing"],["MArt1And00m3r","playing"],["Tai","playing"]],"r
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_Spyda","character select"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","playing"],["MArt1And00m3r","character select"],["T
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_Spyda","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","playing"],["MArt1And00m3r","playing"],["Tai","playing"]],"r
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_Spyda","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","playing"],["MArt1And00m3r","playing"],["Tai","playing"],["l
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_Spyda","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","playing"],["MArt1And00m3r","playing"],["Tai","playing"]],"r
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_Spyda","character select"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","playing"],["MArt1And00m3r","character select"],["T
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_Spyda","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","playing"],["MArt1And00m3r","playing"],["Tai","playing"]],"r
 --- publish (the last 30 lines) ---
-live: {"state":"playing","opp":"Dyalon","since":1797187383,"at":1797187383,"others":{"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_Spyda","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby
-[publish] run 49133520661: 1 games added (GM, 6fad3305, 25 new replays)
-[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
-[publish] asked for the Cloudflare Pages copy
-[publish] published (attempt 1)
-live: {"state":"lobby","opp":null,"since":1797187446,"at":1797187446,"others":{"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_Spyda","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["D
 live: {"state":"playing","opp":"Dyalon","since":1797187453,"at":1797187453,"others":{"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_Spyda","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby
 [publish] 26 games finished so far; between two games of a set; the last publish 60 s ago
 [publish] publishing the games so far (26 finished)
@@ -180,3 +174,9 @@ live: {"state":"playing","opp":"Dyalon","since":1797188140,"at":1797188140,"othe
 [publish] asked for the Cloudflare Pages copy
 [publish] published (attempt 1)
 live: {"state":"lobby","opp":null,"since":1797188312,"at":1797188312,"others":{"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_Spyda","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["D
+[publish] 29 games finished so far; between two games of a set; the last publish 166 s ago
+[publish] publishing the games so far (29 finished)
+[publish] run 49133520661: 1 games added (GM, 6fad3305, 29 new replays)
+[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 1)

@@ -1,15 +1,4 @@
-run 49159667334, as of 2026-12-13T22:11:09Z
-garbage landed: our stopWatch 2160 clock 2348, transits in flight before this frame {}, opponent copy 2 frames behind, rollbacks so far 0
-opponent topped out: clock 2370 stopWatch 2182 stop 0 pre-stop 53 shake 4 health 1, top rows r12=ggggg0 r11=ggg000 r10=gggggg
-opponent topped out: clock 2400 stopWatch 2212 stop 0 pre-stop 23 shake 0 health 1, top rows r12=ggggg0 r11=ggg000 r10=gggggg
-opponent topped out: clock 2460 stopWatch 2272 stop 0 pre-stop 48 shake 25 health 1, top rows r12=gggggg r11=ggggg0 r10=ggg000
-opponent topped out: clock 2490 stopWatch 2302 stop 0 pre-stop 18 shake 0 health 1, top rows r12=gggggg r11=ggggg0 r10=ggg000
-opponent topped out: clock 2520 stopWatch 2332 stop 0 pre-stop 0 shake 0 health 1, top rows r12=gggggg r11=ggggg0 r10=ggg000
-opponent topped out: clock 2520 stopWatch 2332 stop 0 pre-stop 0 shake 0 health 1, top rows r12=gggggg r11=ggggg0 r10=ggg000
-opponent topped out: clock 2550 stopWatch 2362 stop 90 pre-stop 40 shake 0 health 1, top rows r12=gggggg r11=ggggg0 r10=ggg000
-opponent topped out: clock 2580 stopWatch 2392 stop 90 pre-stop 10 shake 0 health 1, top rows r12=gggggg r11=ggggg0 r10=ggg000
-opponent topped out: clock 2640 stopWatch 2452 stop 40 pre-stop 0 shake 0 health 1, top rows r12=000ggg r11=gggggg r10=ggggg0
-opponent topped out: clock 2670 stopWatch 2482 stop 10 pre-stop 0 shake 22 health 1, top rows r12=gggggg r11=000ggg r10=gggggg
+run 49159667334, as of 2026-12-13T22:13:14Z
 REPLAY {"settings":{"stacks":[{"stackBehaviours":{"swapStallingMode":1,"swapStallingPunish":4,"passiveRaise":true,"allowManualRaise":true},"levelData":{"frameConstants":{"FACE":10,"POP":7,"HOVER":6,"GARBAGE_HOVER":4,"FLASH":28},"startingSpeed":32,"speedIncreaseMode":1,"shockFrequency":41,"shockCap":
 engine rolled our stack back 0 times for late garbage this match
 match against: Spyda1221
@@ -149,6 +138,17 @@ lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian_Office","lobby"],["Sacro14871","playing"],["ihmeu","lobby"]],"rooms":[{"names":["
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian_Office","lobby"],["PuzzleLeagueGBA","lobby"],["Sacro14871","playing"],["ihmeu","l
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian_Office","lobby"],["PuzzleLeagueGBA","spectating"],["Sacro14871","playing"],["ihme
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","character select"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian_Office","lobby"],["PuzzleLeagueGBA","spectating"],["Sacro14871","charact
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian_Office","lobby"],["PuzzleLeagueGBA","spectating"],["Sacro14871","playing"],["ihme
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["PuzzleLeagueGBA","spectating"],["Sacro14871","playing"],["ihmeu","lobby"]],"rooms":[{"name
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["PuzzleLeagueGBA","lobby"],["Sacro14871","playing"],["ihmeu","lobby"]],"rooms":[{"names":["
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["PuzzleLeagueGBA","lobby"],["Sacro14871","playing"],["Union","lobby"],["ihmeu","lobby"]],"r
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","character select"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["PuzzleLeagueGBA","lobby"],["Sacro14871","playing"],["Union","character select"]
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["PuzzleLeagueGBA","lobby"],["Sacro14871","playing"],["Union","lobby"],["ihmeu","lobby"]],"r
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["PuzzleLeagueGBA","lobby"],["Sacro14871","playing"],["ihmeu","lobby"]],"rooms":[{"names":["
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["PuzzleLeagueGBA","spectating"],["Sacro14871","playing"],["ihmeu","lobby"]],"rooms":[{"name
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["PuzzleLeagueGBA","spectating"],["Sacro14871","playing"],["Yyza","lobby"],["ihmeu","lobby"]
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["PuzzleLeagueGBA","spectating"],["Sacro14871","playing"],["ihmeu","lobby"]],"rooms":[{"name
 --- publish (the last 30 lines) ---
 live: {"state":"playing","opp":"Spyda1221","since":1797198831,"at":1797198831,"others":{"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian_Offic
 live: {"state":"lobby","opp":null,"since":1797198891,"at":1797198891,"others":{"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian_Office","playi

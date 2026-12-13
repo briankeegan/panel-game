@@ -1,27 +1,4 @@
-run 49159667334, as of 2026-12-13T21:15:06Z
-opponent topped out: clock 5010 stopWatch 4822 stop 0 pre-stop 0 shake 0 health 49, top rows r12=ggg000 r11=gggggg r10=gggggg
-opponent topped out: clock 5220 stopWatch 5032 stop 0 pre-stop 0 shake 0 health 44, top rows r12=ggg000 r11=gggggg r10=gggggg
-opponent topped out: clock 5250 stopWatch 5062 stop 0 pre-stop 0 shake 0 health 20, top rows r12=ggg000 r11=gggggg r10=gggggg
-opponent topped out: clock 5280 stopWatch 5092 stop 92 pre-stop 246 shake 0 health 6, top rows r12=ggg000 r11=gggggg r10=gggggg
-opponent topped out: clock 5310 stopWatch 5122 stop 92 pre-stop 216 shake 0 health 6, top rows r12=ggg000 r11=gggggg r10=gggggg
-opponent topped out: clock 5340 stopWatch 5152 stop 92 pre-stop 186 shake 0 health 6, top rows r12=ggg000 r11=gggggg r10=gggggg
-opponent topped out: clock 5370 stopWatch 5182 stop 92 pre-stop 156 shake 0 health 6, top rows r12=ggg000 r11=gggggg r10=gggggg
-opponent topped out: clock 5400 stopWatch 5212 stop 92 pre-stop 126 shake 0 health 6, top rows r12=ggg000 r11=gggggg r10=gggggg
-opponent topped out: clock 5430 stopWatch 5242 stop 92 pre-stop 96 shake 0 health 6, top rows r12=ggg000 r11=gggggg r10=gggggg
-garbage landed: our stopWatch 5242 clock 5430, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 5460 stopWatch 5272 stop 92 pre-stop 66 shake 0 health 6, top rows r12=ggg000 r11=gggggg r10=gggggg
-opponent topped out: clock 5490 stopWatch 5302 stop 92 pre-stop 36 shake 0 health 6, top rows r12=ggg000 r11=gggggg r10=gggggg
-opponent topped out: clock 5520 stopWatch 5332 stop 92 pre-stop 6 shake 0 health 6, top rows r12=ggg000 r11=gggggg r10=gggggg
-opponent topped out: clock 5550 stopWatch 5362 stop 92 pre-stop 101 shake 0 health 6, top rows r12=gggggg r11=343000 r10=212353
-opponent topped out: clock 5580 stopWatch 5392 stop 92 pre-stop 71 shake 47 health 6, top rows r12=gggggg r11=343000 r10=212353
-opponent topped out: clock 5610 stopWatch 5422 stop 92 pre-stop 41 shake 17 health 6, top rows r12=gggggg r11=343000 r10=212353
-opponent topped out: clock 5640 stopWatch 5452 stop 92 pre-stop 11 shake 0 health 6, top rows r12=gggggg r11=343000 r10=212353
-opponent topped out: clock 5670 stopWatch 5482 stop 73 pre-stop 0 shake 0 health 6, top rows r12=gggggg r11=343000 r10=212353
-opponent topped out: clock 5700 stopWatch 5512 stop 92 pre-stop 132 shake 0 health 6, top rows r12=gggggg r11=343000 r10=212353
-garbage landed: our stopWatch 5533 clock 5721, transits in flight before this frame {5533}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 5539 clock 5727, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 5730 stopWatch 5542 stop 92 pre-stop 102 shake 0 health 6, top rows r12=gggggg r11=343000 r10=212353
-opponent topped out: clock 5760 stopWatch 5572 stop 92 pre-stop 72 shake 0 health 6, top rows r12=gggggg r11=343000 r10=212353
+run 49159667334, as of 2026-12-13T21:17:11Z
 opponent topped out: clock 5790 stopWatch 5602 stop 92 pre-stop 42 shake 0 health 6, top rows r12=gggggg r11=343000 r10=212353
 opponent topped out: clock 5820 stopWatch 5632 stop 92 pre-stop 12 shake 0 health 6, top rows r12=gggggg r11=343000 r10=212353
 opponent topped out: clock 5850 stopWatch 5662 stop 92 pre-stop 48 shake 0 health 6, top rows r12=gggggg r11=343000 r10=212353
@@ -149,8 +126,30 @@ lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["MArt1And00m3r","lobby"],["meowchi","lobby"]],"rooms":[]}
 lobby now: {"players":[["CPU_JB_Diamond","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["MArt1And00m3r","character select"],["meowchi","lobby"]],"rooms":[{"names":["CPU_J
 lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["MArt1And00m3r","playing"],["meowchi","lobby"]],"rooms":[{"names":["CPU_JB_Diamond","MArt1A
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["MArt1And00m3r","playing"],["Yyza","lobby"],["meowchi","lobby"]],"rooms":[{"names":["CPU_JB
+game about to start: both players are ready
+match opponent: Yyza
+match start: building the match (seed nil, stage nil, opponent ?)
+match start: the match is built
+match start: the match is started
+match start: gambit: creating the link
+match start: gambit: the link is created
+match start: gambit: the link is starting the match
+match start: gambit: the link has started the match
+both ready — match starting
+garbage landed: our stopWatch 515 clock 703, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 523 clock 711, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+opponent topped out: clock 810 stopWatch 622 stop 19 pre-stop 0 shake 66 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 810 stopWatch 622 stop 19 pre-stop 0 shake 66 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 840 stopWatch 652 stop 17 pre-stop 157 shake 36 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+garbage landed: our stopWatch 661 clock 849, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 668 clock 856, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+opponent topped out: clock 870 stopWatch 682 stop 17 pre-stop 127 shake 6 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 900 stopWatch 712 stop 17 pre-stop 97 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 930 stopWatch 742 stop 17 pre-stop 67 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 960 stopWatch 772 stop 17 pre-stop 37 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 990 stopWatch 802 stop 17 pre-stop 7 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 --- publish (the last 30 lines) ---
-[publish] 2 games finished so far; between two games of a set; the last publish 120 s ago
 [publish] publishing the games so far (2 finished)
 live: {"state":"playing","opp":"miezekatze89","since":1797194290,"at":1797194290,"others":{"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","lo
 [publish] run 49159667334: 1 games added (GM, a3cbe058, 2 new replays)
@@ -180,3 +179,4 @@ live: {"state":"lobby","opp":null,"since":1797194592,"at":1797194592,"others":{"
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] asked for the Cloudflare Pages copy
 [publish] published (attempt 1)
+live: {"state":"playing","opp":"Yyza","since":1797196611,"at":1797196611,"others":{"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["MArt1And00m3r","pla

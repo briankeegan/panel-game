@@ -1,6 +1,4 @@
-run 49042578272, as of 2026-12-13T03:12:31Z
-match start: building the match (seed nil, stage nil, opponent ?)
-match start: the match is built
+run 49042578272, as of 2026-12-13T03:14:35Z
 match start: the match is started
 match start: gambit: creating the link
 match start: gambit: the link is created
@@ -149,6 +147,8 @@ lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","character sel
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["PDR_Lava","playing"]],"rooms":[{"names":["CPU_JB_Platinum","PDR_Lava"],"wins":[0,0],"stat
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","character select"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["PDR_Lava","character select"]],"rooms":[{"names":["CPU_JB_Platinum","PDR_Lava"],
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["PDR_Lava","playing"]],"rooms":[{"names":["CPU_JB_Platinum","PDR_Lava"],"wins":[0,1],"stat
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","character select"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["PDR_Lava","character select"]],"rooms":[{"names":["CPU_JB_Platinum","PDR_Lava"],
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["PDR_Lava","playing"]],"rooms":[{"names":["CPU_JB_Platinum","PDR_Lava"],"wins":[1,1],"stat
 --- publish (the last 30 lines) ---
 live: {"state":"playing","opp":"Spyda1221","since":1797127453,"at":1797127453,"others":{"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Spyda1221",
 live: {"state":"lobby","opp":null,"since":1797127577,"at":1797127577,"others":{"players":[["CPU_JB_Gold","playing"],["CPU_JB_Platinum","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Spyda1221","lobby"]]

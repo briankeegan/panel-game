@@ -1,12 +1,4 @@
-run 49159667334, as of 2026-12-13T23:42:30Z
-garbage landed: our stopWatch 4736 clock 4924, transits in flight before this frame {4762}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 4740 clock 4928, transits in flight before this frame {4762}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 4950 stopWatch 4762 stop 60 pre-stop 58 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=363000
-opponent topped out: clock 4980 stopWatch 4792 stop 60 pre-stop 28 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=363000
-opponent topped out: clock 5010 stopWatch 4822 stop 58 pre-stop 0 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=363000
-opponent topped out: clock 5040 stopWatch 4852 stop 28 pre-stop 0 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=363000
-opponent topped out: clock 5100 stopWatch 4912 stop 0 pre-stop 0 shake 17 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-REPLAY {"settings":{"stacks":[{"stackBehaviours":{"swapStallingMode":1,"swapStallingPunish":4,"passiveRaise":true,"allowManualRaise":true},"levelData":{"frameConstants":{"FACE":10,"POP":7,"HOVER":6,"GARBAGE_HOVER":4,"FLASH":28},"startingSpeed":32,"speedIncreaseMode":1,"shockFrequency":41,"shockCap":
+run 49159667334, as of 2026-12-13T23:44:35Z
 engine rolled our stack back 0 times for late garbage this match
 match against: Tai
 match against id: 7012
@@ -144,6 +136,14 @@ lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","character select"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["LAZGamer","playing"],["MArt1And00m3r","playing"],["Sacro14871","character select"
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["LAZGamer","playing"],["MArt1And00m3r","playing"],["Sacro14871","playing"]],"rooms":[{"name
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["LAZGamer","character select"],["MArt1And00m3r","character select"],["Sacro14871","playing"
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["LAZGamer","playing"],["MArt1And00m3r","playing"],["Sacro14871","playing"]],"rooms":[{"name
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["LAZGamer","character select"],["MArt1And00m3r","character select"],["Sacro14871","playing"
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["LAZGamer","playing"],["MArt1And00m3r","playing"],["Sacro14871","playing"]],"rooms":[{"name
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","character select"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["LAZGamer","playing"],["MArt1And00m3r","playing"],["Sacro14871","character select"
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["LAZGamer","playing"],["MArt1And00m3r","playing"],["Sacro14871","playing"]],"rooms":[{"name
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["LAZGamer","character select"],["MArt1And00m3r","character select"],["Sacro14871","playing"
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["LAZGamer","playing"],["MArt1And00m3r","playing"],["Sacro14871","playing"]],"rooms":[{"name
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","character select"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["LAZGamer","playing"],["MArt1And00m3r","playing"],["Sacro14871","character select"
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["LAZGamer","playing"],["MArt1And00m3r","playing"],["Sacro14871","playing"]],"rooms":[{"name
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["LAZGamer","character select"],["MArt1And00m3r","character select"],["Sacro14871","playing"
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["LAZGamer","playing"],["MArt1And00m3r","playing"],["Sacro14871","playing"]],"rooms":[{"name

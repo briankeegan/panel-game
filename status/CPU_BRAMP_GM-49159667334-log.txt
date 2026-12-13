@@ -1,11 +1,4 @@
-run 49159667334, as of 2026-12-13T22:46:29Z
-opponent topped out: clock 3150 stopWatch 2962 stop 0 pre-stop 0 shake 0 health 1, top rows r12=gggggg r11=0gggg0 r10=gggggg
-opponent topped out: clock 3180 stopWatch 2992 stop 0 pre-stop 37 shake 0 health 1, top rows r12=gggggg r11=0gggg0 r10=gggggg
-opponent topped out: clock 3210 stopWatch 3022 stop 0 pre-stop 7 shake 0 health 1, top rows r12=gggggg r11=0gggg0 r10=gggggg
-REPLAY {"settings":{"stacks":[{"stackBehaviours":{"swapStallingMode":1,"swapStallingPunish":4,"passiveRaise":true,"allowManualRaise":true},"levelData":{"frameConstants":{"FACE":10,"POP":7,"HOVER":6,"GARBAGE_HOVER":4,"FLASH":28},"startingSpeed":32,"speedIncreaseMode":1,"shockFrequency":41,"shockCap":
-engine rolled our stack back 0 times for late garbage this match
-match against: ihmeu
-match against id: 9257
+run 49159667334, as of 2026-12-13T22:48:33Z
 match over — bot won (pace: worst 0.25 frames off schedule); waiting for a rematch
 memory after match: rss 9483792 kB, threads 9, lua 40490 kB
 game about to start: both players are ready
@@ -149,6 +142,13 @@ lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CP
 lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["CPU_UP_Trix","lobby"],["MArt1And00m3r","playing"],["Sacro14871","playing"]],"rooms":[{"n
 lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","character select"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["CPU_UP_Trix","lobby"],["MArt1And00m3r","playing"],["Sacro14871","character sele
 lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["CPU_UP_Trix","lobby"],["MArt1And00m3r","playing"],["Sacro14871","playing"]],"rooms":[{"n
+lobby now: {"players":[["CPU_JB_Diamond","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["CPU_UP_Trix","lobby"],["MArt1And00m3r","character select"],["Sacro14871","playi
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["CPU_UP_Trix","lobby"],["MArt1And00m3r","playing"],["Sacro14871","playing"]],"rooms":[{"n
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["MArt1And00m3r","playing"],["Sacro14871","playing"]],"rooms":[{"names":["CPU_JB_Diamond",
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","character select"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["MArt1And00m3r","playing"],["Sacro14871","character select"]],"rooms":[{"names":
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["MArt1And00m3r","playing"],["Sacro14871","playing"]],"rooms":[{"names":["CPU_JB_Diamond",
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","spectating"],["MArt1And00m3r","playing"],["Sacro14871","playing"]],"rooms":[{"names":["CPU_JB_Diam
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["MArt1And00m3r","playing"],["Sacro14871","playing"]],"rooms":[{"names":["CPU_JB_Diamond",
 --- publish (the last 30 lines) ---
 live: {"state":"playing","opp":"ihmeu","since":1797200810,"at":1797200810,"others":{"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["PuzzleLeagueGBA","
 [publish] 29 games finished so far; between two games of a set; the last publish 90 s ago

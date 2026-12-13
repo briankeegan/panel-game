@@ -1,8 +1,4 @@
-run 49107992018, as of 2026-12-13T15:54:47Z
-garbage landed: our stopWatch 3848 clock 4036, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-REPLAY {"mine":1,"settings":{"garbageFlows":[{"source":1,"recipients":[2]},{"source":2,"recipients":[1]}],"stacks":[{"inputMethod":"controller","levelData":{"shockFrequency":41,"shockCap":3,"colors":6,"maxHealth":1,"adjacentDenialFrequency":1,"stop":{"dangerConstant":88,"coefficient":2,"dangerCoeffi
-engine rolled our stack back 0 times for late garbage this match
-match against: javi
+run 49107992018, as of 2026-12-13T15:56:51Z
 match against id: 10757
 match over — bot won (pace: worst 0.26 frames off schedule); waiting for a rematch
 memory after match: rss 6809552 kB, threads 9, lua 43963 kB
@@ -147,6 +143,10 @@ lobby now: {"players":[["CPU_JB_Diamond","character select"],["CPU_JB_Gold","lob
 lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["MArt1And00m3r","playing"]],"rooms":[{"names":["CPU_JB_Diamond","MArt1And00m3r"],"wins":[4,
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"]],"rooms":[]}
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["MArt1And00m3r","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Diamond","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["MArt1And00m3r","character select"]],"rooms":[{"names":["CPU_JB_Diamond","MArt1And
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["MArt1And00m3r","playing"]],"rooms":[{"names":["CPU_JB_Diamond","MArt1And00m3r"],"wins":[0,
+lobby now: {"players":[["CPU_JB_Diamond","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["MArt1And00m3r","character select"]],"rooms":[{"names":["CPU_JB_Diamond","MArt1And
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["MArt1And00m3r","playing"]],"rooms":[{"names":["CPU_JB_Diamond","MArt1And00m3r"],"wins":[0,
 lobby now: {"players":[["CPU_JB_Diamond","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["MArt1And00m3r","character select"]],"rooms":[{"names":["CPU_JB_Diamond","MArt1And
 lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["MArt1And00m3r","playing"]],"rooms":[{"names":["CPU_JB_Diamond","MArt1And00m3r"],"wins":[0,
 --- publish (the last 30 lines) ---

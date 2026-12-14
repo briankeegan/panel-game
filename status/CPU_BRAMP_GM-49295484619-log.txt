@@ -1,10 +1,4 @@
-run 49295484619, as of 2026-12-14T14:41:06Z
-game about to start: both players are ready
-match opponent: ponv
-match start: building the match (seed nil, stage nil, opponent ?)
-match start: the match is built
-match start: the match is started
-match start: gambit: creating the link
+run 49295484619, as of 2026-12-14T14:43:10Z
 match start: gambit: the link is created
 match start: gambit: the link is starting the match
 match start: gambit: the link has started the match
@@ -149,13 +143,13 @@ game about to start: both players are ready
 set over: the room is closed, back in the lobby
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","character select"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Pepinoso","lobby"],["ponv","character select"]],"rooms":[{"names":["CPU_UP_Bronze
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Pepinoso","lobby"],["ponv","playing"]],"rooms":[{"names":["CPU_UP_Bronze","ponv"],"wins":[
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Pepinoso","lobby"],["lobby_bot","lobby"],["ponv","playing"]],"rooms":[{"names":["CPU_UP_Br
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Pepinoso","lobby"],["ponv","playing"]],"rooms":[{"names":["CPU_UP_Bronze","ponv"],"wins":[
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","character select"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Pepinoso","lobby"],["ponv","character select"]],"rooms":[{"names":["CPU_UP_Bronze
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Pepinoso","lobby"],["ponv","playing"]],"rooms":[{"names":["CPU_UP_Bronze","ponv"],"wins":[
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","character select"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Pepinoso","lobby"],["ponv","character select"]],"rooms":[{"names":["CPU_UP_Bronze
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Pepinoso","lobby"],["ponv","playing"]],"rooms":[{"names":["CPU_UP_Bronze","ponv"],"wins":[
 --- publish (the last 30 lines) ---
-live: {"state":"playing","opp":"ponv","since":1797259049,"at":1797259049,"others":{"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Pepinoso","lobby"],["
-live: {"state":"lobby","opp":null,"since":1797259069,"at":1797259069,"others":{"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Pepinoso","lobby"],["ponv
-[publish] 18 games finished so far; between two games of a set; the last publish 1426 s ago
-[publish] publishing the games so far (18 finished)
-live: {"state":"playing","opp":"ponv","since":1797259074,"at":1797259074,"others":{"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Pepinoso","lobby"],["
-[publish] run 49295484619: 1 games added (GM, ecaa1545, 18 new replays)
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] asked for the Cloudflare Pages copy
 [publish] published (attempt 1)
@@ -180,3 +174,9 @@ live: {"state":"playing","opp":"ponv","since":1797259216,"at":1797259216,"others
 [publish] asked for the Cloudflare Pages copy
 [publish] published (attempt 1)
 live: {"state":"lobby","opp":null,"since":1797259239,"at":1797259239,"others":{"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Pepinoso","lobby"],["ponv
+[publish] 25 games finished so far; the set is over; the last publish 60 s ago
+[publish] publishing the games so far (25 finished)
+[publish] run 49295484619: 2 games added (GM, ecaa1545, 25 new replays)
+[publish] privacy: 2 games checked, 2 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 1)

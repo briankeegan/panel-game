@@ -1,36 +1,4 @@
-run 49217059637, as of 2026-12-14T07:27:21Z
-opponent topped out: clock 2970 stopWatch 2782 stop 30 pre-stop 0 shake 0 health 81, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 3060 stopWatch 2872 stop 106 pre-stop 47 shake 0 health 73, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 3060 stopWatch 2872 stop 106 pre-stop 47 shake 0 health 73, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 3090 stopWatch 2902 stop 106 pre-stop 17 shake 0 health 73, top rows r12=gggggg r11=gggggg r10=gggggg
-garbage landed: our stopWatch 2913 clock 3101, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 2978 clock 3166, transits in flight before this frame {2978}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 3240 stopWatch 3052 stop 79 pre-stop 0 shake 52 health 81, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 3240 stopWatch 3052 stop 79 pre-stop 0 shake 52 health 81, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 3270 stopWatch 3082 stop 49 pre-stop 0 shake 22 health 81, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 3330 stopWatch 3142 stop 0 pre-stop 0 shake 0 health 80, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 3360 stopWatch 3172 stop 0 pre-stop 0 shake 0 health 59, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 3390 stopWatch 3202 stop 0 pre-stop 0 shake 0 health 79, top rows r12=ggg000 r11=gggggg r10=gggggg
-opponent topped out: clock 3450 stopWatch 3262 stop 0 pre-stop 0 shake 0 health 24, top rows r12=ggg000 r11=gggggg r10=gggggg
-opponent topped out: clock 3480 stopWatch 3292 stop 0 pre-stop 0 shake 0 health 14, top rows r12=ggg000 r11=gggggg r10=gggggg
-REPLAY {"mine":1,"settings":{"replayVersion":3,"garbageFlows":[{"source":1,"recipients":[2]},{"source":2,"recipients":[1]}],"stacks":[{"inputMethod":"controller","levelData":{"frameConstants":{"HOVER":6,"GARBAGE_HOVER":4,"FLASH":28,"FACE":10,"POP":7},"speedIncreaseMode":1,"stop":{"dangerCoefficient"
-engine rolled our stack back 0 times for late garbage this match
-match against: PalaXbox
-match against id: 12181
-match over — bot won (pace: worst 0.23 frames off schedule); waiting for a rematch
-memory after match: rss 8132448 kB, threads 9, lua 40014 kB
-game about to start: both players are ready
-match opponent: PalaXbox
-match start: building the match (seed nil, stage nil, opponent ?)
-match start: the match is built
-match start: the match is started
-match start: gambit: creating the link
-match start: gambit: the link is created
-match start: gambit: the link is starting the match
-match start: gambit: the link has started the match
-both ready — match starting
-opponent topped out: clock 780 stopWatch 592 stop 192 pre-stop 83 shake 76 health 81, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 810 stopWatch 622 stop 192 pre-stop 53 shake 46 health 81, top rows r12=gggggg r11=gggggg r10=gggggg
+run 49217059637, as of 2026-12-14T07:29:26Z
 opponent topped out: clock 840 stopWatch 652 stop 192 pre-stop 23 shake 16 health 81, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 900 stopWatch 712 stop 155 pre-stop 0 shake 0 health 81, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 930 stopWatch 742 stop 125 pre-stop 0 shake 0 health 81, top rows r12=gggggg r11=gggggg r10=gggggg
@@ -149,14 +117,39 @@ garbage landed: our stopWatch 498 clock 686, transits in flight before this fram
 garbage landed: our stopWatch 1017 clock 1205, transits in flight before this frame {1027}, opponent copy 0 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 1027 clock 1215, transits in flight before this frame {1027}, opponent copy 0 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 2458 clock 2646, transits in flight before this frame {}, opponent copy 0 frames behind, rollbacks so far 0
+opponent topped out: clock 2760 stopWatch 2572 stop 52 pre-stop 82 shake 41 health 81, top rows r12=gggggg r11=gggggg r10=ggg000
+opponent topped out: clock 2760 stopWatch 2572 stop 52 pre-stop 82 shake 41 health 81, top rows r12=gggggg r11=gggggg r10=ggg000
+opponent topped out: clock 2850 stopWatch 2662 stop 52 pre-stop 55 shake 0 health 81, top rows r12=gggggg r11=gggggg r10=ggg000
+opponent topped out: clock 2850 stopWatch 2662 stop 52 pre-stop 55 shake 0 health 81, top rows r12=gggggg r11=gggggg r10=ggg000
+opponent topped out: clock 2880 stopWatch 2692 stop 52 pre-stop 25 shake 0 health 81, top rows r12=gggggg r11=gggggg r10=ggg000
+opponent topped out: clock 2910 stopWatch 2722 stop 47 pre-stop 0 shake 0 health 81, top rows r12=gggggg r11=gggggg r10=ggg000
+opponent topped out: clock 2910 stopWatch 2722 stop 47 pre-stop 0 shake 0 health 81, top rows r12=gggggg r11=gggggg r10=ggg000
+opponent topped out: clock 2940 stopWatch 2752 stop 17 pre-stop 0 shake 0 health 81, top rows r12=gggggg r11=gggggg r10=ggg000
+opponent topped out: clock 2940 stopWatch 2752 stop 17 pre-stop 0 shake 0 health 81, top rows r12=gggggg r11=gggggg r10=ggg000
+garbage landed: our stopWatch 2752 clock 2940, transits in flight before this frame {}, opponent copy 0 frames behind, rollbacks so far 0
+opponent topped out: clock 3000 stopWatch 2812 stop 0 pre-stop 0 shake 0 health 37, top rows r12=gggggg r11=gggggg r10=ggg000
+opponent topped out: clock 3030 stopWatch 2842 stop 0 pre-stop 0 shake 0 health 9, top rows r12=gggggg r11=gggggg r10=ggg000
+opponent topped out: clock 3030 stopWatch 2842 stop 0 pre-stop 0 shake 0 health 9, top rows r12=gggggg r11=gggggg r10=ggg000
+opponent topped out: clock 3060 stopWatch 2872 stop 0 pre-stop 0 shake 51 health 9, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 3090 stopWatch 2902 stop 0 pre-stop 0 shake 21 health 9, top rows r12=gggggg r11=gggggg r10=gggggg
+REPLAY {"mine":1,"settings":{"replayVersion":3,"garbageFlows":[{"source":1,"recipients":[2]},{"source":2,"recipients":[1]}],"stacks":[{"inputMethod":"controller","levelData":{"frameConstants":{"HOVER":6,"GARBAGE_HOVER":4,"FLASH":28,"FACE":10,"POP":7},"speedIncreaseMode":1,"stop":{"dangerCoefficient"
+engine rolled our stack back 0 times for late garbage this match
+match against: PalaXbox
+match against id: 12181
+match over — bot won (pace: worst 0.24 frames off schedule); waiting for a rematch
+memory after match: rss 8531108 kB, threads 9, lua 40070 kB
+game about to start: both players are ready
+set over: the room is closed, back in the lobby
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","playing"],["CPU_UP_Silver","playing"],["PalaXbox","lobby"],["Sacro14871","playing"]],"rooms":[{"names":["CPU_UP_Bronze","CPU_U
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","character select"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","playing"],["CPU_UP_Silver","character select"],["PalaXbox","lobby"],["Sacro14871","playing"]],"rooms":[{"names":["CPU
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","playing"],["CPU_UP_Silver","playing"],["PalaXbox","lobby"],["Sacro14871","playing"]],"rooms":[{"names":["CPU_UP_Bronze","CPU_U
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","character select"],["CPU_UP_Newcomer","playing"],["CPU_UP_Silver","playing"],["PalaXbox","character select"],["Sacro14871","playing"]],"rooms":[{"names":[
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","playing"],["CPU_UP_Silver","playing"],["PalaXbox","playing"],["Sacro14871","playing"]],"rooms":[{"names":["CPU_UP_Bronze","C
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","character select"],["CPU_UP_Silver","playing"],["PalaXbox","playing"],["Sacro14871","character select"]],"rooms":[{"names":[
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","playing"],["CPU_UP_Silver","playing"],["PalaXbox","playing"],["Sacro14871","playing"]],"rooms":[{"names":["CPU_UP_Bronze","C
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","character select"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","playing"],["CPU_UP_Silver","character select"],["PalaXbox","playing"],["Sacro14871","playing"]],"rooms":[{"names":[
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","playing"],["CPU_UP_Silver","playing"],["PalaXbox","playing"],["Sacro14871","playing"]],"rooms":[{"names":["CPU_UP_Bronze","C
 --- publish (the last 30 lines) ---
-live: {"state":"lobby","opp":null,"since":1797233001,"at":1797233001,"others":{"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["PalaXbox","lobby"],["
-live: {"state":"playing","opp":null,"since":1797233005,"at":1797233005,"others":{"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["PalaXbox","lobby"],
-[publish] 18 games finished so far; between two games of a set; the last publish 1817 s ago
-[publish] publishing the games so far (18 finished)
-[publish] run 49217059637: 1 games added (GM, ecaa1545, 18 new replays)
-[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
-[publish] asked for the Cloudflare Pages copy
 [publish] published (attempt 1)
 [publish] 19 games finished so far; between two games of a set; the last publish 60 s ago
 [publish] publishing the games so far (19 finished)
@@ -177,6 +170,13 @@ live: {"state":"playing","opp":null,"since":1797233196,"at":1797233196,"others":
 [publish] 21 games finished so far; between two games of a set; the last publish 60 s ago
 [publish] publishing the games so far (21 finished)
 [publish] run 49217059637: 1 games added (GM, ecaa1545, 21 new replays)
+[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 1)
+live: {"state":"lobby","opp":null,"since":1797233250,"at":1797233250,"others":{"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["PalaXbox","lobby"],["
+[publish] 22 games finished so far; the set is over; the last publish 60 s ago
+[publish] publishing the games so far (22 finished)
+[publish] run 49217059637: 1 games added (GM, ecaa1545, 22 new replays)
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] asked for the Cloudflare Pages copy
 [publish] published (attempt 1)

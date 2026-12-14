@@ -1,11 +1,4 @@
-run 49185863976, as of 2026-12-14T01:40:42Z
-opponent topped out: clock 13380 stopWatch 13192 stop 72 pre-stop 62 shake 19 health 21, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 13410 stopWatch 13222 stop 72 pre-stop 32 shake 0 health 21, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 13440 stopWatch 13252 stop 72 pre-stop 2 shake 0 health 21, top rows r12=gggggg r11=gggggg r10=gggggg
-garbage landed: our stopWatch 13274 clock 13462, transits in flight before this frame {13318}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 13470 stopWatch 13282 stop 44 pre-stop 0 shake 0 health 21, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 13500 stopWatch 13312 stop 28 pre-stop 51 shake 0 health 21, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 13530 stopWatch 13342 stop 28 pre-stop 21 shake 0 health 21, top rows r12=gggggg r11=gggggg r10=gggggg
+run 49185863976, as of 2026-12-14T01:42:46Z
 opponent topped out: clock 13560 stopWatch 13372 stop 19 pre-stop 0 shake 73 health 21, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 13590 stopWatch 13402 stop 0 pre-stop 0 shake 43 health 21, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 13620 stopWatch 13432 stop 0 pre-stop 0 shake 13 health 21, top rows r12=gggggg r11=gggggg r10=gggggg
@@ -149,6 +142,13 @@ lobby now: {"players":[["ALI666","playing"],["CPU_JB_Diamond","lobby"],["CPU_JB_
 lobby now: {"players":[["ALI666","playing"],["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["JamBox","lobby"],["Kurisu","playing"],["Matwo","spectating"],["Sacr
 lobby now: {"players":[["ALI666","playing"],["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["JamBox","lobby"],["Kurisu","playing"],["Matwo","spectating"],["Sacr
 lobby now: {"players":[["ALI666","playing"],["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["JamBox","lobby"],["Kurisu","playing"],["Matwo","spectating"],["Sacr
+lobby now: {"players":[["ALI666","playing"],["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","character select"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","character select"],["JamBox","lobby"],["Kurisu","playing"],["Matwo","s
+lobby now: {"players":[["ALI666","playing"],["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["JamBox","lobby"],["Kurisu","playing"],["Matwo","spectating"],["Sacr
+lobby now: {"players":[["ALI666","playing"],["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Kurisu","playing"],["Matwo","spectating"],["Sacro14871","lobby"]],"
+lobby now: {"players":[["ALI666","playing"],["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","character select"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","character select"],["Kurisu","playing"],["Matwo","spectating"],["Sacro
+lobby now: {"players":[["ALI666","playing"],["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Kurisu","playing"],["Matwo","spectating"],["Sacro14871","lobby"]],"
+lobby now: {"players":[["ALI666","playing"],["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","character select"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","character select"],["Kurisu","playing"],["Matwo","spectating"],["Sacro
+lobby now: {"players":[["ALI666","playing"],["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Kurisu","playing"],["Matwo","spectating"],["Sacro14871","lobby"]],"
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1797208834,"at":1797208834,"others":{"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","playing"],
 live: {"state":"playing","opp":"SharperDev","since":1797211538,"at":1797211538,"others":{"players":[["ALI666","playing"],["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver"

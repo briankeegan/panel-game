@@ -1,13 +1,4 @@
-run 49295484619, as of 2026-12-14T15:35:17Z
-match start: the match is built
-match start: the match is started
-match start: gambit: creating the link
-match start: gambit: the link is created
-match start: gambit: the link is starting the match
-match start: gambit: the link has started the match
-both ready — match starting
-opponent topped out: clock 870 stopWatch 682 stop 64 pre-stop 15 shake 70 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 900 stopWatch 712 stop 49 pre-stop 0 shake 40 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+run 49295484619, as of 2026-12-14T15:37:22Z
 opponent topped out: clock 930 stopWatch 742 stop 19 pre-stop 0 shake 10 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 REPLAY {"mine":1,"settings":{"rules":{"stackOverConditions":{"HEALTH":0},"doCountdown":true,"matchEndConditions":{"STACKS_ACTIVE":1},"stackWinConditions":[],"stackSetupModifications":[],"matchWinRuleset":[{"GAME_OVER_CLOCK":"HIGHEST"}]},"replayVersion":3,"garbageFlows":[{"recipients":[2],"source":1}
 engine rolled our stack back 0 times for late garbage this match
@@ -149,6 +140,15 @@ lobby now: {"players":[["CPU_JB_Diamond","character select"],["CPU_JB_Gold","lob
 lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["GMKitti","playing"],["ihmeu","playing"]],"rooms":[{"names":["CPU_JB_Diamond","GMKitti"],
 lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","character select"],["GMKitti","playing"],["ihmeu","character select"]],"rooms":[{"names":["CPU_JB_Di
 lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["GMKitti","playing"],["ihmeu","playing"]],"rooms":[{"names":["CPU_JB_Diamond","GMKitti"],
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","character select"],["GMKitti","playing"],["ihmeu","character select"]],"rooms":[{"names":["CPU_JB_Di
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["GMKitti","playing"],["ihmeu","playing"]],"rooms":[{"names":["CPU_JB_Diamond","GMKitti"],
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","character select"],["GMKitti","playing"],["ihmeu","character select"]],"rooms":[{"names":["CPU_JB_Di
+lobby now: {"players":[["CPU_JB_Diamond","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","character select"],["GMKitti","character select"],["ihmeu","character select"]],"rooms":[{"
+lobby now: {"players":[["CPU_JB_Diamond","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["GMKitti","character select"],["ihmeu","playing"]],"rooms":[{"names":["CPU_JB_Di
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["GMKitti","playing"],["ihmeu","playing"]],"rooms":[{"names":["CPU_JB_Diamond","GMKitti"],
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","character select"],["GMKitti","playing"],["ihmeu","character select"]],"rooms":[{"names":["CPU_JB_Di
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["GMKitti","playing"],["ihmeu","lobby"]],"rooms":[{"names":["CPU_JB_Diamond","GMKitti"],"win
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["GMKitti","playing"],["ihmeu","spectating"]],"rooms":[{"names":["CPU_JB_Diamond","GMKitti"]
 --- publish (the last 30 lines) ---
 [publish] published (attempt 1)
 [publish] 32 games finished so far; between two games of a set; the last publish 60 s ago

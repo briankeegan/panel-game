@@ -1,10 +1,4 @@
-run 49295484619, as of 2026-12-14T14:14:01Z
-garbage landed: our stopWatch 3018 clock 3206, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 3026 clock 3214, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 3450 stopWatch 3262 stop 0 pre-stop 0 shake 0 health 50, top rows r12=gggg00 r11=gggggg r10=gggggg
-opponent topped out: clock 3480 stopWatch 3292 stop 0 pre-stop 0 shake 0 health 40, top rows r12=gggg00 r11=gggggg r10=gggggg
-opponent topped out: clock 3510 stopWatch 3322 stop 0 pre-stop 0 shake 0 health 21, top rows r12=gggg00 r11=gggggg r10=gggggg
-opponent topped out: clock 4080 stopWatch 3892 stop 46 pre-stop 162 shake 0 health 51, top rows r12=0gggg0 r11=gggggg r10=313100
+run 49295484619, as of 2026-12-14T14:16:06Z
 garbage landed: our stopWatch 3896 clock 4084, transits in flight before this frame {3896}, opponent copy 1 frames behind, rollbacks so far 0
 opponent topped out: clock 4110 stopWatch 3922 stop 46 pre-stop 132 shake 0 health 51, top rows r12=0gggg0 r11=gggggg r10=313100
 opponent topped out: clock 4140 stopWatch 3952 stop 46 pre-stop 102 shake 0 health 51, top rows r12=0gggg0 r11=gggggg r10=313100
@@ -149,10 +143,13 @@ lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Pepinoso","playing"],["Rinku","lobby"]],"rooms":[{"names":["CPU_JB_Silver","Pepinoso"],"wi
 lobby now: {"players":[["CPU_JB_Diamond","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Pepinoso","playing"],["Rinku","character select"]],"rooms":[{"names":["CPU_JB_D
 lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Pepinoso","playing"],["Rinku","playing"]],"rooms":[{"names":["CPU_JB_Diamond","Rinku"],"
+lobby now: {"players":[["CPU_JB_Diamond","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Pepinoso","playing"],["Rinku","character select"]],"rooms":[{"names":["CPU_JB_D
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Pepinoso","playing"],["Rinku","lobby"]],"rooms":[{"names":["CPU_JB_Silver","Pepinoso"],"wi
+lobby now: {"players":[["CPU_JB_Diamond","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Pepinoso","playing"],["Rinku","character select"]],"rooms":[{"names":["CPU_JB_D
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Pepinoso","playing"],["Rinku","playing"]],"rooms":[{"names":["CPU_JB_Diamond","Rinku"],"
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","character select"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Pepinoso","character select"],["Rinku","playing"]],"rooms":[{"names":["CPU_JB_D
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Pepinoso","playing"],["Rinku","playing"]],"rooms":[{"names":["CPU_JB_Diamond","Rinku"],"
 --- publish (the last 30 lines) ---
-[publish] run 49295484619: 1 games added (GM, ecaa1545, 13 new replays)
-[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
-[publish] asked for the Cloudflare Pages copy
 [publish] published (attempt 1)
 live: {"state":"lobby","opp":null,"since":1797257417,"at":1797257417,"others":{"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Rinku","lobby"]],"rooms":
 [publish] 14 games finished so far; between two games of a set; the last publish 60 s ago
@@ -180,3 +177,6 @@ live: {"state":"lobby","opp":null,"since":1797257614,"at":1797257614,"others":{"
 [publish] 17 games finished so far; the set is over; the last publish 61 s ago
 [publish] publishing the games so far (17 finished)
 [publish] run 49295484619: 1 games added (GM, ecaa1545, 17 new replays)
+[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 1)

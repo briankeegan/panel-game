@@ -1,11 +1,4 @@
-run 49396686552, as of 2026-12-14T22:18:33Z
-match against id: 5587
-match over — bot won (pace: worst 0.27 frames off schedule); waiting for a rematch
-memory after match: rss 6311396 kB, threads 9, lua 43795 kB
-game about to start: both players are ready
-match opponent: DeluxeFlame
-match start: building the match (seed nil, stage nil, opponent ?)
-match start: the match is built
+run 49396686552, as of 2026-12-14T22:20:38Z
 match start: the match is started
 match start: gambit: creating the link
 match start: gambit: the link is created
@@ -149,6 +142,13 @@ lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CP
 lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","playing"],["CPU_UP_Silver","playing"],["javi","playing"]],"rooms":[{"names":["CPU_JB_Diamond","javi"],"wins":[4,7],"state"
 lobby now: {"players":[["CPU_JB_Diamond","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","playing"],["CPU_UP_Silver","playing"],["javi","character select"]],"rooms":[{"names":["CPU_JB_Diamond","javi"],"w
 lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","playing"],["CPU_UP_Silver","playing"],["javi","playing"]],"rooms":[{"names":["CPU_JB_Diamond","javi"],"wins":[4,8],"state"
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","character select"],["CPU_UP_Newcomer","character select"],["CPU_UP_Silver","playing"],["javi","playing"]],"rooms":[{"names":["CPU_JB_Diamond","javi"],"w
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","playing"],["CPU_UP_Silver","playing"],["javi","playing"]],"rooms":[{"names":["CPU_JB_Diamond","javi"],"wins":[4,8],"state"
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","character select"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","playing"],["CPU_UP_Silver","character select"],["javi","playing"]],"rooms":[{"names":["CPU_JB_Diamond","javi"],"w
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","playing"],["CPU_UP_Silver","playing"],["javi","playing"]],"rooms":[{"names":["CPU_JB_Diamond","javi"],"wins":[4,8],"state"
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","character select"],["CPU_UP_Newcomer","character select"],["CPU_UP_Silver","playing"],["javi","playing"]],"rooms":[{"names":["CPU_JB_Diamond","javi"],"w
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","playing"],["CPU_UP_Silver","playing"],["javi","playing"]],"rooms":[{"names":["CPU_JB_Diamond","javi"],"wins":[4,8],"state"
+lobby now: {"players":[["CPU_JB_Diamond","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","playing"],["CPU_UP_Silver","playing"],["javi","character select"]],"rooms":[{"names":["CPU_JB_Diamond","javi"],"w
 --- publish (the last 30 lines) ---
 live: {"state":"playing","opp":"DeluxeFlame","since":1797285931,"at":1797285931,"others":{"players":[["CPU_JB_Diamond","character select"],["CPU_JB_Gold","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","playing"],["CPU_UP_Silver","playi
 [publish] 4 games finished so far; between two games of a set; the last publish 60 s ago

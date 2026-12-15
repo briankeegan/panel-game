@@ -1,10 +1,4 @@
-run 49541005750, as of 2026-12-15T13:53:33Z
-match start: gambit: the link is created
-match start: gambit: the link is starting the match
-match start: gambit: the link has started the match
-both ready — match starting
-opponent topped out: clock 720 stopWatch 532 stop 62 pre-stop 22 shake 66 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 750 stopWatch 562 stop 54 pre-stop 0 shake 36 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+run 49541005750, as of 2026-12-15T13:55:37Z
 opponent topped out: clock 780 stopWatch 592 stop 24 pre-stop 0 shake 6 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 garbage landed: our stopWatch 645 clock 833, transits in flight before this frame {645}, opponent copy 2 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 651 clock 839, transits in flight before this frame {}, opponent copy 2 frames behind, rollbacks so far 0
@@ -149,6 +143,12 @@ lobby now: {"players":[["CPU_JB_Diamond","character select"],["CPU_JB_Gold","lob
 lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["javi","playing"]],"rooms":[{"names":["CPU_JB_Diamond","javi"],"wins":[0,0],"state":"playing","start":1797342761}]}
 lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["javi","playing"],["lobby_bot","lobby"]],"rooms":[{"names":["CPU_JB_Diamond","javi"],"wins":[0,0],"state":"playing","start":1797342761}]}
 lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["javi","playing"]],"rooms":[{"names":["CPU_JB_Diamond","javi"],"wins":[0,0],"state":"playing","start":1797342761}]}
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["Yyza","lobby"],["javi","playing"]],"rooms":[{"names":["CPU_JB_Diamond","javi"],"wins":[0,0],"state":"playing","start":1797342761}]}
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["javi","playing"]],"rooms":[{"names":["CPU_JB_Diamond","javi"],"wins":[0,0],"state":"playing","start":1797342761}]}
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["Yyza","lobby"],["javi","playing"]],"rooms":[{"names":["CPU_JB_Diamond","javi"],"wins":[0,0],"state":"playing","start":1797342761}]}
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["javi","playing"]],"rooms":[{"names":["CPU_JB_Diamond","javi"],"wins":[0,0],"state":"playing","start":1797342761}]}
+lobby now: {"players":[["CPU_JB_Diamond","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["javi","character select"]],"rooms":[{"names":["CPU_JB_Diamond","javi"],"wins":[0,1],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["javi","playing"]],"rooms":[{"names":["CPU_JB_Diamond","javi"],"wins":[0,1],"state":"playing","start":1797342903}]}
 --- publish (the last 30 lines) ---
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] asked for the Cloudflare Pages copy

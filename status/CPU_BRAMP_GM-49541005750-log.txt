@@ -1,8 +1,4 @@
-run 49541005750, as of 2026-12-15T16:12:41Z
-opponent topped out: clock 780 stopWatch 592 stop 12 pre-stop 0 shake 59 health 11, top rows r12=ggggg0 r11=gggggg r10=gggggg
-opponent topped out: clock 810 stopWatch 622 stop 0 pre-stop 0 shake 29 health 11, top rows r12=ggggg0 r11=gggggg r10=gggggg
-opponent topped out: clock 840 stopWatch 652 stop 0 pre-stop 46 shake 0 health 11, top rows r12=ggggg0 r11=gggggg r10=gggggg
-garbage landed: our stopWatch 652 clock 840, transits in flight before this frame {652}, opponent copy 1 frames behind, rollbacks so far 0
+run 49541005750, as of 2026-12-15T16:14:46Z
 opponent topped out: clock 870 stopWatch 682 stop 0 pre-stop 48 shake 0 health 11, top rows r12=ggggg0 r11=gggggg r10=gggggg
 opponent topped out: clock 900 stopWatch 712 stop 0 pre-stop 18 shake 0 health 11, top rows r12=ggggg0 r11=gggggg r10=gggggg
 opponent topped out: clock 1290 stopWatch 1102 stop 0 pre-stop 0 shake 28 health 11, top rows r12=gggggg r11=gggg00 r10=ggg000
@@ -149,6 +145,10 @@ lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"]],"rooms":[]}
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["lobby_bot","lobby"]],"rooms":[]}
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["lobby_bot","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["ihmeu","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","character select"],["ihmeu","character select"]],"rooms":[{"names":["CPU_JB_Silver","ihmeu"],"wins":[0,0],"state":"character select"}]}
 --- publish (the last 30 lines) ---
 [publish] publishing the games so far (4 finished)
 [publish] run 49541005750: 3 games added (GM, ed69b528, 4 new replays)

@@ -1,20 +1,4 @@
-run 49541005750, as of 2026-12-15T16:29:19Z
-opponent topped out: clock 4560 stopWatch 4372 stop 98 pre-stop 54 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 4590 stopWatch 4402 stop 98 pre-stop 24 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 4620 stopWatch 4432 stop 92 pre-stop 0 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=525326
-garbage landed: our stopWatch 4441 clock 4629, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 4650 stopWatch 4462 stop 98 pre-stop 198 shake 37 health 1, top rows r12=gggggg r11=gggggg r10=525326
-opponent topped out: clock 4680 stopWatch 4492 stop 98 pre-stop 168 shake 7 health 1, top rows r12=gggggg r11=gggggg r10=525326
-opponent topped out: clock 4710 stopWatch 4522 stop 98 pre-stop 138 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=525326
-opponent topped out: clock 4740 stopWatch 4552 stop 98 pre-stop 108 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=525326
-opponent topped out: clock 4770 stopWatch 4582 stop 98 pre-stop 78 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=525326
-opponent topped out: clock 4800 stopWatch 4612 stop 98 pre-stop 48 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=525326
-opponent topped out: clock 4830 stopWatch 4642 stop 98 pre-stop 18 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=525326
-REPLAY {"mine":1,"settings":{"panelSource":{"shockEnabled":true,"sourceType":3,"seed":8324677},"metadata":{"ranked":false,"gameModeName":"VS","completed":false,"stageId":"MMX2_Opening_Stage","stacks":[{"publicId":12194,"name":"CPU_BRAMP_GM","stackIndex":1,"level":10,"wins":1,"characterId":"pa_charac
-engine rolled our stack back 0 times for late garbage this match
-match against: Bowser
-match against id: 9025
-match over — bot lost (pace: worst 0.21 frames off schedule); waiting for a rematch
+run 49541005750, as of 2026-12-15T16:31:26Z
 memory after match: rss 7194680 kB, threads 9, lua 43163 kB
 game about to start: both players are ready
 match opponent: Bowser
@@ -149,14 +133,23 @@ opponent topped out: clock 6120 stopWatch 5932 stop 56 pre-stop 0 shake 27 healt
 opponent topped out: clock 6120 stopWatch 5932 stop 56 pre-stop 0 shake 27 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 6150 stopWatch 5962 stop 26 pre-stop 0 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 6150 stopWatch 5962 stop 26 pre-stop 0 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 6180 stopWatch 5992 stop 0 pre-stop 0 shake 15 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
+REPLAY {"mine":1,"settings":{"panelSource":{"shockEnabled":true,"sourceType":3,"seed":3935399},"metadata":{"ranked":false,"gameModeName":"VS","completed":false,"stageId":"pa_stages_wind","stacks":[{"publicId":12194,"name":"CPU_BRAMP_GM","stackIndex":1,"level":10,"wins":1,"characterId":"pa_characters
+engine rolled our stack back 0 times for late garbage this match
+match against: Bowser
+match against id: 9025
+match over — bot won (pace: worst 0.25 frames off schedule); waiting for a rematch
+memory after match: rss 7566164 kB, threads 9, lua 43191 kB
+game about to start: both players are ready
+set over: the room is closed, back in the lobby
+lobby now: {"players":[["Bowser","lobby"],["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["Mako","lobby"]],"rooms":[]}
+lobby now: {"players":[["Bowser","character select"],["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["Mako","character select"]],"rooms":[{"names":["Mako","Bowser"],"wins":[0,0],"state":"character select"}]}
+lobby now: {"players":[["Bowser","playing"],["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["Mako","playing"]],"rooms":[{"names":["Mako","Bowser"],"wins":[0,0],"state":"playing","start":1797352188}]}
+lobby now: {"players":[["Bowser","character select"],["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["Mako","character select"]],"rooms":[{"names":["Mako","Bowser"],"wins":[1,0],"state":"character select"}]}
+lobby now: {"players":[["Bowser","playing"],["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["Mako","playing"]],"rooms":[{"names":["Mako","Bowser"],"wins":[1,0],"state":"playing","start":1797352209}]}
+lobby now: {"players":[["Bowser","character select"],["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["Mako","character select"]],"rooms":[{"names":["Mako","Bowser"],"wins":[2,0],"state":"character select"}]}
+lobby now: {"players":[["Bowser","playing"],["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["Mako","playing"]],"rooms":[{"names":["Mako","Bowser"],"wins":[2,0],"state":"playing","start":1797352265}]}
 --- publish (the last 30 lines) ---
-[publish] publishing the games so far (7 finished)
-[publish] run 49541005750: 1 games added (GM, ed69b528, 7 new replays)
-[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
-[publish] asked for the Cloudflare Pages copy
-[publish] published (attempt 1)
-live: {"state":"playing","opp":"Pepinoso","since":1797345707,"at":1797345707,"others":{"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["Pepinoso","lobby"]],"rooms":[]}}
-live: {"state":"lobby","opp":null,"since":1797345730,"at":1797345730,"others":{"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["Pepinoso","lobby"]],"rooms":[]}}
 [publish] 8 games finished so far; the set is over; the last publish 4248 s ago
 [publish] publishing the games so far (8 finished)
 [publish] run 49541005750: 1 games added (GM, ed69b528, 8 new replays)
@@ -178,5 +171,12 @@ live: {"state":"lobby","opp":null,"since":1797352047,"at":1797352047,"others":{"
 [publish] run 49541005750: 1 games added (GM, ed69b528, 10 new replays)
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 live: {"state":"playing","opp":"Bowser","since":1797352058,"at":1797352058,"others":{"players":[["Bowser","lobby"],["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["ihmeu","playing"]],"rooms":[{"names":["CPU_JB_Silver","ihmeu"],"wins":[2,9],"state":"playing","start":17
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 1)
+live: {"state":"lobby","opp":null,"since":1797352161,"at":1797352161,"others":{"players":[["Bowser","lobby"],["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["ihmeu","playing"]],"rooms":[{"names":["CPU_JB_Silver","ihmeu"],"wins":[2,9],"state":"playing","start":17973517
+[publish] 11 games finished so far; between two games of a set; the last publish 105 s ago
+[publish] publishing the games so far (11 finished)
+[publish] run 49541005750: 1 games added (GM, ed69b528, 11 new replays)
+[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] asked for the Cloudflare Pages copy
 [publish] published (attempt 1)

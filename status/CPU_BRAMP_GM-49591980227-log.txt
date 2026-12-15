@@ -1,10 +1,4 @@
-run 49591980227, as of 2026-12-15T19:14:02Z
-opponent topped out: clock 4830 stopWatch 4642 stop 21 pre-stop 0 shake 59 health 1, top rows r12=0ggggg r11=gggggg r10=gggggg
-opponent topped out: clock 4860 stopWatch 4672 stop 0 pre-stop 0 shake 29 health 1, top rows r12=0ggggg r11=gggggg r10=gggggg
-opponent topped out: clock 4890 stopWatch 4702 stop 0 pre-stop 35 shake 0 health 1, top rows r12=0ggggg r11=gggggg r10=gggggg
-opponent topped out: clock 4920 stopWatch 4732 stop 0 pre-stop 5 shake 0 health 1, top rows r12=0ggggg r11=gggggg r10=gggggg
-garbage landed: our stopWatch 5259 clock 5447, transits in flight before this frame {5260}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 5460 stopWatch 5272 stop 0 pre-stop 219 shake 41 health 1, top rows r12=gggggg r11=gggggg r10=ggggg0
+run 49591980227, as of 2026-12-15T19:16:07Z
 opponent topped out: clock 5490 stopWatch 5302 stop 0 pre-stop 189 shake 11 health 1, top rows r12=gggggg r11=gggggg r10=ggggg0
 opponent topped out: clock 5520 stopWatch 5332 stop 0 pre-stop 159 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=ggggg0
 garbage landed: our stopWatch 5338 clock 5526, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
@@ -149,6 +143,12 @@ lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CP
 lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["ihmeu","playing"]],"rooms":[{"names":["CPU_JB_Diamond","ihmeu"],"wins":[4,0],"state":"play
 lobby now: {"players":[["CPU_JB_Diamond","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["ihmeu","character select"]],"rooms":[{"names":["CPU_JB_Diamond","ihmeu"],"wins":[
 lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["ihmeu","playing"]],"rooms":[{"names":["CPU_JB_Diamond","ihmeu"],"wins":[5,0],"state":"play
+lobby now: {"players":[["CPU_JB_Diamond","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["ihmeu","character select"]],"rooms":[{"names":["CPU_JB_Diamond","ihmeu"],"wins":[
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["ihmeu","playing"]],"rooms":[{"names":["CPU_JB_Diamond","ihmeu"],"wins":[6,0],"state":"play
+lobby now: {"players":[["CPU_JB_Diamond","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["ihmeu","character select"]],"rooms":[{"names":["CPU_JB_Diamond","ihmeu"],"wins":[
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["ihmeu","playing"]],"rooms":[{"names":["CPU_JB_Diamond","ihmeu"],"wins":[7,0],"state":"play
+lobby now: {"players":[["CPU_JB_Diamond","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["ihmeu","character select"]],"rooms":[{"names":["CPU_JB_Diamond","ihmeu"],"wins":[
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["ihmeu","playing"]],"rooms":[{"names":["CPU_JB_Diamond","ihmeu"],"wins":[8,0],"state":"play
 --- publish (the last 30 lines) ---
 live: {"state":"playing","opp":"ihmeu","since":1797361355,"at":1797361355,"others":{"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Mako","playing"]
 [publish] 23 games finished so far; between two games of a set; the last publish 60 s ago

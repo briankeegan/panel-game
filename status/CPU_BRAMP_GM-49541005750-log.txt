@@ -1,8 +1,4 @@
-run 49541005750, as of 2026-12-15T15:27:01Z
-lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"]],"rooms":[]}
-lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["ihmeu","lobby"]],"rooms":[]}
-lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","character select"],["ihmeu","character select"]],"rooms":[{"names":["CPU_JB_Silver","ihmeu"],"wins":[0,0],"state":"character select"}]}
-lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["ihmeu","playing"]],"rooms":[{"names":["CPU_JB_Silver","ihmeu"],"wins":[0,0],"state":"playing","start":1797343512}]}
+run 49541005750, as of 2026-12-15T15:29:05Z
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","character select"],["ihmeu","character select"]],"rooms":[{"names":["CPU_JB_Silver","ihmeu"],"wins":[0,1],"state":"character select"}]}
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["ihmeu","playing"]],"rooms":[{"names":["CPU_JB_Silver","ihmeu"],"wins":[0,1],"state":"playing","start":1797343583}]}
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","character select"],["ihmeu","character select"]],"rooms":[{"names":["CPU_JB_Silver","ihmeu"],"wins":[0,2],"state":"character select"}]}
@@ -149,6 +145,10 @@ lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CP
 lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["Mako","spectating"],["javi","playing"]],"rooms":[{"names":["CPU_JB_Diamond","javi"],"wins":[6,6],"state":"playing","start":1797348120}]}
 lobby now: {"players":[["CPU_JB_Diamond","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["Mako","spectating"],["javi","character select"]],"rooms":[{"names":["CPU_JB_Diamond","javi"],"wins":[7,6],"state":"character select"}]}
 lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["Mako","spectating"],["javi","playing"]],"rooms":[{"names":["CPU_JB_Diamond","javi"],"wins":[7,6],"state":"playing","start":1797348229}]}
+lobby now: {"players":[["CPU_JB_Diamond","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["Mako","spectating"],["javi","character select"]],"rooms":[{"names":["CPU_JB_Diamond","javi"],"wins":[8,6],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["Mako","spectating"],["javi","playing"]],"rooms":[{"names":["CPU_JB_Diamond","javi"],"wins":[8,6],"state":"playing","start":1797348490}]}
+lobby now: {"players":[["CPU_JB_Diamond","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["Mako","spectating"],["javi","character select"]],"rooms":[{"names":["CPU_JB_Diamond","javi"],"wins":[9,6],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["Mako","spectating"],["javi","playing"]],"rooms":[{"names":["CPU_JB_Diamond","javi"],"wins":[9,6],"state":"playing","start":1797348508}]}
 --- publish (the last 30 lines) ---
 [publish] publishing the games so far (4 finished)
 [publish] run 49541005750: 3 games added (GM, ed69b528, 4 new replays)

@@ -1,16 +1,4 @@
-run 49541005750, as of 2026-12-15T14:39:15Z
-match start: gambit: the link is created
-match start: gambit: the link is starting the match
-match start: gambit: the link has started the match
-both ready — match starting
-garbage landed: our stopWatch 487 clock 675, transits in flight before this frame {487}, opponent copy 2 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 495 clock 683, transits in flight before this frame {}, opponent copy 2 frames behind, rollbacks so far 0
-opponent topped out: clock 780 stopWatch 592 stop 36 pre-stop 61 shake 45 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 810 stopWatch 622 stop 36 pre-stop 31 shake 15 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 840 stopWatch 652 stop 36 pre-stop 1 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 870 stopWatch 682 stop 90 pre-stop 48 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 900 stopWatch 712 stop 90 pre-stop 18 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-garbage landed: our stopWatch 720 clock 908, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+run 49541005750, as of 2026-12-15T14:41:20Z
 opponent topped out: clock 930 stopWatch 742 stop 78 pre-stop 0 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 960 stopWatch 772 stop 48 pre-stop 0 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 990 stopWatch 802 stop 18 pre-stop 0 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
@@ -149,6 +137,18 @@ lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CP
 lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["Pepinoso","spectating"],["ihmeu","playing"],["wynnie","playing"]],"rooms":[{"names":["CPU_JB_Diamond","wynnie"],"wins":[1,0],"state":"playing","start":1797345413},{"names":["CPU_JB_Silver","ihme
 lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","character select"],["Pepinoso","spectating"],["ihmeu","character select"],["wynnie","playing"]],"rooms":[{"names":["CPU_JB_Diamond","wynnie"],"wins":[1,0],"state":"playing","start":1797345413},{"names":["CP
 lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["Pepinoso","spectating"],["ihmeu","playing"],["wynnie","playing"]],"rooms":[{"names":["CPU_JB_Diamond","wynnie"],"wins":[1,0],"state":"playing","start":1797345413},{"names":["CPU_JB_Silver","ihme
+lobby now: {"players":[["CPU_JB_Diamond","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["Pepinoso","spectating"],["ihmeu","playing"],["wynnie","character select"]],"rooms":[{"names":["CPU_JB_Diamond","wynnie"],"wins":[2,0],"state":"character select"},{"names":["CPU_JB_Silve
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["Pepinoso","spectating"],["ihmeu","playing"],["wynnie","playing"]],"rooms":[{"names":["CPU_JB_Diamond","wynnie"],"wins":[2,0],"state":"playing","start":1797345569},{"names":["CPU_JB_Silver","ihme
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","character select"],["Pepinoso","spectating"],["ihmeu","character select"],["wynnie","playing"]],"rooms":[{"names":["CPU_JB_Diamond","wynnie"],"wins":[2,0],"state":"playing","start":1797345569},{"names":["CP
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["Pepinoso","spectating"],["ihmeu","playing"],["wynnie","playing"]],"rooms":[{"names":["CPU_JB_Diamond","wynnie"],"wins":[2,0],"state":"playing","start":1797345569},{"names":["CPU_JB_Silver","ihme
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","character select"],["Pepinoso","spectating"],["ihmeu","character select"],["wynnie","playing"]],"rooms":[{"names":["CPU_JB_Diamond","wynnie"],"wins":[2,0],"state":"playing","start":1797345569},{"names":["CP
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["Pepinoso","spectating"],["ihmeu","playing"],["wynnie","playing"]],"rooms":[{"names":["CPU_JB_Diamond","wynnie"],"wins":[2,0],"state":"playing","start":1797345569},{"names":["CPU_JB_Silver","ihme
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","character select"],["Pepinoso","spectating"],["ihmeu","character select"],["wynnie","playing"]],"rooms":[{"names":["CPU_JB_Diamond","wynnie"],"wins":[2,0],"state":"playing","start":1797345569},{"names":["CP
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["Pepinoso","spectating"],["ihmeu","playing"],["wynnie","playing"]],"rooms":[{"names":["CPU_JB_Diamond","wynnie"],"wins":[2,0],"state":"playing","start":1797345569},{"names":["CPU_JB_Silver","ihme
+lobby now: {"players":[["CPU_JB_Diamond","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["Pepinoso","spectating"],["ihmeu","playing"],["wynnie","character select"]],"rooms":[{"names":["CPU_JB_Diamond","wynnie"],"wins":[3,0],"state":"character select"},{"names":["CPU_JB_Silve
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["Pepinoso","lobby"],["ihmeu","playing"]],"rooms":[{"names":["CPU_JB_Silver","ihmeu"],"wins":[2,6],"state":"playing","start":1797345639}]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["ihmeu","playing"]],"rooms":[{"names":["CPU_JB_Silver","ihmeu"],"wins":[2,6],"state":"playing","start":1797345639}]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["Pepinoso","lobby"],["ihmeu","playing"]],"rooms":[{"names":["CPU_JB_Silver","ihmeu"],"wins":[2,6],"state":"playing","start":1797345639}]}
 --- publish (the last 30 lines) ---
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] asked for the Cloudflare Pages copy

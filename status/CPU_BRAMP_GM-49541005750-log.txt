@@ -1,6 +1,4 @@
-run 49541005750, as of 2026-12-15T15:56:05Z
-match start: the match is started
-match start: gambit: creating the link
+run 49541005750, as of 2026-12-15T15:58:10Z
 match start: gambit: the link is created
 match start: gambit: the link is starting the match
 match start: gambit: the link has started the match
@@ -149,6 +147,8 @@ lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["Mako","playing"],["Robibtas3","playing"]],"rooms":[{"names":["Mako","Robibtas3"],"wins":[13,14],"state":"playing","start":1797350128}]}
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["Mako","character select"],["Robibtas3","character select"]],"rooms":[{"names":["Mako","Robibtas3"],"wins":[14,14],"state":"character select"}]}
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["Mako","playing"],["Robibtas3","playing"]],"rooms":[{"names":["Mako","Robibtas3"],"wins":[14,14],"state":"playing","start":1797350149}]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["Mako","character select"],["Robibtas3","character select"]],"rooms":[{"names":["Mako","Robibtas3"],"wins":[15,14],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["Mako","playing"],["Robibtas3","playing"]],"rooms":[{"names":["Mako","Robibtas3"],"wins":[15,14],"state":"playing","start":1797350195}]}
 --- publish (the last 30 lines) ---
 [publish] publishing the games so far (4 finished)
 [publish] run 49541005750: 3 games added (GM, ed69b528, 4 new replays)

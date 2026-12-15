@@ -1,11 +1,4 @@
-run 49541005750, as of 2026-12-15T16:39:47Z
-opponent topped out: clock 2130 stopWatch 1942 stop 62 pre-stop 50 shake 0 health 1, top rows r12=gggggg r11=416124 r10=gggggg
-opponent topped out: clock 2160 stopWatch 1972 stop 62 pre-stop 20 shake 0 health 1, top rows r12=gggggg r11=416124 r10=gggggg
-opponent topped out: clock 2190 stopWatch 2002 stop 92 pre-stop 59 shake 0 health 1, top rows r12=gggggg r11=416124 r10=gggggg
-garbage landed: our stopWatch 2007 clock 2195, transits in flight before this frame {2027}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 2014 clock 2202, transits in flight before this frame {2027}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 2020 clock 2208, transits in flight before this frame {2027}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 2025 clock 2213, transits in flight before this frame {2027}, opponent copy 1 frames behind, rollbacks so far 0
+run 49541005750, as of 2026-12-15T16:41:51Z
 garbage landed: our stopWatch 2029 clock 2217, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
 opponent topped out: clock 2220 stopWatch 2032 stop 92 pre-stop 29 shake 0 health 1, top rows r12=gggggg r11=416124 r10=gggggg
 opponent topped out: clock 2250 stopWatch 2062 stop 94 pre-stop 55 shake 0 health 1, top rows r12=gggggg r11=416124 r10=gggggg
@@ -149,6 +142,13 @@ lobby now: {"players":[["Bowser","character select"],["CPU_JB_Diamond","playing"
 lobby now: {"players":[["Bowser","character select"],["CPU_JB_Diamond","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["Mako","character select"],["sigmund_sph_lv10","character select"]],"rooms":[{"names":["CPU_JB_Diamond","sigmund_sph_lv10"],"wins":[0,1],"state":"character se
 lobby now: {"players":[["Bowser","character select"],["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["Mako","character select"],["sigmund_sph_lv10","playing"]],"rooms":[{"names":["CPU_JB_Diamond","sigmund_sph_lv10"],"wins":[0,1],"state":"playing","start":1797352717},{
 lobby now: {"players":[["Bowser","playing"],["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["Mako","playing"],["sigmund_sph_lv10","playing"]],"rooms":[{"names":["CPU_JB_Diamond","sigmund_sph_lv10"],"wins":[0,1],"state":"playing","start":1797352717},{"names":["Mako","B
+lobby now: {"players":[["Bowser","playing"],["CPU_JB_Diamond","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["Mako","playing"],["sigmund_sph_lv10","character select"]],"rooms":[{"names":["CPU_JB_Diamond","sigmund_sph_lv10"],"wins":[0,2],"state":"character select"},{"names":["
+lobby now: {"players":[["Bowser","playing"],["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["Mako","playing"],["sigmund_sph_lv10","playing"]],"rooms":[{"names":["CPU_JB_Diamond","sigmund_sph_lv10"],"wins":[0,2],"state":"playing","start":1797352815},{"names":["Mako","B
+lobby now: {"players":[["Bowser","character select"],["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["Mako","character select"],["sigmund_sph_lv10","playing"]],"rooms":[{"names":["CPU_JB_Diamond","sigmund_sph_lv10"],"wins":[0,2],"state":"playing","start":1797352815},{
+lobby now: {"players":[["Bowser","playing"],["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["Mako","playing"],["sigmund_sph_lv10","playing"]],"rooms":[{"names":["CPU_JB_Diamond","sigmund_sph_lv10"],"wins":[0,2],"state":"playing","start":1797352815},{"names":["Mako","B
+lobby now: {"players":[["Bowser","character select"],["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["Mako","character select"],["sigmund_sph_lv10","playing"]],"rooms":[{"names":["CPU_JB_Diamond","sigmund_sph_lv10"],"wins":[0,2],"state":"playing","start":1797352815},{
+lobby now: {"players":[["Bowser","playing"],["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["Mako","playing"],["sigmund_sph_lv10","playing"]],"rooms":[{"names":["CPU_JB_Diamond","sigmund_sph_lv10"],"wins":[0,2],"state":"playing","start":1797352815},{"names":["Mako","B
+lobby now: {"players":[["Bowser","playing"],["CPU_JB_Diamond","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["Mako","playing"],["sigmund_sph_lv10","character select"]],"rooms":[{"names":["CPU_JB_Diamond","sigmund_sph_lv10"],"wins":[0,3],"state":"character select"},{"names":["
 --- publish (the last 30 lines) ---
 [publish] 8 games finished so far; the set is over; the last publish 4248 s ago
 [publish] publishing the games so far (8 finished)

@@ -1,6 +1,4 @@
-run 49541005750, as of 2026-12-15T13:47:21Z
-memory after match: rss 5875248 kB, threads 9, lua 40912 kB
-game about to start: both players are ready
+run 49541005750, as of 2026-12-15T13:49:25Z
 match opponent: ponv
 match start: building the match (seed nil, stage nil, opponent ?)
 match start: the match is built
@@ -148,6 +146,8 @@ lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["SharperDev","playing"]],"rooms":[{"names":["CPU_JB_Silver","SharperDev"],"wins":[3,4],"state":"playing","start":1797342311}]}
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","character select"],["SharperDev","character select"]],"rooms":[{"names":["CPU_JB_Silver","SharperDev"],"wins":[3,5],"state":"character select"}]}
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["SharperDev","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["Mako","lobby"]],"rooms":[]}
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"]],"rooms":[]}
 --- publish (the last 30 lines) ---
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped

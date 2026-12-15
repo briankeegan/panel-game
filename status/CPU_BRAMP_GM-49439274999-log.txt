@@ -1,7 +1,4 @@
-run 49439274999, as of 2026-12-15T03:55:06Z
-lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","playing"],["NinSegaBros","playing"],["SolVee","playing"]],"rooms":[{"names":["CP
-lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","character select"],["NinSegaBros","playing"],["SolVee","character select"]],"roo
-lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","playing"],["NinSegaBros","playing"],["SolVee","playing"]],"rooms":[{"names":["CP
+run 49439274999, as of 2026-12-15T03:57:10Z
 lobby now: {"players":[["CPU_JB_Diamond","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","playing"],["NinSegaBros","character select"],["SolVee","playing"]],"roo
 lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","playing"],["NinSegaBros","playing"],["SolVee","playing"]],"rooms":[{"names":["CP
 lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","character select"],["NinSegaBros","playing"],["SolVee","character select"]],"roo
@@ -149,6 +146,9 @@ lobby now: {"players":[["JamBox","lobby"]],"rooms":[]}
     Ctrl+C to stop.
 
 lobby now: {"players":[["JamBox","lobby"],["Jdawson","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Silver","lobby"],["JamBox","lobby"],["Jdawson","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["JamBox","lobby"],["Jdawson","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["JamBox","lobby"],["Jdawson","lobby"]],"rooms":[]}
 --- publish (the last 30 lines) ---
 live: {"state":"playing","opp":"KillGore","since":1797301178,"at":1797301178,"others":{"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["KillGore","lobb
 [publish] 2 games finished so far; between two games of a set; the last publish 105 s ago

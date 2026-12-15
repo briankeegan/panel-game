@@ -1,10 +1,4 @@
-run 49467418850, as of 2026-12-15T07:53:27Z
-opponent topped out: clock 3120 stopWatch 2932 stop 42 pre-stop 33 shake 57 health 41, top rows r12=gggggg r11=gggggg r10=000ggg
-opponent topped out: clock 3150 stopWatch 2962 stop 42 pre-stop 46 shake 27 health 41, top rows r12=gggggg r11=gggggg r10=000ggg
-garbage landed: our stopWatch 3233 clock 3421, transits in flight before this frame {3233}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 3763 clock 3951, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 3848 clock 4036, transits in flight before this frame {3848}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 4150 clock 4338, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+run 49467418850, as of 2026-12-15T07:55:32Z
 opponent topped out: clock 4530 stopWatch 4342 stop 0 pre-stop 0 shake 11 health 41, top rows r12=ggg000 r11=gggggg r10=gggggg
 opponent topped out: clock 4560 stopWatch 4372 stop 0 pre-stop 0 shake 0 health 24, top rows r12=ggg000 r11=gggggg r10=gggggg
 REPLAY {"inputs":[["A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","
@@ -149,6 +143,12 @@ lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Nivlakk94","playing"]],"rooms":[{"names":["Nivlakk94"],"wins":[24],"state":"playing","start"
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Nivlakk94","character select"]],"rooms":[{"names":["Nivlakk94"],"wins":[25],"state":"charact
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Nivlakk94","playing"]],"rooms":[{"names":["Nivlakk94"],"wins":[25],"state":"playing","start"
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Nivlakk94","character select"]],"rooms":[{"names":["Nivlakk94"],"wins":[26],"state":"charact
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Nivlakk94","playing"]],"rooms":[{"names":["Nivlakk94"],"wins":[26],"state":"playing","start"
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Nivlakk94","character select"]],"rooms":[{"names":["Nivlakk94"],"wins":[27],"state":"charact
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Nivlakk94","playing"]],"rooms":[{"names":["Nivlakk94"],"wins":[27],"state":"playing","start"
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Nivlakk94","character select"]],"rooms":[{"names":["Nivlakk94"],"wins":[28],"state":"charact
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Nivlakk94","playing"]],"rooms":[{"names":["Nivlakk94"],"wins":[28],"state":"playing","start"
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1797311004,"at":1797311004,"others":null}
 live: {"state":"playing","opp":null,"since":1797313145,"at":1797313145,"others":{"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["ZachsAFK","lobby"],["wynnie","playing"]],"rooms":[{"names":["CPU_JB_Diamond","wynnie"],"wins":[7,2],"state":"playing","start":1

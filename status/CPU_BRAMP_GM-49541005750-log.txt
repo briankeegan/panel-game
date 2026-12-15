@@ -1,10 +1,4 @@
-run 49541005750, as of 2026-12-15T13:32:48Z
-opponent topped out: clock 1170 stopWatch 982 stop 0 pre-stop 239 shake 0 health 1, top rows r12=gggggg r11=ggggg0 r10=ggg000
-opponent topped out: clock 1200 stopWatch 1012 stop 0 pre-stop 209 shake 0 health 1, top rows r12=gggggg r11=ggggg0 r10=ggg000
-opponent topped out: clock 1230 stopWatch 1042 stop 0 pre-stop 179 shake 0 health 1, top rows r12=gggggg r11=ggggg0 r10=ggg000
-opponent topped out: clock 1260 stopWatch 1072 stop 0 pre-stop 149 shake 0 health 1, top rows r12=gggggg r11=ggggg0 r10=ggg000
-opponent topped out: clock 1290 stopWatch 1102 stop 0 pre-stop 119 shake 0 health 1, top rows r12=gggggg r11=ggggg0 r10=ggg000
-opponent topped out: clock 1320 stopWatch 1132 stop 0 pre-stop 89 shake 0 health 1, top rows r12=gggggg r11=ggggg0 r10=ggg000
+run 49541005750, as of 2026-12-15T13:34:52Z
 opponent topped out: clock 1350 stopWatch 1162 stop 0 pre-stop 59 shake 0 health 1, top rows r12=gggggg r11=ggggg0 r10=ggg000
 opponent topped out: clock 1380 stopWatch 1192 stop 0 pre-stop 29 shake 0 health 1, top rows r12=gggggg r11=ggggg0 r10=ggg000
 opponent topped out: clock 1410 stopWatch 1222 stop 0 pre-stop 0 shake 0 health 1, top rows r12=436512 r11=654260 r10=535000
@@ -149,6 +143,12 @@ lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["SharperDev","playing"]],"rooms":[{"names":["CPU_JB_Silver","SharperDev"],"wins":[0,0],"state":"playing","start":1797341487}]}
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","character select"],["SharperDev","character select"]],"rooms":[{"names":["CPU_JB_Silver","SharperDev"],"wins":[1,0],"state":"character select"}]}
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["SharperDev","playing"]],"rooms":[{"names":["CPU_JB_Silver","SharperDev"],"wins":[1,0],"state":"playing","start":1797341555}]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["SharperDev","playing"],["lobby_bot","lobby"]],"rooms":[{"names":["CPU_JB_Silver","SharperDev"],"wins":[1,0],"state":"playing","start":1797341555}]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["SharperDev","playing"]],"rooms":[{"names":["CPU_JB_Silver","SharperDev"],"wins":[1,0],"state":"playing","start":1797341555}]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","character select"],["SharperDev","character select"]],"rooms":[{"names":["CPU_JB_Silver","SharperDev"],"wins":[2,0],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["SharperDev","playing"]],"rooms":[{"names":["CPU_JB_Silver","SharperDev"],"wins":[2,0],"state":"playing","start":1797341611}]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","character select"],["SharperDev","character select"]],"rooms":[{"names":["CPU_JB_Silver","SharperDev"],"wins":[3,0],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["SharperDev","playing"]],"rooms":[{"names":["CPU_JB_Silver","SharperDev"],"wins":[3,0],"state":"playing","start":1797341657}]}
 --- publish (the last 30 lines) ---
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] asked for the Cloudflare Pages copy

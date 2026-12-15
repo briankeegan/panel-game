@@ -1,6 +1,4 @@
-run 49591980227, as of 2026-12-15T18:22:06Z
-match start: gambit: the link is created
-match start: gambit: the link is starting the match
+run 49591980227, as of 2026-12-15T18:24:10Z
 match start: gambit: the link has started the match
 both ready — match starting
 opponent topped out: clock 780 stopWatch 592 stop 62 pre-stop 8 shake 41 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
@@ -144,6 +142,8 @@ match over — bot won (pace: worst 0.30 frames off schedule); waiting for a rem
 memory after match: rss 8582788 kB, threads 9, lua 41116 kB
 game about to start: both players are ready
 set over: the room is closed, back in the lobby
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["lobby_bot","lobby"]],"rooms":[]}
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"]],"rooms":[]}
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["lobby_bot","lobby"]],"rooms":[]}
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"]],"rooms":[]}

@@ -553,6 +553,16 @@ local function tickTraining()
   if over or e.clock >= cap then
     writeOut(string.format("training %s frames=%d %s", over and "lost" or "survived", over and e.game_over_clock or e.clock, budgetText()))
     doShoot(over and "training_lost" or "training_survived")
+    -- (a game alive at the cap keeps its replay as a lost one does -- the engine's own record, its inputs to this frame: every game of a
+    -- run playable again from its frames, GameCreator's headless 28; a lost game's is saved when its match ends)
+    if not over then pcall(function()
+      local engine = GAME.battleRoom and GAME.battleRoom.match and GAME.battleRoom.match.engine
+      if engine and engine.createNewReplay then
+        local replay = engine:createNewReplay()
+        if replay.setDuration then replay:setDuration(e.clock) end
+        require("client.src.FileUtils").writeJson("replays/training", string.format("survived-%d.json", os.time()), replay, replay.keyOrder)
+      end
+    end) end
     -- (the bot's match ended too: it writes what it keeps for the end -- its stats, the last boards it decided on)
     if st.survivorLink and st.survivorLink.endMatch then pcall(function() st.survivorLink:endMatch() end) end
     st.training = nil; st.quitting = { frames = 30 }; require("client.src.CustomRun").unpaced = false

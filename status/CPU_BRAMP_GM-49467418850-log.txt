@@ -1,4 +1,4 @@
-run 49467418850, as of 2026-12-15T05:38:41Z
+run 49467418850, as of 2026-12-15T05:40:46Z
 lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["Dexirian","playing"]],"rooms":[{"names":["CPU_JB_Diamond","Dexirian"],"wins":[1,0],"state":"playing","start":1797310932}]}
 
 === Bot 'CPU_BRAMP_GM' (gambit, L10, cursor 4/12, unranked) is idle in the lobby on panelattack.com:49569 ===
@@ -105,5 +105,52 @@ lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CP
 lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["ZachsAFK","playing"],["wynnie","playing"]],"rooms":[{"names":["CPU_JB_Diamond","wynnie"],"wins":[6,2],"state":"playing","start":1797312979},{"names":["CPU_JB_Silver","ZachsAFK"],"wins":[0,0],"st
 lobby now: {"players":[["CPU_JB_Diamond","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["ZachsAFK","playing"],["wynnie","character select"]],"rooms":[{"names":["CPU_JB_Diamond","wynnie"],"wins":[7,2],"state":"character select"},{"names":["CPU_JB_Silver","ZachsAFK"],"wins":[
 lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["ZachsAFK","playing"],["wynnie","playing"]],"rooms":[{"names":["CPU_JB_Diamond","wynnie"],"wins":[7,2],"state":"playing","start":1797313074},{"names":["CPU_JB_Silver","ZachsAFK"],"wins":[0,0],"st
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","character select"],["ZachsAFK","character select"],["wynnie","playing"]],"rooms":[{"names":["CPU_JB_Diamond","wynnie"],"wins":[7,2],"state":"playing","start":1797313074},{"names":["CPU_JB_Silver","ZachsAFK"
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["ZachsAFK","lobby"],["wynnie","playing"]],"rooms":[{"names":["CPU_JB_Diamond","wynnie"],"wins":[7,2],"state":"playing","start":1797313074}]}
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["wynnie","playing"]],"rooms":[{"names":["CPU_JB_Diamond","wynnie"],"wins":[7,2],"state":"playing","start":1797313074}]}
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["ZachsAFK","lobby"],["wynnie","playing"]],"rooms":[{"names":["CPU_JB_Diamond","wynnie"],"wins":[7,2],"state":"playing","start":1797313074}]}
+game about to start: both players are ready
+match opponent: ZachsAFK
+match start: building the match (seed nil, stage nil, opponent ?)
+match start: the match is built
+match start: the match is started
+match start: gambit: creating the link
+match start: gambit: the link is created
+match start: gambit: the link is starting the match
+match start: gambit: the link has started the match
+both ready — match starting
+garbage landed: our stopWatch 239 clock 427, transits in flight before this frame {239}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 526 clock 714, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1279 clock 1467, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1286 clock 1474, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 2338 clock 2526, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 2827 clock 3015, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+opponent topped out: clock 3120 stopWatch 2932 stop 42 pre-stop 33 shake 57 health 41, top rows r12=gggggg r11=gggggg r10=000ggg
+opponent topped out: clock 3150 stopWatch 2962 stop 42 pre-stop 46 shake 27 health 41, top rows r12=gggggg r11=gggggg r10=000ggg
+garbage landed: our stopWatch 3233 clock 3421, transits in flight before this frame {3233}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 3763 clock 3951, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 3848 clock 4036, transits in flight before this frame {3848}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 4150 clock 4338, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+opponent topped out: clock 4530 stopWatch 4342 stop 0 pre-stop 0 shake 11 health 41, top rows r12=ggg000 r11=gggggg r10=gggggg
+opponent topped out: clock 4560 stopWatch 4372 stop 0 pre-stop 0 shake 0 health 24, top rows r12=ggg000 r11=gggggg r10=gggggg
+REPLAY {"inputs":[["A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","
+engine rolled our stack back 0 times for late garbage this match
+match against: ZachsAFK
+match against id: 12161
+match over — bot won (pace: worst 0.39 frames off schedule); waiting for a rematch
+memory after match: rss 6321656 kB, threads 9, lua 41055 kB
+game about to start: both players are ready
+set over: the room is closed, back in the lobby
+lobby now: {"players":[["CPU_JB_Diamond","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["ZachsAFK","lobby"],["wynnie","character select"]],"rooms":[{"names":["CPU_JB_Diamond","wynnie"],"wins":[8,2],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["ZachsAFK","lobby"],["wynnie","playing"]],"rooms":[{"names":["CPU_JB_Diamond","wynnie"],"wins":[8,2],"state":"playing","start":1797313224}]}
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["wynnie","playing"]],"rooms":[{"names":["CPU_JB_Diamond","wynnie"],"wins":[8,2],"state":"playing","start":1797313224}]}
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1797311004,"at":1797311004,"others":null}
+live: {"state":"playing","opp":null,"since":1797313145,"at":1797313145,"others":{"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["ZachsAFK","lobby"],["wynnie","playing"]],"rooms":[{"names":["CPU_JB_Diamond","wynnie"],"wins":[7,2],"state":"playing","start":1
+live: {"state":"lobby","opp":null,"since":1797313223,"at":1797313223,"others":{"players":[["CPU_JB_Diamond","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["ZachsAFK","lobby"],["wynnie","character select"]],"rooms":[{"names":["CPU_JB_Diamond","wynnie"],"wins":[8,2],"state":"ch
+[publish] 1 games finished so far; the set is over; the last publish 2221 s ago
+[publish] publishing the games so far (1 finished)
+[publish] run 49467418850: 1 games added (GM, aeca0d38, 1 new replays)
+[publish] privacy: 1 games checked, 0 shown with the opponent's name, 1 made anonymous (1 players), 1 replays dropped
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 1)

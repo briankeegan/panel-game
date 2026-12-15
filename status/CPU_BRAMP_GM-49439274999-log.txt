@@ -1,10 +1,4 @@
-run 49439274999, as of 2026-12-15T02:30:18Z
-opponent topped out: clock 15210 stopWatch 15022 stop 0 pre-stop 95 shake 16 health 41, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 15240 stopWatch 15052 stop 0 pre-stop 65 shake 0 health 41, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 15270 stopWatch 15082 stop 0 pre-stop 35 shake 0 health 41, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 15300 stopWatch 15112 stop 0 pre-stop 5 shake 0 health 41, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 15330 stopWatch 15142 stop 0 pre-stop 0 shake 16 health 41, top rows r12=ggg000 r11=gggggg r10=gggggg
-opponent topped out: clock 15360 stopWatch 15172 stop 85 pre-stop 431 shake 0 health 41, top rows r12=ggg000 r11=gggggg r10=gggggg
+run 49439274999, as of 2026-12-15T02:32:23Z
 opponent topped out: clock 15390 stopWatch 15202 stop 85 pre-stop 401 shake 0 health 41, top rows r12=ggg000 r11=gggggg r10=gggggg
 opponent topped out: clock 15420 stopWatch 15232 stop 85 pre-stop 371 shake 0 health 41, top rows r12=ggg000 r11=gggggg r10=gggggg
 opponent topped out: clock 15450 stopWatch 15262 stop 85 pre-stop 341 shake 0 health 41, top rows r12=ggg000 r11=gggggg r10=gggggg
@@ -148,6 +142,12 @@ memory after match: rss 8375716 kB, threads 9, lua 43581 kB
 game about to start: both players are ready
 set over: the room is closed, back in the lobby
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["KillGore","lobby"],["SolVee","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["SolVee","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["SolVee","lobby"],["Yyza","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["SolVee","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Mako","lobby"],["SolVee","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["SolVee","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["SolVee","lobby"],["lobby_bot","lobby"]],"rooms":[]}
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["SolVee","lobby"]],"rooms":[]}
 --- publish (the last 30 lines) ---
 live: {"state":"playing","opp":"KillGore","since":1797301178,"at":1797301178,"others":{"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["KillGore","lobb

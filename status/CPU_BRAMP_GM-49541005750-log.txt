@@ -1,14 +1,4 @@
-run 49541005750, as of 2026-12-15T14:33:02Z
-opponent topped out: clock 1710 stopWatch 1522 stop 0 pre-stop 44 shake 42 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 1740 stopWatch 1552 stop 0 pre-stop 14 shake 12 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 1770 stopWatch 1582 stop 90 pre-stop 52 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 1800 stopWatch 1612 stop 90 pre-stop 22 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 1830 stopWatch 1642 stop 82 pre-stop 0 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 1860 stopWatch 1672 stop 52 pre-stop 0 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 1890 stopWatch 1702 stop 50 pre-stop 31 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-garbage landed: our stopWatch 1725 clock 1913, transits in flight before this frame {1725}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 1920 stopWatch 1732 stop 50 pre-stop 58 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 1950 stopWatch 1762 stop 50 pre-stop 28 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+run 49541005750, as of 2026-12-15T14:35:07Z
 opponent topped out: clock 1980 stopWatch 1792 stop 48 pre-stop 0 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 2130 stopWatch 1942 stop 0 pre-stop 0 shake 0 health 1, top rows r12=gggg00 r11=ggg000 r10=gggggg
 REPLAY {"mine":1,"settings":{"panelSource":{"shockEnabled":true,"sourceType":3,"seed":4180317},"metadata":{"ranked":false,"gameModeName":"VS","completed":false,"stageId":"pa_stages_wind","stacks":[{"publicId":12194,"name":"CPU_BRAMP_GM","stackIndex":1,"level":10,"wins":5,"characterId":"pa_characters
@@ -149,6 +139,16 @@ lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["ihmeu","lobby"],["wynnie","lobby"]],"rooms":[]}
 lobby now: {"players":[["CPU_JB_Diamond","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["ihmeu","lobby"],["wynnie","character select"]],"rooms":[{"names":["CPU_JB_Diamond","wynnie"],"wins":[0,0],"state":"character select"}]}
 lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["ihmeu","lobby"],["wynnie","playing"]],"rooms":[{"names":["CPU_JB_Diamond","wynnie"],"wins":[0,0],"state":"playing","start":1797345093}]}
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["ihmeu","lobby"],["lobby_bot","lobby"],["wynnie","playing"]],"rooms":[{"names":["CPU_JB_Diamond","wynnie"],"wins":[0,0],"state":"playing","start":1797345093}]}
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["ihmeu","lobby"],["wynnie","playing"]],"rooms":[{"names":["CPU_JB_Diamond","wynnie"],"wins":[0,0],"state":"playing","start":1797345093}]}
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["Pepinoso","lobby"],["ihmeu","lobby"],["wynnie","playing"]],"rooms":[{"names":["CPU_JB_Diamond","wynnie"],"wins":[0,0],"state":"playing","start":1797345093}]}
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","character select"],["Pepinoso","character select"],["ihmeu","lobby"],["wynnie","playing"]],"rooms":[{"names":["CPU_JB_Diamond","wynnie"],"wins":[0,0],"state":"playing","start":1797345093},{"names":["CPU_JB_
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["Pepinoso","playing"],["ihmeu","lobby"],["wynnie","playing"]],"rooms":[{"names":["CPU_JB_Diamond","wynnie"],"wins":[0,0],"state":"playing","start":1797345093},{"names":["CPU_JB_Silver","Pepinoso"
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","character select"],["Pepinoso","character select"],["ihmeu","lobby"],["wynnie","playing"]],"rooms":[{"names":["CPU_JB_Diamond","wynnie"],"wins":[0,0],"state":"playing","start":1797345093},{"names":["CPU_JB_
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["Pepinoso","lobby"],["ihmeu","lobby"],["wynnie","playing"]],"rooms":[{"names":["CPU_JB_Diamond","wynnie"],"wins":[0,0],"state":"playing","start":1797345093}]}
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["ihmeu","lobby"],["wynnie","playing"]],"rooms":[{"names":["CPU_JB_Diamond","wynnie"],"wins":[0,0],"state":"playing","start":1797345093}]}
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["Pepinoso","lobby"],["ihmeu","lobby"],["wynnie","playing"]],"rooms":[{"names":["CPU_JB_Diamond","wynnie"],"wins":[0,0],"state":"playing","start":1797345093}]}
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["Pepinoso","spectating"],["ihmeu","lobby"],["wynnie","playing"]],"rooms":[{"names":["CPU_JB_Diamond","wynnie"],"wins":[0,0],"state":"playing","start":1797345093}]}
 --- publish (the last 30 lines) ---
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] asked for the Cloudflare Pages copy

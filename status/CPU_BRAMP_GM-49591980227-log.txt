@@ -1,27 +1,4 @@
-run 49591980227, as of 2026-12-15T19:36:55Z
-opponent topped out: clock 30480 stopWatch 30292 stop 46 pre-stop 65 shake 0 health 21, top rows r12=gggggg r11=gggggg r10=0ggggg
-opponent topped out: clock 30510 stopWatch 30322 stop 46 pre-stop 35 shake 0 health 21, top rows r12=gggggg r11=gggggg r10=0ggggg
-opponent topped out: clock 30540 stopWatch 30352 stop 46 pre-stop 5 shake 0 health 21, top rows r12=gggggg r11=gggggg r10=0ggggg
-opponent topped out: clock 30570 stopWatch 30382 stop 110 pre-stop 52 shake 53 health 21, top rows r12=gggggg r11=gggggg r10=000300
-opponent topped out: clock 30600 stopWatch 30412 stop 110 pre-stop 43 shake 23 health 21, top rows r12=gggggg r11=gggggg r10=000300
-opponent topped out: clock 30750 stopWatch 30562 stop 55 pre-stop 0 shake 0 health 21, top rows r12=ggggg0 r11=gggggg r10=gggggg
-opponent topped out: clock 30780 stopWatch 30592 stop 32 pre-stop 58 shake 0 health 21, top rows r12=ggggg0 r11=gggggg r10=gggggg
-garbage landed: our stopWatch 30592 clock 30780, transits in flight before this frame {30592}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 30810 stopWatch 30622 stop 32 pre-stop 28 shake 0 health 21, top rows r12=ggggg0 r11=gggggg r10=gggggg
-opponent topped out: clock 30840 stopWatch 30652 stop 30 pre-stop 0 shake 0 health 21, top rows r12=ggggg0 r11=gggggg r10=gggggg
-opponent topped out: clock 30870 stopWatch 30682 stop 0 pre-stop 0 shake 19 health 21, top rows r12=0ggggg r11=ggggg0 r10=gggggg
-opponent topped out: clock 30900 stopWatch 30712 stop 0 pre-stop 0 shake 0 health 14, top rows r12=0ggggg r11=ggggg0 r10=gggggg
-opponent topped out: clock 30990 stopWatch 30802 stop 0 pre-stop 0 shake 0 health 18, top rows r12=0ggggg r11=ggggg0 r10=gggggg
-REPLAY {"settings":{"engineVersion":"049","rules":{"stackOverConditions":{"HEALTH":0},"stackWinConditions":[],"matchEndConditions":{"STACKS_ACTIVE":1},"matchWinRuleset":[{"GAME_OVER_CLOCK":"HIGHEST"}],"doCountdown":true,"stackSetupModifications":[]},"replayVersion":3,"garbageFlows":[{"recipients":[2
-engine rolled our stack back 0 times for late garbage this match
-match against: ihmeu
-match against id: 9257
-match over — bot won (pace: worst 0.32 frames off schedule); waiting for a rematch
-memory after match: rss 9374924 kB, threads 9, lua 43238 kB
-game about to start: both players are ready
-match opponent: ihmeu
-match start: building the match (seed nil, stage nil, opponent ?)
-match start: the match is built
+run 49591980227, as of 2026-12-15T19:38:59Z
 match start: the match is started
 match start: gambit: creating the link
 match start: gambit: the link is created
@@ -149,14 +126,30 @@ opponent topped out: clock 8940 stopWatch 8752 stop 0 pre-stop 102 shake 2 healt
 opponent topped out: clock 8970 stopWatch 8782 stop 0 pre-stop 72 shake 0 health 21, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 9000 stopWatch 8812 stop 0 pre-stop 42 shake 0 health 21, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 9030 stopWatch 8842 stop 0 pre-stop 12 shake 0 health 21, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 9060 stopWatch 8872 stop 0 pre-stop 54 shake 0 health 21, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 9090 stopWatch 8902 stop 0 pre-stop 24 shake 0 health 21, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 9120 stopWatch 8932 stop 0 pre-stop 47 shake 0 health 21, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 9150 stopWatch 8962 stop 0 pre-stop 17 shake 0 health 21, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 9180 stopWatch 8992 stop 0 pre-stop 0 shake 0 health 21, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 9210 stopWatch 9022 stop 0 pre-stop 0 shake 18 health 21, top rows r12=gggggg r11=gggggg r10=gggggg
+garbage landed: our stopWatch 9046 clock 9234, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+opponent topped out: clock 9240 stopWatch 9052 stop 0 pre-stop 53 shake 0 health 21, top rows r12=gggggg r11=gggggg r10=gggggg
+garbage landed: our stopWatch 9068 clock 9256, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+opponent topped out: clock 9270 stopWatch 9082 stop 0 pre-stop 23 shake 0 health 21, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 9330 stopWatch 9142 stop 0 pre-stop 0 shake 0 health 10, top rows r12=ggg000 r11=gggggg r10=gggggg
+REPLAY {"settings":{"engineVersion":"049","rules":{"stackOverConditions":{"HEALTH":0},"stackWinConditions":[],"matchEndConditions":{"STACKS_ACTIVE":1},"matchWinRuleset":[{"GAME_OVER_CLOCK":"HIGHEST"}],"doCountdown":true,"stackSetupModifications":[]},"replayVersion":3,"garbageFlows":[{"recipients":[2
+engine rolled our stack back 0 times for late garbage this match
+match against: ihmeu
+match against id: 9257
+match over — bot won (pace: worst 0.28 frames off schedule); waiting for a rematch
+memory after match: rss 9386580 kB, threads 9, lua 41807 kB
+game about to start: both players are ready
+set over: the room is closed, back in the lobby
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"]],"rooms":[]}
+lobby now: {"players":[["Andrej","lobby"],["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"]],"rooms":[]}
+lobby now: {"players":[["Andrej","character select"],["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","character select"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"]],"rooms":[{"names":["CPU_UP_Copper","Andrej"],"wins":
+lobby now: {"players":[["Andrej","playing"],["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"]],"rooms":[{"names":["CPU_UP_Copper","Andrej"],"wins":[0,0],"state":"pla
 --- publish (the last 30 lines) ---
-[publish] publishing the games so far (25 finished)
-live: {"state":"playing","opp":"ihmeu","since":1797361608,"at":1797361608,"others":{"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Mako","playing"]
-[publish] run 49591980227: 1 games added (GM, ed69b528, 25 new replays)
-[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
-[publish] asked for the Cloudflare Pages copy
-[publish] published (attempt 1)
-live: {"state":"lobby","opp":null,"since":1797361616,"at":1797361616,"others":{"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Mako","playing"],["Un
 [publish] 26 games finished so far; the set is over; the last publish 60 s ago
 [publish] publishing the games so far (26 finished)
 [publish] run 49591980227: 1 games added (GM, ed69b528, 26 new replays)
@@ -180,3 +173,10 @@ live: {"state":"lobby","opp":null,"since":1797363220,"at":1797363220,"others":{"
 [publish] asked for the Cloudflare Pages copy
 [publish] published (attempt 1)
 live: {"state":"playing","opp":"ihmeu","since":1797363264,"at":1797363264,"others":{"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["ihmeu","lobby"]],"ro
+live: {"state":"lobby","opp":null,"since":1797363423,"at":1797363423,"others":{"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["ihmeu","lobby"]],"rooms":
+[publish] 29 games finished so far; the set is over; the last publish 195 s ago
+[publish] publishing the games so far (29 finished)
+[publish] run 49591980227: 1 games added (GM, ed69b528, 29 new replays)
+[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 1)

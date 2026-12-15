@@ -1,9 +1,4 @@
-run 49439274999, as of 2026-12-15T02:44:47Z
-garbage landed: our stopWatch 15490 clock 15678, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 15690 stopWatch 15502 stop 85 pre-stop 101 shake 0 health 41, top rows r12=ggg000 r11=gggggg r10=gggggg
-opponent topped out: clock 15720 stopWatch 15532 stop 85 pre-stop 71 shake 0 health 41, top rows r12=ggg000 r11=gggggg r10=gggggg
-garbage landed: our stopWatch 15550 clock 15738, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 15750 stopWatch 15562 stop 85 pre-stop 41 shake 0 health 41, top rows r12=ggg000 r11=gggggg r10=gggggg
+run 49439274999, as of 2026-12-15T02:46:51Z
 opponent topped out: clock 15780 stopWatch 15592 stop 85 pre-stop 11 shake 0 health 41, top rows r12=ggg000 r11=gggggg r10=gggggg
 opponent topped out: clock 15810 stopWatch 15622 stop 66 pre-stop 0 shake 0 health 41, top rows r12=234000 r11=412123 r10=131354
 opponent topped out: clock 15840 stopWatch 15652 stop 85 pre-stop 124 shake 0 health 41, top rows r12=234000 r11=412123 r10=131354
@@ -149,6 +144,11 @@ lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["LiterallyBees","playing"],["Recnamoruen","playing"],["SolVee","lobby"]],"rooms":[{"names":["
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["LiterallyBees","character select"],["Recnamoruen","character select"],["SolVee","lobby"]],"r
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["LiterallyBees","playing"],["Recnamoruen","playing"],["SolVee","lobby"]],"rooms":[{"names":["
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["LiterallyBees","playing"],["Mako","lobby"],["Recnamoruen","playing"],["SolVee","lobby"]],"ro
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["LiterallyBees","playing"],["Recnamoruen","playing"],["SolVee","lobby"]],"rooms":[{"names":["
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["LiterallyBees","character select"],["Recnamoruen","character select"],["SolVee","lobby"]],"r
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["LiterallyBees","lobby"],["SolVee","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["SolVee","lobby"]],"rooms":[]}
 --- publish (the last 30 lines) ---
 live: {"state":"playing","opp":"KillGore","since":1797301178,"at":1797301178,"others":{"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["KillGore","lobb
 [publish] 2 games finished so far; between two games of a set; the last publish 105 s ago

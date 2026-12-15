@@ -1,9 +1,4 @@
-run 49541005750, as of 2026-12-15T13:39:01Z
-garbage landed: our stopWatch 1629 clock 1817, transits in flight before this frame {1629}, opponent copy 0 frames behind, rollbacks so far 0
-REPLAY {"mine":1,"settings":{"panelSource":{"shockEnabled":true,"sourceType":3,"seed":1430077},"metadata":{"ranked":false,"gameModeName":"VS","completed":false,"stageId":"pa_stages_water","stacks":[{"publicId":12194,"name":"CPU_BRAMP_GM","stackIndex":1,"level":10,"wins":1,"characterId":"pa_character
-engine rolled our stack back 0 times for late garbage this match
-match against: ponv
-match against id: 11771
+run 49541005750, as of 2026-12-15T13:41:06Z
 match over — bot won (pace: worst 0.17 frames off schedule); waiting for a rematch
 memory after match: rss 5789972 kB, threads 9, lua 40968 kB
 game about to start: both players are ready
@@ -149,6 +144,11 @@ lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","character select"],["SharperDev","character select"]],"rooms":[{"names":["CPU_JB_Silver","SharperDev"],"wins":[3,1],"state":"character select"}]}
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["SharperDev","lobby"]],"rooms":[]}
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["SharperDev","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","character select"],["SharperDev","character select"]],"rooms":[{"names":["CPU_JB_Silver","SharperDev"],"wins":[0,0],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["SharperDev","playing"]],"rooms":[{"names":["CPU_JB_Silver","SharperDev"],"wins":[0,0],"state":"playing","start":1797342012}]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","character select"],["SharperDev","character select"]],"rooms":[{"names":["CPU_JB_Silver","SharperDev"],"wins":[0,1],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["SharperDev","playing"]],"rooms":[{"names":["CPU_JB_Silver","SharperDev"],"wins":[0,1],"state":"playing","start":1797342055}]}
 --- publish (the last 30 lines) ---
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] asked for the Cloudflare Pages copy

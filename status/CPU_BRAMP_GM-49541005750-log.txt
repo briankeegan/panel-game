@@ -1,8 +1,4 @@
-run 49541005750, as of 2026-12-15T14:08:04Z
-match start: building the match (seed nil, stage nil, opponent ?)
-match start: the match is built
-match start: the match is started
-match start: gambit: creating the link
+run 49541005750, as of 2026-12-15T14:10:11Z
 match start: gambit: the link is created
 match start: gambit: the link is starting the match
 match start: gambit: the link has started the match
@@ -149,6 +145,10 @@ lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["ihmeu","playing"]],"rooms":[{"names":["CPU_JB_Silver","ihmeu"],"wins":[0,2],"state":"playing","start":1797343629}]}
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","character select"],["ihmeu","character select"]],"rooms":[{"names":["CPU_JB_Silver","ihmeu"],"wins":[0,3],"state":"character select"}]}
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["ihmeu","playing"]],"rooms":[{"names":["CPU_JB_Silver","ihmeu"],"wins":[0,3],"state":"playing","start":1797343669}]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","character select"],["ihmeu","character select"]],"rooms":[{"names":["CPU_JB_Silver","ihmeu"],"wins":[0,4],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["ihmeu","playing"]],"rooms":[{"names":["CPU_JB_Silver","ihmeu"],"wins":[0,4],"state":"playing","start":1797343740}]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","character select"],["ihmeu","character select"]],"rooms":[{"names":["CPU_JB_Silver","ihmeu"],"wins":[0,5],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["ihmeu","playing"]],"rooms":[{"names":["CPU_JB_Silver","ihmeu"],"wins":[0,5],"state":"playing","start":1797343777}]}
 --- publish (the last 30 lines) ---
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] asked for the Cloudflare Pages copy

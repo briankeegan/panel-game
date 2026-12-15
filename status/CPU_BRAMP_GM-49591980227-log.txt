@@ -1,7 +1,4 @@
-run 49591980227, as of 2026-12-15T20:10:08Z
-opponent topped out: clock 2160 stopWatch 1972 stop 72 pre-stop 34 shake 0 health 21, top rows r12=0gggg0 r11=gggggg r10=gggggg
-opponent topped out: clock 2190 stopWatch 2002 stop 72 pre-stop 4 shake 0 health 21, top rows r12=0gggg0 r11=gggggg r10=gggggg
-opponent topped out: clock 2220 stopWatch 2032 stop 72 pre-stop 45 shake 0 health 21, top rows r12=0gggg0 r11=gggggg r10=gggggg
+run 49591980227, as of 2026-12-15T20:12:13Z
 garbage landed: our stopWatch 2137 clock 2325, transits in flight before this frame {2155}, opponent copy 1 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 3241 clock 3429, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 3245 clock 3433, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
@@ -149,6 +146,9 @@ lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CP
 lobby now: {"players":[["CPU_JB_Diamond","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Mako","character select"]],"rooms":[{"names":["CPU_JB_Diamond","Mako"],"wins":[4,
 lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Mako","playing"]],"rooms":[{"names":["CPU_JB_Diamond","Mako"],"wins":[4,0],"state":"playin
 lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Mako","playing"],["ihmeu","lobby"]],"rooms":[{"names":["CPU_JB_Diamond","Mako"],"wins":[4,
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Mako","playing"]],"rooms":[{"names":["CPU_JB_Diamond","Mako"],"wins":[4,0],"state":"playin
+lobby now: {"players":[["CPU_JB_Diamond","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Mako","character select"]],"rooms":[{"names":["CPU_JB_Diamond","Mako"],"wins":[5,
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Mako","playing"]],"rooms":[{"names":["CPU_JB_Diamond","Mako"],"wins":[5,0],"state":"playin
 --- publish (the last 30 lines) ---
 [publish] 26 games finished so far; the set is over; the last publish 60 s ago
 [publish] publishing the games so far (26 finished)

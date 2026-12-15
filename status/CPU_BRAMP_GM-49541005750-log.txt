@@ -1,12 +1,4 @@
-run 49541005750, as of 2026-12-15T15:37:25Z
-lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["ihmeu","lobby"]],"rooms":[]}
-lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","character select"],["ihmeu","character select"]],"rooms":[{"names":["CPU_JB_Silver","ihmeu"],"wins":[0,0],"state":"character select"}]}
-lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["ihmeu","playing"]],"rooms":[{"names":["CPU_JB_Silver","ihmeu"],"wins":[0,0],"state":"playing","start":1797343992}]}
-lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["Yyza","lobby"],["ihmeu","playing"]],"rooms":[{"names":["CPU_JB_Silver","ihmeu"],"wins":[0,0],"state":"playing","start":1797343992}]}
-lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["ihmeu","playing"]],"rooms":[{"names":["CPU_JB_Silver","ihmeu"],"wins":[0,0],"state":"playing","start":1797343992}]}
-lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","character select"],["ihmeu","character select"]],"rooms":[{"names":["CPU_JB_Silver","ihmeu"],"wins":[1,0],"state":"character select"}]}
-lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["ihmeu","lobby"]],"rooms":[]}
-lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["ihmeu","lobby"],["lobby_bot","lobby"]],"rooms":[]}
+run 49541005750, as of 2026-12-15T15:39:30Z
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["ihmeu","lobby"]],"rooms":[]}
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["ihmeu","lobby"],["wynnie","lobby"]],"rooms":[]}
 lobby now: {"players":[["CPU_JB_Diamond","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["ihmeu","lobby"],["wynnie","character select"]],"rooms":[{"names":["CPU_JB_Diamond","wynnie"],"wins":[0,0],"state":"character select"}]}
@@ -149,6 +141,14 @@ lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["Mako","playing"],["Robibtas3","playing"]],"rooms":[{"names":["Mako","Robibtas3"],"wins":[2,2],"state":"playing","start":1797348972}]}
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["Mako","character select"],["Robibtas3","character select"]],"rooms":[{"names":["Mako","Robibtas3"],"wins":[3,2],"state":"character select"}]}
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["Mako","playing"],["Robibtas3","playing"]],"rooms":[{"names":["Mako","Robibtas3"],"wins":[3,2],"state":"playing","start":1797349027}]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["JamBox","lobby"],["Mako","playing"],["Robibtas3","playing"]],"rooms":[{"names":["Mako","Robibtas3"],"wins":[3,2],"state":"playing","start":1797349027}]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["Mako","playing"],["Robibtas3","playing"]],"rooms":[{"names":["Mako","Robibtas3"],"wins":[3,2],"state":"playing","start":1797349027}]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["Mako","character select"],["Robibtas3","character select"]],"rooms":[{"names":["Mako","Robibtas3"],"wins":[3,3],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["Mako","playing"],["Robibtas3","playing"]],"rooms":[{"names":["Mako","Robibtas3"],"wins":[3,3],"state":"playing","start":1797349101}]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["Mako","character select"],["Robibtas3","character select"]],"rooms":[{"names":["Mako","Robibtas3"],"wins":[4,3],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["Mako","playing"],["Robibtas3","playing"]],"rooms":[{"names":["Mako","Robibtas3"],"wins":[4,3],"state":"playing","start":1797349125}]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["Mako","character select"],["Robibtas3","character select"]],"rooms":[{"names":["Mako","Robibtas3"],"wins":[4,4],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["Mako","playing"],["Robibtas3","playing"]],"rooms":[{"names":["Mako","Robibtas3"],"wins":[4,4],"state":"playing","start":1797349150}]}
 --- publish (the last 30 lines) ---
 [publish] publishing the games so far (4 finished)
 [publish] run 49541005750: 3 games added (GM, ed69b528, 4 new replays)

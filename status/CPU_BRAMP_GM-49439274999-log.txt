@@ -1,8 +1,4 @@
-run 49439274999, as of 2026-12-15T04:19:55Z
-lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["JamBox","lobby"],["Jdawson","lobby"]],"rooms":[]}
-lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","lobby"]],"rooms":[]}
-lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","lobby"],["lobby_bot","lobby"]],"rooms":[]}
-lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","lobby"]],"rooms":[]}
+run 49439274999, as of 2026-12-15T04:21:59Z
 lobby now: {"players":[["CPU_JB_Diamond","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","character select"]],"rooms":[{"names":["CPU_JB_Diamond","Jdawson"],"wins":[0,0],"state":"characte
 lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","playing"]],"rooms":[{"names":["CPU_JB_Diamond","Jdawson"],"wins":[0,0],"state":"playing","start":179730556
 lobby now: {"players":[["CPU_JB_Diamond","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","character select"]],"rooms":[{"names":["CPU_JB_Diamond","Jdawson"],"wins":[1,0],"state":"characte
@@ -149,6 +145,10 @@ lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["JamBox","playing"],["Jdawson","playing"]],"rooms":[{"names":["JamBox","Jdawson"],"wins":[1,8],"state":"playing","start":1797308345}]}
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["JamBox","character select"],["Jdawson","character select"]],"rooms":[{"names":["JamBox","Jdawson"],"wins":[1,9],"state":"character select"}]}
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["JamBox","playing"],["Jdawson","playing"]],"rooms":[{"names":["JamBox","Jdawson"],"wins":[1,9],"state":"playing","start":1797308394}]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["JamBox","character select"],["Jdawson","character select"]],"rooms":[{"names":["JamBox","Jdawson"],"wins":[1,10],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["JamBox","playing"],["Jdawson","playing"]],"rooms":[{"names":["JamBox","Jdawson"],"wins":[1,10],"state":"playing","start":1797308441}]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["JamBox","character select"],["Jdawson","character select"]],"rooms":[{"names":["JamBox","Jdawson"],"wins":[1,11],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["JamBox","playing"],["Jdawson","playing"]],"rooms":[{"names":["JamBox","Jdawson"],"wins":[1,11],"state":"playing","start":1797308467}]}
 --- publish (the last 30 lines) ---
 live: {"state":"playing","opp":"KillGore","since":1797301178,"at":1797301178,"others":{"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["KillGore","lobb
 [publish] 2 games finished so far; between two games of a set; the last publish 105 s ago

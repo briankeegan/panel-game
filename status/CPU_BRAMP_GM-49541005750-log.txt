@@ -1,10 +1,4 @@
-run 49541005750, as of 2026-12-15T14:06:00Z
-match against: ponv
-match against id: 11771
-match over — bot won (pace: worst 0.19 frames off schedule); waiting for a rematch
-memory after match: rss 6009552 kB, threads 9, lua 41267 kB
-game about to start: both players are ready
-match opponent: ponv
+run 49541005750, as of 2026-12-15T14:08:04Z
 match start: building the match (seed nil, stage nil, opponent ?)
 match start: the match is built
 match start: the match is started
@@ -149,6 +143,12 @@ lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["ihmeu","lobby"]],"rooms":[]}
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","character select"],["ihmeu","character select"]],"rooms":[{"names":["CPU_JB_Silver","ihmeu"],"wins":[0,0],"state":"character select"}]}
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["ihmeu","playing"]],"rooms":[{"names":["CPU_JB_Silver","ihmeu"],"wins":[0,0],"state":"playing","start":1797343512}]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","character select"],["ihmeu","character select"]],"rooms":[{"names":["CPU_JB_Silver","ihmeu"],"wins":[0,1],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["ihmeu","playing"]],"rooms":[{"names":["CPU_JB_Silver","ihmeu"],"wins":[0,1],"state":"playing","start":1797343583}]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","character select"],["ihmeu","character select"]],"rooms":[{"names":["CPU_JB_Silver","ihmeu"],"wins":[0,2],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["ihmeu","playing"]],"rooms":[{"names":["CPU_JB_Silver","ihmeu"],"wins":[0,2],"state":"playing","start":1797343629}]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","character select"],["ihmeu","character select"]],"rooms":[{"names":["CPU_JB_Silver","ihmeu"],"wins":[0,3],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["ihmeu","playing"]],"rooms":[{"names":["CPU_JB_Silver","ihmeu"],"wins":[0,3],"state":"playing","start":1797343669}]}
 --- publish (the last 30 lines) ---
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] asked for the Cloudflare Pages copy

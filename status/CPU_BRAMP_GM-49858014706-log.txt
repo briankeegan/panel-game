@@ -1,6 +1,4 @@
-run 49858014706, as of 2026-12-16T20:58:40Z
-opponent topped out: clock 2760 stopWatch 2572 stop 90 pre-stop 0 shake 56 health 51, top rows r12=ggg000 r11=gggggg r10=gggggg
-opponent topped out: clock 2790 stopWatch 2602 stop 65 pre-stop 72 shake 26 health 51, top rows r12=ggg000 r11=gggggg r10=gggggg
+run 49858014706, as of 2026-12-16T21:00:45Z
 garbage landed: our stopWatch 2619 clock 2807, transits in flight before this frame {2619}, opponent copy 1 frames behind, rollbacks so far 0
 opponent topped out: clock 2820 stopWatch 2632 stop 65 pre-stop 42 shake 0 health 51, top rows r12=ggg000 r11=gggggg r10=gggggg
 opponent topped out: clock 2850 stopWatch 2662 stop 65 pre-stop 12 shake 0 health 51, top rows r12=ggg000 r11=gggggg r10=gggggg
@@ -149,6 +147,8 @@ lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["miezekatze89","playing"]],"rooms":[{"names":["CPU_UP_Copper","miezekatze89"],"wins":[1,3],
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","character select"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["miezekatze89","character select"]],"rooms":[{"names":["CPU_UP_Copper","miezekatze
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["miezekatze89","playing"]],"rooms":[{"names":["CPU_UP_Copper","miezekatze89"],"wins":[2,3],
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","character select"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["miezekatze89","character select"]],"rooms":[{"names":["CPU_UP_Copper","miezekatze
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["miezekatze89","playing"]],"rooms":[{"names":["CPU_UP_Copper","miezekatze89"],"wins":[2,4],
 --- publish (the last 30 lines) ---
 [publish] published (attempt 1)
 live: {"state":"lobby","opp":null,"since":1797453772,"at":1797453772,"others":{"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","lobby"],["mieze

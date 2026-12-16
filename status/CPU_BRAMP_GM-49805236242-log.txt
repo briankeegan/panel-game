@@ -1,6 +1,4 @@
-run 49805236242, as of 2026-12-16T15:57:54Z
-opponent topped out: clock 6180 stopWatch 5992 stop 22 pre-stop 85 shake 0 health 1, top rows r12=000ggg r11=gggggg r10=gggggg
-garbage landed: our stopWatch 6001 clock 6189, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+run 49805236242, as of 2026-12-16T15:59:59Z
 opponent topped out: clock 6210 stopWatch 6022 stop 22 pre-stop 55 shake 0 health 1, top rows r12=000ggg r11=gggggg r10=gggggg
 opponent topped out: clock 6240 stopWatch 6052 stop 22 pre-stop 25 shake 0 health 1, top rows r12=000ggg r11=gggggg r10=gggggg
 opponent topped out: clock 6300 stopWatch 6112 stop 60 pre-stop 96 shake 43 health 1, top rows r12=gggggg r11=000ggg r10=gggggg
@@ -149,6 +147,8 @@ lobby now: {"players":[["Bowser","character select"],["CPU_JB_Diamond","lobby"],
 lobby now: {"players":[["Bowser","playing"],["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["javi","playing"]],"rooms":[{"names":["Bowser","javi"],"wins":[2,1],"sta
 lobby now: {"players":[["Bowser","character select"],["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["javi","character select"]],"rooms":[{"names":["Bowser","javi"]
 lobby now: {"players":[["Bowser","playing"],["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["javi","playing"]],"rooms":[{"names":["Bowser","javi"],"wins":[3,1],"sta
+lobby now: {"players":[["Bowser","character select"],["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["javi","character select"]],"rooms":[{"names":["Bowser","javi"]
+lobby now: {"players":[["Bowser","playing"],["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["javi","playing"]],"rooms":[{"names":["Bowser","javi"],"wins":[4,1],"sta
 --- publish (the last 30 lines) ---
 [publish] 7 games finished so far; between two games of a set; the last publish 75 s ago
 [publish] publishing the games so far (7 finished)

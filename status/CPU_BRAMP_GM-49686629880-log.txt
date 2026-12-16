@@ -1,10 +1,4 @@
-run 49686629880, as of 2026-12-16T01:19:33Z
-garbage landed: our stopWatch 9812 clock 10000, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 10095 clock 10283, transits in flight before this frame {10119}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 10099 clock 10287, transits in flight before this frame {10119}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 10591 clock 10779, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 10595 clock 10783, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 10656 clock 10844, transits in flight before this frame {10714}, opponent copy 1 frames behind, rollbacks so far 0
+run 49686629880, as of 2026-12-16T01:21:37Z
 opponent topped out: clock 10860 stopWatch 10672 stop 32 pre-stop 112 shake 64 health 1, top rows r12=gggggg r11=gggggg r10=000ggg
 opponent topped out: clock 10890 stopWatch 10702 stop 32 pre-stop 82 shake 34 health 1, top rows r12=gggggg r11=gggggg r10=000ggg
 opponent topped out: clock 10920 stopWatch 10732 stop 32 pre-stop 52 shake 4 health 1, top rows r12=gggggg r11=gggggg r10=000ggg
@@ -149,6 +143,12 @@ lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","character select"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["DeluxeFlame","playing"],["Dexirian","playing"],["Jdawson","playing"],["Mako","spe
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["DeluxeFlame","playing"],["Dexirian","playing"],["Jdawson","playing"],["Mako","spectating"]
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["DeluxeFlame","character select"],["Dexirian","playing"],["Jdawson","playing"],["Mako","spe
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["DeluxeFlame","playing"],["Dexirian","playing"],["Jdawson","playing"],["Mako","spectating"]
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["DeluxeFlame","character select"],["Dexirian","playing"],["Jdawson","playing"],["Mako","spe
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["DeluxeFlame","playing"],["Dexirian","playing"],["Jdawson","playing"],["Mako","spectating"]
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["DeluxeFlame","playing"],["Dexirian","character select"],["Jdawson","character select"],["M
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["DeluxeFlame","playing"],["Dexirian","playing"],["Jdawson","playing"],["Mako","spectating"]
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","character select"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["DeluxeFlame","playing"],["Dexirian","playing"],["Jdawson","playing"],["Mako","spe
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1797382353,"at":1797382353,"others":null}
 live: {"state":"playing","opp":"Yyza","since":1797382361,"at":1797382361,"others":{"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","lobby"],["

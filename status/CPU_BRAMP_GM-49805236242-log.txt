@@ -1,7 +1,4 @@
-run 49805236242, as of 2026-12-16T16:52:03Z
-opponent topped out: clock 6660 stopWatch 6472 stop 57 pre-stop 0 shake 61 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 6690 stopWatch 6502 stop 43 pre-stop 330 shake 31 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-garbage landed: our stopWatch 6515 clock 6703, transits in flight before this frame {6530}, opponent copy 1 frames behind, rollbacks so far 0
+run 49805236242, as of 2026-12-16T16:54:08Z
 opponent topped out: clock 6720 stopWatch 6532 stop 43 pre-stop 300 shake 1 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 6750 stopWatch 6562 stop 43 pre-stop 270 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 6780 stopWatch 6592 stop 43 pre-stop 240 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
@@ -149,6 +146,9 @@ lobby now: {"players":[["Bowser","lobby"],["CPU_JB_Diamond","lobby"],["CPU_JB_Go
 lobby now: {"players":[["Bowser","lobby"],["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["javi","lobby"],["sigmund_sph_lv10","lobby"]],"rooms":[]}
 lobby now: {"players":[["Bowser","lobby"],["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["javi","character select"],["sigmund_sph_lv10","character select"]],"rooms
 lobby now: {"players":[["Bowser","lobby"],["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["javi","playing"],["sigmund_sph_lv10","playing"]],"rooms":[{"names":["javi
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["javi","playing"],["sigmund_sph_lv10","playing"]],"rooms":[{"names":["javi","sigmund_sph_lv10
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["javi","character select"],["sigmund_sph_lv10","character select"]],"rooms":[{"names":["javi"
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["javi","playing"],["sigmund_sph_lv10","playing"]],"rooms":[{"names":["javi","sigmund_sph_lv10
 --- publish (the last 30 lines) ---
 [publish] 7 games finished so far; between two games of a set; the last publish 75 s ago
 [publish] publishing the games so far (7 finished)

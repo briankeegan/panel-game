@@ -1,15 +1,4 @@
-run 49721806128, as of 2026-12-16T09:08:34Z
-opponent topped out: clock 12060 stopWatch 11872 stop 0 pre-stop 39 shake 0 health 106, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 12090 stopWatch 11902 stop 180 pre-stop 89 shake 0 health 106, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 12120 stopWatch 11932 stop 180 pre-stop 59 shake 0 health 106, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 12150 stopWatch 11962 stop 180 pre-stop 29 shake 0 health 106, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 12180 stopWatch 11992 stop 179 pre-stop 0 shake 0 health 106, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 12210 stopWatch 12022 stop 149 pre-stop 0 shake 43 health 106, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 12240 stopWatch 12052 stop 119 pre-stop 0 shake 13 health 106, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 12270 stopWatch 12082 stop 114 pre-stop 66 shake 0 health 106, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 12300 stopWatch 12112 stop 114 pre-stop 36 shake 0 health 106, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 12330 stopWatch 12142 stop 114 pre-stop 6 shake 0 health 106, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 12360 stopWatch 12172 stop 90 pre-stop 0 shake 37 health 121, top rows r12=gggggg r11=gggggg r10=gggggg
+run 49721806128, as of 2026-12-16T09:10:39Z
 opponent topped out: clock 12390 stopWatch 12202 stop 60 pre-stop 0 shake 7 health 121, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 12420 stopWatch 12232 stop 30 pre-stop 0 shake 0 health 121, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 12450 stopWatch 12262 stop 13 pre-stop 132 shake 0 health 121, top rows r12=gggggg r11=gggggg r10=gggggg
@@ -149,9 +138,18 @@ lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"]],"rooms":[]}
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["lobby_bot","lobby"]],"rooms":[]}
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Mastershadow","lobby"]],"rooms":[]}
+game about to start: both players are ready
+match opponent: Mastershadow
+match start: building the match (seed nil, stage nil, opponent ?)
+match start: the match is built
+match start: the match is started
+match start: gambit: creating the link
+match start: gambit: the link is created
+match start: gambit: the link is starting the match
+match start: gambit: the link has started the match
+both ready — match starting
 --- publish (the last 30 lines) ---
-[publish] 16 games finished so far; between two games of a set; the last publish 376 s ago
-[publish] publishing the games so far (16 finished)
 [publish] run 49721806128: 1 games added (GM, ed69b528, 16 new replays)
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] asked for the Cloudflare Pages copy
@@ -180,3 +178,5 @@ live: {"state":"lobby","opp":null,"since":1797410140,"at":1797410140,"others":{"
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] asked for the Cloudflare Pages copy
 [publish] published (attempt 1)
+live: {"state":"playing","opp":"Mastershadow","since":1797412234,"at":1797412234,"others":{"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Mastershadow"
+live: this bot is leaving; the next one reports

@@ -1,10 +1,4 @@
-run 49760062342, as of 2026-12-16T10:58:24Z
-garbage landed: our stopWatch 10585 clock 10773, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 10860 stopWatch 10672 stop 11 pre-stop 78 shake 64 health 1, top rows r12=gggggg r11=gggggg r10=0gggg0
-opponent topped out: clock 10860 stopWatch 10672 stop 11 pre-stop 78 shake 64 health 1, top rows r12=gggggg r11=gggggg r10=0gggg0
-opponent topped out: clock 10890 stopWatch 10702 stop 11 pre-stop 48 shake 34 health 1, top rows r12=gggggg r11=gggggg r10=0gggg0
-opponent topped out: clock 10890 stopWatch 10702 stop 11 pre-stop 48 shake 34 health 1, top rows r12=gggggg r11=gggggg r10=0gggg0
-opponent topped out: clock 10920 stopWatch 10732 stop 11 pre-stop 54 shake 4 health 1, top rows r12=gggggg r11=gggggg r10=0gggg0
+run 49760062342, as of 2026-12-16T11:00:29Z
 garbage landed: our stopWatch 10816 clock 11004, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 10842 clock 11030, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
 opponent topped out: clock 11160 stopWatch 10972 stop 60 pre-stop 61 shake 0 health 1, top rows r12=00gggg r11=000ggg r10=gggggg
@@ -149,6 +143,12 @@ lobby now: {"players":[["Andrej","character select"],["CPU_JB_Diamond","playing"
 lobby now: {"players":[["Andrej","playing"],["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Mastershadow","playing"]],"rooms":[{"names":["CPU_JB_Diamond","Mast
 lobby now: {"players":[["Andrej","playing"],["CPU_JB_Diamond","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Mastershadow","character select"]],"rooms":[{"names":["CPU
 lobby now: {"players":[["Andrej","playing"],["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Mastershadow","lobby"]],"rooms":[{"names":["CPU_UP_Bronze","Andrej"],
+lobby now: {"players":[["Andrej","playing"],["CPU_JB_Diamond","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Mastershadow","character select"]],"rooms":[{"names":["CPU
+lobby now: {"players":[["Andrej","playing"],["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Mastershadow","playing"]],"rooms":[{"names":["CPU_JB_Diamond","Mast
+lobby now: {"players":[["Andrej","character select"],["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","character select"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Mastershadow","playing"]],"rooms":[{"names":["CPU
+lobby now: {"players":[["Andrej","lobby"],["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Mastershadow","playing"]],"rooms":[{"names":["CPU_JB_Diamond","Mastersh
+lobby now: {"players":[["Andrej","character select"],["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Mastershadow","playing"]],"rooms":[{"names":["Andrej"],"wins
+lobby now: {"players":[["Andrej","playing"],["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Mastershadow","playing"]],"rooms":[{"names":["Andrej"],"wins":[0],"st
 --- publish (the last 30 lines) ---
 [publish] 2 games finished so far; between two games of a set; the last publish 525 s ago
 [publish] publishing the games so far (2 finished)

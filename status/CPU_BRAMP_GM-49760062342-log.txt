@@ -1,6 +1,4 @@
-run 49760062342, as of 2026-12-16T10:50:04Z
-garbage landed: our stopWatch 10138 clock 10326, transits in flight before this frame {10141}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 10142 clock 10330, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+run 49760062342, as of 2026-12-16T10:52:10Z
 opponent topped out: clock 10380 stopWatch 10192 stop 90 pre-stop 28 shake 66 health 1, top rows r12=gggggg r11=gggggg r10=040000
 opponent topped out: clock 10410 stopWatch 10222 stop 90 pre-stop 60 shake 36 health 1, top rows r12=gggggg r11=gggggg r10=040000
 opponent topped out: clock 10440 stopWatch 10252 stop 90 pre-stop 30 shake 42 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
@@ -149,6 +147,8 @@ lobby now: {"players":[["CPU_JB_Diamond","character select"],["CPU_JB_Gold","lob
 lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Mastershadow","playing"]],"rooms":[{"names":["CPU_JB_Diamond","Mastershadow"],"wins":[7,8]
 lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Mastershadow","playing"],["lobby_bot","lobby"]],"rooms":[{"names":["CPU_JB_Diamond","Maste
 lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Mastershadow","playing"]],"rooms":[{"names":["CPU_JB_Diamond","Mastershadow"],"wins":[7,8]
+lobby now: {"players":[["CPU_JB_Diamond","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Mastershadow","character select"]],"rooms":[{"names":["CPU_JB_Diamond","Mastersha
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Mastershadow","playing"]],"rooms":[{"names":["CPU_JB_Diamond","Mastershadow"],"wins":[8,8]
 --- publish (the last 30 lines) ---
 [publish] 2 games finished so far; between two games of a set; the last publish 525 s ago
 [publish] publishing the games so far (2 finished)

@@ -1,11 +1,4 @@
-run 49805236242, as of 2026-12-16T16:49:59Z
-opponent topped out: clock 6480 stopWatch 6292 stop 50 pre-stop 0 shake 13 health 1, top rows r12=gggggg r11=gggggg r10=gggg00
-opponent topped out: clock 6510 stopWatch 6322 stop 60 pre-stop 42 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggg00
-opponent topped out: clock 6540 stopWatch 6352 stop 60 pre-stop 12 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggg00
-opponent topped out: clock 6570 stopWatch 6382 stop 90 pre-stop 57 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggg00
-opponent topped out: clock 6600 stopWatch 6412 stop 90 pre-stop 27 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggg00
-garbage landed: our stopWatch 6437 clock 6625, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 6630 stopWatch 6442 stop 87 pre-stop 0 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggg00
+run 49805236242, as of 2026-12-16T16:52:03Z
 opponent topped out: clock 6660 stopWatch 6472 stop 57 pre-stop 0 shake 61 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 6690 stopWatch 6502 stop 43 pre-stop 330 shake 31 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 garbage landed: our stopWatch 6515 clock 6703, transits in flight before this frame {6530}, opponent copy 1 frames behind, rollbacks so far 0
@@ -149,6 +142,13 @@ lobby now: {"players":[["Bowser","character select"],["CPU_JB_Diamond","lobby"],
 lobby now: {"players":[["Bowser","playing"],["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Mako","spectating"],["javi","playing"],["sigmund_sph_lv10","spectating"
 lobby now: {"players":[["Bowser","character select"],["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Mako","spectating"],["javi","character select"],["sigmund_sph_
 lobby now: {"players":[["Bowser","playing"],["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Mako","spectating"],["javi","playing"],["sigmund_sph_lv10","spectating"
+lobby now: {"players":[["Bowser","character select"],["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Mako","spectating"],["javi","character select"],["sigmund_sph_
+lobby now: {"players":[["Bowser","character select"],["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Mako","spectating"],["javi","character select"],["sigmund_sph_
+lobby now: {"players":[["Bowser","character select"],["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Mako","spectating"],["javi","character select"],["sigmund_sph_
+lobby now: {"players":[["Bowser","lobby"],["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Mako","lobby"],["javi","lobby"],["sigmund_sph_lv10","lobby"]],"rooms":[]}
+lobby now: {"players":[["Bowser","lobby"],["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["javi","lobby"],["sigmund_sph_lv10","lobby"]],"rooms":[]}
+lobby now: {"players":[["Bowser","lobby"],["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["javi","character select"],["sigmund_sph_lv10","character select"]],"rooms
+lobby now: {"players":[["Bowser","lobby"],["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["javi","playing"],["sigmund_sph_lv10","playing"]],"rooms":[{"names":["javi
 --- publish (the last 30 lines) ---
 [publish] 7 games finished so far; between two games of a set; the last publish 75 s ago
 [publish] publishing the games so far (7 finished)

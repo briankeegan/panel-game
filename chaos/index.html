@@ -1169,6 +1169,10 @@ html.set-chaos #sec-brain, html.set-chaos .gs-nav a[href="#sec-brain"] { display
     const isTA = (g) => g.mode === 'Time attack' || (g.secs >= 118 && g.secs <= 126 && g.gr === 0 && !g.gk && !g.gch);
     const games = gd.data.map((g, i) => { const o = Object.assign({ idx: i }, g); if (isTA(o)) { o.mode = 'Time attack'; if (o.res === 'W' || o.res === 'L') o.res = 'T' + o.res; } return o; });
     const vers = vd.data.map((v, i) => Object.assign({ order: i }, v));
+    // CPU_BRAMP_GM's builds all carry the bot's one label, "GM" (no number in its name since 2026-12-10): told apart here by build number,
+    // in the order they started, and the day (UTC) -- GM 1 · Dec 10, GM 2 · Dec 11, ... (the commit itself is not in the public data)
+    { let k = 0; vers.slice().sort((x, y) => String(x.start || '').localeCompare(String(y.start || ''))).forEach((v) => {
+      if (v.label === 'GM') { k += 1; v.label = 'GM ' + k + (v.start ? ' · ' + d3.utcFormat('%b %-d')(new Date(v.start)) : ''); } }); }
     const vBy = new Map(vers.map((v) => [v.sha, v]));
     const vLabel = (sha) => (vBy.get(sha) || {}).label || sha; VLBL = vLabel; VSTART = (sha) => (vBy.get(sha) || {}).start || '';
     const pickedV = vBy.get(ver);

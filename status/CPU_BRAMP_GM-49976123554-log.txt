@@ -1,11 +1,4 @@
-run 49976123554, as of 2026-12-17T07:14:39Z
-garbage landed: our stopWatch 5747 clock 5935, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 5889 clock 6077, transits in flight before this frame {5889}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 6180 stopWatch 5992 stop 60 pre-stop 0 shake 37 health 1, top rows r12=ggggg0 r11=ggg000 r10=gggggg
-opponent topped out: clock 6180 stopWatch 5992 stop 60 pre-stop 0 shake 37 health 1, top rows r12=ggggg0 r11=ggg000 r10=gggggg
-opponent topped out: clock 6210 stopWatch 6022 stop 45 pre-stop 268 shake 7 health 1, top rows r12=ggggg0 r11=ggg000 r10=gggggg
-opponent topped out: clock 6240 stopWatch 6052 stop 45 pre-stop 238 shake 0 health 1, top rows r12=ggggg0 r11=ggg000 r10=gggggg
-opponent topped out: clock 6270 stopWatch 6082 stop 45 pre-stop 208 shake 0 health 1, top rows r12=ggggg0 r11=ggg000 r10=gggggg
+run 49976123554, as of 2026-12-17T07:16:43Z
 opponent topped out: clock 6300 stopWatch 6112 stop 45 pre-stop 178 shake 0 health 1, top rows r12=ggggg0 r11=ggg000 r10=gggggg
 opponent topped out: clock 6330 stopWatch 6142 stop 45 pre-stop 148 shake 0 health 1, top rows r12=ggggg0 r11=ggg000 r10=gggggg
 opponent topped out: clock 6360 stopWatch 6172 stop 45 pre-stop 118 shake 0 health 1, top rows r12=ggggg0 r11=ggg000 r10=gggggg
@@ -149,6 +142,13 @@ lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","playing"],["CP
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Union","playing"]],"rooms":[{"names":["CPU_JB_Gold","Union"],"wins":[7,1],"state":"playing
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","character select"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Union","character select"]],"rooms":[{"names":["CPU_JB_Gold","Union"],"wins":[8,1
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Union","playing"]],"rooms":[{"names":["CPU_JB_Gold","Union"],"wins":[8,1],"state":"playing
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","character select"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Union","character select"]],"rooms":[{"names":["CPU_JB_Gold","Union"],"wins":[9,1
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Union","playing"]],"rooms":[{"names":["CPU_JB_Gold","Union"],"wins":[9,1],"state":"playing
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Union","playing"],["lobby_bot","lobby"]],"rooms":[{"names":["CPU_JB_Gold","Union"],"wins":
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Union","playing"]],"rooms":[{"names":["CPU_JB_Gold","Union"],"wins":[9,1],"state":"playing
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","character select"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Union","character select"]],"rooms":[{"names":["CPU_JB_Gold","Union"],"wins":[10,
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Union","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"]],"rooms":[]}
 --- publish (the last 30 lines) ---
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] asked for the Cloudflare Pages copy

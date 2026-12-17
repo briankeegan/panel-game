@@ -1,16 +1,4 @@
-run 49953064781, as of 2026-12-17T03:24:22Z
-garbage landed: our stopWatch 1905 clock 2093, transits in flight before this frame {1905}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 2556 clock 2744, transits in flight before this frame {2556}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 2940 clock 3128, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 2945 clock 3133, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 3240 stopWatch 3052 stop 60 pre-stop 136 shake 53 health 1, top rows r12=gggggg r11=gggggg r10=0ggggg
-opponent topped out: clock 3270 stopWatch 3082 stop 60 pre-stop 106 shake 23 health 1, top rows r12=gggggg r11=gggggg r10=0ggggg
-opponent topped out: clock 3300 stopWatch 3112 stop 60 pre-stop 76 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=0ggggg
-opponent topped out: clock 3330 stopWatch 3142 stop 60 pre-stop 46 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=0ggggg
-opponent topped out: clock 3360 stopWatch 3172 stop 60 pre-stop 16 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=0ggggg
-opponent topped out: clock 3390 stopWatch 3202 stop 92 pre-stop 94 shake 69 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 3420 stopWatch 3232 stop 92 pre-stop 64 shake 39 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 3450 stopWatch 3262 stop 92 pre-stop 34 shake 9 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+run 49953064781, as of 2026-12-17T03:26:27Z
 opponent topped out: clock 3480 stopWatch 3292 stop 92 pre-stop 4 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 3510 stopWatch 3322 stop 98 pre-stop 41 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 3540 stopWatch 3352 stop 98 pre-stop 11 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
@@ -149,6 +137,18 @@ lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","character select"],["Jdawson","playing"],["Mastershadow","character select"],["Sp
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","lobby"],["Jdawson","playing"],["Mastershadow","lobby"],["Spyda1221","playing"],["
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","lobby"],["Jdawson","playing"],["Mastershadow","spectating"],["Spyda1221","playing
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","lobby"],["Jdawson","playing"],["Mastershadow","lobby"],["Spyda1221","playing"],["
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","lobby"],["Jdawson","playing"],["Spyda1221","playing"],["keroma","playing"],["tubu
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","lobby"],["Jdawson","playing"],["Spyda1221","playing"],["keroma","character select
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","lobby"],["Jdawson","character select"],["Spyda1221","character select"],["keroma"
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","lobby"],["Jdawson","playing"],["Spyda1221","playing"],["keroma","character select
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","lobby"],["Jdawson","playing"],["Spyda1221","playing"],["keroma","playing"],["tubu
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","lobby"],["Jdawson","character select"],["Spyda1221","character select"],["keroma"
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","lobby"],["Jdawson","playing"],["Spyda1221","playing"],["keroma","playing"],["tubu
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","lobby"],["Jdawson","playing"],["Spyda1221","playing"],["keroma","playing"],["lobb
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","lobby"],["Jdawson","playing"],["Spyda1221","playing"],["keroma","playing"],["tubu
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","lobby"],["Jdawson","character select"],["Spyda1221","character select"],["keroma"
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","lobby"],["Jdawson","playing"],["Spyda1221","playing"],["keroma","playing"],["tubu
 --- publish (the last 30 lines) ---
 [publish] publishing the games so far (2 finished)
 live: {"state":"lobby","opp":null,"since":1797477231,"at":1797477231,"others":{"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","playing"],["Jd

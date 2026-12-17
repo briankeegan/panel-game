@@ -7,15 +7,26 @@
   const P = { ver: '', opp: '', minn: 10 }, fns = [], cache = {};
   const SET = ((/^\/([a-z0-9-]+)\/(?:index\.html)?$/.exec(location.pathname) || [])[1] || 'ranmaru');
   document.documentElement.classList.add('set-' + SET);   // (each set's colours: page.html, html.set-<name>; set before anything draws)
-  const base = fetch(SET === 'ranmaru' ? 'data-base.txt' : '../data-base.txt', { cache: 'no-store' }).then((r) => (r.ok ? r.text() : '')).then((t) => (/^https:\/\/[^\s<]+$/.test(t.trim()) ? t.trim().replace(/\/?$/, '/') : (SET === 'ranmaru' ? 'data/' : '../data/'))).catch(() => (SET === 'ranmaru' ? 'data/' : '../data/'))
+  // (where the data is, read again until it is read once: a failed read of data-base.txt used to fall back to data/ on the page's own
+  // site, which answers with the page itself, and every list failed for the rest of the visit)
+  let baseP = null;
+  const readBase = () => fetch(SET === 'ranmaru' ? 'data-base.txt' : '../data-base.txt', { cache: 'no-store' }).then((r) => (r.ok ? r.text() : Promise.reject(new Error('data-base.txt ' + r.status))))
+    .then((t) => (/^https:\/\/[^\s<]+$/.test(t.trim()) ? t.trim().replace(/\/?$/, '/') : (SET === 'ranmaru' ? 'data/' : '../data/')))
     .then((b) => (SET === 'ranmaru' ? b : b + SET + '/'));
+  const getBase = () => (baseP = baseP || readBase().catch((e) => { baseP = null; throw e; }));
+  const base = getBase().catch(() => (SET === 'ranmaru' ? 'data/' : '../data/'));
   const name = (id) => (id === 'games' || id === 'versions') ? id + '.json' : id + '.json.gz';
   const seen = {};   // the text each file had when last read: a re-read that finds the same text changes nothing
-  async function load(id, again) {
+  // A FAILED FIRST READ IS TRIED AGAIN AT ONCE, quietly (1, 3, 6, 12, 20 s), before the page says it did not load: one dropped
+  // request, or the data copy being replaced on Cloudflare (it is, after every game), no longer leaves the page saying so.
+  const RETRY = [1000, 3000, 6000, 12000, 20000];
+  async function load(id, again, tries) {
+    tries = tries || 0;
     try {
       // (no-store: a game finished a minute ago is on the page at the next load, not after a cache expires. A re-read asks with the file's
       // ETag instead, no-cache: an unchanged file is a 304 and costs nothing)
-      const url = (await base) + name(id), r = await fetch(url, { cache: again ? 'no-cache' : 'no-store' });
+      const b = await getBase(); window.__dataBase = b;
+      const url = b + name(id), r = await fetch(url, { cache: again ? 'no-cache' : 'no-store' });
       if (again && !r.ok) return;   // (a failed re-read keeps what the page has)
       // a set with no games yet has no folder at all: its lists are empty, not an error (Ranmaru's data/ always exists)
       if (r.status === 404 && SET !== 'ranmaru' && (id === 'games' || id === 'versions')) { cache[id] = { status: 'ok', data: [] }; fns.forEach((f) => f()); return; }
@@ -25,7 +36,11 @@
       else text = await r.text();
       if (again && text === seen[id]) return;
       seen[id] = text; cache[id] = { status: 'ok', data: JSON.parse(text) };
-    } catch (e) { console.error(e); if (again) return; cache[id] = { status: 'error', data: [] }; }
+    } catch (e) {
+      console.error(e); if (again) return;
+      if (tries < RETRY.length) { cache[id] = { status: 'loading', data: [] }; setTimeout(() => load(id, false, tries + 1), RETRY[tries]); return; }
+      cache[id] = { status: 'error', data: [] };
+    }
     fns.forEach((f) => f());
   }
   window.dash = {
@@ -38,7 +53,7 @@
     // read the page's lists again (games, versions): the page redraws only when one of them changed
     // (a list that failed to load is tried again too, as a fresh load: a page left empty by one failed read fills in when looked at again)
     refresh: () => Promise.all(['games', 'versions'].filter((id) => cache[id] && cache[id].status !== 'loading').map((id) => load(id, cache[id].status === 'ok'))),
-    dataBase: () => base,
+    dataBase: () => getBase().catch(() => base),
     set: SET,
   };
   base.then((b) => { window.__dataBase = b; });   // (for the page's own links to a replay file)

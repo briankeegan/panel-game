@@ -1,11 +1,4 @@
-run 49953064781, as of 2026-12-17T03:18:10Z
-opponent topped out: clock 3450 stopWatch 3262 stop 20 pre-stop 0 shake 15 health 1, top rows r12=gggggg r11=043525 r10=gggggg
-REPLAY {"settings":{"engineVersion":"049","rules":{"stackOverConditions":{"HEALTH":0},"doCountdown":true,"matchEndConditions":{"STACKS_ACTIVE":1},"stackWinConditions":[],"stackSetupModifications":[],"matchWinRuleset":[{"GAME_OVER_CLOCK":"HIGHEST"}]},"replayVersion":3,"garbageFlows":[{"source":1,"rec
-engine rolled our stack back 0 times for late garbage this match
-match against: Spyda1221
-match against id: 6775
-match over — bot won (pace: worst 0.21 frames off schedule); waiting for a rematch
-memory after match: rss 6920004 kB, threads 9, lua 42655 kB
+run 49953064781, as of 2026-12-17T03:20:14Z
 game about to start: both players are ready
 match opponent: Spyda1221
 match start: building the match (seed nil, stage nil, opponent ?)
@@ -149,6 +142,13 @@ game about to start: both players are ready
 set over: the room is closed, back in the lobby
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","playing"],["Jdawson","lobby"],["Mastershadow","playing"],["Spyda1221","lobby"],["
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","playing"],["Jdawson","character select"],["Mastershadow","playing"],["Spyda1221",
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","playing"],["Jdawson","playing"],["Mastershadow","playing"],["Spyda1221","playing"
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","character select"],["Jdawson","playing"],["Mastershadow","character select"],["Sp
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","playing"],["Jdawson","playing"],["Mastershadow","playing"],["Spyda1221","playing"
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","playing"],["Jdawson","playing"],["Mastershadow","playing"],["Spyda1221","playing"
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","playing"],["Jdawson","playing"],["Mastershadow","playing"],["Spyda1221","playing"
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","playing"],["Jdawson","character select"],["Mastershadow","playing"],["Spyda1221",
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","playing"],["Jdawson","playing"],["Mastershadow","playing"],["Spyda1221","playing"
 --- publish (the last 30 lines) ---
 [publish] publishing the games so far (2 finished)
 live: {"state":"lobby","opp":null,"since":1797477231,"at":1797477231,"others":{"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dexirian","playing"],["Jd

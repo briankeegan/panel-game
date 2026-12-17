@@ -1,8 +1,4 @@
-run 50133243199, as of 2026-12-17T21:43:51Z
-garbage landed: our stopWatch 1916 clock 2104, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 1921 clock 2109, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 1925 clock 2113, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 2220 stopWatch 2032 stop 0 pre-stop 43 shake 55 health 1, top rows r12=gggg00 r11=gggggg r10=gggggg
+run 50133243199, as of 2026-12-17T21:45:55Z
 opponent topped out: clock 2250 stopWatch 2062 stop 0 pre-stop 13 shake 25 health 1, top rows r12=gggg00 r11=gggggg r10=gggggg
 opponent topped out: clock 2280 stopWatch 2092 stop 90 pre-stop 57 shake 0 health 1, top rows r12=gggg00 r11=gggggg r10=gggggg
 opponent topped out: clock 2310 stopWatch 2122 stop 90 pre-stop 27 shake 0 health 1, top rows r12=gggg00 r11=gggggg r10=gggggg
@@ -148,6 +144,10 @@ lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CP
 lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","playing"],["Mako","spectating"],["Union","lobby"]],"rooms":[{"names":["CPU_JB_Dia
 lobby now: {"players":[["CPU_JB_Diamond","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","character select"],["Mako","spectating"],["Union","lobby"]],"rooms":[{"n
 lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","playing"],["Mako","spectating"],["Union","lobby"]],"rooms":[{"names":["CPU_JB_Dia
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","playing"],["Union","lobby"]],"rooms":[{"names":["CPU_JB_Diamond","Dyalon"],"wins"
+lobby now: {"players":[["CPU_JB_Diamond","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","character select"],["Union","lobby"]],"rooms":[{"names":["CPU_JB_Diamond
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","lobby"],["Union","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Diamond","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","character select"],["Union","lobby"]],"rooms":[{"names":["CPU_JB_Diamond
 lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","playing"],["Union","lobby"]],"rooms":[{"names":["CPU_JB_Diamond","Dyalon"],"wins"
 --- publish (the last 30 lines) ---
 [publish] published (attempt 1)

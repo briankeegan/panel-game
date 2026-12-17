@@ -1,10 +1,4 @@
-run 49976123554, as of 2026-12-17T06:45:38Z
-garbage landed: our stopWatch 3448 clock 3636, transits in flight before this frame {3471}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 3471 clock 3659, transits in flight before this frame {3471}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 3944 clock 4132, transits in flight before this frame {3944}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 4230 stopWatch 4042 stop 33 pre-stop 0 shake 69 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 4260 stopWatch 4072 stop 3 pre-stop 0 shake 55 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 4290 stopWatch 4102 stop 0 pre-stop 0 shake 25 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+run 49976123554, as of 2026-12-17T06:47:42Z
 REPLAY {"mine":1,"settings":{"replayVersion":3,"garbageFlows":[{"recipients":[2],"source":1},{"recipients":[1],"source":2}],"rules":{"doCountdown":true,"matchEndConditions":{"STACKS_ACTIVE":1},"stackWinConditions":[],"matchWinRuleset":[{"GAME_OVER_CLOCK":"HIGHEST"}],"stackSetupModifications":[],"sta
 engine rolled our stack back 0 times for late garbage this match
 match against: Tai
@@ -149,6 +143,12 @@ lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Union","playing"]],"rooms":[{"names":["CPU_JB_Silver","Union"],"wins":[5,2],"state":"playi
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","character select"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Union","character select"]],"rooms":[{"names":["CPU_JB_Silver","Union"],"wins":[6
 lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Union","playing"]],"rooms":[{"names":["CPU_JB_Silver","Union"],"wins":[6,2],"state":"playi
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Union","playing"],["lobby_bot","lobby"]],"rooms":[{"names":["CPU_JB_Silver","Union"],"wins
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Union","playing"]],"rooms":[{"names":["CPU_JB_Silver","Union"],"wins":[6,2],"state":"playi
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","character select"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Union","character select"]],"rooms":[{"names":["CPU_JB_Silver","Union"],"wins":[7
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Union","playing"]],"rooms":[{"names":["CPU_JB_Silver","Union"],"wins":[7,2],"state":"playi
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","character select"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Union","character select"]],"rooms":[{"names":["CPU_JB_Silver","Union"],"wins":[8
+lobby now: {"players":[["CPU_JB_Diamond","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Union","playing"]],"rooms":[{"names":["CPU_JB_Silver","Union"],"wins":[8,2],"state":"playi
 --- publish (the last 30 lines) ---
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] asked for the Cloudflare Pages copy

@@ -1,14 +1,4 @@
-run 50133243199, as of 2026-12-17T22:06:40Z
-opponent topped out: clock 4290 stopWatch 4102 stop 36 pre-stop 241 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
-opponent topped out: clock 4320 stopWatch 4132 stop 36 pre-stop 211 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
-garbage landed: our stopWatch 4135 clock 4323, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 4350 stopWatch 4162 stop 36 pre-stop 181 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
-opponent topped out: clock 4380 stopWatch 4192 stop 36 pre-stop 151 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
-opponent topped out: clock 4410 stopWatch 4222 stop 36 pre-stop 121 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
-opponent topped out: clock 4440 stopWatch 4252 stop 36 pre-stop 91 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
-opponent topped out: clock 4470 stopWatch 4282 stop 36 pre-stop 61 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
-opponent topped out: clock 4500 stopWatch 4312 stop 36 pre-stop 31 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
-opponent topped out: clock 4530 stopWatch 4342 stop 36 pre-stop 1 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
+run 50133243199, as of 2026-12-17T22:08:45Z
 opponent topped out: clock 4560 stopWatch 4372 stop 92 pre-stop 39 shake 0 health 1, top rows r12=532000 r11=gggggg r10=000005
 opponent topped out: clock 4590 stopWatch 4402 stop 92 pre-stop 9 shake 0 health 1, top rows r12=532000 r11=gggggg r10=000005
 garbage landed: our stopWatch 4475 clock 4663, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
@@ -148,6 +138,16 @@ lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","playing"],["
 lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","character select"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","playing"],["Union","character select"]],"rooms":[{"names":["CPU_JB_Dia
 lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","playing"],["Union","playing"]],"rooms":[{"names":["CPU_JB_Diamond","Dyalon"],"w
 lobby now: {"players":[["CPU_JB_Diamond","character select"],["CPU_JB_Gold","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","character select"],["Union","playing"]],"rooms":[{"names":["CPU_JB_Dia
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","playing"],["Union","playing"]],"rooms":[{"names":["CPU_JB_Diamond","Dyalon"],"w
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","playing"],["Union","playing"],["lobby_bot","lobby"]],"rooms":[{"names":["CPU_JB
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","playing"],["Union","playing"]],"rooms":[{"names":["CPU_JB_Diamond","Dyalon"],"w
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","character select"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","playing"],["Union","character select"]],"rooms":[{"names":["CPU_JB_Dia
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","playing"],["Union","playing"]],"rooms":[{"names":["CPU_JB_Diamond","Dyalon"],"w
+lobby now: {"players":[["CPU_JB_Diamond","character select"],["CPU_JB_Gold","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","character select"],["Union","playing"]],"rooms":[{"names":["CPU_JB_Dia
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","playing"],["Union","playing"]],"rooms":[{"names":["CPU_JB_Diamond","Dyalon"],"w
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","character select"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","playing"],["Union","character select"]],"rooms":[{"names":["CPU_JB_Dia
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","playing"],["Union","playing"]],"rooms":[{"names":["CPU_JB_Diamond","Dyalon"],"w
+lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","character select"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","playing"],["Union","character select"]],"rooms":[{"names":["CPU_JB_Dia
 lobby now: {"players":[["CPU_JB_Diamond","playing"],["CPU_JB_Gold","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","playing"],["Union","playing"]],"rooms":[{"names":["CPU_JB_Diamond","Dyalon"],"w
 --- publish (the last 30 lines) ---
 [publish] published (attempt 1)

@@ -1,19 +1,4 @@
-run 50399167384, as of 2026-12-18T23:05:06Z
-opponent topped out: clock 1170 stopWatch 982 stop 92 pre-stop 30 shake 0 health 1, top rows r12=gggggg r11=362000 r10=gggggg
-opponent topped out: clock 1200 stopWatch 1012 stop 92 pre-stop 0 shake 0 health 1, top rows r12=gggggg r11=362000 r10=gggggg
-garbage landed: our stopWatch 1041 clock 1229, transits in flight before this frame {1041}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 1046 clock 1234, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 1557 clock 1745, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 1562 clock 1750, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 1768 clock 1956, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 2070 stopWatch 1882 stop 42 pre-stop 48 shake 41 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 2100 stopWatch 1912 stop 42 pre-stop 18 shake 11 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 2130 stopWatch 1942 stop 30 pre-stop 0 shake 62 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 2160 stopWatch 1972 stop 0 pre-stop 0 shake 32 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-garbage landed: our stopWatch 1972 clock 2160, transits in flight before this frame {1972}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 1984 clock 2172, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 2190 stopWatch 2002 stop 0 pre-stop 0 shake 2 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 2220 stopWatch 2032 stop 0 pre-stop 36 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+run 50399167384, as of 2026-12-18T23:07:11Z
 garbage landed: our stopWatch 2526 clock 2714, transits in flight before this frame {2546}, opponent copy 1 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 2546 clock 2734, transits in flight before this frame {2546}, opponent copy 1 frames behind, rollbacks so far 0
 opponent topped out: clock 2820 stopWatch 2632 stop 36 pre-stop 19 shake 59 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
@@ -149,6 +134,21 @@ lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU
 lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dharceom1","character select"],["Jdawson","character select"],["RamenMan","charact
 lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dharceom1","playing"],["Jdawson","character select"],["RamenMan","playing"]],"room
 lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dharceom1","playing"],["Jdawson","playing"],["RamenMan","playing"]],"rooms":[{"names":["CPU
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dharceom1","playing"],["Jdawson","character select"],["RamenMan","playing"]],"room
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dharceom1","playing"],["Jdawson","lobby"],["RamenMan","playing"]],"rooms":[{"names":["Dharceo
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["CPU_vs_CPU_JB_Ma","lobby"],["Dharceom1","playing"],["Jdawson","lobby"],["RamenMan","playing"]
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","character select"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["CPU_vs_CPU_JB_Ma","character select"],["Dharceom1","playing"],["Jdawson","lobby"],
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["CPU_vs_CPU_JB_Ma","playing"],["Dharceom1","playing"],["Jdawson","lobby"],["RamenMan","playi
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","character select"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["CPU_vs_CPU_JB_Ma","character select"],["Dharceom1","playing"],["Jdawson","lobby"],
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","character select"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["CPU_vs_CPU_JB_Ma","character select"],["Dharceom1","character select"],["Jdawson",
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","character select"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["CPU_vs_CPU_JB_Ma","character select"],["Dharceom1","playing"],["Jdawson","lobby"],
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["CPU_vs_CPU_JB_Ma","lobby"],["Dharceom1","playing"],["Jdawson","lobby"],["RamenMan","playing"]
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dharceom1","playing"],["Jdawson","lobby"],["RamenMan","playing"]],"rooms":[{"names":["Dharceo
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_Ranmaru","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dharceom1","playing"],["Jdawson","lobby"],["RamenMan","playing"]],"ro
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","character select"],["CPU_JB_Silver","lobby"],["CPU_Ranmaru","character select"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dharceom1","playing"],["Jdawson","lobby"],["Ram
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_Ranmaru","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dharceom1","playing"],["Jdawson","lobby"],["RamenMan","playing"]]
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_Ranmaru","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dharceom1","playing"],["Jdawson","lobby"],["RamenMan","playing"],
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_Ranmaru","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dharceom1","playing"],["Jdawson","lobby"],["RamenMan","playing"],
 --- publish (the last 30 lines) ---
 [publish] publishing the games so far (20 finished)
 [publish] run 50399167384: 1 games added (GM, 13c557ec, 20 new replays)

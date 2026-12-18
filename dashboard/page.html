@@ -802,7 +802,7 @@ tr.gs-flash > td { animation: gsflash 2.4s ease-out; }
     <ol class="cq-how" aria-label="How it works">
       <li><span><b>Be in the lobby</b> in Panel Attack. Only players who are there can join.</span></li>
       <li><span><b>Pick your name</b>, how it plays and the set: first to 5 wins, first to 10, up to 20. Then join.</span></li>
-      <li><span><b>On your turn</b>, the bot comes into the lobby as <b>CPU_vs_</b>&#8203;your name. Challenge it within 1 minute.</span></li>
+      <li><span><b>On your turn</b>, <b>CPU_vs_</b>&#8203;your name challenges you. Accept within 1 minute.</span></li>
       <li><span><b>Play your set.</b> It ends when you or the bot reaches that many wins. Then the next player is up.</span></li>
     </ol>
     <div class="cq-around" id="cq-around" aria-label="Who is on the server now"><span class="cq-dot" aria-hidden="true"></span><span id="cq-around-t">Looking at the lobby…</span></div>
@@ -3535,7 +3535,7 @@ function projectPlan(G, seq, cursor) {
       nowEl.classList.toggle('mine', same(c.name, me));
       nowEl.innerHTML = '<div class="cq-ring" style="--p:' + (inLobby ? (left / 60).toFixed(3) : 1) + '">' + (inLobby ? mm + ':' + ss : '…') + '</div><div><div class="big">' +
         (same(c.name, me) ? 'Your turn, ' + esc(c.name) + '!' : esc(c.name) + "'s turn") + '</div><div class="sub">' +
- (inLobby ? 'Challenge <b>' + esc(botName(c.name)) + '</b> in the lobby now. ' + esc(summary(c.settings)) + ' · FT' + c.games + (c.pw || c.bw ? ', now ' + c.pw + '-' + c.bw : '')
+ (inLobby ? '<b>' + esc(botName(c.name)) + '</b> is challenging you. Accept it in the lobby. ' + esc(summary(c.settings)) + ' · FT' + c.games + (c.pw || c.bw ? ', now ' + c.pw + '-' + c.bw : '')
                  : 'The bot is coming into the lobby; the minute starts once it is there.') + '</div></div>';
     } else {
       nowEl.classList.toggle('mine', same(c.name, me));

@@ -51,7 +51,7 @@
     {
       "key": "turtle",
       "label": "Turtle",
-      "help": "Survives, nothing else: its only attack is a 15-combo, which almost never comes, so it never builds to attack. Flat stack, many panels kept, garbage broken first, every save taken.",
+      "help": "Only survives: no attacks, smallest possible chains when breaking garbage, and its spare time goes only to flattening. Flat stack, many panels kept, every save taken.",
       "settings": {
         "mode": "pressure",
         "pressure_aim_1": "combo==15",
@@ -75,7 +75,12 @@
         "saving_below": 36,
         "opener_pause": 150,
         "saves_pct": 100,
-        "endgame_grab": 120
+        "endgame_grab": 120,
+        "chain_under_garbage": 2,
+        "idle_search_pct": 0,
+        "idle_eight_pct": 0,
+        "idle_zip_pct": 0,
+        "idle_flatten_pct": 100
       }
     },
     {

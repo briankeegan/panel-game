@@ -1,4 +1,4 @@
-run 50357287887, as of 2026-12-18T18:38:17Z
+run 50357287887, as of 2026-12-18T18:40:21Z
 custom: staged (logged out) until someone is in the queue
 custom: brampTouchScrn is queued: their settings {"saves_pct":40,"pointless_pct":50,"idle_pct":70,"repair":false,"actions":40,"full_board":false,"flip_back":true,"reaction":30,"attack_over_living":180,"saving_below":0,"survival_line":false,"think_ahead":45,"safe_if_alive":150,"search_depth":4,"needs
 lobby now: {"players":[["CPU_BRAMP_GM","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["paneleitor","playing"]],"rooms":[{"names":["CPU_JB_Master","panele
@@ -24,5 +24,67 @@ match start: gambit: the link has started the match
 both ready — match starting
 custom: {"name":"brampTouchScrn","seq":2,"type":"start"}
 garbage landed: our stopWatch 371 clock 559, transits in flight before this frame {371}, opponent copy 2 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 816 clock 1004, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 940 clock 1128, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1031 clock 1219, transits in flight before this frame {1031}, opponent copy 2 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1619 clock 1807, transits in flight before this frame {1619}, opponent copy 2 frames behind, rollbacks so far 0
+opponent topped out: clock 1890 stopWatch 1702 stop 0 pre-stop 0 shake 64 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 1890 stopWatch 1702 stop 0 pre-stop 0 shake 64 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 1950 stopWatch 1762 stop 0 pre-stop 47 shake 4 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 1950 stopWatch 1762 stop 0 pre-stop 47 shake 4 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+REPLAY {"settings":{"stacks":[{"inputs":"","stackBehaviours":{"swapStallingPunish":4,"passiveRaise":true,"allowManualRaise":true,"swapStallingMode":1},"stackType":1,"inputMethod":"touch","levelData":{"speedIncreaseMode":1,"shockFrequency":41,"shockCap":3,"colors":6,"maxHealth":1,"adjacentDenialFrequ
+engine rolled our stack back 0 times for late garbage this match
+match against: brampTouchScrn
+match against id: 8522
+match over — bot won (pace: worst 0.21 frames off schedule); waiting for a rematch
+custom: {"seq":3,"name":"brampTouchScrn","res":"W","type":"game"}
+memory after match: rss 4623820 kB, threads 9, lua 39753 kB
+game about to start: both players are ready
+match opponent: brampTouchScrn
+match start: building the match (seed nil, stage nil, opponent ?)
+match start: the match is built
+match start: the match is started
+match start: gambit: creating the link
+match start: gambit: the link is created
+match start: gambit: the link is starting the match
+match start: gambit: the link has started the match
+both ready — match starting
+custom: {"name":"brampTouchScrn","seq":4,"type":"start"}
+garbage landed: our stopWatch 273 clock 461, transits in flight before this frame {273}, opponent copy 2 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 281 clock 469, transits in flight before this frame {}, opponent copy 4 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1666 clock 1854, transits in flight before this frame {}, opponent copy 2 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1670 clock 1858, transits in flight before this frame {}, opponent copy 2 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1901 clock 2089, transits in flight before this frame {}, opponent copy 2 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 2239 clock 2427, transits in flight before this frame {2239}, opponent copy 1 frames behind, rollbacks so far 0
+opponent topped out: clock 2580 stopWatch 2392 stop 0 pre-stop 138 shake 57 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
+opponent topped out: clock 2610 stopWatch 2422 stop 0 pre-stop 108 shake 27 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
+opponent topped out: clock 2640 stopWatch 2452 stop 0 pre-stop 78 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
+opponent topped out: clock 2670 stopWatch 2482 stop 0 pre-stop 48 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
+opponent topped out: clock 2700 stopWatch 2512 stop 0 pre-stop 18 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
+REPLAY {"settings":{"stacks":[{"inputs":"","stackBehaviours":{"swapStallingPunish":4,"passiveRaise":true,"allowManualRaise":true,"swapStallingMode":1},"stackType":1,"inputMethod":"touch","levelData":{"speedIncreaseMode":1,"shockFrequency":41,"shockCap":3,"colors":6,"maxHealth":1,"adjacentDenialFrequ
+engine rolled our stack back 0 times for late garbage this match
+match against: brampTouchScrn
+match against id: 8522
+match over — bot won (pace: worst 0.22 frames off schedule); waiting for a rematch
+custom: {"seq":5,"name":"brampTouchScrn","res":"W","type":"game"}
+custom: brampTouchScrn's first to 2 is over, 0-2: leaving the room in 10 s
+memory after match: rss 6056908 kB, threads 9, lua 41345 kB
+set over: the room is closed, back in the lobby
+custom: the set is over: a fresh process for the next one
+custom: the queue is empty: logging out
+custom: staged (logged out) until someone is in the queue
 --- publish (the last 30 lines) ---
-
+[publish] 1 games finished so far; between two games of a set; the last publish 1651 s ago
+[publish] publishing the games so far (1 finished)
+[publish] run 50357287887: 1 games added (custom, fc30d088, 1 new replays)
+[publish] privacy: every game is already checked
+[publish] privacy (custom): 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 1)
+[publish] 2 games finished so far; the set is over; the last publish 60 s ago
+[publish] publishing the games so far (2 finished)
+[publish] run 50357287887: 1 games added (custom, fc30d088, 2 new replays)
+[publish] privacy: every game is already checked
+[publish] privacy (custom): 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 1)

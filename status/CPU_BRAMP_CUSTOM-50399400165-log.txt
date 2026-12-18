@@ -1,4 +1,4 @@
-run 50399400165, as of 2026-12-18T23:34:34Z
+run 50399400165, as of 2026-12-18T23:36:40Z
 opponent topped out: clock 22860 stopWatch 22672 stop 92 pre-stop 46 shake 0 health 1, top rows r12=400000 r11=600000 r10=301030
 opponent topped out: clock 22890 stopWatch 22702 stop 92 pre-stop 56 shake 0 health 1, top rows r12=400000 r11=600000 r10=300030
 opponent topped out: clock 22890 stopWatch 22702 stop 92 pre-stop 56 shake 0 health 1, top rows r12=400000 r11=600000 r10=300030
@@ -150,20 +150,6 @@ custom: the set is over: a fresh process for the next one
 custom: the queue is empty: logging out
 custom: staged (logged out) until someone is in the queue
 --- publish (the last 30 lines) ---
-[publish] To https://github.com/briankeegan/panel-game
-[publish]  ! [rejected]        2033290c84c5d2a110e043c2158b384e983b4e2c -> stats-data (stale info)
-[publish] error: failed to push some refs to 'https://github.com/briankeegan/panel-game'
-[publish] push failed (attempt 1)
-[publish] run 50399400165: 1 games added (custom, 13c557ec, 13 new replays)
-[publish] privacy: every game is already checked
-[publish] privacy (custom): 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
-[publish] asked for the Cloudflare Pages copy
-[publish] published (attempt 2)
-[publish] 14 games finished so far; the set is over; the last publish 60 s ago
-[publish] publishing the games so far (14 finished)
-[publish] run 50399400165: 1 games added (custom, 13c557ec, 14 new replays)
-[publish] privacy: every game is already checked
-[publish] privacy (custom): 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] asked for the Cloudflare Pages copy
 [publish] published (attempt 1)
 [publish] 15 games finished so far; the set is over; the last publish 375 s ago
@@ -176,6 +162,20 @@ custom: staged (logged out) until someone is in the queue
 [publish] error: failed to push some refs to 'https://github.com/briankeegan/panel-game'
 [publish] push failed (attempt 1)
 [publish] run 50399400165: 1 games added (custom, 13c557ec, 15 new replays)
+[publish] privacy: every game is already checked
+[publish] privacy (custom): 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 2)
+[publish] 16 games finished so far; the set is over; the last publish 136 s ago
+[publish] publishing the games so far (16 finished)
+[publish] run 50399400165: 1 games added (custom, 13c557ec, 16 new replays)
+[publish] privacy: every game is already checked
+[publish] privacy (custom): 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
+[publish] To https://github.com/briankeegan/panel-game
+[publish]  ! [rejected]        9e3d42d62611471549811bdfb5dd81fc6c35e550 -> stats-data (stale info)
+[publish] error: failed to push some refs to 'https://github.com/briankeegan/panel-game'
+[publish] push failed (attempt 1)
+[publish] run 50399400165: 1 games added (custom, 13c557ec, 16 new replays)
 [publish] privacy: every game is already checked
 [publish] privacy (custom): 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] asked for the Cloudflare Pages copy

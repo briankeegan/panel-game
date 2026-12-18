@@ -9,7 +9,7 @@
 --     seq goes on across restarts of this process (PA_CUSTOM_DIR/seq), so the queue can drop an event it already has.
 --
 -- The settings are applied when the player's set starts (their challenge accepted) and kept for the whole set. Every setting
--- reaches the bot: the ones it knows are applied below (apply); all of them are also written to PA_CUSTOM_DIR/settings.json,
+-- reaches the bot: written to PA_CUSTOM_DIR/settings.json BEFORE the process logs in (Gambit reads it once, at its first match),
 -- for a brain that reads more. A setting the bot does not know yet is kept and ignored, never an error.
 local socket = require("socket")
 local json = require("common.lib.dkjson")
@@ -56,6 +56,14 @@ end
 
 -- BEFORE LOGGING IN: wait, logged out, until the queue wants the bot online for someone. Returns the name to log in under
 -- (CPU_vs_<them>), or false when this bot is retired (a newer one serves the queue now): the caller exits for good.
+local written, writtenT   -- the settings this process wrote for its player (Gambit plays these), as text and as a table
+-- (two settings lists the same: every key in both with the same value -- not their text, whose key order Lua does not keep)
+local function sameSettings(a, b)
+  a = type(a) == "table" and a or {}; b = type(b) == "table" and b or {}
+  for k, v in pairs(a) do if b[k] ~= v then return false end end
+  for k, v in pairs(b) do if a[k] ~= v then return false end end
+  return true
+end
 function M.waitOnline()
   print("custom: staged (logged out) until someone is in the queue")
   local last = 0
@@ -66,18 +74,25 @@ function M.waitOnline()
     if c.retire and not c.online then print("custom: a newer bot serves the queue: retiring"); return false end
     if c.online and type(c.next) == "string" and c.next ~= "" then
       local n = M.loginName(c.next)
-      print("custom: " .. c.next .. " is queued: logging in as " .. n); return n
+      -- THEIR SETTINGS, before anything else: Gambit reads settings.json once, when this process plays its first match, so the
+      -- whole set plays exactly these (a set never runs in a process begun for someone else: M.tick ends it after each set)
+      writtenT = type(c.nextSettings) == "table" and c.nextSettings or {}
+      written = json.encode(writtenT)
+      writeAtomic(DIR .. "/settings.json", written)
+      print("custom: " .. c.next .. " is queued: their settings " .. written .. "; logging in as " .. n); return n
     end
     socket.sleep(1)
   end
 end
 
 -- the settings the bot knows how to apply (the rest are in settings.json for whatever reads them)
+-- (the set begins: the settings it plays, for the stats page -- "custom settings:" is read into each game -- and the level, the
+-- player's choice for the whole set (10 unless they picked another). settings.json is not touched: Gambit has read it already.)
 local function apply(bot, settings)
-  writeAtomic(DIR .. "/settings.json", json.encode(settings or {}))
-  print("custom settings: " .. json.encode(settings or {}))
-  local lv = tonumber(settings and settings.level)
-  if lv then bot:setLevel(math.floor(lv), "the custom queue's setting") end
+  if written and not sameSettings(settings, writtenT) then print("custom: the settings changed after this process began (" .. written .. " -> " .. json.encode(settings or {}) .. "): playing the ones it began with") end
+  print("custom settings: " .. (written or json.encode(settings or {})))
+  local lv = tonumber(settings and settings.level) or 10
+  bot:setLevel(math.floor(lv), "the custom queue's setting")
 end
 
 -- WHICH IN-GAME NAMES A QUEUED NAME MEANS: the same name in any case, or -- 3 letters or more -- any name holding it
@@ -88,6 +103,7 @@ function M.matches(entry, name)
   return n == e or (#e >= 3 and n:find(e, 1, true) ~= nil)
 end
 local wasInRoom, wasMatch, serving = false, false, nil
+local setDone = false   -- a set was played in this process: the next one gets a fresh process
 -- the set is FIRST TO `target` wins (FT5, FT10): its score is counted here too (from the queue's at the start, so a set resumed
 -- after a restart carries on), so the bot never readies for a game past the end. A draw counts for nobody.
 local target, pw, bw = 0, 0, 0
@@ -150,6 +166,12 @@ function M.tick(bot)
   if not bot.inRoom and not bot.match and not leaveAt then
     if cmd.retire then return "exit" end
     if not cmd.online then return "offline" end
+    -- one process per set: after a set, log out; the next player's settings go in before the next login
+    if setDone then print("custom: the set is over: a fresh process for the next one"); return "offline" end
+    -- the next player's settings are not the ones this process began with (they changed, or it is someone else): start again
+    if written and type(cmd.next) == "string" and cmd.next ~= "" and not serving and not sameSettings(cmd.nextSettings, writtenT) then
+      print("custom: the next player's settings are not this process's: a fresh process"); return "offline"
+    end
     -- the next player is someone else: log in again under their name (CPU_vs_<them>); their minute waits until the bot is back
     if type(cmd.next) == "string" and cmd.next ~= "" and M.loginName(cmd.next) ~= bot.name then
       print("custom: next is " .. cmd.next .. ": logging in again as " .. M.loginName(cmd.next)); return "offline"
@@ -166,7 +188,7 @@ function M.gameOver(bot)
   event({ type = "game", name = serving, res = res })
   if res == "W" then bw = bw + 1 elseif res == "L" then pw = pw + 1 end
   if pw >= target or bw >= target then
-    print(string.format("custom: %s's first to %d is over, %d-%d: leaving the room in %d s", serving, target, pw, bw, LINGER))
+    print(string.format("custom: %s's first to %d is over, %d-%d: leaving the room in %d s", serving, target, pw, bw, LINGER)); setDone = true
     serving = nil; leaveAt = socket.gettime() + LINGER
   end
 end

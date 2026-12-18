@@ -13,6 +13,8 @@ local function tick() package.loaded["socket"].gettime = package.loaded["socket"
 local socket = require("socket"); local t0 = 1e9; socket.gettime = function() t0 = t0 + 2; return t0 end
 local function ok(c, m) print((c and "PASS " or "FAIL ") .. m) end
 ok(C.loginName("Spyda1221") == "CPU_vs_Spyda1221" and C.loginName("Azyyyyyyyyyyy") == "CPU_vs_Azyyyyyyy" and #C.loginName("abcdefghijklmn") == 16, "login name CPU_vs_ + 9 letters")
+cmd({ online = true, retire = false, next = "mako", nextSettings = { actions = 100, level = 7 }, serve = nil })
+ok(C.waitOnline() == "CPU_vs_mako" and io.open(D .. "/settings.json"):read("*a"):find('"actions":100'), "the next player's settings written before login")
 bot.name = "CPU_vs_mako"
 cmd({ online = true, retire = false, next = "mako", serve = { name = "mako", settings = { level = 7, future = "x" }, games = 2, played = 0, phase = "turn" } })
 bot.challenged = {}; bot.challenge = function(self, id, mode, nm) self.challenged[#self.challenged + 1] = nm end
@@ -25,7 +27,6 @@ bot.inRoom = true; bot.players = { { name = "CPU_BRAMP_CUSTOM" }, { name = "Kai"
 -- Mako's challenge accepted
 bot.inRoom = true; bot.players = { { name = "CPU_BRAMP_CUSTOM" }, { name = "MakoGold" } }; tick()
 ok(bot.level == 7, "level applied: " .. bot.level); ok(C.mayReady(), "may ready")
-local s = io.open(D .. "/settings.json"):read("*a"); ok(s:find("future"), "unknown setting kept in settings.json")
 cmd({ online = true, next = "mako", serve = { name = "Mako", settings = { level = 7 }, games = 2, played = 0, phase = "playing" } })
 bot.match = {}; tick(); bot.outcome = "won"; C.gameOver(bot); bot.match = nil; tick()
 ok(bot.inRoom and C.mayReady(), "after game 1 of 2: stays, may ready")
@@ -38,9 +39,11 @@ tick()
 local ev = events(); local types = {}; for _, e in ipairs(ev) do types[#types+1] = e.type .. (e.res or "") end
 ok(table.concat(types, ",") == "accepted,start,gameW,start,gameU,start,gameL,start,gameD,start,gameW", "events: " .. table.concat(types, ","))
 ok(ev[#ev].seq == #ev, "seq numbered 1.." .. #ev)
+ok(tick() == "offline", "after a set: a fresh process for the next one")
+package.loaded["bot.customMode"] = nil; C = require("bot.customMode")   -- (as the workflow starts it again)
 -- next: Kai's turn; Kai leaves early
 cmd({ online = true, next = "Kai", serve = { name = "Kai", settings = {}, games = 5, played = 0, phase = "turn" } }); ok(tick() == "offline", "next is Kai: log in again as CPU_vs_Kai"); bot.name = "CPU_vs_Kai"; tick(); ok(bot.acceptMatch("Kai") and not bot.acceptMatch("MakoGold"), "next player Kai")
-bot.inRoom = true; bot.players = { { name = "CPU_BRAMP_CUSTOM" }, { name = "Kai" } }; tick(); ok(bot.level == 7, "no level setting: level unchanged (default from bot)")
+bot.inRoom = true; bot.players = { { name = "CPU_BRAMP_CUSTOM" }, { name = "Kai" } }; tick(); ok(bot.level == 10, "no level setting: level 10")
 cmd({ online = true, next = "Kai", serve = { name = "Kai", settings = {}, games = 5, played = 0, phase = "playing" } }); tick()
 bot.inRoom = false; tick(); ev = events(); ok(ev[#ev].type == "left" and ev[#ev].name == "Kai", "Kai left the room: left event")
 -- a set resumed after a restart carries on from its score: Kai at 2-1 in a first to 3
@@ -51,4 +54,4 @@ bot.match = {}; tick(); bot.outcome = "lost"; C.gameOver(bot); bot.match = nil; 
 for i = 1, 12 do tick() end; ok(not bot.inRoom, "left after the linger")
 cmd({ online = false, serve = nil }); ok(tick() == "offline", "queue empty: offline")
 cmd({ online = false, retire = true }); ok(tick() == "exit", "retired: exit")
-cmd({ online = true, serve = nil }); ok(tick() == nil and not bot.acceptMatch("Kai") and not bot.acceptMatch("MakoGold"), "online, nobody at front: accept nobody")
+package.loaded["bot.customMode"] = nil; C = require("bot.customMode"); cmd({ online = true, serve = nil }); ok(tick() == nil and not bot.acceptMatch("Kai") and not bot.acceptMatch("MakoGold"), "online, nobody at front: accept nobody")

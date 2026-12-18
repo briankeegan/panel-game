@@ -1,0 +1,100 @@
+{
+ "_doc": "THE CUSTOM BOT'S PRESETS: each a player's settings (custom/settings.json's keys), every key not named at Ranmaru's default. custom_words.test.js holds each to the list: known keys, values inside their ranges.",
+ "presets": [
+  {
+   "key": "ranmaru",
+   "label": "Ranmaru",
+   "help": "Exactly how CPU_BRAMP_GM plays.",
+   "settings": {}
+  },
+  {
+   "key": "reckless",
+   "label": "Reckless",
+   "help": "Trades its life for attacks: tall stacks, few panels kept, no saves, attacks before breaking garbage.",
+   "settings": {
+    "attack_first_margin": 250,
+    "losses_equal_beyond": 1,
+    "safe_if_alive": 150,
+    "danger_breaks": 1,
+    "keep_panels": 30,
+    "tower_limit": 9,
+    "opening_raise": 9,
+    "break_first": false,
+    "saves_pct": 0,
+    "break_reserve": 10
+   }
+  },
+  {
+   "key": "turtle",
+   "label": "Turtle",
+   "help": "Survival first: plays safe, keeps a flat stack and many panels, breaks garbage first, steady small chains.",
+   "settings": {
+    "safe_if_alive": 360,
+    "attack_first_margin": 0,
+    "losses_equal_beyond": 5,
+    "keep_panels": 46,
+    "tower": 3,
+    "tower_limit": 5,
+    "break_reserve": 30,
+    "band_2_style": "pressure"
+   }
+  },
+  {
+   "key": "chain_master",
+   "label": "Chain master",
+   "help": "Big chains all game: 8 or longer first, then 6, then 4, with time to build them.",
+   "settings": {
+    "mode": "big chain",
+    "bigchain_aim_1": "chain>=8",
+    "bigchain_aim_2": "chain>=6",
+    "bigchain_aim_3": "chain>=4",
+    "bigchain_fire_by": 900
+   }
+  },
+  {
+   "key": "combo_spammer",
+   "label": "Combo spammer",
+   "help": "Combos all game, any of 4 or more, thrown as soon as they are made.",
+   "settings": {
+    "mode": "finish them",
+    "finish_aim_1": "combo>=4",
+    "finish_aim_2": "none",
+    "finish_aim_3": "none",
+    "finish_aim_4": "none",
+    "finish_aim_5": "none",
+    "finish_aim_6": "none",
+    "combo_hold": 0
+   }
+  },
+  {
+   "key": "beginner",
+   "label": "Beginner",
+   "help": "Slow hands, short thinking, near swaps only, some pointless threes and missed saves.",
+   "settings": {
+    "actions": 40,
+    "reaction": 30,
+    "think_ahead": 45,
+    "max_cursor_jump": 3,
+    "search_depth": 4,
+    "search_width": 20,
+    "search_pool": 100,
+    "pointless_pct": 30,
+    "saves_pct": 50,
+    "idle_pct": 30
+   }
+  },
+  {
+   "key": "sloppy",
+   "label": "Sloppy",
+   "help": "Plays like an untidy human: pointless threes, swaps straight back, breaks its own chains, moves for no reason.",
+   "settings": {
+    "pointless_pct": 50,
+    "protect_own_chain": false,
+    "repair": false,
+    "flip_back": true,
+    "needs_reason": false,
+    "idle_pct": 70
+   }
+  }
+ ]
+}

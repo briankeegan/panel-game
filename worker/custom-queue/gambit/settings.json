@@ -1,0 +1,8688 @@
+{
+ "_doc": "GAMBIT'S SETTINGS FOR THE CUSTOM BOT: every one a decision Gambit makes, its default what Ranmaru (CPU_BRAMP_GM) plays. custom_words.js turns a player's settings into Gambit's profile (gambit.words) at the bot process's start; lua/GambitNative.lua loads it only where PA_CUSTOM_DIR is set. group: the section a form shows it in; set: a number Gambit decides by, handed to it as a `set` line (core/dials.h). Types as the custom queue's settings.json: int (min, max, step), choice (options), bool.",
+ "version": 1,
+ "settings": [
+  {
+   "key": "actions",
+   "group": "Speed",
+   "label": "Actions per 10 seconds",
+   "type": "int",
+   "min": 30,
+   "max": 150,
+   "step": 1,
+   "default": 76,
+   "help": "How many key presses the bot may make in any 10 seconds; every cursor step is one."
+  },
+  {
+   "key": "reaction",
+   "group": "Speed",
+   "label": "Reaction (frames)",
+   "type": "int",
+   "min": 8,
+   "max": 40,
+   "step": 1,
+   "default": 12,
+   "help": "Frames the bot waits after deciding before it moves (60 frames = 1 second)."
+  },
+  {
+   "key": "swap_gap",
+   "group": "Speed",
+   "label": "Pause after a swap (frames)",
+   "type": "int",
+   "min": 4,
+   "max": 30,
+   "step": 1,
+   "default": 12,
+   "help": "Frames between one swap and the next action."
+  },
+  {
+   "key": "think_ahead",
+   "group": "Thinking",
+   "label": "Thinking time (frames)",
+   "type": "int",
+   "min": 20,
+   "max": 180,
+   "step": 5,
+   "default": 90,
+   "help": "At most this many frames of thinking for each move: it is asked this far ahead."
+  },
+  {
+   "key": "calm_pause",
+   "group": "Speed",
+   "label": "Pause when calm (frames)",
+   "type": "int",
+   "min": 0,
+   "max": 60,
+   "step": 1,
+   "default": 20,
+   "help": "When nothing is urgent, it waits this long before its next swap; 0 never pauses."
+  },
+  {
+   "key": "calm_jitter",
+   "group": "Speed",
+   "label": "Calm pause variation (frames)",
+   "type": "int",
+   "min": 0,
+   "max": 30,
+   "step": 1,
+   "default": 16,
+   "help": "Up to this many frames added to the calm pause at random."
+  },
+  {
+   "key": "search_depth",
+   "group": "Thinking",
+   "label": "Planner depth (swaps)",
+   "type": "int",
+   "min": 3,
+   "max": 7,
+   "step": 1,
+   "default": 7,
+   "help": "How many swaps ahead its planner looks."
+  },
+  {
+   "key": "search_width",
+   "group": "Thinking",
+   "label": "Planner width (plans a step)",
+   "type": "int",
+   "min": 10,
+   "max": 40,
+   "step": 1,
+   "default": 40,
+   "help": "How many plans its planner keeps at each swap."
+  },
+  {
+   "key": "search_pool",
+   "group": "Thinking",
+   "label": "Planner pool (positions)",
+   "type": "int",
+   "min": 50,
+   "max": 250,
+   "step": 10,
+   "default": 250,
+   "help": "How many positions its planner keeps in all."
+  },
+  {
+   "key": "break_share",
+   "group": "Thinking",
+   "label": "Thinking on breaks (%)",
+   "type": "int",
+   "min": 10,
+   "max": 90,
+   "step": 1,
+   "default": 40,
+   "help": "The share of its thinking spent looking for garbage breaks, with no garbage on its board."
+  },
+  {
+   "key": "break_share_under",
+   "group": "Thinking",
+   "label": "Thinking on breaks under garbage (%)",
+   "type": "int",
+   "min": 10,
+   "max": 90,
+   "step": 1,
+   "default": 75,
+   "help": "The same share, with garbage on its board."
+  },
+  {
+   "key": "mode",
+   "group": "Styles",
+   "label": "Play style",
+   "type": "choice",
+   "options": [
+    {
+     "value": "auto",
+     "label": "Auto: by your stack's height (below)"
+    },
+    {
+     "value": "finish them",
+     "label": "Finish them all game"
+    },
+    {
+     "value": "fill",
+     "label": "Fill all game"
+    },
+    {
+     "value": "big chain",
+     "label": "Big chain all game"
+    },
+    {
+     "value": "pressure",
+     "label": "Pressure all game"
+    },
+    {
+     "value": "build",
+     "label": "Build all game"
+    }
+   ],
+   "default": "auto",
+   "help": "Auto plays the styles below by your stack's height; any other plays one style all game."
+  },
+  {
+   "key": "band_1_style",
+   "group": "Styles",
+   "label": "Style 1",
+   "type": "choice",
+   "options": [
+    {
+     "value": "none",
+     "label": "-- (none)"
+    },
+    {
+     "value": "finish them",
+     "label": "Finish them"
+    },
+    {
+     "value": "fill",
+     "label": "Fill"
+    },
+    {
+     "value": "big chain",
+     "label": "Big chain"
+    },
+    {
+     "value": "pressure",
+     "label": "Pressure"
+    },
+    {
+     "value": "build",
+     "label": "Build"
+    }
+   ],
+   "default": "finish them",
+   "help": "In Auto, a style the bot plays; the one with the tallest height below that your stack reaches plays."
+  },
+  {
+   "key": "band_1_from",
+   "group": "Styles",
+   "label": "Style 1 from your height (rows)",
+   "type": "int",
+   "min": 0,
+   "max": 12,
+   "step": 1,
+   "default": 11,
+   "help": "In Auto, style 1 plays once your stack is this tall (the lowest style plays from 0)."
+  },
+  {
+   "key": "band_2_style",
+   "group": "Styles",
+   "label": "Style 2",
+   "type": "choice",
+   "options": [
+    {
+     "value": "none",
+     "label": "-- (none)"
+    },
+    {
+     "value": "finish them",
+     "label": "Finish them"
+    },
+    {
+     "value": "fill",
+     "label": "Fill"
+    },
+    {
+     "value": "big chain",
+     "label": "Big chain"
+    },
+    {
+     "value": "pressure",
+     "label": "Pressure"
+    },
+    {
+     "value": "build",
+     "label": "Build"
+    }
+   ],
+   "default": "fill",
+   "help": "In Auto, a style the bot plays; the one with the tallest height below that your stack reaches plays."
+  },
+  {
+   "key": "band_2_from",
+   "group": "Styles",
+   "label": "Style 2 from your height (rows)",
+   "type": "int",
+   "min": 0,
+   "max": 12,
+   "step": 1,
+   "default": 0,
+   "help": "In Auto, style 2 plays once your stack is this tall (the lowest style plays from 0)."
+  },
+  {
+   "key": "band_3_style",
+   "group": "Styles",
+   "label": "Style 3",
+   "type": "choice",
+   "options": [
+    {
+     "value": "none",
+     "label": "-- (none)"
+    },
+    {
+     "value": "finish them",
+     "label": "Finish them"
+    },
+    {
+     "value": "fill",
+     "label": "Fill"
+    },
+    {
+     "value": "big chain",
+     "label": "Big chain"
+    },
+    {
+     "value": "pressure",
+     "label": "Pressure"
+    },
+    {
+     "value": "build",
+     "label": "Build"
+    }
+   ],
+   "default": "none",
+   "help": "In Auto, a style the bot plays; the one with the tallest height below that your stack reaches plays."
+  },
+  {
+   "key": "band_3_from",
+   "group": "Styles",
+   "label": "Style 3 from your height (rows)",
+   "type": "int",
+   "min": 0,
+   "max": 12,
+   "step": 1,
+   "default": 0,
+   "help": "In Auto, style 3 plays once your stack is this tall (the lowest style plays from 0)."
+  },
+  {
+   "key": "band_4_style",
+   "group": "Styles",
+   "label": "Style 4",
+   "type": "choice",
+   "options": [
+    {
+     "value": "none",
+     "label": "-- (none)"
+    },
+    {
+     "value": "finish them",
+     "label": "Finish them"
+    },
+    {
+     "value": "fill",
+     "label": "Fill"
+    },
+    {
+     "value": "big chain",
+     "label": "Big chain"
+    },
+    {
+     "value": "pressure",
+     "label": "Pressure"
+    },
+    {
+     "value": "build",
+     "label": "Build"
+    }
+   ],
+   "default": "none",
+   "help": "In Auto, a style the bot plays; the one with the tallest height below that your stack reaches plays."
+  },
+  {
+   "key": "band_4_from",
+   "group": "Styles",
+   "label": "Style 4 from your height (rows)",
+   "type": "int",
+   "min": 0,
+   "max": 12,
+   "step": 1,
+   "default": 0,
+   "help": "In Auto, style 4 plays once your stack is this tall (the lowest style plays from 0)."
+  },
+  {
+   "key": "finish_aim_1",
+   "group": "Finish them",
+   "label": "Finish them: attack 1",
+   "type": "choice",
+   "options": [
+    {
+     "value": "none",
+     "label": "-- (none)"
+    },
+    {
+     "value": "fill",
+     "label": "Fill: chains sized to your stack"
+    },
+    {
+     "value": "chain>=2",
+     "label": "Chain of 2 or longer"
+    },
+    {
+     "value": "chain>=3",
+     "label": "Chain of 3 or longer"
+    },
+    {
+     "value": "chain>=4",
+     "label": "Chain of 4 or longer"
+    },
+    {
+     "value": "chain>=5",
+     "label": "Chain of 5 or longer"
+    },
+    {
+     "value": "chain>=6",
+     "label": "Chain of 6 or longer"
+    },
+    {
+     "value": "chain>=7",
+     "label": "Chain of 7 or longer"
+    },
+    {
+     "value": "chain>=8",
+     "label": "Chain of 8 or longer"
+    },
+    {
+     "value": "chain>=9",
+     "label": "Chain of 9 or longer"
+    },
+    {
+     "value": "chain>=10",
+     "label": "Chain of 10 or longer"
+    },
+    {
+     "value": "chain>=11",
+     "label": "Chain of 11 or longer"
+    },
+    {
+     "value": "chain>=12",
+     "label": "Chain of 12 or longer"
+    },
+    {
+     "value": "chain>=13",
+     "label": "Chain of 13 or longer"
+    },
+    {
+     "value": "chain==2",
+     "label": "Chain of exactly 2"
+    },
+    {
+     "value": "chain==3",
+     "label": "Chain of exactly 3"
+    },
+    {
+     "value": "chain==4",
+     "label": "Chain of exactly 4"
+    },
+    {
+     "value": "chain==5",
+     "label": "Chain of exactly 5"
+    },
+    {
+     "value": "chain==6",
+     "label": "Chain of exactly 6"
+    },
+    {
+     "value": "chain==7",
+     "label": "Chain of exactly 7"
+    },
+    {
+     "value": "chain==8",
+     "label": "Chain of exactly 8"
+    },
+    {
+     "value": "chain==9",
+     "label": "Chain of exactly 9"
+    },
+    {
+     "value": "chain==10",
+     "label": "Chain of exactly 10"
+    },
+    {
+     "value": "chain==11",
+     "label": "Chain of exactly 11"
+    },
+    {
+     "value": "chain==12",
+     "label": "Chain of exactly 12"
+    },
+    {
+     "value": "chain==13",
+     "label": "Chain of exactly 13"
+    },
+    {
+     "value": "combo>=4",
+     "label": "Combo of 4 or more"
+    },
+    {
+     "value": "combo>=5",
+     "label": "Combo of 5 or more"
+    },
+    {
+     "value": "combo>=6",
+     "label": "Combo of 6 or more"
+    },
+    {
+     "value": "combo>=7",
+     "label": "Combo of 7 or more"
+    },
+    {
+     "value": "combo>=8",
+     "label": "Combo of 8 or more"
+    },
+    {
+     "value": "combo>=9",
+     "label": "Combo of 9 or more"
+    },
+    {
+     "value": "combo>=10",
+     "label": "Combo of 10 or more"
+    },
+    {
+     "value": "combo>=11",
+     "label": "Combo of 11 or more"
+    },
+    {
+     "value": "combo>=12",
+     "label": "Combo of 12 or more"
+    },
+    {
+     "value": "combo>=13",
+     "label": "Combo of 13 or more"
+    },
+    {
+     "value": "combo>=14",
+     "label": "Combo of 14 or more"
+    },
+    {
+     "value": "combo>=15",
+     "label": "Combo of 15 or more"
+    },
+    {
+     "value": "combo==4",
+     "label": "Combo of exactly 4"
+    },
+    {
+     "value": "combo==5",
+     "label": "Combo of exactly 5"
+    },
+    {
+     "value": "combo==6",
+     "label": "Combo of exactly 6"
+    },
+    {
+     "value": "combo==7",
+     "label": "Combo of exactly 7"
+    },
+    {
+     "value": "combo==8",
+     "label": "Combo of exactly 8"
+    },
+    {
+     "value": "combo==9",
+     "label": "Combo of exactly 9"
+    },
+    {
+     "value": "combo==10",
+     "label": "Combo of exactly 10"
+    },
+    {
+     "value": "combo==11",
+     "label": "Combo of exactly 11"
+    },
+    {
+     "value": "combo==12",
+     "label": "Combo of exactly 12"
+    },
+    {
+     "value": "combo==13",
+     "label": "Combo of exactly 13"
+    },
+    {
+     "value": "combo==14",
+     "label": "Combo of exactly 14"
+    },
+    {
+     "value": "combo==15",
+     "label": "Combo of exactly 15"
+    }
+   ],
+   "default": "combo==8",
+   "help": "Finish them's attack choice 1: it tries 1 first and falls back in order."
+  },
+  {
+   "key": "finish_aim_2",
+   "group": "Finish them",
+   "label": "Finish them: attack 2",
+   "type": "choice",
+   "options": [
+    {
+     "value": "none",
+     "label": "-- (none)"
+    },
+    {
+     "value": "fill",
+     "label": "Fill: chains sized to your stack"
+    },
+    {
+     "value": "chain>=2",
+     "label": "Chain of 2 or longer"
+    },
+    {
+     "value": "chain>=3",
+     "label": "Chain of 3 or longer"
+    },
+    {
+     "value": "chain>=4",
+     "label": "Chain of 4 or longer"
+    },
+    {
+     "value": "chain>=5",
+     "label": "Chain of 5 or longer"
+    },
+    {
+     "value": "chain>=6",
+     "label": "Chain of 6 or longer"
+    },
+    {
+     "value": "chain>=7",
+     "label": "Chain of 7 or longer"
+    },
+    {
+     "value": "chain>=8",
+     "label": "Chain of 8 or longer"
+    },
+    {
+     "value": "chain>=9",
+     "label": "Chain of 9 or longer"
+    },
+    {
+     "value": "chain>=10",
+     "label": "Chain of 10 or longer"
+    },
+    {
+     "value": "chain>=11",
+     "label": "Chain of 11 or longer"
+    },
+    {
+     "value": "chain>=12",
+     "label": "Chain of 12 or longer"
+    },
+    {
+     "value": "chain>=13",
+     "label": "Chain of 13 or longer"
+    },
+    {
+     "value": "chain==2",
+     "label": "Chain of exactly 2"
+    },
+    {
+     "value": "chain==3",
+     "label": "Chain of exactly 3"
+    },
+    {
+     "value": "chain==4",
+     "label": "Chain of exactly 4"
+    },
+    {
+     "value": "chain==5",
+     "label": "Chain of exactly 5"
+    },
+    {
+     "value": "chain==6",
+     "label": "Chain of exactly 6"
+    },
+    {
+     "value": "chain==7",
+     "label": "Chain of exactly 7"
+    },
+    {
+     "value": "chain==8",
+     "label": "Chain of exactly 8"
+    },
+    {
+     "value": "chain==9",
+     "label": "Chain of exactly 9"
+    },
+    {
+     "value": "chain==10",
+     "label": "Chain of exactly 10"
+    },
+    {
+     "value": "chain==11",
+     "label": "Chain of exactly 11"
+    },
+    {
+     "value": "chain==12",
+     "label": "Chain of exactly 12"
+    },
+    {
+     "value": "chain==13",
+     "label": "Chain of exactly 13"
+    },
+    {
+     "value": "combo>=4",
+     "label": "Combo of 4 or more"
+    },
+    {
+     "value": "combo>=5",
+     "label": "Combo of 5 or more"
+    },
+    {
+     "value": "combo>=6",
+     "label": "Combo of 6 or more"
+    },
+    {
+     "value": "combo>=7",
+     "label": "Combo of 7 or more"
+    },
+    {
+     "value": "combo>=8",
+     "label": "Combo of 8 or more"
+    },
+    {
+     "value": "combo>=9",
+     "label": "Combo of 9 or more"
+    },
+    {
+     "value": "combo>=10",
+     "label": "Combo of 10 or more"
+    },
+    {
+     "value": "combo>=11",
+     "label": "Combo of 11 or more"
+    },
+    {
+     "value": "combo>=12",
+     "label": "Combo of 12 or more"
+    },
+    {
+     "value": "combo>=13",
+     "label": "Combo of 13 or more"
+    },
+    {
+     "value": "combo>=14",
+     "label": "Combo of 14 or more"
+    },
+    {
+     "value": "combo>=15",
+     "label": "Combo of 15 or more"
+    },
+    {
+     "value": "combo==4",
+     "label": "Combo of exactly 4"
+    },
+    {
+     "value": "combo==5",
+     "label": "Combo of exactly 5"
+    },
+    {
+     "value": "combo==6",
+     "label": "Combo of exactly 6"
+    },
+    {
+     "value": "combo==7",
+     "label": "Combo of exactly 7"
+    },
+    {
+     "value": "combo==8",
+     "label": "Combo of exactly 8"
+    },
+    {
+     "value": "combo==9",
+     "label": "Combo of exactly 9"
+    },
+    {
+     "value": "combo==10",
+     "label": "Combo of exactly 10"
+    },
+    {
+     "value": "combo==11",
+     "label": "Combo of exactly 11"
+    },
+    {
+     "value": "combo==12",
+     "label": "Combo of exactly 12"
+    },
+    {
+     "value": "combo==13",
+     "label": "Combo of exactly 13"
+    },
+    {
+     "value": "combo==14",
+     "label": "Combo of exactly 14"
+    },
+    {
+     "value": "combo==15",
+     "label": "Combo of exactly 15"
+    }
+   ],
+   "default": "combo==9",
+   "help": "Finish them's attack choice 2: it tries 1 first and falls back in order."
+  },
+  {
+   "key": "finish_aim_3",
+   "group": "Finish them",
+   "label": "Finish them: attack 3",
+   "type": "choice",
+   "options": [
+    {
+     "value": "none",
+     "label": "-- (none)"
+    },
+    {
+     "value": "fill",
+     "label": "Fill: chains sized to your stack"
+    },
+    {
+     "value": "chain>=2",
+     "label": "Chain of 2 or longer"
+    },
+    {
+     "value": "chain>=3",
+     "label": "Chain of 3 or longer"
+    },
+    {
+     "value": "chain>=4",
+     "label": "Chain of 4 or longer"
+    },
+    {
+     "value": "chain>=5",
+     "label": "Chain of 5 or longer"
+    },
+    {
+     "value": "chain>=6",
+     "label": "Chain of 6 or longer"
+    },
+    {
+     "value": "chain>=7",
+     "label": "Chain of 7 or longer"
+    },
+    {
+     "value": "chain>=8",
+     "label": "Chain of 8 or longer"
+    },
+    {
+     "value": "chain>=9",
+     "label": "Chain of 9 or longer"
+    },
+    {
+     "value": "chain>=10",
+     "label": "Chain of 10 or longer"
+    },
+    {
+     "value": "chain>=11",
+     "label": "Chain of 11 or longer"
+    },
+    {
+     "value": "chain>=12",
+     "label": "Chain of 12 or longer"
+    },
+    {
+     "value": "chain>=13",
+     "label": "Chain of 13 or longer"
+    },
+    {
+     "value": "chain==2",
+     "label": "Chain of exactly 2"
+    },
+    {
+     "value": "chain==3",
+     "label": "Chain of exactly 3"
+    },
+    {
+     "value": "chain==4",
+     "label": "Chain of exactly 4"
+    },
+    {
+     "value": "chain==5",
+     "label": "Chain of exactly 5"
+    },
+    {
+     "value": "chain==6",
+     "label": "Chain of exactly 6"
+    },
+    {
+     "value": "chain==7",
+     "label": "Chain of exactly 7"
+    },
+    {
+     "value": "chain==8",
+     "label": "Chain of exactly 8"
+    },
+    {
+     "value": "chain==9",
+     "label": "Chain of exactly 9"
+    },
+    {
+     "value": "chain==10",
+     "label": "Chain of exactly 10"
+    },
+    {
+     "value": "chain==11",
+     "label": "Chain of exactly 11"
+    },
+    {
+     "value": "chain==12",
+     "label": "Chain of exactly 12"
+    },
+    {
+     "value": "chain==13",
+     "label": "Chain of exactly 13"
+    },
+    {
+     "value": "combo>=4",
+     "label": "Combo of 4 or more"
+    },
+    {
+     "value": "combo>=5",
+     "label": "Combo of 5 or more"
+    },
+    {
+     "value": "combo>=6",
+     "label": "Combo of 6 or more"
+    },
+    {
+     "value": "combo>=7",
+     "label": "Combo of 7 or more"
+    },
+    {
+     "value": "combo>=8",
+     "label": "Combo of 8 or more"
+    },
+    {
+     "value": "combo>=9",
+     "label": "Combo of 9 or more"
+    },
+    {
+     "value": "combo>=10",
+     "label": "Combo of 10 or more"
+    },
+    {
+     "value": "combo>=11",
+     "label": "Combo of 11 or more"
+    },
+    {
+     "value": "combo>=12",
+     "label": "Combo of 12 or more"
+    },
+    {
+     "value": "combo>=13",
+     "label": "Combo of 13 or more"
+    },
+    {
+     "value": "combo>=14",
+     "label": "Combo of 14 or more"
+    },
+    {
+     "value": "combo>=15",
+     "label": "Combo of 15 or more"
+    },
+    {
+     "value": "combo==4",
+     "label": "Combo of exactly 4"
+    },
+    {
+     "value": "combo==5",
+     "label": "Combo of exactly 5"
+    },
+    {
+     "value": "combo==6",
+     "label": "Combo of exactly 6"
+    },
+    {
+     "value": "combo==7",
+     "label": "Combo of exactly 7"
+    },
+    {
+     "value": "combo==8",
+     "label": "Combo of exactly 8"
+    },
+    {
+     "value": "combo==9",
+     "label": "Combo of exactly 9"
+    },
+    {
+     "value": "combo==10",
+     "label": "Combo of exactly 10"
+    },
+    {
+     "value": "combo==11",
+     "label": "Combo of exactly 11"
+    },
+    {
+     "value": "combo==12",
+     "label": "Combo of exactly 12"
+    },
+    {
+     "value": "combo==13",
+     "label": "Combo of exactly 13"
+    },
+    {
+     "value": "combo==14",
+     "label": "Combo of exactly 14"
+    },
+    {
+     "value": "combo==15",
+     "label": "Combo of exactly 15"
+    }
+   ],
+   "default": "combo==10",
+   "help": "Finish them's attack choice 3: it tries 1 first and falls back in order."
+  },
+  {
+   "key": "finish_aim_4",
+   "group": "Finish them",
+   "label": "Finish them: attack 4",
+   "type": "choice",
+   "options": [
+    {
+     "value": "none",
+     "label": "-- (none)"
+    },
+    {
+     "value": "fill",
+     "label": "Fill: chains sized to your stack"
+    },
+    {
+     "value": "chain>=2",
+     "label": "Chain of 2 or longer"
+    },
+    {
+     "value": "chain>=3",
+     "label": "Chain of 3 or longer"
+    },
+    {
+     "value": "chain>=4",
+     "label": "Chain of 4 or longer"
+    },
+    {
+     "value": "chain>=5",
+     "label": "Chain of 5 or longer"
+    },
+    {
+     "value": "chain>=6",
+     "label": "Chain of 6 or longer"
+    },
+    {
+     "value": "chain>=7",
+     "label": "Chain of 7 or longer"
+    },
+    {
+     "value": "chain>=8",
+     "label": "Chain of 8 or longer"
+    },
+    {
+     "value": "chain>=9",
+     "label": "Chain of 9 or longer"
+    },
+    {
+     "value": "chain>=10",
+     "label": "Chain of 10 or longer"
+    },
+    {
+     "value": "chain>=11",
+     "label": "Chain of 11 or longer"
+    },
+    {
+     "value": "chain>=12",
+     "label": "Chain of 12 or longer"
+    },
+    {
+     "value": "chain>=13",
+     "label": "Chain of 13 or longer"
+    },
+    {
+     "value": "chain==2",
+     "label": "Chain of exactly 2"
+    },
+    {
+     "value": "chain==3",
+     "label": "Chain of exactly 3"
+    },
+    {
+     "value": "chain==4",
+     "label": "Chain of exactly 4"
+    },
+    {
+     "value": "chain==5",
+     "label": "Chain of exactly 5"
+    },
+    {
+     "value": "chain==6",
+     "label": "Chain of exactly 6"
+    },
+    {
+     "value": "chain==7",
+     "label": "Chain of exactly 7"
+    },
+    {
+     "value": "chain==8",
+     "label": "Chain of exactly 8"
+    },
+    {
+     "value": "chain==9",
+     "label": "Chain of exactly 9"
+    },
+    {
+     "value": "chain==10",
+     "label": "Chain of exactly 10"
+    },
+    {
+     "value": "chain==11",
+     "label": "Chain of exactly 11"
+    },
+    {
+     "value": "chain==12",
+     "label": "Chain of exactly 12"
+    },
+    {
+     "value": "chain==13",
+     "label": "Chain of exactly 13"
+    },
+    {
+     "value": "combo>=4",
+     "label": "Combo of 4 or more"
+    },
+    {
+     "value": "combo>=5",
+     "label": "Combo of 5 or more"
+    },
+    {
+     "value": "combo>=6",
+     "label": "Combo of 6 or more"
+    },
+    {
+     "value": "combo>=7",
+     "label": "Combo of 7 or more"
+    },
+    {
+     "value": "combo>=8",
+     "label": "Combo of 8 or more"
+    },
+    {
+     "value": "combo>=9",
+     "label": "Combo of 9 or more"
+    },
+    {
+     "value": "combo>=10",
+     "label": "Combo of 10 or more"
+    },
+    {
+     "value": "combo>=11",
+     "label": "Combo of 11 or more"
+    },
+    {
+     "value": "combo>=12",
+     "label": "Combo of 12 or more"
+    },
+    {
+     "value": "combo>=13",
+     "label": "Combo of 13 or more"
+    },
+    {
+     "value": "combo>=14",
+     "label": "Combo of 14 or more"
+    },
+    {
+     "value": "combo>=15",
+     "label": "Combo of 15 or more"
+    },
+    {
+     "value": "combo==4",
+     "label": "Combo of exactly 4"
+    },
+    {
+     "value": "combo==5",
+     "label": "Combo of exactly 5"
+    },
+    {
+     "value": "combo==6",
+     "label": "Combo of exactly 6"
+    },
+    {
+     "value": "combo==7",
+     "label": "Combo of exactly 7"
+    },
+    {
+     "value": "combo==8",
+     "label": "Combo of exactly 8"
+    },
+    {
+     "value": "combo==9",
+     "label": "Combo of exactly 9"
+    },
+    {
+     "value": "combo==10",
+     "label": "Combo of exactly 10"
+    },
+    {
+     "value": "combo==11",
+     "label": "Combo of exactly 11"
+    },
+    {
+     "value": "combo==12",
+     "label": "Combo of exactly 12"
+    },
+    {
+     "value": "combo==13",
+     "label": "Combo of exactly 13"
+    },
+    {
+     "value": "combo==14",
+     "label": "Combo of exactly 14"
+    },
+    {
+     "value": "combo==15",
+     "label": "Combo of exactly 15"
+    }
+   ],
+   "default": "combo==5",
+   "help": "Finish them's attack choice 4: it tries 1 first and falls back in order."
+  },
+  {
+   "key": "finish_aim_5",
+   "group": "Finish them",
+   "label": "Finish them: attack 5",
+   "type": "choice",
+   "options": [
+    {
+     "value": "none",
+     "label": "-- (none)"
+    },
+    {
+     "value": "fill",
+     "label": "Fill: chains sized to your stack"
+    },
+    {
+     "value": "chain>=2",
+     "label": "Chain of 2 or longer"
+    },
+    {
+     "value": "chain>=3",
+     "label": "Chain of 3 or longer"
+    },
+    {
+     "value": "chain>=4",
+     "label": "Chain of 4 or longer"
+    },
+    {
+     "value": "chain>=5",
+     "label": "Chain of 5 or longer"
+    },
+    {
+     "value": "chain>=6",
+     "label": "Chain of 6 or longer"
+    },
+    {
+     "value": "chain>=7",
+     "label": "Chain of 7 or longer"
+    },
+    {
+     "value": "chain>=8",
+     "label": "Chain of 8 or longer"
+    },
+    {
+     "value": "chain>=9",
+     "label": "Chain of 9 or longer"
+    },
+    {
+     "value": "chain>=10",
+     "label": "Chain of 10 or longer"
+    },
+    {
+     "value": "chain>=11",
+     "label": "Chain of 11 or longer"
+    },
+    {
+     "value": "chain>=12",
+     "label": "Chain of 12 or longer"
+    },
+    {
+     "value": "chain>=13",
+     "label": "Chain of 13 or longer"
+    },
+    {
+     "value": "chain==2",
+     "label": "Chain of exactly 2"
+    },
+    {
+     "value": "chain==3",
+     "label": "Chain of exactly 3"
+    },
+    {
+     "value": "chain==4",
+     "label": "Chain of exactly 4"
+    },
+    {
+     "value": "chain==5",
+     "label": "Chain of exactly 5"
+    },
+    {
+     "value": "chain==6",
+     "label": "Chain of exactly 6"
+    },
+    {
+     "value": "chain==7",
+     "label": "Chain of exactly 7"
+    },
+    {
+     "value": "chain==8",
+     "label": "Chain of exactly 8"
+    },
+    {
+     "value": "chain==9",
+     "label": "Chain of exactly 9"
+    },
+    {
+     "value": "chain==10",
+     "label": "Chain of exactly 10"
+    },
+    {
+     "value": "chain==11",
+     "label": "Chain of exactly 11"
+    },
+    {
+     "value": "chain==12",
+     "label": "Chain of exactly 12"
+    },
+    {
+     "value": "chain==13",
+     "label": "Chain of exactly 13"
+    },
+    {
+     "value": "combo>=4",
+     "label": "Combo of 4 or more"
+    },
+    {
+     "value": "combo>=5",
+     "label": "Combo of 5 or more"
+    },
+    {
+     "value": "combo>=6",
+     "label": "Combo of 6 or more"
+    },
+    {
+     "value": "combo>=7",
+     "label": "Combo of 7 or more"
+    },
+    {
+     "value": "combo>=8",
+     "label": "Combo of 8 or more"
+    },
+    {
+     "value": "combo>=9",
+     "label": "Combo of 9 or more"
+    },
+    {
+     "value": "combo>=10",
+     "label": "Combo of 10 or more"
+    },
+    {
+     "value": "combo>=11",
+     "label": "Combo of 11 or more"
+    },
+    {
+     "value": "combo>=12",
+     "label": "Combo of 12 or more"
+    },
+    {
+     "value": "combo>=13",
+     "label": "Combo of 13 or more"
+    },
+    {
+     "value": "combo>=14",
+     "label": "Combo of 14 or more"
+    },
+    {
+     "value": "combo>=15",
+     "label": "Combo of 15 or more"
+    },
+    {
+     "value": "combo==4",
+     "label": "Combo of exactly 4"
+    },
+    {
+     "value": "combo==5",
+     "label": "Combo of exactly 5"
+    },
+    {
+     "value": "combo==6",
+     "label": "Combo of exactly 6"
+    },
+    {
+     "value": "combo==7",
+     "label": "Combo of exactly 7"
+    },
+    {
+     "value": "combo==8",
+     "label": "Combo of exactly 8"
+    },
+    {
+     "value": "combo==9",
+     "label": "Combo of exactly 9"
+    },
+    {
+     "value": "combo==10",
+     "label": "Combo of exactly 10"
+    },
+    {
+     "value": "combo==11",
+     "label": "Combo of exactly 11"
+    },
+    {
+     "value": "combo==12",
+     "label": "Combo of exactly 12"
+    },
+    {
+     "value": "combo==13",
+     "label": "Combo of exactly 13"
+    },
+    {
+     "value": "combo==14",
+     "label": "Combo of exactly 14"
+    },
+    {
+     "value": "combo==15",
+     "label": "Combo of exactly 15"
+    }
+   ],
+   "default": "combo==6",
+   "help": "Finish them's attack choice 5: it tries 1 first and falls back in order."
+  },
+  {
+   "key": "finish_aim_6",
+   "group": "Finish them",
+   "label": "Finish them: attack 6",
+   "type": "choice",
+   "options": [
+    {
+     "value": "none",
+     "label": "-- (none)"
+    },
+    {
+     "value": "fill",
+     "label": "Fill: chains sized to your stack"
+    },
+    {
+     "value": "chain>=2",
+     "label": "Chain of 2 or longer"
+    },
+    {
+     "value": "chain>=3",
+     "label": "Chain of 3 or longer"
+    },
+    {
+     "value": "chain>=4",
+     "label": "Chain of 4 or longer"
+    },
+    {
+     "value": "chain>=5",
+     "label": "Chain of 5 or longer"
+    },
+    {
+     "value": "chain>=6",
+     "label": "Chain of 6 or longer"
+    },
+    {
+     "value": "chain>=7",
+     "label": "Chain of 7 or longer"
+    },
+    {
+     "value": "chain>=8",
+     "label": "Chain of 8 or longer"
+    },
+    {
+     "value": "chain>=9",
+     "label": "Chain of 9 or longer"
+    },
+    {
+     "value": "chain>=10",
+     "label": "Chain of 10 or longer"
+    },
+    {
+     "value": "chain>=11",
+     "label": "Chain of 11 or longer"
+    },
+    {
+     "value": "chain>=12",
+     "label": "Chain of 12 or longer"
+    },
+    {
+     "value": "chain>=13",
+     "label": "Chain of 13 or longer"
+    },
+    {
+     "value": "chain==2",
+     "label": "Chain of exactly 2"
+    },
+    {
+     "value": "chain==3",
+     "label": "Chain of exactly 3"
+    },
+    {
+     "value": "chain==4",
+     "label": "Chain of exactly 4"
+    },
+    {
+     "value": "chain==5",
+     "label": "Chain of exactly 5"
+    },
+    {
+     "value": "chain==6",
+     "label": "Chain of exactly 6"
+    },
+    {
+     "value": "chain==7",
+     "label": "Chain of exactly 7"
+    },
+    {
+     "value": "chain==8",
+     "label": "Chain of exactly 8"
+    },
+    {
+     "value": "chain==9",
+     "label": "Chain of exactly 9"
+    },
+    {
+     "value": "chain==10",
+     "label": "Chain of exactly 10"
+    },
+    {
+     "value": "chain==11",
+     "label": "Chain of exactly 11"
+    },
+    {
+     "value": "chain==12",
+     "label": "Chain of exactly 12"
+    },
+    {
+     "value": "chain==13",
+     "label": "Chain of exactly 13"
+    },
+    {
+     "value": "combo>=4",
+     "label": "Combo of 4 or more"
+    },
+    {
+     "value": "combo>=5",
+     "label": "Combo of 5 or more"
+    },
+    {
+     "value": "combo>=6",
+     "label": "Combo of 6 or more"
+    },
+    {
+     "value": "combo>=7",
+     "label": "Combo of 7 or more"
+    },
+    {
+     "value": "combo>=8",
+     "label": "Combo of 8 or more"
+    },
+    {
+     "value": "combo>=9",
+     "label": "Combo of 9 or more"
+    },
+    {
+     "value": "combo>=10",
+     "label": "Combo of 10 or more"
+    },
+    {
+     "value": "combo>=11",
+     "label": "Combo of 11 or more"
+    },
+    {
+     "value": "combo>=12",
+     "label": "Combo of 12 or more"
+    },
+    {
+     "value": "combo>=13",
+     "label": "Combo of 13 or more"
+    },
+    {
+     "value": "combo>=14",
+     "label": "Combo of 14 or more"
+    },
+    {
+     "value": "combo>=15",
+     "label": "Combo of 15 or more"
+    },
+    {
+     "value": "combo==4",
+     "label": "Combo of exactly 4"
+    },
+    {
+     "value": "combo==5",
+     "label": "Combo of exactly 5"
+    },
+    {
+     "value": "combo==6",
+     "label": "Combo of exactly 6"
+    },
+    {
+     "value": "combo==7",
+     "label": "Combo of exactly 7"
+    },
+    {
+     "value": "combo==8",
+     "label": "Combo of exactly 8"
+    },
+    {
+     "value": "combo==9",
+     "label": "Combo of exactly 9"
+    },
+    {
+     "value": "combo==10",
+     "label": "Combo of exactly 10"
+    },
+    {
+     "value": "combo==11",
+     "label": "Combo of exactly 11"
+    },
+    {
+     "value": "combo==12",
+     "label": "Combo of exactly 12"
+    },
+    {
+     "value": "combo==13",
+     "label": "Combo of exactly 13"
+    },
+    {
+     "value": "combo==14",
+     "label": "Combo of exactly 14"
+    },
+    {
+     "value": "combo==15",
+     "label": "Combo of exactly 15"
+    }
+   ],
+   "default": "combo==4",
+   "help": "Finish them's attack choice 6: it tries 1 first and falls back in order."
+  },
+  {
+   "key": "finish_fire_by",
+   "group": "Finish them",
+   "label": "Finish them: must fire within (frames)",
+   "type": "int",
+   "min": 0,
+   "max": 1200,
+   "step": 30,
+   "default": 0,
+   "help": "A planned attack that would fire later than this is dropped; 0 has no deadline."
+  },
+  {
+   "key": "fill_aim_1",
+   "group": "Fill",
+   "label": "Fill: attack 1",
+   "type": "choice",
+   "options": [
+    {
+     "value": "none",
+     "label": "-- (none)"
+    },
+    {
+     "value": "fill",
+     "label": "Fill: chains sized to your stack"
+    },
+    {
+     "value": "chain>=2",
+     "label": "Chain of 2 or longer"
+    },
+    {
+     "value": "chain>=3",
+     "label": "Chain of 3 or longer"
+    },
+    {
+     "value": "chain>=4",
+     "label": "Chain of 4 or longer"
+    },
+    {
+     "value": "chain>=5",
+     "label": "Chain of 5 or longer"
+    },
+    {
+     "value": "chain>=6",
+     "label": "Chain of 6 or longer"
+    },
+    {
+     "value": "chain>=7",
+     "label": "Chain of 7 or longer"
+    },
+    {
+     "value": "chain>=8",
+     "label": "Chain of 8 or longer"
+    },
+    {
+     "value": "chain>=9",
+     "label": "Chain of 9 or longer"
+    },
+    {
+     "value": "chain>=10",
+     "label": "Chain of 10 or longer"
+    },
+    {
+     "value": "chain>=11",
+     "label": "Chain of 11 or longer"
+    },
+    {
+     "value": "chain>=12",
+     "label": "Chain of 12 or longer"
+    },
+    {
+     "value": "chain>=13",
+     "label": "Chain of 13 or longer"
+    },
+    {
+     "value": "chain==2",
+     "label": "Chain of exactly 2"
+    },
+    {
+     "value": "chain==3",
+     "label": "Chain of exactly 3"
+    },
+    {
+     "value": "chain==4",
+     "label": "Chain of exactly 4"
+    },
+    {
+     "value": "chain==5",
+     "label": "Chain of exactly 5"
+    },
+    {
+     "value": "chain==6",
+     "label": "Chain of exactly 6"
+    },
+    {
+     "value": "chain==7",
+     "label": "Chain of exactly 7"
+    },
+    {
+     "value": "chain==8",
+     "label": "Chain of exactly 8"
+    },
+    {
+     "value": "chain==9",
+     "label": "Chain of exactly 9"
+    },
+    {
+     "value": "chain==10",
+     "label": "Chain of exactly 10"
+    },
+    {
+     "value": "chain==11",
+     "label": "Chain of exactly 11"
+    },
+    {
+     "value": "chain==12",
+     "label": "Chain of exactly 12"
+    },
+    {
+     "value": "chain==13",
+     "label": "Chain of exactly 13"
+    },
+    {
+     "value": "combo>=4",
+     "label": "Combo of 4 or more"
+    },
+    {
+     "value": "combo>=5",
+     "label": "Combo of 5 or more"
+    },
+    {
+     "value": "combo>=6",
+     "label": "Combo of 6 or more"
+    },
+    {
+     "value": "combo>=7",
+     "label": "Combo of 7 or more"
+    },
+    {
+     "value": "combo>=8",
+     "label": "Combo of 8 or more"
+    },
+    {
+     "value": "combo>=9",
+     "label": "Combo of 9 or more"
+    },
+    {
+     "value": "combo>=10",
+     "label": "Combo of 10 or more"
+    },
+    {
+     "value": "combo>=11",
+     "label": "Combo of 11 or more"
+    },
+    {
+     "value": "combo>=12",
+     "label": "Combo of 12 or more"
+    },
+    {
+     "value": "combo>=13",
+     "label": "Combo of 13 or more"
+    },
+    {
+     "value": "combo>=14",
+     "label": "Combo of 14 or more"
+    },
+    {
+     "value": "combo>=15",
+     "label": "Combo of 15 or more"
+    },
+    {
+     "value": "combo==4",
+     "label": "Combo of exactly 4"
+    },
+    {
+     "value": "combo==5",
+     "label": "Combo of exactly 5"
+    },
+    {
+     "value": "combo==6",
+     "label": "Combo of exactly 6"
+    },
+    {
+     "value": "combo==7",
+     "label": "Combo of exactly 7"
+    },
+    {
+     "value": "combo==8",
+     "label": "Combo of exactly 8"
+    },
+    {
+     "value": "combo==9",
+     "label": "Combo of exactly 9"
+    },
+    {
+     "value": "combo==10",
+     "label": "Combo of exactly 10"
+    },
+    {
+     "value": "combo==11",
+     "label": "Combo of exactly 11"
+    },
+    {
+     "value": "combo==12",
+     "label": "Combo of exactly 12"
+    },
+    {
+     "value": "combo==13",
+     "label": "Combo of exactly 13"
+    },
+    {
+     "value": "combo==14",
+     "label": "Combo of exactly 14"
+    },
+    {
+     "value": "combo==15",
+     "label": "Combo of exactly 15"
+    }
+   ],
+   "default": "fill",
+   "help": "Fill's attack choice 1: it tries 1 first and falls back in order."
+  },
+  {
+   "key": "fill_aim_2",
+   "group": "Fill",
+   "label": "Fill: attack 2",
+   "type": "choice",
+   "options": [
+    {
+     "value": "none",
+     "label": "-- (none)"
+    },
+    {
+     "value": "fill",
+     "label": "Fill: chains sized to your stack"
+    },
+    {
+     "value": "chain>=2",
+     "label": "Chain of 2 or longer"
+    },
+    {
+     "value": "chain>=3",
+     "label": "Chain of 3 or longer"
+    },
+    {
+     "value": "chain>=4",
+     "label": "Chain of 4 or longer"
+    },
+    {
+     "value": "chain>=5",
+     "label": "Chain of 5 or longer"
+    },
+    {
+     "value": "chain>=6",
+     "label": "Chain of 6 or longer"
+    },
+    {
+     "value": "chain>=7",
+     "label": "Chain of 7 or longer"
+    },
+    {
+     "value": "chain>=8",
+     "label": "Chain of 8 or longer"
+    },
+    {
+     "value": "chain>=9",
+     "label": "Chain of 9 or longer"
+    },
+    {
+     "value": "chain>=10",
+     "label": "Chain of 10 or longer"
+    },
+    {
+     "value": "chain>=11",
+     "label": "Chain of 11 or longer"
+    },
+    {
+     "value": "chain>=12",
+     "label": "Chain of 12 or longer"
+    },
+    {
+     "value": "chain>=13",
+     "label": "Chain of 13 or longer"
+    },
+    {
+     "value": "chain==2",
+     "label": "Chain of exactly 2"
+    },
+    {
+     "value": "chain==3",
+     "label": "Chain of exactly 3"
+    },
+    {
+     "value": "chain==4",
+     "label": "Chain of exactly 4"
+    },
+    {
+     "value": "chain==5",
+     "label": "Chain of exactly 5"
+    },
+    {
+     "value": "chain==6",
+     "label": "Chain of exactly 6"
+    },
+    {
+     "value": "chain==7",
+     "label": "Chain of exactly 7"
+    },
+    {
+     "value": "chain==8",
+     "label": "Chain of exactly 8"
+    },
+    {
+     "value": "chain==9",
+     "label": "Chain of exactly 9"
+    },
+    {
+     "value": "chain==10",
+     "label": "Chain of exactly 10"
+    },
+    {
+     "value": "chain==11",
+     "label": "Chain of exactly 11"
+    },
+    {
+     "value": "chain==12",
+     "label": "Chain of exactly 12"
+    },
+    {
+     "value": "chain==13",
+     "label": "Chain of exactly 13"
+    },
+    {
+     "value": "combo>=4",
+     "label": "Combo of 4 or more"
+    },
+    {
+     "value": "combo>=5",
+     "label": "Combo of 5 or more"
+    },
+    {
+     "value": "combo>=6",
+     "label": "Combo of 6 or more"
+    },
+    {
+     "value": "combo>=7",
+     "label": "Combo of 7 or more"
+    },
+    {
+     "value": "combo>=8",
+     "label": "Combo of 8 or more"
+    },
+    {
+     "value": "combo>=9",
+     "label": "Combo of 9 or more"
+    },
+    {
+     "value": "combo>=10",
+     "label": "Combo of 10 or more"
+    },
+    {
+     "value": "combo>=11",
+     "label": "Combo of 11 or more"
+    },
+    {
+     "value": "combo>=12",
+     "label": "Combo of 12 or more"
+    },
+    {
+     "value": "combo>=13",
+     "label": "Combo of 13 or more"
+    },
+    {
+     "value": "combo>=14",
+     "label": "Combo of 14 or more"
+    },
+    {
+     "value": "combo>=15",
+     "label": "Combo of 15 or more"
+    },
+    {
+     "value": "combo==4",
+     "label": "Combo of exactly 4"
+    },
+    {
+     "value": "combo==5",
+     "label": "Combo of exactly 5"
+    },
+    {
+     "value": "combo==6",
+     "label": "Combo of exactly 6"
+    },
+    {
+     "value": "combo==7",
+     "label": "Combo of exactly 7"
+    },
+    {
+     "value": "combo==8",
+     "label": "Combo of exactly 8"
+    },
+    {
+     "value": "combo==9",
+     "label": "Combo of exactly 9"
+    },
+    {
+     "value": "combo==10",
+     "label": "Combo of exactly 10"
+    },
+    {
+     "value": "combo==11",
+     "label": "Combo of exactly 11"
+    },
+    {
+     "value": "combo==12",
+     "label": "Combo of exactly 12"
+    },
+    {
+     "value": "combo==13",
+     "label": "Combo of exactly 13"
+    },
+    {
+     "value": "combo==14",
+     "label": "Combo of exactly 14"
+    },
+    {
+     "value": "combo==15",
+     "label": "Combo of exactly 15"
+    }
+   ],
+   "default": "none",
+   "help": "Fill's attack choice 2: it tries 1 first and falls back in order."
+  },
+  {
+   "key": "fill_aim_3",
+   "group": "Fill",
+   "label": "Fill: attack 3",
+   "type": "choice",
+   "options": [
+    {
+     "value": "none",
+     "label": "-- (none)"
+    },
+    {
+     "value": "fill",
+     "label": "Fill: chains sized to your stack"
+    },
+    {
+     "value": "chain>=2",
+     "label": "Chain of 2 or longer"
+    },
+    {
+     "value": "chain>=3",
+     "label": "Chain of 3 or longer"
+    },
+    {
+     "value": "chain>=4",
+     "label": "Chain of 4 or longer"
+    },
+    {
+     "value": "chain>=5",
+     "label": "Chain of 5 or longer"
+    },
+    {
+     "value": "chain>=6",
+     "label": "Chain of 6 or longer"
+    },
+    {
+     "value": "chain>=7",
+     "label": "Chain of 7 or longer"
+    },
+    {
+     "value": "chain>=8",
+     "label": "Chain of 8 or longer"
+    },
+    {
+     "value": "chain>=9",
+     "label": "Chain of 9 or longer"
+    },
+    {
+     "value": "chain>=10",
+     "label": "Chain of 10 or longer"
+    },
+    {
+     "value": "chain>=11",
+     "label": "Chain of 11 or longer"
+    },
+    {
+     "value": "chain>=12",
+     "label": "Chain of 12 or longer"
+    },
+    {
+     "value": "chain>=13",
+     "label": "Chain of 13 or longer"
+    },
+    {
+     "value": "chain==2",
+     "label": "Chain of exactly 2"
+    },
+    {
+     "value": "chain==3",
+     "label": "Chain of exactly 3"
+    },
+    {
+     "value": "chain==4",
+     "label": "Chain of exactly 4"
+    },
+    {
+     "value": "chain==5",
+     "label": "Chain of exactly 5"
+    },
+    {
+     "value": "chain==6",
+     "label": "Chain of exactly 6"
+    },
+    {
+     "value": "chain==7",
+     "label": "Chain of exactly 7"
+    },
+    {
+     "value": "chain==8",
+     "label": "Chain of exactly 8"
+    },
+    {
+     "value": "chain==9",
+     "label": "Chain of exactly 9"
+    },
+    {
+     "value": "chain==10",
+     "label": "Chain of exactly 10"
+    },
+    {
+     "value": "chain==11",
+     "label": "Chain of exactly 11"
+    },
+    {
+     "value": "chain==12",
+     "label": "Chain of exactly 12"
+    },
+    {
+     "value": "chain==13",
+     "label": "Chain of exactly 13"
+    },
+    {
+     "value": "combo>=4",
+     "label": "Combo of 4 or more"
+    },
+    {
+     "value": "combo>=5",
+     "label": "Combo of 5 or more"
+    },
+    {
+     "value": "combo>=6",
+     "label": "Combo of 6 or more"
+    },
+    {
+     "value": "combo>=7",
+     "label": "Combo of 7 or more"
+    },
+    {
+     "value": "combo>=8",
+     "label": "Combo of 8 or more"
+    },
+    {
+     "value": "combo>=9",
+     "label": "Combo of 9 or more"
+    },
+    {
+     "value": "combo>=10",
+     "label": "Combo of 10 or more"
+    },
+    {
+     "value": "combo>=11",
+     "label": "Combo of 11 or more"
+    },
+    {
+     "value": "combo>=12",
+     "label": "Combo of 12 or more"
+    },
+    {
+     "value": "combo>=13",
+     "label": "Combo of 13 or more"
+    },
+    {
+     "value": "combo>=14",
+     "label": "Combo of 14 or more"
+    },
+    {
+     "value": "combo>=15",
+     "label": "Combo of 15 or more"
+    },
+    {
+     "value": "combo==4",
+     "label": "Combo of exactly 4"
+    },
+    {
+     "value": "combo==5",
+     "label": "Combo of exactly 5"
+    },
+    {
+     "value": "combo==6",
+     "label": "Combo of exactly 6"
+    },
+    {
+     "value": "combo==7",
+     "label": "Combo of exactly 7"
+    },
+    {
+     "value": "combo==8",
+     "label": "Combo of exactly 8"
+    },
+    {
+     "value": "combo==9",
+     "label": "Combo of exactly 9"
+    },
+    {
+     "value": "combo==10",
+     "label": "Combo of exactly 10"
+    },
+    {
+     "value": "combo==11",
+     "label": "Combo of exactly 11"
+    },
+    {
+     "value": "combo==12",
+     "label": "Combo of exactly 12"
+    },
+    {
+     "value": "combo==13",
+     "label": "Combo of exactly 13"
+    },
+    {
+     "value": "combo==14",
+     "label": "Combo of exactly 14"
+    },
+    {
+     "value": "combo==15",
+     "label": "Combo of exactly 15"
+    }
+   ],
+   "default": "none",
+   "help": "Fill's attack choice 3: it tries 1 first and falls back in order."
+  },
+  {
+   "key": "fill_aim_4",
+   "group": "Fill",
+   "label": "Fill: attack 4",
+   "type": "choice",
+   "options": [
+    {
+     "value": "none",
+     "label": "-- (none)"
+    },
+    {
+     "value": "fill",
+     "label": "Fill: chains sized to your stack"
+    },
+    {
+     "value": "chain>=2",
+     "label": "Chain of 2 or longer"
+    },
+    {
+     "value": "chain>=3",
+     "label": "Chain of 3 or longer"
+    },
+    {
+     "value": "chain>=4",
+     "label": "Chain of 4 or longer"
+    },
+    {
+     "value": "chain>=5",
+     "label": "Chain of 5 or longer"
+    },
+    {
+     "value": "chain>=6",
+     "label": "Chain of 6 or longer"
+    },
+    {
+     "value": "chain>=7",
+     "label": "Chain of 7 or longer"
+    },
+    {
+     "value": "chain>=8",
+     "label": "Chain of 8 or longer"
+    },
+    {
+     "value": "chain>=9",
+     "label": "Chain of 9 or longer"
+    },
+    {
+     "value": "chain>=10",
+     "label": "Chain of 10 or longer"
+    },
+    {
+     "value": "chain>=11",
+     "label": "Chain of 11 or longer"
+    },
+    {
+     "value": "chain>=12",
+     "label": "Chain of 12 or longer"
+    },
+    {
+     "value": "chain>=13",
+     "label": "Chain of 13 or longer"
+    },
+    {
+     "value": "chain==2",
+     "label": "Chain of exactly 2"
+    },
+    {
+     "value": "chain==3",
+     "label": "Chain of exactly 3"
+    },
+    {
+     "value": "chain==4",
+     "label": "Chain of exactly 4"
+    },
+    {
+     "value": "chain==5",
+     "label": "Chain of exactly 5"
+    },
+    {
+     "value": "chain==6",
+     "label": "Chain of exactly 6"
+    },
+    {
+     "value": "chain==7",
+     "label": "Chain of exactly 7"
+    },
+    {
+     "value": "chain==8",
+     "label": "Chain of exactly 8"
+    },
+    {
+     "value": "chain==9",
+     "label": "Chain of exactly 9"
+    },
+    {
+     "value": "chain==10",
+     "label": "Chain of exactly 10"
+    },
+    {
+     "value": "chain==11",
+     "label": "Chain of exactly 11"
+    },
+    {
+     "value": "chain==12",
+     "label": "Chain of exactly 12"
+    },
+    {
+     "value": "chain==13",
+     "label": "Chain of exactly 13"
+    },
+    {
+     "value": "combo>=4",
+     "label": "Combo of 4 or more"
+    },
+    {
+     "value": "combo>=5",
+     "label": "Combo of 5 or more"
+    },
+    {
+     "value": "combo>=6",
+     "label": "Combo of 6 or more"
+    },
+    {
+     "value": "combo>=7",
+     "label": "Combo of 7 or more"
+    },
+    {
+     "value": "combo>=8",
+     "label": "Combo of 8 or more"
+    },
+    {
+     "value": "combo>=9",
+     "label": "Combo of 9 or more"
+    },
+    {
+     "value": "combo>=10",
+     "label": "Combo of 10 or more"
+    },
+    {
+     "value": "combo>=11",
+     "label": "Combo of 11 or more"
+    },
+    {
+     "value": "combo>=12",
+     "label": "Combo of 12 or more"
+    },
+    {
+     "value": "combo>=13",
+     "label": "Combo of 13 or more"
+    },
+    {
+     "value": "combo>=14",
+     "label": "Combo of 14 or more"
+    },
+    {
+     "value": "combo>=15",
+     "label": "Combo of 15 or more"
+    },
+    {
+     "value": "combo==4",
+     "label": "Combo of exactly 4"
+    },
+    {
+     "value": "combo==5",
+     "label": "Combo of exactly 5"
+    },
+    {
+     "value": "combo==6",
+     "label": "Combo of exactly 6"
+    },
+    {
+     "value": "combo==7",
+     "label": "Combo of exactly 7"
+    },
+    {
+     "value": "combo==8",
+     "label": "Combo of exactly 8"
+    },
+    {
+     "value": "combo==9",
+     "label": "Combo of exactly 9"
+    },
+    {
+     "value": "combo==10",
+     "label": "Combo of exactly 10"
+    },
+    {
+     "value": "combo==11",
+     "label": "Combo of exactly 11"
+    },
+    {
+     "value": "combo==12",
+     "label": "Combo of exactly 12"
+    },
+    {
+     "value": "combo==13",
+     "label": "Combo of exactly 13"
+    },
+    {
+     "value": "combo==14",
+     "label": "Combo of exactly 14"
+    },
+    {
+     "value": "combo==15",
+     "label": "Combo of exactly 15"
+    }
+   ],
+   "default": "none",
+   "help": "Fill's attack choice 4: it tries 1 first and falls back in order."
+  },
+  {
+   "key": "fill_aim_5",
+   "group": "Fill",
+   "label": "Fill: attack 5",
+   "type": "choice",
+   "options": [
+    {
+     "value": "none",
+     "label": "-- (none)"
+    },
+    {
+     "value": "fill",
+     "label": "Fill: chains sized to your stack"
+    },
+    {
+     "value": "chain>=2",
+     "label": "Chain of 2 or longer"
+    },
+    {
+     "value": "chain>=3",
+     "label": "Chain of 3 or longer"
+    },
+    {
+     "value": "chain>=4",
+     "label": "Chain of 4 or longer"
+    },
+    {
+     "value": "chain>=5",
+     "label": "Chain of 5 or longer"
+    },
+    {
+     "value": "chain>=6",
+     "label": "Chain of 6 or longer"
+    },
+    {
+     "value": "chain>=7",
+     "label": "Chain of 7 or longer"
+    },
+    {
+     "value": "chain>=8",
+     "label": "Chain of 8 or longer"
+    },
+    {
+     "value": "chain>=9",
+     "label": "Chain of 9 or longer"
+    },
+    {
+     "value": "chain>=10",
+     "label": "Chain of 10 or longer"
+    },
+    {
+     "value": "chain>=11",
+     "label": "Chain of 11 or longer"
+    },
+    {
+     "value": "chain>=12",
+     "label": "Chain of 12 or longer"
+    },
+    {
+     "value": "chain>=13",
+     "label": "Chain of 13 or longer"
+    },
+    {
+     "value": "chain==2",
+     "label": "Chain of exactly 2"
+    },
+    {
+     "value": "chain==3",
+     "label": "Chain of exactly 3"
+    },
+    {
+     "value": "chain==4",
+     "label": "Chain of exactly 4"
+    },
+    {
+     "value": "chain==5",
+     "label": "Chain of exactly 5"
+    },
+    {
+     "value": "chain==6",
+     "label": "Chain of exactly 6"
+    },
+    {
+     "value": "chain==7",
+     "label": "Chain of exactly 7"
+    },
+    {
+     "value": "chain==8",
+     "label": "Chain of exactly 8"
+    },
+    {
+     "value": "chain==9",
+     "label": "Chain of exactly 9"
+    },
+    {
+     "value": "chain==10",
+     "label": "Chain of exactly 10"
+    },
+    {
+     "value": "chain==11",
+     "label": "Chain of exactly 11"
+    },
+    {
+     "value": "chain==12",
+     "label": "Chain of exactly 12"
+    },
+    {
+     "value": "chain==13",
+     "label": "Chain of exactly 13"
+    },
+    {
+     "value": "combo>=4",
+     "label": "Combo of 4 or more"
+    },
+    {
+     "value": "combo>=5",
+     "label": "Combo of 5 or more"
+    },
+    {
+     "value": "combo>=6",
+     "label": "Combo of 6 or more"
+    },
+    {
+     "value": "combo>=7",
+     "label": "Combo of 7 or more"
+    },
+    {
+     "value": "combo>=8",
+     "label": "Combo of 8 or more"
+    },
+    {
+     "value": "combo>=9",
+     "label": "Combo of 9 or more"
+    },
+    {
+     "value": "combo>=10",
+     "label": "Combo of 10 or more"
+    },
+    {
+     "value": "combo>=11",
+     "label": "Combo of 11 or more"
+    },
+    {
+     "value": "combo>=12",
+     "label": "Combo of 12 or more"
+    },
+    {
+     "value": "combo>=13",
+     "label": "Combo of 13 or more"
+    },
+    {
+     "value": "combo>=14",
+     "label": "Combo of 14 or more"
+    },
+    {
+     "value": "combo>=15",
+     "label": "Combo of 15 or more"
+    },
+    {
+     "value": "combo==4",
+     "label": "Combo of exactly 4"
+    },
+    {
+     "value": "combo==5",
+     "label": "Combo of exactly 5"
+    },
+    {
+     "value": "combo==6",
+     "label": "Combo of exactly 6"
+    },
+    {
+     "value": "combo==7",
+     "label": "Combo of exactly 7"
+    },
+    {
+     "value": "combo==8",
+     "label": "Combo of exactly 8"
+    },
+    {
+     "value": "combo==9",
+     "label": "Combo of exactly 9"
+    },
+    {
+     "value": "combo==10",
+     "label": "Combo of exactly 10"
+    },
+    {
+     "value": "combo==11",
+     "label": "Combo of exactly 11"
+    },
+    {
+     "value": "combo==12",
+     "label": "Combo of exactly 12"
+    },
+    {
+     "value": "combo==13",
+     "label": "Combo of exactly 13"
+    },
+    {
+     "value": "combo==14",
+     "label": "Combo of exactly 14"
+    },
+    {
+     "value": "combo==15",
+     "label": "Combo of exactly 15"
+    }
+   ],
+   "default": "none",
+   "help": "Fill's attack choice 5: it tries 1 first and falls back in order."
+  },
+  {
+   "key": "fill_aim_6",
+   "group": "Fill",
+   "label": "Fill: attack 6",
+   "type": "choice",
+   "options": [
+    {
+     "value": "none",
+     "label": "-- (none)"
+    },
+    {
+     "value": "fill",
+     "label": "Fill: chains sized to your stack"
+    },
+    {
+     "value": "chain>=2",
+     "label": "Chain of 2 or longer"
+    },
+    {
+     "value": "chain>=3",
+     "label": "Chain of 3 or longer"
+    },
+    {
+     "value": "chain>=4",
+     "label": "Chain of 4 or longer"
+    },
+    {
+     "value": "chain>=5",
+     "label": "Chain of 5 or longer"
+    },
+    {
+     "value": "chain>=6",
+     "label": "Chain of 6 or longer"
+    },
+    {
+     "value": "chain>=7",
+     "label": "Chain of 7 or longer"
+    },
+    {
+     "value": "chain>=8",
+     "label": "Chain of 8 or longer"
+    },
+    {
+     "value": "chain>=9",
+     "label": "Chain of 9 or longer"
+    },
+    {
+     "value": "chain>=10",
+     "label": "Chain of 10 or longer"
+    },
+    {
+     "value": "chain>=11",
+     "label": "Chain of 11 or longer"
+    },
+    {
+     "value": "chain>=12",
+     "label": "Chain of 12 or longer"
+    },
+    {
+     "value": "chain>=13",
+     "label": "Chain of 13 or longer"
+    },
+    {
+     "value": "chain==2",
+     "label": "Chain of exactly 2"
+    },
+    {
+     "value": "chain==3",
+     "label": "Chain of exactly 3"
+    },
+    {
+     "value": "chain==4",
+     "label": "Chain of exactly 4"
+    },
+    {
+     "value": "chain==5",
+     "label": "Chain of exactly 5"
+    },
+    {
+     "value": "chain==6",
+     "label": "Chain of exactly 6"
+    },
+    {
+     "value": "chain==7",
+     "label": "Chain of exactly 7"
+    },
+    {
+     "value": "chain==8",
+     "label": "Chain of exactly 8"
+    },
+    {
+     "value": "chain==9",
+     "label": "Chain of exactly 9"
+    },
+    {
+     "value": "chain==10",
+     "label": "Chain of exactly 10"
+    },
+    {
+     "value": "chain==11",
+     "label": "Chain of exactly 11"
+    },
+    {
+     "value": "chain==12",
+     "label": "Chain of exactly 12"
+    },
+    {
+     "value": "chain==13",
+     "label": "Chain of exactly 13"
+    },
+    {
+     "value": "combo>=4",
+     "label": "Combo of 4 or more"
+    },
+    {
+     "value": "combo>=5",
+     "label": "Combo of 5 or more"
+    },
+    {
+     "value": "combo>=6",
+     "label": "Combo of 6 or more"
+    },
+    {
+     "value": "combo>=7",
+     "label": "Combo of 7 or more"
+    },
+    {
+     "value": "combo>=8",
+     "label": "Combo of 8 or more"
+    },
+    {
+     "value": "combo>=9",
+     "label": "Combo of 9 or more"
+    },
+    {
+     "value": "combo>=10",
+     "label": "Combo of 10 or more"
+    },
+    {
+     "value": "combo>=11",
+     "label": "Combo of 11 or more"
+    },
+    {
+     "value": "combo>=12",
+     "label": "Combo of 12 or more"
+    },
+    {
+     "value": "combo>=13",
+     "label": "Combo of 13 or more"
+    },
+    {
+     "value": "combo>=14",
+     "label": "Combo of 14 or more"
+    },
+    {
+     "value": "combo>=15",
+     "label": "Combo of 15 or more"
+    },
+    {
+     "value": "combo==4",
+     "label": "Combo of exactly 4"
+    },
+    {
+     "value": "combo==5",
+     "label": "Combo of exactly 5"
+    },
+    {
+     "value": "combo==6",
+     "label": "Combo of exactly 6"
+    },
+    {
+     "value": "combo==7",
+     "label": "Combo of exactly 7"
+    },
+    {
+     "value": "combo==8",
+     "label": "Combo of exactly 8"
+    },
+    {
+     "value": "combo==9",
+     "label": "Combo of exactly 9"
+    },
+    {
+     "value": "combo==10",
+     "label": "Combo of exactly 10"
+    },
+    {
+     "value": "combo==11",
+     "label": "Combo of exactly 11"
+    },
+    {
+     "value": "combo==12",
+     "label": "Combo of exactly 12"
+    },
+    {
+     "value": "combo==13",
+     "label": "Combo of exactly 13"
+    },
+    {
+     "value": "combo==14",
+     "label": "Combo of exactly 14"
+    },
+    {
+     "value": "combo==15",
+     "label": "Combo of exactly 15"
+    }
+   ],
+   "default": "none",
+   "help": "Fill's attack choice 6: it tries 1 first and falls back in order."
+  },
+  {
+   "key": "fill_fire_by",
+   "group": "Fill",
+   "label": "Fill: must fire within (frames)",
+   "type": "int",
+   "min": 0,
+   "max": 1200,
+   "step": 30,
+   "default": 600,
+   "help": "A planned attack that would fire later than this is dropped; 0 has no deadline."
+  },
+  {
+   "key": "bigchain_aim_1",
+   "group": "Big chain",
+   "label": "Big chain: attack 1",
+   "type": "choice",
+   "options": [
+    {
+     "value": "none",
+     "label": "-- (none)"
+    },
+    {
+     "value": "fill",
+     "label": "Fill: chains sized to your stack"
+    },
+    {
+     "value": "chain>=2",
+     "label": "Chain of 2 or longer"
+    },
+    {
+     "value": "chain>=3",
+     "label": "Chain of 3 or longer"
+    },
+    {
+     "value": "chain>=4",
+     "label": "Chain of 4 or longer"
+    },
+    {
+     "value": "chain>=5",
+     "label": "Chain of 5 or longer"
+    },
+    {
+     "value": "chain>=6",
+     "label": "Chain of 6 or longer"
+    },
+    {
+     "value": "chain>=7",
+     "label": "Chain of 7 or longer"
+    },
+    {
+     "value": "chain>=8",
+     "label": "Chain of 8 or longer"
+    },
+    {
+     "value": "chain>=9",
+     "label": "Chain of 9 or longer"
+    },
+    {
+     "value": "chain>=10",
+     "label": "Chain of 10 or longer"
+    },
+    {
+     "value": "chain>=11",
+     "label": "Chain of 11 or longer"
+    },
+    {
+     "value": "chain>=12",
+     "label": "Chain of 12 or longer"
+    },
+    {
+     "value": "chain>=13",
+     "label": "Chain of 13 or longer"
+    },
+    {
+     "value": "chain==2",
+     "label": "Chain of exactly 2"
+    },
+    {
+     "value": "chain==3",
+     "label": "Chain of exactly 3"
+    },
+    {
+     "value": "chain==4",
+     "label": "Chain of exactly 4"
+    },
+    {
+     "value": "chain==5",
+     "label": "Chain of exactly 5"
+    },
+    {
+     "value": "chain==6",
+     "label": "Chain of exactly 6"
+    },
+    {
+     "value": "chain==7",
+     "label": "Chain of exactly 7"
+    },
+    {
+     "value": "chain==8",
+     "label": "Chain of exactly 8"
+    },
+    {
+     "value": "chain==9",
+     "label": "Chain of exactly 9"
+    },
+    {
+     "value": "chain==10",
+     "label": "Chain of exactly 10"
+    },
+    {
+     "value": "chain==11",
+     "label": "Chain of exactly 11"
+    },
+    {
+     "value": "chain==12",
+     "label": "Chain of exactly 12"
+    },
+    {
+     "value": "chain==13",
+     "label": "Chain of exactly 13"
+    },
+    {
+     "value": "combo>=4",
+     "label": "Combo of 4 or more"
+    },
+    {
+     "value": "combo>=5",
+     "label": "Combo of 5 or more"
+    },
+    {
+     "value": "combo>=6",
+     "label": "Combo of 6 or more"
+    },
+    {
+     "value": "combo>=7",
+     "label": "Combo of 7 or more"
+    },
+    {
+     "value": "combo>=8",
+     "label": "Combo of 8 or more"
+    },
+    {
+     "value": "combo>=9",
+     "label": "Combo of 9 or more"
+    },
+    {
+     "value": "combo>=10",
+     "label": "Combo of 10 or more"
+    },
+    {
+     "value": "combo>=11",
+     "label": "Combo of 11 or more"
+    },
+    {
+     "value": "combo>=12",
+     "label": "Combo of 12 or more"
+    },
+    {
+     "value": "combo>=13",
+     "label": "Combo of 13 or more"
+    },
+    {
+     "value": "combo>=14",
+     "label": "Combo of 14 or more"
+    },
+    {
+     "value": "combo>=15",
+     "label": "Combo of 15 or more"
+    },
+    {
+     "value": "combo==4",
+     "label": "Combo of exactly 4"
+    },
+    {
+     "value": "combo==5",
+     "label": "Combo of exactly 5"
+    },
+    {
+     "value": "combo==6",
+     "label": "Combo of exactly 6"
+    },
+    {
+     "value": "combo==7",
+     "label": "Combo of exactly 7"
+    },
+    {
+     "value": "combo==8",
+     "label": "Combo of exactly 8"
+    },
+    {
+     "value": "combo==9",
+     "label": "Combo of exactly 9"
+    },
+    {
+     "value": "combo==10",
+     "label": "Combo of exactly 10"
+    },
+    {
+     "value": "combo==11",
+     "label": "Combo of exactly 11"
+    },
+    {
+     "value": "combo==12",
+     "label": "Combo of exactly 12"
+    },
+    {
+     "value": "combo==13",
+     "label": "Combo of exactly 13"
+    },
+    {
+     "value": "combo==14",
+     "label": "Combo of exactly 14"
+    },
+    {
+     "value": "combo==15",
+     "label": "Combo of exactly 15"
+    }
+   ],
+   "default": "chain>=8",
+   "help": "Big chain's attack choice 1: it tries 1 first and falls back in order."
+  },
+  {
+   "key": "bigchain_aim_2",
+   "group": "Big chain",
+   "label": "Big chain: attack 2",
+   "type": "choice",
+   "options": [
+    {
+     "value": "none",
+     "label": "-- (none)"
+    },
+    {
+     "value": "fill",
+     "label": "Fill: chains sized to your stack"
+    },
+    {
+     "value": "chain>=2",
+     "label": "Chain of 2 or longer"
+    },
+    {
+     "value": "chain>=3",
+     "label": "Chain of 3 or longer"
+    },
+    {
+     "value": "chain>=4",
+     "label": "Chain of 4 or longer"
+    },
+    {
+     "value": "chain>=5",
+     "label": "Chain of 5 or longer"
+    },
+    {
+     "value": "chain>=6",
+     "label": "Chain of 6 or longer"
+    },
+    {
+     "value": "chain>=7",
+     "label": "Chain of 7 or longer"
+    },
+    {
+     "value": "chain>=8",
+     "label": "Chain of 8 or longer"
+    },
+    {
+     "value": "chain>=9",
+     "label": "Chain of 9 or longer"
+    },
+    {
+     "value": "chain>=10",
+     "label": "Chain of 10 or longer"
+    },
+    {
+     "value": "chain>=11",
+     "label": "Chain of 11 or longer"
+    },
+    {
+     "value": "chain>=12",
+     "label": "Chain of 12 or longer"
+    },
+    {
+     "value": "chain>=13",
+     "label": "Chain of 13 or longer"
+    },
+    {
+     "value": "chain==2",
+     "label": "Chain of exactly 2"
+    },
+    {
+     "value": "chain==3",
+     "label": "Chain of exactly 3"
+    },
+    {
+     "value": "chain==4",
+     "label": "Chain of exactly 4"
+    },
+    {
+     "value": "chain==5",
+     "label": "Chain of exactly 5"
+    },
+    {
+     "value": "chain==6",
+     "label": "Chain of exactly 6"
+    },
+    {
+     "value": "chain==7",
+     "label": "Chain of exactly 7"
+    },
+    {
+     "value": "chain==8",
+     "label": "Chain of exactly 8"
+    },
+    {
+     "value": "chain==9",
+     "label": "Chain of exactly 9"
+    },
+    {
+     "value": "chain==10",
+     "label": "Chain of exactly 10"
+    },
+    {
+     "value": "chain==11",
+     "label": "Chain of exactly 11"
+    },
+    {
+     "value": "chain==12",
+     "label": "Chain of exactly 12"
+    },
+    {
+     "value": "chain==13",
+     "label": "Chain of exactly 13"
+    },
+    {
+     "value": "combo>=4",
+     "label": "Combo of 4 or more"
+    },
+    {
+     "value": "combo>=5",
+     "label": "Combo of 5 or more"
+    },
+    {
+     "value": "combo>=6",
+     "label": "Combo of 6 or more"
+    },
+    {
+     "value": "combo>=7",
+     "label": "Combo of 7 or more"
+    },
+    {
+     "value": "combo>=8",
+     "label": "Combo of 8 or more"
+    },
+    {
+     "value": "combo>=9",
+     "label": "Combo of 9 or more"
+    },
+    {
+     "value": "combo>=10",
+     "label": "Combo of 10 or more"
+    },
+    {
+     "value": "combo>=11",
+     "label": "Combo of 11 or more"
+    },
+    {
+     "value": "combo>=12",
+     "label": "Combo of 12 or more"
+    },
+    {
+     "value": "combo>=13",
+     "label": "Combo of 13 or more"
+    },
+    {
+     "value": "combo>=14",
+     "label": "Combo of 14 or more"
+    },
+    {
+     "value": "combo>=15",
+     "label": "Combo of 15 or more"
+    },
+    {
+     "value": "combo==4",
+     "label": "Combo of exactly 4"
+    },
+    {
+     "value": "combo==5",
+     "label": "Combo of exactly 5"
+    },
+    {
+     "value": "combo==6",
+     "label": "Combo of exactly 6"
+    },
+    {
+     "value": "combo==7",
+     "label": "Combo of exactly 7"
+    },
+    {
+     "value": "combo==8",
+     "label": "Combo of exactly 8"
+    },
+    {
+     "value": "combo==9",
+     "label": "Combo of exactly 9"
+    },
+    {
+     "value": "combo==10",
+     "label": "Combo of exactly 10"
+    },
+    {
+     "value": "combo==11",
+     "label": "Combo of exactly 11"
+    },
+    {
+     "value": "combo==12",
+     "label": "Combo of exactly 12"
+    },
+    {
+     "value": "combo==13",
+     "label": "Combo of exactly 13"
+    },
+    {
+     "value": "combo==14",
+     "label": "Combo of exactly 14"
+    },
+    {
+     "value": "combo==15",
+     "label": "Combo of exactly 15"
+    }
+   ],
+   "default": "chain>=4",
+   "help": "Big chain's attack choice 2: it tries 1 first and falls back in order."
+  },
+  {
+   "key": "bigchain_aim_3",
+   "group": "Big chain",
+   "label": "Big chain: attack 3",
+   "type": "choice",
+   "options": [
+    {
+     "value": "none",
+     "label": "-- (none)"
+    },
+    {
+     "value": "fill",
+     "label": "Fill: chains sized to your stack"
+    },
+    {
+     "value": "chain>=2",
+     "label": "Chain of 2 or longer"
+    },
+    {
+     "value": "chain>=3",
+     "label": "Chain of 3 or longer"
+    },
+    {
+     "value": "chain>=4",
+     "label": "Chain of 4 or longer"
+    },
+    {
+     "value": "chain>=5",
+     "label": "Chain of 5 or longer"
+    },
+    {
+     "value": "chain>=6",
+     "label": "Chain of 6 or longer"
+    },
+    {
+     "value": "chain>=7",
+     "label": "Chain of 7 or longer"
+    },
+    {
+     "value": "chain>=8",
+     "label": "Chain of 8 or longer"
+    },
+    {
+     "value": "chain>=9",
+     "label": "Chain of 9 or longer"
+    },
+    {
+     "value": "chain>=10",
+     "label": "Chain of 10 or longer"
+    },
+    {
+     "value": "chain>=11",
+     "label": "Chain of 11 or longer"
+    },
+    {
+     "value": "chain>=12",
+     "label": "Chain of 12 or longer"
+    },
+    {
+     "value": "chain>=13",
+     "label": "Chain of 13 or longer"
+    },
+    {
+     "value": "chain==2",
+     "label": "Chain of exactly 2"
+    },
+    {
+     "value": "chain==3",
+     "label": "Chain of exactly 3"
+    },
+    {
+     "value": "chain==4",
+     "label": "Chain of exactly 4"
+    },
+    {
+     "value": "chain==5",
+     "label": "Chain of exactly 5"
+    },
+    {
+     "value": "chain==6",
+     "label": "Chain of exactly 6"
+    },
+    {
+     "value": "chain==7",
+     "label": "Chain of exactly 7"
+    },
+    {
+     "value": "chain==8",
+     "label": "Chain of exactly 8"
+    },
+    {
+     "value": "chain==9",
+     "label": "Chain of exactly 9"
+    },
+    {
+     "value": "chain==10",
+     "label": "Chain of exactly 10"
+    },
+    {
+     "value": "chain==11",
+     "label": "Chain of exactly 11"
+    },
+    {
+     "value": "chain==12",
+     "label": "Chain of exactly 12"
+    },
+    {
+     "value": "chain==13",
+     "label": "Chain of exactly 13"
+    },
+    {
+     "value": "combo>=4",
+     "label": "Combo of 4 or more"
+    },
+    {
+     "value": "combo>=5",
+     "label": "Combo of 5 or more"
+    },
+    {
+     "value": "combo>=6",
+     "label": "Combo of 6 or more"
+    },
+    {
+     "value": "combo>=7",
+     "label": "Combo of 7 or more"
+    },
+    {
+     "value": "combo>=8",
+     "label": "Combo of 8 or more"
+    },
+    {
+     "value": "combo>=9",
+     "label": "Combo of 9 or more"
+    },
+    {
+     "value": "combo>=10",
+     "label": "Combo of 10 or more"
+    },
+    {
+     "value": "combo>=11",
+     "label": "Combo of 11 or more"
+    },
+    {
+     "value": "combo>=12",
+     "label": "Combo of 12 or more"
+    },
+    {
+     "value": "combo>=13",
+     "label": "Combo of 13 or more"
+    },
+    {
+     "value": "combo>=14",
+     "label": "Combo of 14 or more"
+    },
+    {
+     "value": "combo>=15",
+     "label": "Combo of 15 or more"
+    },
+    {
+     "value": "combo==4",
+     "label": "Combo of exactly 4"
+    },
+    {
+     "value": "combo==5",
+     "label": "Combo of exactly 5"
+    },
+    {
+     "value": "combo==6",
+     "label": "Combo of exactly 6"
+    },
+    {
+     "value": "combo==7",
+     "label": "Combo of exactly 7"
+    },
+    {
+     "value": "combo==8",
+     "label": "Combo of exactly 8"
+    },
+    {
+     "value": "combo==9",
+     "label": "Combo of exactly 9"
+    },
+    {
+     "value": "combo==10",
+     "label": "Combo of exactly 10"
+    },
+    {
+     "value": "combo==11",
+     "label": "Combo of exactly 11"
+    },
+    {
+     "value": "combo==12",
+     "label": "Combo of exactly 12"
+    },
+    {
+     "value": "combo==13",
+     "label": "Combo of exactly 13"
+    },
+    {
+     "value": "combo==14",
+     "label": "Combo of exactly 14"
+    },
+    {
+     "value": "combo==15",
+     "label": "Combo of exactly 15"
+    }
+   ],
+   "default": "none",
+   "help": "Big chain's attack choice 3: it tries 1 first and falls back in order."
+  },
+  {
+   "key": "bigchain_aim_4",
+   "group": "Big chain",
+   "label": "Big chain: attack 4",
+   "type": "choice",
+   "options": [
+    {
+     "value": "none",
+     "label": "-- (none)"
+    },
+    {
+     "value": "fill",
+     "label": "Fill: chains sized to your stack"
+    },
+    {
+     "value": "chain>=2",
+     "label": "Chain of 2 or longer"
+    },
+    {
+     "value": "chain>=3",
+     "label": "Chain of 3 or longer"
+    },
+    {
+     "value": "chain>=4",
+     "label": "Chain of 4 or longer"
+    },
+    {
+     "value": "chain>=5",
+     "label": "Chain of 5 or longer"
+    },
+    {
+     "value": "chain>=6",
+     "label": "Chain of 6 or longer"
+    },
+    {
+     "value": "chain>=7",
+     "label": "Chain of 7 or longer"
+    },
+    {
+     "value": "chain>=8",
+     "label": "Chain of 8 or longer"
+    },
+    {
+     "value": "chain>=9",
+     "label": "Chain of 9 or longer"
+    },
+    {
+     "value": "chain>=10",
+     "label": "Chain of 10 or longer"
+    },
+    {
+     "value": "chain>=11",
+     "label": "Chain of 11 or longer"
+    },
+    {
+     "value": "chain>=12",
+     "label": "Chain of 12 or longer"
+    },
+    {
+     "value": "chain>=13",
+     "label": "Chain of 13 or longer"
+    },
+    {
+     "value": "chain==2",
+     "label": "Chain of exactly 2"
+    },
+    {
+     "value": "chain==3",
+     "label": "Chain of exactly 3"
+    },
+    {
+     "value": "chain==4",
+     "label": "Chain of exactly 4"
+    },
+    {
+     "value": "chain==5",
+     "label": "Chain of exactly 5"
+    },
+    {
+     "value": "chain==6",
+     "label": "Chain of exactly 6"
+    },
+    {
+     "value": "chain==7",
+     "label": "Chain of exactly 7"
+    },
+    {
+     "value": "chain==8",
+     "label": "Chain of exactly 8"
+    },
+    {
+     "value": "chain==9",
+     "label": "Chain of exactly 9"
+    },
+    {
+     "value": "chain==10",
+     "label": "Chain of exactly 10"
+    },
+    {
+     "value": "chain==11",
+     "label": "Chain of exactly 11"
+    },
+    {
+     "value": "chain==12",
+     "label": "Chain of exactly 12"
+    },
+    {
+     "value": "chain==13",
+     "label": "Chain of exactly 13"
+    },
+    {
+     "value": "combo>=4",
+     "label": "Combo of 4 or more"
+    },
+    {
+     "value": "combo>=5",
+     "label": "Combo of 5 or more"
+    },
+    {
+     "value": "combo>=6",
+     "label": "Combo of 6 or more"
+    },
+    {
+     "value": "combo>=7",
+     "label": "Combo of 7 or more"
+    },
+    {
+     "value": "combo>=8",
+     "label": "Combo of 8 or more"
+    },
+    {
+     "value": "combo>=9",
+     "label": "Combo of 9 or more"
+    },
+    {
+     "value": "combo>=10",
+     "label": "Combo of 10 or more"
+    },
+    {
+     "value": "combo>=11",
+     "label": "Combo of 11 or more"
+    },
+    {
+     "value": "combo>=12",
+     "label": "Combo of 12 or more"
+    },
+    {
+     "value": "combo>=13",
+     "label": "Combo of 13 or more"
+    },
+    {
+     "value": "combo>=14",
+     "label": "Combo of 14 or more"
+    },
+    {
+     "value": "combo>=15",
+     "label": "Combo of 15 or more"
+    },
+    {
+     "value": "combo==4",
+     "label": "Combo of exactly 4"
+    },
+    {
+     "value": "combo==5",
+     "label": "Combo of exactly 5"
+    },
+    {
+     "value": "combo==6",
+     "label": "Combo of exactly 6"
+    },
+    {
+     "value": "combo==7",
+     "label": "Combo of exactly 7"
+    },
+    {
+     "value": "combo==8",
+     "label": "Combo of exactly 8"
+    },
+    {
+     "value": "combo==9",
+     "label": "Combo of exactly 9"
+    },
+    {
+     "value": "combo==10",
+     "label": "Combo of exactly 10"
+    },
+    {
+     "value": "combo==11",
+     "label": "Combo of exactly 11"
+    },
+    {
+     "value": "combo==12",
+     "label": "Combo of exactly 12"
+    },
+    {
+     "value": "combo==13",
+     "label": "Combo of exactly 13"
+    },
+    {
+     "value": "combo==14",
+     "label": "Combo of exactly 14"
+    },
+    {
+     "value": "combo==15",
+     "label": "Combo of exactly 15"
+    }
+   ],
+   "default": "none",
+   "help": "Big chain's attack choice 4: it tries 1 first and falls back in order."
+  },
+  {
+   "key": "bigchain_aim_5",
+   "group": "Big chain",
+   "label": "Big chain: attack 5",
+   "type": "choice",
+   "options": [
+    {
+     "value": "none",
+     "label": "-- (none)"
+    },
+    {
+     "value": "fill",
+     "label": "Fill: chains sized to your stack"
+    },
+    {
+     "value": "chain>=2",
+     "label": "Chain of 2 or longer"
+    },
+    {
+     "value": "chain>=3",
+     "label": "Chain of 3 or longer"
+    },
+    {
+     "value": "chain>=4",
+     "label": "Chain of 4 or longer"
+    },
+    {
+     "value": "chain>=5",
+     "label": "Chain of 5 or longer"
+    },
+    {
+     "value": "chain>=6",
+     "label": "Chain of 6 or longer"
+    },
+    {
+     "value": "chain>=7",
+     "label": "Chain of 7 or longer"
+    },
+    {
+     "value": "chain>=8",
+     "label": "Chain of 8 or longer"
+    },
+    {
+     "value": "chain>=9",
+     "label": "Chain of 9 or longer"
+    },
+    {
+     "value": "chain>=10",
+     "label": "Chain of 10 or longer"
+    },
+    {
+     "value": "chain>=11",
+     "label": "Chain of 11 or longer"
+    },
+    {
+     "value": "chain>=12",
+     "label": "Chain of 12 or longer"
+    },
+    {
+     "value": "chain>=13",
+     "label": "Chain of 13 or longer"
+    },
+    {
+     "value": "chain==2",
+     "label": "Chain of exactly 2"
+    },
+    {
+     "value": "chain==3",
+     "label": "Chain of exactly 3"
+    },
+    {
+     "value": "chain==4",
+     "label": "Chain of exactly 4"
+    },
+    {
+     "value": "chain==5",
+     "label": "Chain of exactly 5"
+    },
+    {
+     "value": "chain==6",
+     "label": "Chain of exactly 6"
+    },
+    {
+     "value": "chain==7",
+     "label": "Chain of exactly 7"
+    },
+    {
+     "value": "chain==8",
+     "label": "Chain of exactly 8"
+    },
+    {
+     "value": "chain==9",
+     "label": "Chain of exactly 9"
+    },
+    {
+     "value": "chain==10",
+     "label": "Chain of exactly 10"
+    },
+    {
+     "value": "chain==11",
+     "label": "Chain of exactly 11"
+    },
+    {
+     "value": "chain==12",
+     "label": "Chain of exactly 12"
+    },
+    {
+     "value": "chain==13",
+     "label": "Chain of exactly 13"
+    },
+    {
+     "value": "combo>=4",
+     "label": "Combo of 4 or more"
+    },
+    {
+     "value": "combo>=5",
+     "label": "Combo of 5 or more"
+    },
+    {
+     "value": "combo>=6",
+     "label": "Combo of 6 or more"
+    },
+    {
+     "value": "combo>=7",
+     "label": "Combo of 7 or more"
+    },
+    {
+     "value": "combo>=8",
+     "label": "Combo of 8 or more"
+    },
+    {
+     "value": "combo>=9",
+     "label": "Combo of 9 or more"
+    },
+    {
+     "value": "combo>=10",
+     "label": "Combo of 10 or more"
+    },
+    {
+     "value": "combo>=11",
+     "label": "Combo of 11 or more"
+    },
+    {
+     "value": "combo>=12",
+     "label": "Combo of 12 or more"
+    },
+    {
+     "value": "combo>=13",
+     "label": "Combo of 13 or more"
+    },
+    {
+     "value": "combo>=14",
+     "label": "Combo of 14 or more"
+    },
+    {
+     "value": "combo>=15",
+     "label": "Combo of 15 or more"
+    },
+    {
+     "value": "combo==4",
+     "label": "Combo of exactly 4"
+    },
+    {
+     "value": "combo==5",
+     "label": "Combo of exactly 5"
+    },
+    {
+     "value": "combo==6",
+     "label": "Combo of exactly 6"
+    },
+    {
+     "value": "combo==7",
+     "label": "Combo of exactly 7"
+    },
+    {
+     "value": "combo==8",
+     "label": "Combo of exactly 8"
+    },
+    {
+     "value": "combo==9",
+     "label": "Combo of exactly 9"
+    },
+    {
+     "value": "combo==10",
+     "label": "Combo of exactly 10"
+    },
+    {
+     "value": "combo==11",
+     "label": "Combo of exactly 11"
+    },
+    {
+     "value": "combo==12",
+     "label": "Combo of exactly 12"
+    },
+    {
+     "value": "combo==13",
+     "label": "Combo of exactly 13"
+    },
+    {
+     "value": "combo==14",
+     "label": "Combo of exactly 14"
+    },
+    {
+     "value": "combo==15",
+     "label": "Combo of exactly 15"
+    }
+   ],
+   "default": "none",
+   "help": "Big chain's attack choice 5: it tries 1 first and falls back in order."
+  },
+  {
+   "key": "bigchain_aim_6",
+   "group": "Big chain",
+   "label": "Big chain: attack 6",
+   "type": "choice",
+   "options": [
+    {
+     "value": "none",
+     "label": "-- (none)"
+    },
+    {
+     "value": "fill",
+     "label": "Fill: chains sized to your stack"
+    },
+    {
+     "value": "chain>=2",
+     "label": "Chain of 2 or longer"
+    },
+    {
+     "value": "chain>=3",
+     "label": "Chain of 3 or longer"
+    },
+    {
+     "value": "chain>=4",
+     "label": "Chain of 4 or longer"
+    },
+    {
+     "value": "chain>=5",
+     "label": "Chain of 5 or longer"
+    },
+    {
+     "value": "chain>=6",
+     "label": "Chain of 6 or longer"
+    },
+    {
+     "value": "chain>=7",
+     "label": "Chain of 7 or longer"
+    },
+    {
+     "value": "chain>=8",
+     "label": "Chain of 8 or longer"
+    },
+    {
+     "value": "chain>=9",
+     "label": "Chain of 9 or longer"
+    },
+    {
+     "value": "chain>=10",
+     "label": "Chain of 10 or longer"
+    },
+    {
+     "value": "chain>=11",
+     "label": "Chain of 11 or longer"
+    },
+    {
+     "value": "chain>=12",
+     "label": "Chain of 12 or longer"
+    },
+    {
+     "value": "chain>=13",
+     "label": "Chain of 13 or longer"
+    },
+    {
+     "value": "chain==2",
+     "label": "Chain of exactly 2"
+    },
+    {
+     "value": "chain==3",
+     "label": "Chain of exactly 3"
+    },
+    {
+     "value": "chain==4",
+     "label": "Chain of exactly 4"
+    },
+    {
+     "value": "chain==5",
+     "label": "Chain of exactly 5"
+    },
+    {
+     "value": "chain==6",
+     "label": "Chain of exactly 6"
+    },
+    {
+     "value": "chain==7",
+     "label": "Chain of exactly 7"
+    },
+    {
+     "value": "chain==8",
+     "label": "Chain of exactly 8"
+    },
+    {
+     "value": "chain==9",
+     "label": "Chain of exactly 9"
+    },
+    {
+     "value": "chain==10",
+     "label": "Chain of exactly 10"
+    },
+    {
+     "value": "chain==11",
+     "label": "Chain of exactly 11"
+    },
+    {
+     "value": "chain==12",
+     "label": "Chain of exactly 12"
+    },
+    {
+     "value": "chain==13",
+     "label": "Chain of exactly 13"
+    },
+    {
+     "value": "combo>=4",
+     "label": "Combo of 4 or more"
+    },
+    {
+     "value": "combo>=5",
+     "label": "Combo of 5 or more"
+    },
+    {
+     "value": "combo>=6",
+     "label": "Combo of 6 or more"
+    },
+    {
+     "value": "combo>=7",
+     "label": "Combo of 7 or more"
+    },
+    {
+     "value": "combo>=8",
+     "label": "Combo of 8 or more"
+    },
+    {
+     "value": "combo>=9",
+     "label": "Combo of 9 or more"
+    },
+    {
+     "value": "combo>=10",
+     "label": "Combo of 10 or more"
+    },
+    {
+     "value": "combo>=11",
+     "label": "Combo of 11 or more"
+    },
+    {
+     "value": "combo>=12",
+     "label": "Combo of 12 or more"
+    },
+    {
+     "value": "combo>=13",
+     "label": "Combo of 13 or more"
+    },
+    {
+     "value": "combo>=14",
+     "label": "Combo of 14 or more"
+    },
+    {
+     "value": "combo>=15",
+     "label": "Combo of 15 or more"
+    },
+    {
+     "value": "combo==4",
+     "label": "Combo of exactly 4"
+    },
+    {
+     "value": "combo==5",
+     "label": "Combo of exactly 5"
+    },
+    {
+     "value": "combo==6",
+     "label": "Combo of exactly 6"
+    },
+    {
+     "value": "combo==7",
+     "label": "Combo of exactly 7"
+    },
+    {
+     "value": "combo==8",
+     "label": "Combo of exactly 8"
+    },
+    {
+     "value": "combo==9",
+     "label": "Combo of exactly 9"
+    },
+    {
+     "value": "combo==10",
+     "label": "Combo of exactly 10"
+    },
+    {
+     "value": "combo==11",
+     "label": "Combo of exactly 11"
+    },
+    {
+     "value": "combo==12",
+     "label": "Combo of exactly 12"
+    },
+    {
+     "value": "combo==13",
+     "label": "Combo of exactly 13"
+    },
+    {
+     "value": "combo==14",
+     "label": "Combo of exactly 14"
+    },
+    {
+     "value": "combo==15",
+     "label": "Combo of exactly 15"
+    }
+   ],
+   "default": "none",
+   "help": "Big chain's attack choice 6: it tries 1 first and falls back in order."
+  },
+  {
+   "key": "bigchain_fire_by",
+   "group": "Big chain",
+   "label": "Big chain: must fire within (frames)",
+   "type": "int",
+   "min": 0,
+   "max": 1200,
+   "step": 30,
+   "default": 600,
+   "help": "A planned attack that would fire later than this is dropped; 0 has no deadline."
+  },
+  {
+   "key": "pressure_aim_1",
+   "group": "Pressure",
+   "label": "Pressure: attack 1",
+   "type": "choice",
+   "options": [
+    {
+     "value": "none",
+     "label": "-- (none)"
+    },
+    {
+     "value": "fill",
+     "label": "Fill: chains sized to your stack"
+    },
+    {
+     "value": "chain>=2",
+     "label": "Chain of 2 or longer"
+    },
+    {
+     "value": "chain>=3",
+     "label": "Chain of 3 or longer"
+    },
+    {
+     "value": "chain>=4",
+     "label": "Chain of 4 or longer"
+    },
+    {
+     "value": "chain>=5",
+     "label": "Chain of 5 or longer"
+    },
+    {
+     "value": "chain>=6",
+     "label": "Chain of 6 or longer"
+    },
+    {
+     "value": "chain>=7",
+     "label": "Chain of 7 or longer"
+    },
+    {
+     "value": "chain>=8",
+     "label": "Chain of 8 or longer"
+    },
+    {
+     "value": "chain>=9",
+     "label": "Chain of 9 or longer"
+    },
+    {
+     "value": "chain>=10",
+     "label": "Chain of 10 or longer"
+    },
+    {
+     "value": "chain>=11",
+     "label": "Chain of 11 or longer"
+    },
+    {
+     "value": "chain>=12",
+     "label": "Chain of 12 or longer"
+    },
+    {
+     "value": "chain>=13",
+     "label": "Chain of 13 or longer"
+    },
+    {
+     "value": "chain==2",
+     "label": "Chain of exactly 2"
+    },
+    {
+     "value": "chain==3",
+     "label": "Chain of exactly 3"
+    },
+    {
+     "value": "chain==4",
+     "label": "Chain of exactly 4"
+    },
+    {
+     "value": "chain==5",
+     "label": "Chain of exactly 5"
+    },
+    {
+     "value": "chain==6",
+     "label": "Chain of exactly 6"
+    },
+    {
+     "value": "chain==7",
+     "label": "Chain of exactly 7"
+    },
+    {
+     "value": "chain==8",
+     "label": "Chain of exactly 8"
+    },
+    {
+     "value": "chain==9",
+     "label": "Chain of exactly 9"
+    },
+    {
+     "value": "chain==10",
+     "label": "Chain of exactly 10"
+    },
+    {
+     "value": "chain==11",
+     "label": "Chain of exactly 11"
+    },
+    {
+     "value": "chain==12",
+     "label": "Chain of exactly 12"
+    },
+    {
+     "value": "chain==13",
+     "label": "Chain of exactly 13"
+    },
+    {
+     "value": "combo>=4",
+     "label": "Combo of 4 or more"
+    },
+    {
+     "value": "combo>=5",
+     "label": "Combo of 5 or more"
+    },
+    {
+     "value": "combo>=6",
+     "label": "Combo of 6 or more"
+    },
+    {
+     "value": "combo>=7",
+     "label": "Combo of 7 or more"
+    },
+    {
+     "value": "combo>=8",
+     "label": "Combo of 8 or more"
+    },
+    {
+     "value": "combo>=9",
+     "label": "Combo of 9 or more"
+    },
+    {
+     "value": "combo>=10",
+     "label": "Combo of 10 or more"
+    },
+    {
+     "value": "combo>=11",
+     "label": "Combo of 11 or more"
+    },
+    {
+     "value": "combo>=12",
+     "label": "Combo of 12 or more"
+    },
+    {
+     "value": "combo>=13",
+     "label": "Combo of 13 or more"
+    },
+    {
+     "value": "combo>=14",
+     "label": "Combo of 14 or more"
+    },
+    {
+     "value": "combo>=15",
+     "label": "Combo of 15 or more"
+    },
+    {
+     "value": "combo==4",
+     "label": "Combo of exactly 4"
+    },
+    {
+     "value": "combo==5",
+     "label": "Combo of exactly 5"
+    },
+    {
+     "value": "combo==6",
+     "label": "Combo of exactly 6"
+    },
+    {
+     "value": "combo==7",
+     "label": "Combo of exactly 7"
+    },
+    {
+     "value": "combo==8",
+     "label": "Combo of exactly 8"
+    },
+    {
+     "value": "combo==9",
+     "label": "Combo of exactly 9"
+    },
+    {
+     "value": "combo==10",
+     "label": "Combo of exactly 10"
+    },
+    {
+     "value": "combo==11",
+     "label": "Combo of exactly 11"
+    },
+    {
+     "value": "combo==12",
+     "label": "Combo of exactly 12"
+    },
+    {
+     "value": "combo==13",
+     "label": "Combo of exactly 13"
+    },
+    {
+     "value": "combo==14",
+     "label": "Combo of exactly 14"
+    },
+    {
+     "value": "combo==15",
+     "label": "Combo of exactly 15"
+    }
+   ],
+   "default": "chain==4",
+   "help": "Pressure's attack choice 1: it tries 1 first and falls back in order."
+  },
+  {
+   "key": "pressure_aim_2",
+   "group": "Pressure",
+   "label": "Pressure: attack 2",
+   "type": "choice",
+   "options": [
+    {
+     "value": "none",
+     "label": "-- (none)"
+    },
+    {
+     "value": "fill",
+     "label": "Fill: chains sized to your stack"
+    },
+    {
+     "value": "chain>=2",
+     "label": "Chain of 2 or longer"
+    },
+    {
+     "value": "chain>=3",
+     "label": "Chain of 3 or longer"
+    },
+    {
+     "value": "chain>=4",
+     "label": "Chain of 4 or longer"
+    },
+    {
+     "value": "chain>=5",
+     "label": "Chain of 5 or longer"
+    },
+    {
+     "value": "chain>=6",
+     "label": "Chain of 6 or longer"
+    },
+    {
+     "value": "chain>=7",
+     "label": "Chain of 7 or longer"
+    },
+    {
+     "value": "chain>=8",
+     "label": "Chain of 8 or longer"
+    },
+    {
+     "value": "chain>=9",
+     "label": "Chain of 9 or longer"
+    },
+    {
+     "value": "chain>=10",
+     "label": "Chain of 10 or longer"
+    },
+    {
+     "value": "chain>=11",
+     "label": "Chain of 11 or longer"
+    },
+    {
+     "value": "chain>=12",
+     "label": "Chain of 12 or longer"
+    },
+    {
+     "value": "chain>=13",
+     "label": "Chain of 13 or longer"
+    },
+    {
+     "value": "chain==2",
+     "label": "Chain of exactly 2"
+    },
+    {
+     "value": "chain==3",
+     "label": "Chain of exactly 3"
+    },
+    {
+     "value": "chain==4",
+     "label": "Chain of exactly 4"
+    },
+    {
+     "value": "chain==5",
+     "label": "Chain of exactly 5"
+    },
+    {
+     "value": "chain==6",
+     "label": "Chain of exactly 6"
+    },
+    {
+     "value": "chain==7",
+     "label": "Chain of exactly 7"
+    },
+    {
+     "value": "chain==8",
+     "label": "Chain of exactly 8"
+    },
+    {
+     "value": "chain==9",
+     "label": "Chain of exactly 9"
+    },
+    {
+     "value": "chain==10",
+     "label": "Chain of exactly 10"
+    },
+    {
+     "value": "chain==11",
+     "label": "Chain of exactly 11"
+    },
+    {
+     "value": "chain==12",
+     "label": "Chain of exactly 12"
+    },
+    {
+     "value": "chain==13",
+     "label": "Chain of exactly 13"
+    },
+    {
+     "value": "combo>=4",
+     "label": "Combo of 4 or more"
+    },
+    {
+     "value": "combo>=5",
+     "label": "Combo of 5 or more"
+    },
+    {
+     "value": "combo>=6",
+     "label": "Combo of 6 or more"
+    },
+    {
+     "value": "combo>=7",
+     "label": "Combo of 7 or more"
+    },
+    {
+     "value": "combo>=8",
+     "label": "Combo of 8 or more"
+    },
+    {
+     "value": "combo>=9",
+     "label": "Combo of 9 or more"
+    },
+    {
+     "value": "combo>=10",
+     "label": "Combo of 10 or more"
+    },
+    {
+     "value": "combo>=11",
+     "label": "Combo of 11 or more"
+    },
+    {
+     "value": "combo>=12",
+     "label": "Combo of 12 or more"
+    },
+    {
+     "value": "combo>=13",
+     "label": "Combo of 13 or more"
+    },
+    {
+     "value": "combo>=14",
+     "label": "Combo of 14 or more"
+    },
+    {
+     "value": "combo>=15",
+     "label": "Combo of 15 or more"
+    },
+    {
+     "value": "combo==4",
+     "label": "Combo of exactly 4"
+    },
+    {
+     "value": "combo==5",
+     "label": "Combo of exactly 5"
+    },
+    {
+     "value": "combo==6",
+     "label": "Combo of exactly 6"
+    },
+    {
+     "value": "combo==7",
+     "label": "Combo of exactly 7"
+    },
+    {
+     "value": "combo==8",
+     "label": "Combo of exactly 8"
+    },
+    {
+     "value": "combo==9",
+     "label": "Combo of exactly 9"
+    },
+    {
+     "value": "combo==10",
+     "label": "Combo of exactly 10"
+    },
+    {
+     "value": "combo==11",
+     "label": "Combo of exactly 11"
+    },
+    {
+     "value": "combo==12",
+     "label": "Combo of exactly 12"
+    },
+    {
+     "value": "combo==13",
+     "label": "Combo of exactly 13"
+    },
+    {
+     "value": "combo==14",
+     "label": "Combo of exactly 14"
+    },
+    {
+     "value": "combo==15",
+     "label": "Combo of exactly 15"
+    }
+   ],
+   "default": "chain==3",
+   "help": "Pressure's attack choice 2: it tries 1 first and falls back in order."
+  },
+  {
+   "key": "pressure_aim_3",
+   "group": "Pressure",
+   "label": "Pressure: attack 3",
+   "type": "choice",
+   "options": [
+    {
+     "value": "none",
+     "label": "-- (none)"
+    },
+    {
+     "value": "fill",
+     "label": "Fill: chains sized to your stack"
+    },
+    {
+     "value": "chain>=2",
+     "label": "Chain of 2 or longer"
+    },
+    {
+     "value": "chain>=3",
+     "label": "Chain of 3 or longer"
+    },
+    {
+     "value": "chain>=4",
+     "label": "Chain of 4 or longer"
+    },
+    {
+     "value": "chain>=5",
+     "label": "Chain of 5 or longer"
+    },
+    {
+     "value": "chain>=6",
+     "label": "Chain of 6 or longer"
+    },
+    {
+     "value": "chain>=7",
+     "label": "Chain of 7 or longer"
+    },
+    {
+     "value": "chain>=8",
+     "label": "Chain of 8 or longer"
+    },
+    {
+     "value": "chain>=9",
+     "label": "Chain of 9 or longer"
+    },
+    {
+     "value": "chain>=10",
+     "label": "Chain of 10 or longer"
+    },
+    {
+     "value": "chain>=11",
+     "label": "Chain of 11 or longer"
+    },
+    {
+     "value": "chain>=12",
+     "label": "Chain of 12 or longer"
+    },
+    {
+     "value": "chain>=13",
+     "label": "Chain of 13 or longer"
+    },
+    {
+     "value": "chain==2",
+     "label": "Chain of exactly 2"
+    },
+    {
+     "value": "chain==3",
+     "label": "Chain of exactly 3"
+    },
+    {
+     "value": "chain==4",
+     "label": "Chain of exactly 4"
+    },
+    {
+     "value": "chain==5",
+     "label": "Chain of exactly 5"
+    },
+    {
+     "value": "chain==6",
+     "label": "Chain of exactly 6"
+    },
+    {
+     "value": "chain==7",
+     "label": "Chain of exactly 7"
+    },
+    {
+     "value": "chain==8",
+     "label": "Chain of exactly 8"
+    },
+    {
+     "value": "chain==9",
+     "label": "Chain of exactly 9"
+    },
+    {
+     "value": "chain==10",
+     "label": "Chain of exactly 10"
+    },
+    {
+     "value": "chain==11",
+     "label": "Chain of exactly 11"
+    },
+    {
+     "value": "chain==12",
+     "label": "Chain of exactly 12"
+    },
+    {
+     "value": "chain==13",
+     "label": "Chain of exactly 13"
+    },
+    {
+     "value": "combo>=4",
+     "label": "Combo of 4 or more"
+    },
+    {
+     "value": "combo>=5",
+     "label": "Combo of 5 or more"
+    },
+    {
+     "value": "combo>=6",
+     "label": "Combo of 6 or more"
+    },
+    {
+     "value": "combo>=7",
+     "label": "Combo of 7 or more"
+    },
+    {
+     "value": "combo>=8",
+     "label": "Combo of 8 or more"
+    },
+    {
+     "value": "combo>=9",
+     "label": "Combo of 9 or more"
+    },
+    {
+     "value": "combo>=10",
+     "label": "Combo of 10 or more"
+    },
+    {
+     "value": "combo>=11",
+     "label": "Combo of 11 or more"
+    },
+    {
+     "value": "combo>=12",
+     "label": "Combo of 12 or more"
+    },
+    {
+     "value": "combo>=13",
+     "label": "Combo of 13 or more"
+    },
+    {
+     "value": "combo>=14",
+     "label": "Combo of 14 or more"
+    },
+    {
+     "value": "combo>=15",
+     "label": "Combo of 15 or more"
+    },
+    {
+     "value": "combo==4",
+     "label": "Combo of exactly 4"
+    },
+    {
+     "value": "combo==5",
+     "label": "Combo of exactly 5"
+    },
+    {
+     "value": "combo==6",
+     "label": "Combo of exactly 6"
+    },
+    {
+     "value": "combo==7",
+     "label": "Combo of exactly 7"
+    },
+    {
+     "value": "combo==8",
+     "label": "Combo of exactly 8"
+    },
+    {
+     "value": "combo==9",
+     "label": "Combo of exactly 9"
+    },
+    {
+     "value": "combo==10",
+     "label": "Combo of exactly 10"
+    },
+    {
+     "value": "combo==11",
+     "label": "Combo of exactly 11"
+    },
+    {
+     "value": "combo==12",
+     "label": "Combo of exactly 12"
+    },
+    {
+     "value": "combo==13",
+     "label": "Combo of exactly 13"
+    },
+    {
+     "value": "combo==14",
+     "label": "Combo of exactly 14"
+    },
+    {
+     "value": "combo==15",
+     "label": "Combo of exactly 15"
+    }
+   ],
+   "default": "none",
+   "help": "Pressure's attack choice 3: it tries 1 first and falls back in order."
+  },
+  {
+   "key": "pressure_aim_4",
+   "group": "Pressure",
+   "label": "Pressure: attack 4",
+   "type": "choice",
+   "options": [
+    {
+     "value": "none",
+     "label": "-- (none)"
+    },
+    {
+     "value": "fill",
+     "label": "Fill: chains sized to your stack"
+    },
+    {
+     "value": "chain>=2",
+     "label": "Chain of 2 or longer"
+    },
+    {
+     "value": "chain>=3",
+     "label": "Chain of 3 or longer"
+    },
+    {
+     "value": "chain>=4",
+     "label": "Chain of 4 or longer"
+    },
+    {
+     "value": "chain>=5",
+     "label": "Chain of 5 or longer"
+    },
+    {
+     "value": "chain>=6",
+     "label": "Chain of 6 or longer"
+    },
+    {
+     "value": "chain>=7",
+     "label": "Chain of 7 or longer"
+    },
+    {
+     "value": "chain>=8",
+     "label": "Chain of 8 or longer"
+    },
+    {
+     "value": "chain>=9",
+     "label": "Chain of 9 or longer"
+    },
+    {
+     "value": "chain>=10",
+     "label": "Chain of 10 or longer"
+    },
+    {
+     "value": "chain>=11",
+     "label": "Chain of 11 or longer"
+    },
+    {
+     "value": "chain>=12",
+     "label": "Chain of 12 or longer"
+    },
+    {
+     "value": "chain>=13",
+     "label": "Chain of 13 or longer"
+    },
+    {
+     "value": "chain==2",
+     "label": "Chain of exactly 2"
+    },
+    {
+     "value": "chain==3",
+     "label": "Chain of exactly 3"
+    },
+    {
+     "value": "chain==4",
+     "label": "Chain of exactly 4"
+    },
+    {
+     "value": "chain==5",
+     "label": "Chain of exactly 5"
+    },
+    {
+     "value": "chain==6",
+     "label": "Chain of exactly 6"
+    },
+    {
+     "value": "chain==7",
+     "label": "Chain of exactly 7"
+    },
+    {
+     "value": "chain==8",
+     "label": "Chain of exactly 8"
+    },
+    {
+     "value": "chain==9",
+     "label": "Chain of exactly 9"
+    },
+    {
+     "value": "chain==10",
+     "label": "Chain of exactly 10"
+    },
+    {
+     "value": "chain==11",
+     "label": "Chain of exactly 11"
+    },
+    {
+     "value": "chain==12",
+     "label": "Chain of exactly 12"
+    },
+    {
+     "value": "chain==13",
+     "label": "Chain of exactly 13"
+    },
+    {
+     "value": "combo>=4",
+     "label": "Combo of 4 or more"
+    },
+    {
+     "value": "combo>=5",
+     "label": "Combo of 5 or more"
+    },
+    {
+     "value": "combo>=6",
+     "label": "Combo of 6 or more"
+    },
+    {
+     "value": "combo>=7",
+     "label": "Combo of 7 or more"
+    },
+    {
+     "value": "combo>=8",
+     "label": "Combo of 8 or more"
+    },
+    {
+     "value": "combo>=9",
+     "label": "Combo of 9 or more"
+    },
+    {
+     "value": "combo>=10",
+     "label": "Combo of 10 or more"
+    },
+    {
+     "value": "combo>=11",
+     "label": "Combo of 11 or more"
+    },
+    {
+     "value": "combo>=12",
+     "label": "Combo of 12 or more"
+    },
+    {
+     "value": "combo>=13",
+     "label": "Combo of 13 or more"
+    },
+    {
+     "value": "combo>=14",
+     "label": "Combo of 14 or more"
+    },
+    {
+     "value": "combo>=15",
+     "label": "Combo of 15 or more"
+    },
+    {
+     "value": "combo==4",
+     "label": "Combo of exactly 4"
+    },
+    {
+     "value": "combo==5",
+     "label": "Combo of exactly 5"
+    },
+    {
+     "value": "combo==6",
+     "label": "Combo of exactly 6"
+    },
+    {
+     "value": "combo==7",
+     "label": "Combo of exactly 7"
+    },
+    {
+     "value": "combo==8",
+     "label": "Combo of exactly 8"
+    },
+    {
+     "value": "combo==9",
+     "label": "Combo of exactly 9"
+    },
+    {
+     "value": "combo==10",
+     "label": "Combo of exactly 10"
+    },
+    {
+     "value": "combo==11",
+     "label": "Combo of exactly 11"
+    },
+    {
+     "value": "combo==12",
+     "label": "Combo of exactly 12"
+    },
+    {
+     "value": "combo==13",
+     "label": "Combo of exactly 13"
+    },
+    {
+     "value": "combo==14",
+     "label": "Combo of exactly 14"
+    },
+    {
+     "value": "combo==15",
+     "label": "Combo of exactly 15"
+    }
+   ],
+   "default": "none",
+   "help": "Pressure's attack choice 4: it tries 1 first and falls back in order."
+  },
+  {
+   "key": "pressure_aim_5",
+   "group": "Pressure",
+   "label": "Pressure: attack 5",
+   "type": "choice",
+   "options": [
+    {
+     "value": "none",
+     "label": "-- (none)"
+    },
+    {
+     "value": "fill",
+     "label": "Fill: chains sized to your stack"
+    },
+    {
+     "value": "chain>=2",
+     "label": "Chain of 2 or longer"
+    },
+    {
+     "value": "chain>=3",
+     "label": "Chain of 3 or longer"
+    },
+    {
+     "value": "chain>=4",
+     "label": "Chain of 4 or longer"
+    },
+    {
+     "value": "chain>=5",
+     "label": "Chain of 5 or longer"
+    },
+    {
+     "value": "chain>=6",
+     "label": "Chain of 6 or longer"
+    },
+    {
+     "value": "chain>=7",
+     "label": "Chain of 7 or longer"
+    },
+    {
+     "value": "chain>=8",
+     "label": "Chain of 8 or longer"
+    },
+    {
+     "value": "chain>=9",
+     "label": "Chain of 9 or longer"
+    },
+    {
+     "value": "chain>=10",
+     "label": "Chain of 10 or longer"
+    },
+    {
+     "value": "chain>=11",
+     "label": "Chain of 11 or longer"
+    },
+    {
+     "value": "chain>=12",
+     "label": "Chain of 12 or longer"
+    },
+    {
+     "value": "chain>=13",
+     "label": "Chain of 13 or longer"
+    },
+    {
+     "value": "chain==2",
+     "label": "Chain of exactly 2"
+    },
+    {
+     "value": "chain==3",
+     "label": "Chain of exactly 3"
+    },
+    {
+     "value": "chain==4",
+     "label": "Chain of exactly 4"
+    },
+    {
+     "value": "chain==5",
+     "label": "Chain of exactly 5"
+    },
+    {
+     "value": "chain==6",
+     "label": "Chain of exactly 6"
+    },
+    {
+     "value": "chain==7",
+     "label": "Chain of exactly 7"
+    },
+    {
+     "value": "chain==8",
+     "label": "Chain of exactly 8"
+    },
+    {
+     "value": "chain==9",
+     "label": "Chain of exactly 9"
+    },
+    {
+     "value": "chain==10",
+     "label": "Chain of exactly 10"
+    },
+    {
+     "value": "chain==11",
+     "label": "Chain of exactly 11"
+    },
+    {
+     "value": "chain==12",
+     "label": "Chain of exactly 12"
+    },
+    {
+     "value": "chain==13",
+     "label": "Chain of exactly 13"
+    },
+    {
+     "value": "combo>=4",
+     "label": "Combo of 4 or more"
+    },
+    {
+     "value": "combo>=5",
+     "label": "Combo of 5 or more"
+    },
+    {
+     "value": "combo>=6",
+     "label": "Combo of 6 or more"
+    },
+    {
+     "value": "combo>=7",
+     "label": "Combo of 7 or more"
+    },
+    {
+     "value": "combo>=8",
+     "label": "Combo of 8 or more"
+    },
+    {
+     "value": "combo>=9",
+     "label": "Combo of 9 or more"
+    },
+    {
+     "value": "combo>=10",
+     "label": "Combo of 10 or more"
+    },
+    {
+     "value": "combo>=11",
+     "label": "Combo of 11 or more"
+    },
+    {
+     "value": "combo>=12",
+     "label": "Combo of 12 or more"
+    },
+    {
+     "value": "combo>=13",
+     "label": "Combo of 13 or more"
+    },
+    {
+     "value": "combo>=14",
+     "label": "Combo of 14 or more"
+    },
+    {
+     "value": "combo>=15",
+     "label": "Combo of 15 or more"
+    },
+    {
+     "value": "combo==4",
+     "label": "Combo of exactly 4"
+    },
+    {
+     "value": "combo==5",
+     "label": "Combo of exactly 5"
+    },
+    {
+     "value": "combo==6",
+     "label": "Combo of exactly 6"
+    },
+    {
+     "value": "combo==7",
+     "label": "Combo of exactly 7"
+    },
+    {
+     "value": "combo==8",
+     "label": "Combo of exactly 8"
+    },
+    {
+     "value": "combo==9",
+     "label": "Combo of exactly 9"
+    },
+    {
+     "value": "combo==10",
+     "label": "Combo of exactly 10"
+    },
+    {
+     "value": "combo==11",
+     "label": "Combo of exactly 11"
+    },
+    {
+     "value": "combo==12",
+     "label": "Combo of exactly 12"
+    },
+    {
+     "value": "combo==13",
+     "label": "Combo of exactly 13"
+    },
+    {
+     "value": "combo==14",
+     "label": "Combo of exactly 14"
+    },
+    {
+     "value": "combo==15",
+     "label": "Combo of exactly 15"
+    }
+   ],
+   "default": "none",
+   "help": "Pressure's attack choice 5: it tries 1 first and falls back in order."
+  },
+  {
+   "key": "pressure_aim_6",
+   "group": "Pressure",
+   "label": "Pressure: attack 6",
+   "type": "choice",
+   "options": [
+    {
+     "value": "none",
+     "label": "-- (none)"
+    },
+    {
+     "value": "fill",
+     "label": "Fill: chains sized to your stack"
+    },
+    {
+     "value": "chain>=2",
+     "label": "Chain of 2 or longer"
+    },
+    {
+     "value": "chain>=3",
+     "label": "Chain of 3 or longer"
+    },
+    {
+     "value": "chain>=4",
+     "label": "Chain of 4 or longer"
+    },
+    {
+     "value": "chain>=5",
+     "label": "Chain of 5 or longer"
+    },
+    {
+     "value": "chain>=6",
+     "label": "Chain of 6 or longer"
+    },
+    {
+     "value": "chain>=7",
+     "label": "Chain of 7 or longer"
+    },
+    {
+     "value": "chain>=8",
+     "label": "Chain of 8 or longer"
+    },
+    {
+     "value": "chain>=9",
+     "label": "Chain of 9 or longer"
+    },
+    {
+     "value": "chain>=10",
+     "label": "Chain of 10 or longer"
+    },
+    {
+     "value": "chain>=11",
+     "label": "Chain of 11 or longer"
+    },
+    {
+     "value": "chain>=12",
+     "label": "Chain of 12 or longer"
+    },
+    {
+     "value": "chain>=13",
+     "label": "Chain of 13 or longer"
+    },
+    {
+     "value": "chain==2",
+     "label": "Chain of exactly 2"
+    },
+    {
+     "value": "chain==3",
+     "label": "Chain of exactly 3"
+    },
+    {
+     "value": "chain==4",
+     "label": "Chain of exactly 4"
+    },
+    {
+     "value": "chain==5",
+     "label": "Chain of exactly 5"
+    },
+    {
+     "value": "chain==6",
+     "label": "Chain of exactly 6"
+    },
+    {
+     "value": "chain==7",
+     "label": "Chain of exactly 7"
+    },
+    {
+     "value": "chain==8",
+     "label": "Chain of exactly 8"
+    },
+    {
+     "value": "chain==9",
+     "label": "Chain of exactly 9"
+    },
+    {
+     "value": "chain==10",
+     "label": "Chain of exactly 10"
+    },
+    {
+     "value": "chain==11",
+     "label": "Chain of exactly 11"
+    },
+    {
+     "value": "chain==12",
+     "label": "Chain of exactly 12"
+    },
+    {
+     "value": "chain==13",
+     "label": "Chain of exactly 13"
+    },
+    {
+     "value": "combo>=4",
+     "label": "Combo of 4 or more"
+    },
+    {
+     "value": "combo>=5",
+     "label": "Combo of 5 or more"
+    },
+    {
+     "value": "combo>=6",
+     "label": "Combo of 6 or more"
+    },
+    {
+     "value": "combo>=7",
+     "label": "Combo of 7 or more"
+    },
+    {
+     "value": "combo>=8",
+     "label": "Combo of 8 or more"
+    },
+    {
+     "value": "combo>=9",
+     "label": "Combo of 9 or more"
+    },
+    {
+     "value": "combo>=10",
+     "label": "Combo of 10 or more"
+    },
+    {
+     "value": "combo>=11",
+     "label": "Combo of 11 or more"
+    },
+    {
+     "value": "combo>=12",
+     "label": "Combo of 12 or more"
+    },
+    {
+     "value": "combo>=13",
+     "label": "Combo of 13 or more"
+    },
+    {
+     "value": "combo>=14",
+     "label": "Combo of 14 or more"
+    },
+    {
+     "value": "combo>=15",
+     "label": "Combo of 15 or more"
+    },
+    {
+     "value": "combo==4",
+     "label": "Combo of exactly 4"
+    },
+    {
+     "value": "combo==5",
+     "label": "Combo of exactly 5"
+    },
+    {
+     "value": "combo==6",
+     "label": "Combo of exactly 6"
+    },
+    {
+     "value": "combo==7",
+     "label": "Combo of exactly 7"
+    },
+    {
+     "value": "combo==8",
+     "label": "Combo of exactly 8"
+    },
+    {
+     "value": "combo==9",
+     "label": "Combo of exactly 9"
+    },
+    {
+     "value": "combo==10",
+     "label": "Combo of exactly 10"
+    },
+    {
+     "value": "combo==11",
+     "label": "Combo of exactly 11"
+    },
+    {
+     "value": "combo==12",
+     "label": "Combo of exactly 12"
+    },
+    {
+     "value": "combo==13",
+     "label": "Combo of exactly 13"
+    },
+    {
+     "value": "combo==14",
+     "label": "Combo of exactly 14"
+    },
+    {
+     "value": "combo==15",
+     "label": "Combo of exactly 15"
+    }
+   ],
+   "default": "none",
+   "help": "Pressure's attack choice 6: it tries 1 first and falls back in order."
+  },
+  {
+   "key": "pressure_fire_by",
+   "group": "Pressure",
+   "label": "Pressure: must fire within (frames)",
+   "type": "int",
+   "min": 0,
+   "max": 1200,
+   "step": 30,
+   "default": 240,
+   "help": "A planned attack that would fire later than this is dropped; 0 has no deadline."
+  },
+  {
+   "key": "build_aim_1",
+   "group": "Build",
+   "label": "Build: attack 1",
+   "type": "choice",
+   "options": [
+    {
+     "value": "none",
+     "label": "-- (none)"
+    },
+    {
+     "value": "fill",
+     "label": "Fill: chains sized to your stack"
+    },
+    {
+     "value": "chain>=2",
+     "label": "Chain of 2 or longer"
+    },
+    {
+     "value": "chain>=3",
+     "label": "Chain of 3 or longer"
+    },
+    {
+     "value": "chain>=4",
+     "label": "Chain of 4 or longer"
+    },
+    {
+     "value": "chain>=5",
+     "label": "Chain of 5 or longer"
+    },
+    {
+     "value": "chain>=6",
+     "label": "Chain of 6 or longer"
+    },
+    {
+     "value": "chain>=7",
+     "label": "Chain of 7 or longer"
+    },
+    {
+     "value": "chain>=8",
+     "label": "Chain of 8 or longer"
+    },
+    {
+     "value": "chain>=9",
+     "label": "Chain of 9 or longer"
+    },
+    {
+     "value": "chain>=10",
+     "label": "Chain of 10 or longer"
+    },
+    {
+     "value": "chain>=11",
+     "label": "Chain of 11 or longer"
+    },
+    {
+     "value": "chain>=12",
+     "label": "Chain of 12 or longer"
+    },
+    {
+     "value": "chain>=13",
+     "label": "Chain of 13 or longer"
+    },
+    {
+     "value": "chain==2",
+     "label": "Chain of exactly 2"
+    },
+    {
+     "value": "chain==3",
+     "label": "Chain of exactly 3"
+    },
+    {
+     "value": "chain==4",
+     "label": "Chain of exactly 4"
+    },
+    {
+     "value": "chain==5",
+     "label": "Chain of exactly 5"
+    },
+    {
+     "value": "chain==6",
+     "label": "Chain of exactly 6"
+    },
+    {
+     "value": "chain==7",
+     "label": "Chain of exactly 7"
+    },
+    {
+     "value": "chain==8",
+     "label": "Chain of exactly 8"
+    },
+    {
+     "value": "chain==9",
+     "label": "Chain of exactly 9"
+    },
+    {
+     "value": "chain==10",
+     "label": "Chain of exactly 10"
+    },
+    {
+     "value": "chain==11",
+     "label": "Chain of exactly 11"
+    },
+    {
+     "value": "chain==12",
+     "label": "Chain of exactly 12"
+    },
+    {
+     "value": "chain==13",
+     "label": "Chain of exactly 13"
+    },
+    {
+     "value": "combo>=4",
+     "label": "Combo of 4 or more"
+    },
+    {
+     "value": "combo>=5",
+     "label": "Combo of 5 or more"
+    },
+    {
+     "value": "combo>=6",
+     "label": "Combo of 6 or more"
+    },
+    {
+     "value": "combo>=7",
+     "label": "Combo of 7 or more"
+    },
+    {
+     "value": "combo>=8",
+     "label": "Combo of 8 or more"
+    },
+    {
+     "value": "combo>=9",
+     "label": "Combo of 9 or more"
+    },
+    {
+     "value": "combo>=10",
+     "label": "Combo of 10 or more"
+    },
+    {
+     "value": "combo>=11",
+     "label": "Combo of 11 or more"
+    },
+    {
+     "value": "combo>=12",
+     "label": "Combo of 12 or more"
+    },
+    {
+     "value": "combo>=13",
+     "label": "Combo of 13 or more"
+    },
+    {
+     "value": "combo>=14",
+     "label": "Combo of 14 or more"
+    },
+    {
+     "value": "combo>=15",
+     "label": "Combo of 15 or more"
+    },
+    {
+     "value": "combo==4",
+     "label": "Combo of exactly 4"
+    },
+    {
+     "value": "combo==5",
+     "label": "Combo of exactly 5"
+    },
+    {
+     "value": "combo==6",
+     "label": "Combo of exactly 6"
+    },
+    {
+     "value": "combo==7",
+     "label": "Combo of exactly 7"
+    },
+    {
+     "value": "combo==8",
+     "label": "Combo of exactly 8"
+    },
+    {
+     "value": "combo==9",
+     "label": "Combo of exactly 9"
+    },
+    {
+     "value": "combo==10",
+     "label": "Combo of exactly 10"
+    },
+    {
+     "value": "combo==11",
+     "label": "Combo of exactly 11"
+    },
+    {
+     "value": "combo==12",
+     "label": "Combo of exactly 12"
+    },
+    {
+     "value": "combo==13",
+     "label": "Combo of exactly 13"
+    },
+    {
+     "value": "combo==14",
+     "label": "Combo of exactly 14"
+    },
+    {
+     "value": "combo==15",
+     "label": "Combo of exactly 15"
+    }
+   ],
+   "default": "chain==5",
+   "help": "Build's attack choice 1: it tries 1 first and falls back in order."
+  },
+  {
+   "key": "build_aim_2",
+   "group": "Build",
+   "label": "Build: attack 2",
+   "type": "choice",
+   "options": [
+    {
+     "value": "none",
+     "label": "-- (none)"
+    },
+    {
+     "value": "fill",
+     "label": "Fill: chains sized to your stack"
+    },
+    {
+     "value": "chain>=2",
+     "label": "Chain of 2 or longer"
+    },
+    {
+     "value": "chain>=3",
+     "label": "Chain of 3 or longer"
+    },
+    {
+     "value": "chain>=4",
+     "label": "Chain of 4 or longer"
+    },
+    {
+     "value": "chain>=5",
+     "label": "Chain of 5 or longer"
+    },
+    {
+     "value": "chain>=6",
+     "label": "Chain of 6 or longer"
+    },
+    {
+     "value": "chain>=7",
+     "label": "Chain of 7 or longer"
+    },
+    {
+     "value": "chain>=8",
+     "label": "Chain of 8 or longer"
+    },
+    {
+     "value": "chain>=9",
+     "label": "Chain of 9 or longer"
+    },
+    {
+     "value": "chain>=10",
+     "label": "Chain of 10 or longer"
+    },
+    {
+     "value": "chain>=11",
+     "label": "Chain of 11 or longer"
+    },
+    {
+     "value": "chain>=12",
+     "label": "Chain of 12 or longer"
+    },
+    {
+     "value": "chain>=13",
+     "label": "Chain of 13 or longer"
+    },
+    {
+     "value": "chain==2",
+     "label": "Chain of exactly 2"
+    },
+    {
+     "value": "chain==3",
+     "label": "Chain of exactly 3"
+    },
+    {
+     "value": "chain==4",
+     "label": "Chain of exactly 4"
+    },
+    {
+     "value": "chain==5",
+     "label": "Chain of exactly 5"
+    },
+    {
+     "value": "chain==6",
+     "label": "Chain of exactly 6"
+    },
+    {
+     "value": "chain==7",
+     "label": "Chain of exactly 7"
+    },
+    {
+     "value": "chain==8",
+     "label": "Chain of exactly 8"
+    },
+    {
+     "value": "chain==9",
+     "label": "Chain of exactly 9"
+    },
+    {
+     "value": "chain==10",
+     "label": "Chain of exactly 10"
+    },
+    {
+     "value": "chain==11",
+     "label": "Chain of exactly 11"
+    },
+    {
+     "value": "chain==12",
+     "label": "Chain of exactly 12"
+    },
+    {
+     "value": "chain==13",
+     "label": "Chain of exactly 13"
+    },
+    {
+     "value": "combo>=4",
+     "label": "Combo of 4 or more"
+    },
+    {
+     "value": "combo>=5",
+     "label": "Combo of 5 or more"
+    },
+    {
+     "value": "combo>=6",
+     "label": "Combo of 6 or more"
+    },
+    {
+     "value": "combo>=7",
+     "label": "Combo of 7 or more"
+    },
+    {
+     "value": "combo>=8",
+     "label": "Combo of 8 or more"
+    },
+    {
+     "value": "combo>=9",
+     "label": "Combo of 9 or more"
+    },
+    {
+     "value": "combo>=10",
+     "label": "Combo of 10 or more"
+    },
+    {
+     "value": "combo>=11",
+     "label": "Combo of 11 or more"
+    },
+    {
+     "value": "combo>=12",
+     "label": "Combo of 12 or more"
+    },
+    {
+     "value": "combo>=13",
+     "label": "Combo of 13 or more"
+    },
+    {
+     "value": "combo>=14",
+     "label": "Combo of 14 or more"
+    },
+    {
+     "value": "combo>=15",
+     "label": "Combo of 15 or more"
+    },
+    {
+     "value": "combo==4",
+     "label": "Combo of exactly 4"
+    },
+    {
+     "value": "combo==5",
+     "label": "Combo of exactly 5"
+    },
+    {
+     "value": "combo==6",
+     "label": "Combo of exactly 6"
+    },
+    {
+     "value": "combo==7",
+     "label": "Combo of exactly 7"
+    },
+    {
+     "value": "combo==8",
+     "label": "Combo of exactly 8"
+    },
+    {
+     "value": "combo==9",
+     "label": "Combo of exactly 9"
+    },
+    {
+     "value": "combo==10",
+     "label": "Combo of exactly 10"
+    },
+    {
+     "value": "combo==11",
+     "label": "Combo of exactly 11"
+    },
+    {
+     "value": "combo==12",
+     "label": "Combo of exactly 12"
+    },
+    {
+     "value": "combo==13",
+     "label": "Combo of exactly 13"
+    },
+    {
+     "value": "combo==14",
+     "label": "Combo of exactly 14"
+    },
+    {
+     "value": "combo==15",
+     "label": "Combo of exactly 15"
+    }
+   ],
+   "default": "chain==3",
+   "help": "Build's attack choice 2: it tries 1 first and falls back in order."
+  },
+  {
+   "key": "build_aim_3",
+   "group": "Build",
+   "label": "Build: attack 3",
+   "type": "choice",
+   "options": [
+    {
+     "value": "none",
+     "label": "-- (none)"
+    },
+    {
+     "value": "fill",
+     "label": "Fill: chains sized to your stack"
+    },
+    {
+     "value": "chain>=2",
+     "label": "Chain of 2 or longer"
+    },
+    {
+     "value": "chain>=3",
+     "label": "Chain of 3 or longer"
+    },
+    {
+     "value": "chain>=4",
+     "label": "Chain of 4 or longer"
+    },
+    {
+     "value": "chain>=5",
+     "label": "Chain of 5 or longer"
+    },
+    {
+     "value": "chain>=6",
+     "label": "Chain of 6 or longer"
+    },
+    {
+     "value": "chain>=7",
+     "label": "Chain of 7 or longer"
+    },
+    {
+     "value": "chain>=8",
+     "label": "Chain of 8 or longer"
+    },
+    {
+     "value": "chain>=9",
+     "label": "Chain of 9 or longer"
+    },
+    {
+     "value": "chain>=10",
+     "label": "Chain of 10 or longer"
+    },
+    {
+     "value": "chain>=11",
+     "label": "Chain of 11 or longer"
+    },
+    {
+     "value": "chain>=12",
+     "label": "Chain of 12 or longer"
+    },
+    {
+     "value": "chain>=13",
+     "label": "Chain of 13 or longer"
+    },
+    {
+     "value": "chain==2",
+     "label": "Chain of exactly 2"
+    },
+    {
+     "value": "chain==3",
+     "label": "Chain of exactly 3"
+    },
+    {
+     "value": "chain==4",
+     "label": "Chain of exactly 4"
+    },
+    {
+     "value": "chain==5",
+     "label": "Chain of exactly 5"
+    },
+    {
+     "value": "chain==6",
+     "label": "Chain of exactly 6"
+    },
+    {
+     "value": "chain==7",
+     "label": "Chain of exactly 7"
+    },
+    {
+     "value": "chain==8",
+     "label": "Chain of exactly 8"
+    },
+    {
+     "value": "chain==9",
+     "label": "Chain of exactly 9"
+    },
+    {
+     "value": "chain==10",
+     "label": "Chain of exactly 10"
+    },
+    {
+     "value": "chain==11",
+     "label": "Chain of exactly 11"
+    },
+    {
+     "value": "chain==12",
+     "label": "Chain of exactly 12"
+    },
+    {
+     "value": "chain==13",
+     "label": "Chain of exactly 13"
+    },
+    {
+     "value": "combo>=4",
+     "label": "Combo of 4 or more"
+    },
+    {
+     "value": "combo>=5",
+     "label": "Combo of 5 or more"
+    },
+    {
+     "value": "combo>=6",
+     "label": "Combo of 6 or more"
+    },
+    {
+     "value": "combo>=7",
+     "label": "Combo of 7 or more"
+    },
+    {
+     "value": "combo>=8",
+     "label": "Combo of 8 or more"
+    },
+    {
+     "value": "combo>=9",
+     "label": "Combo of 9 or more"
+    },
+    {
+     "value": "combo>=10",
+     "label": "Combo of 10 or more"
+    },
+    {
+     "value": "combo>=11",
+     "label": "Combo of 11 or more"
+    },
+    {
+     "value": "combo>=12",
+     "label": "Combo of 12 or more"
+    },
+    {
+     "value": "combo>=13",
+     "label": "Combo of 13 or more"
+    },
+    {
+     "value": "combo>=14",
+     "label": "Combo of 14 or more"
+    },
+    {
+     "value": "combo>=15",
+     "label": "Combo of 15 or more"
+    },
+    {
+     "value": "combo==4",
+     "label": "Combo of exactly 4"
+    },
+    {
+     "value": "combo==5",
+     "label": "Combo of exactly 5"
+    },
+    {
+     "value": "combo==6",
+     "label": "Combo of exactly 6"
+    },
+    {
+     "value": "combo==7",
+     "label": "Combo of exactly 7"
+    },
+    {
+     "value": "combo==8",
+     "label": "Combo of exactly 8"
+    },
+    {
+     "value": "combo==9",
+     "label": "Combo of exactly 9"
+    },
+    {
+     "value": "combo==10",
+     "label": "Combo of exactly 10"
+    },
+    {
+     "value": "combo==11",
+     "label": "Combo of exactly 11"
+    },
+    {
+     "value": "combo==12",
+     "label": "Combo of exactly 12"
+    },
+    {
+     "value": "combo==13",
+     "label": "Combo of exactly 13"
+    },
+    {
+     "value": "combo==14",
+     "label": "Combo of exactly 14"
+    },
+    {
+     "value": "combo==15",
+     "label": "Combo of exactly 15"
+    }
+   ],
+   "default": "chain==4",
+   "help": "Build's attack choice 3: it tries 1 first and falls back in order."
+  },
+  {
+   "key": "build_aim_4",
+   "group": "Build",
+   "label": "Build: attack 4",
+   "type": "choice",
+   "options": [
+    {
+     "value": "none",
+     "label": "-- (none)"
+    },
+    {
+     "value": "fill",
+     "label": "Fill: chains sized to your stack"
+    },
+    {
+     "value": "chain>=2",
+     "label": "Chain of 2 or longer"
+    },
+    {
+     "value": "chain>=3",
+     "label": "Chain of 3 or longer"
+    },
+    {
+     "value": "chain>=4",
+     "label": "Chain of 4 or longer"
+    },
+    {
+     "value": "chain>=5",
+     "label": "Chain of 5 or longer"
+    },
+    {
+     "value": "chain>=6",
+     "label": "Chain of 6 or longer"
+    },
+    {
+     "value": "chain>=7",
+     "label": "Chain of 7 or longer"
+    },
+    {
+     "value": "chain>=8",
+     "label": "Chain of 8 or longer"
+    },
+    {
+     "value": "chain>=9",
+     "label": "Chain of 9 or longer"
+    },
+    {
+     "value": "chain>=10",
+     "label": "Chain of 10 or longer"
+    },
+    {
+     "value": "chain>=11",
+     "label": "Chain of 11 or longer"
+    },
+    {
+     "value": "chain>=12",
+     "label": "Chain of 12 or longer"
+    },
+    {
+     "value": "chain>=13",
+     "label": "Chain of 13 or longer"
+    },
+    {
+     "value": "chain==2",
+     "label": "Chain of exactly 2"
+    },
+    {
+     "value": "chain==3",
+     "label": "Chain of exactly 3"
+    },
+    {
+     "value": "chain==4",
+     "label": "Chain of exactly 4"
+    },
+    {
+     "value": "chain==5",
+     "label": "Chain of exactly 5"
+    },
+    {
+     "value": "chain==6",
+     "label": "Chain of exactly 6"
+    },
+    {
+     "value": "chain==7",
+     "label": "Chain of exactly 7"
+    },
+    {
+     "value": "chain==8",
+     "label": "Chain of exactly 8"
+    },
+    {
+     "value": "chain==9",
+     "label": "Chain of exactly 9"
+    },
+    {
+     "value": "chain==10",
+     "label": "Chain of exactly 10"
+    },
+    {
+     "value": "chain==11",
+     "label": "Chain of exactly 11"
+    },
+    {
+     "value": "chain==12",
+     "label": "Chain of exactly 12"
+    },
+    {
+     "value": "chain==13",
+     "label": "Chain of exactly 13"
+    },
+    {
+     "value": "combo>=4",
+     "label": "Combo of 4 or more"
+    },
+    {
+     "value": "combo>=5",
+     "label": "Combo of 5 or more"
+    },
+    {
+     "value": "combo>=6",
+     "label": "Combo of 6 or more"
+    },
+    {
+     "value": "combo>=7",
+     "label": "Combo of 7 or more"
+    },
+    {
+     "value": "combo>=8",
+     "label": "Combo of 8 or more"
+    },
+    {
+     "value": "combo>=9",
+     "label": "Combo of 9 or more"
+    },
+    {
+     "value": "combo>=10",
+     "label": "Combo of 10 or more"
+    },
+    {
+     "value": "combo>=11",
+     "label": "Combo of 11 or more"
+    },
+    {
+     "value": "combo>=12",
+     "label": "Combo of 12 or more"
+    },
+    {
+     "value": "combo>=13",
+     "label": "Combo of 13 or more"
+    },
+    {
+     "value": "combo>=14",
+     "label": "Combo of 14 or more"
+    },
+    {
+     "value": "combo>=15",
+     "label": "Combo of 15 or more"
+    },
+    {
+     "value": "combo==4",
+     "label": "Combo of exactly 4"
+    },
+    {
+     "value": "combo==5",
+     "label": "Combo of exactly 5"
+    },
+    {
+     "value": "combo==6",
+     "label": "Combo of exactly 6"
+    },
+    {
+     "value": "combo==7",
+     "label": "Combo of exactly 7"
+    },
+    {
+     "value": "combo==8",
+     "label": "Combo of exactly 8"
+    },
+    {
+     "value": "combo==9",
+     "label": "Combo of exactly 9"
+    },
+    {
+     "value": "combo==10",
+     "label": "Combo of exactly 10"
+    },
+    {
+     "value": "combo==11",
+     "label": "Combo of exactly 11"
+    },
+    {
+     "value": "combo==12",
+     "label": "Combo of exactly 12"
+    },
+    {
+     "value": "combo==13",
+     "label": "Combo of exactly 13"
+    },
+    {
+     "value": "combo==14",
+     "label": "Combo of exactly 14"
+    },
+    {
+     "value": "combo==15",
+     "label": "Combo of exactly 15"
+    }
+   ],
+   "default": "none",
+   "help": "Build's attack choice 4: it tries 1 first and falls back in order."
+  },
+  {
+   "key": "build_aim_5",
+   "group": "Build",
+   "label": "Build: attack 5",
+   "type": "choice",
+   "options": [
+    {
+     "value": "none",
+     "label": "-- (none)"
+    },
+    {
+     "value": "fill",
+     "label": "Fill: chains sized to your stack"
+    },
+    {
+     "value": "chain>=2",
+     "label": "Chain of 2 or longer"
+    },
+    {
+     "value": "chain>=3",
+     "label": "Chain of 3 or longer"
+    },
+    {
+     "value": "chain>=4",
+     "label": "Chain of 4 or longer"
+    },
+    {
+     "value": "chain>=5",
+     "label": "Chain of 5 or longer"
+    },
+    {
+     "value": "chain>=6",
+     "label": "Chain of 6 or longer"
+    },
+    {
+     "value": "chain>=7",
+     "label": "Chain of 7 or longer"
+    },
+    {
+     "value": "chain>=8",
+     "label": "Chain of 8 or longer"
+    },
+    {
+     "value": "chain>=9",
+     "label": "Chain of 9 or longer"
+    },
+    {
+     "value": "chain>=10",
+     "label": "Chain of 10 or longer"
+    },
+    {
+     "value": "chain>=11",
+     "label": "Chain of 11 or longer"
+    },
+    {
+     "value": "chain>=12",
+     "label": "Chain of 12 or longer"
+    },
+    {
+     "value": "chain>=13",
+     "label": "Chain of 13 or longer"
+    },
+    {
+     "value": "chain==2",
+     "label": "Chain of exactly 2"
+    },
+    {
+     "value": "chain==3",
+     "label": "Chain of exactly 3"
+    },
+    {
+     "value": "chain==4",
+     "label": "Chain of exactly 4"
+    },
+    {
+     "value": "chain==5",
+     "label": "Chain of exactly 5"
+    },
+    {
+     "value": "chain==6",
+     "label": "Chain of exactly 6"
+    },
+    {
+     "value": "chain==7",
+     "label": "Chain of exactly 7"
+    },
+    {
+     "value": "chain==8",
+     "label": "Chain of exactly 8"
+    },
+    {
+     "value": "chain==9",
+     "label": "Chain of exactly 9"
+    },
+    {
+     "value": "chain==10",
+     "label": "Chain of exactly 10"
+    },
+    {
+     "value": "chain==11",
+     "label": "Chain of exactly 11"
+    },
+    {
+     "value": "chain==12",
+     "label": "Chain of exactly 12"
+    },
+    {
+     "value": "chain==13",
+     "label": "Chain of exactly 13"
+    },
+    {
+     "value": "combo>=4",
+     "label": "Combo of 4 or more"
+    },
+    {
+     "value": "combo>=5",
+     "label": "Combo of 5 or more"
+    },
+    {
+     "value": "combo>=6",
+     "label": "Combo of 6 or more"
+    },
+    {
+     "value": "combo>=7",
+     "label": "Combo of 7 or more"
+    },
+    {
+     "value": "combo>=8",
+     "label": "Combo of 8 or more"
+    },
+    {
+     "value": "combo>=9",
+     "label": "Combo of 9 or more"
+    },
+    {
+     "value": "combo>=10",
+     "label": "Combo of 10 or more"
+    },
+    {
+     "value": "combo>=11",
+     "label": "Combo of 11 or more"
+    },
+    {
+     "value": "combo>=12",
+     "label": "Combo of 12 or more"
+    },
+    {
+     "value": "combo>=13",
+     "label": "Combo of 13 or more"
+    },
+    {
+     "value": "combo>=14",
+     "label": "Combo of 14 or more"
+    },
+    {
+     "value": "combo>=15",
+     "label": "Combo of 15 or more"
+    },
+    {
+     "value": "combo==4",
+     "label": "Combo of exactly 4"
+    },
+    {
+     "value": "combo==5",
+     "label": "Combo of exactly 5"
+    },
+    {
+     "value": "combo==6",
+     "label": "Combo of exactly 6"
+    },
+    {
+     "value": "combo==7",
+     "label": "Combo of exactly 7"
+    },
+    {
+     "value": "combo==8",
+     "label": "Combo of exactly 8"
+    },
+    {
+     "value": "combo==9",
+     "label": "Combo of exactly 9"
+    },
+    {
+     "value": "combo==10",
+     "label": "Combo of exactly 10"
+    },
+    {
+     "value": "combo==11",
+     "label": "Combo of exactly 11"
+    },
+    {
+     "value": "combo==12",
+     "label": "Combo of exactly 12"
+    },
+    {
+     "value": "combo==13",
+     "label": "Combo of exactly 13"
+    },
+    {
+     "value": "combo==14",
+     "label": "Combo of exactly 14"
+    },
+    {
+     "value": "combo==15",
+     "label": "Combo of exactly 15"
+    }
+   ],
+   "default": "none",
+   "help": "Build's attack choice 5: it tries 1 first and falls back in order."
+  },
+  {
+   "key": "build_aim_6",
+   "group": "Build",
+   "label": "Build: attack 6",
+   "type": "choice",
+   "options": [
+    {
+     "value": "none",
+     "label": "-- (none)"
+    },
+    {
+     "value": "fill",
+     "label": "Fill: chains sized to your stack"
+    },
+    {
+     "value": "chain>=2",
+     "label": "Chain of 2 or longer"
+    },
+    {
+     "value": "chain>=3",
+     "label": "Chain of 3 or longer"
+    },
+    {
+     "value": "chain>=4",
+     "label": "Chain of 4 or longer"
+    },
+    {
+     "value": "chain>=5",
+     "label": "Chain of 5 or longer"
+    },
+    {
+     "value": "chain>=6",
+     "label": "Chain of 6 or longer"
+    },
+    {
+     "value": "chain>=7",
+     "label": "Chain of 7 or longer"
+    },
+    {
+     "value": "chain>=8",
+     "label": "Chain of 8 or longer"
+    },
+    {
+     "value": "chain>=9",
+     "label": "Chain of 9 or longer"
+    },
+    {
+     "value": "chain>=10",
+     "label": "Chain of 10 or longer"
+    },
+    {
+     "value": "chain>=11",
+     "label": "Chain of 11 or longer"
+    },
+    {
+     "value": "chain>=12",
+     "label": "Chain of 12 or longer"
+    },
+    {
+     "value": "chain>=13",
+     "label": "Chain of 13 or longer"
+    },
+    {
+     "value": "chain==2",
+     "label": "Chain of exactly 2"
+    },
+    {
+     "value": "chain==3",
+     "label": "Chain of exactly 3"
+    },
+    {
+     "value": "chain==4",
+     "label": "Chain of exactly 4"
+    },
+    {
+     "value": "chain==5",
+     "label": "Chain of exactly 5"
+    },
+    {
+     "value": "chain==6",
+     "label": "Chain of exactly 6"
+    },
+    {
+     "value": "chain==7",
+     "label": "Chain of exactly 7"
+    },
+    {
+     "value": "chain==8",
+     "label": "Chain of exactly 8"
+    },
+    {
+     "value": "chain==9",
+     "label": "Chain of exactly 9"
+    },
+    {
+     "value": "chain==10",
+     "label": "Chain of exactly 10"
+    },
+    {
+     "value": "chain==11",
+     "label": "Chain of exactly 11"
+    },
+    {
+     "value": "chain==12",
+     "label": "Chain of exactly 12"
+    },
+    {
+     "value": "chain==13",
+     "label": "Chain of exactly 13"
+    },
+    {
+     "value": "combo>=4",
+     "label": "Combo of 4 or more"
+    },
+    {
+     "value": "combo>=5",
+     "label": "Combo of 5 or more"
+    },
+    {
+     "value": "combo>=6",
+     "label": "Combo of 6 or more"
+    },
+    {
+     "value": "combo>=7",
+     "label": "Combo of 7 or more"
+    },
+    {
+     "value": "combo>=8",
+     "label": "Combo of 8 or more"
+    },
+    {
+     "value": "combo>=9",
+     "label": "Combo of 9 or more"
+    },
+    {
+     "value": "combo>=10",
+     "label": "Combo of 10 or more"
+    },
+    {
+     "value": "combo>=11",
+     "label": "Combo of 11 or more"
+    },
+    {
+     "value": "combo>=12",
+     "label": "Combo of 12 or more"
+    },
+    {
+     "value": "combo>=13",
+     "label": "Combo of 13 or more"
+    },
+    {
+     "value": "combo>=14",
+     "label": "Combo of 14 or more"
+    },
+    {
+     "value": "combo>=15",
+     "label": "Combo of 15 or more"
+    },
+    {
+     "value": "combo==4",
+     "label": "Combo of exactly 4"
+    },
+    {
+     "value": "combo==5",
+     "label": "Combo of exactly 5"
+    },
+    {
+     "value": "combo==6",
+     "label": "Combo of exactly 6"
+    },
+    {
+     "value": "combo==7",
+     "label": "Combo of exactly 7"
+    },
+    {
+     "value": "combo==8",
+     "label": "Combo of exactly 8"
+    },
+    {
+     "value": "combo==9",
+     "label": "Combo of exactly 9"
+    },
+    {
+     "value": "combo==10",
+     "label": "Combo of exactly 10"
+    },
+    {
+     "value": "combo==11",
+     "label": "Combo of exactly 11"
+    },
+    {
+     "value": "combo==12",
+     "label": "Combo of exactly 12"
+    },
+    {
+     "value": "combo==13",
+     "label": "Combo of exactly 13"
+    },
+    {
+     "value": "combo==14",
+     "label": "Combo of exactly 14"
+    },
+    {
+     "value": "combo==15",
+     "label": "Combo of exactly 15"
+    }
+   ],
+   "default": "none",
+   "help": "Build's attack choice 6: it tries 1 first and falls back in order."
+  },
+  {
+   "key": "build_fire_by",
+   "group": "Build",
+   "label": "Build: must fire within (frames)",
+   "type": "int",
+   "min": 0,
+   "max": 1200,
+   "step": 30,
+   "default": 600,
+   "help": "A planned attack that would fire later than this is dropped; 0 has no deadline."
+  },
+  {
+   "key": "opener_on",
+   "group": "Opener",
+   "label": "Opener",
+   "type": "bool",
+   "default": true,
+   "help": "Builds an opening chain first, until either stack tops out."
+  },
+  {
+   "key": "opener_aim_1",
+   "group": "Opener",
+   "label": "Opener: attack 1",
+   "type": "choice",
+   "options": [
+    {
+     "value": "none",
+     "label": "-- (none)"
+    },
+    {
+     "value": "fill",
+     "label": "Fill: chains sized to your stack"
+    },
+    {
+     "value": "chain>=2",
+     "label": "Chain of 2 or longer"
+    },
+    {
+     "value": "chain>=3",
+     "label": "Chain of 3 or longer"
+    },
+    {
+     "value": "chain>=4",
+     "label": "Chain of 4 or longer"
+    },
+    {
+     "value": "chain>=5",
+     "label": "Chain of 5 or longer"
+    },
+    {
+     "value": "chain>=6",
+     "label": "Chain of 6 or longer"
+    },
+    {
+     "value": "chain>=7",
+     "label": "Chain of 7 or longer"
+    },
+    {
+     "value": "chain>=8",
+     "label": "Chain of 8 or longer"
+    },
+    {
+     "value": "chain>=9",
+     "label": "Chain of 9 or longer"
+    },
+    {
+     "value": "chain>=10",
+     "label": "Chain of 10 or longer"
+    },
+    {
+     "value": "chain>=11",
+     "label": "Chain of 11 or longer"
+    },
+    {
+     "value": "chain>=12",
+     "label": "Chain of 12 or longer"
+    },
+    {
+     "value": "chain>=13",
+     "label": "Chain of 13 or longer"
+    },
+    {
+     "value": "chain==2",
+     "label": "Chain of exactly 2"
+    },
+    {
+     "value": "chain==3",
+     "label": "Chain of exactly 3"
+    },
+    {
+     "value": "chain==4",
+     "label": "Chain of exactly 4"
+    },
+    {
+     "value": "chain==5",
+     "label": "Chain of exactly 5"
+    },
+    {
+     "value": "chain==6",
+     "label": "Chain of exactly 6"
+    },
+    {
+     "value": "chain==7",
+     "label": "Chain of exactly 7"
+    },
+    {
+     "value": "chain==8",
+     "label": "Chain of exactly 8"
+    },
+    {
+     "value": "chain==9",
+     "label": "Chain of exactly 9"
+    },
+    {
+     "value": "chain==10",
+     "label": "Chain of exactly 10"
+    },
+    {
+     "value": "chain==11",
+     "label": "Chain of exactly 11"
+    },
+    {
+     "value": "chain==12",
+     "label": "Chain of exactly 12"
+    },
+    {
+     "value": "chain==13",
+     "label": "Chain of exactly 13"
+    },
+    {
+     "value": "combo>=4",
+     "label": "Combo of 4 or more"
+    },
+    {
+     "value": "combo>=5",
+     "label": "Combo of 5 or more"
+    },
+    {
+     "value": "combo>=6",
+     "label": "Combo of 6 or more"
+    },
+    {
+     "value": "combo>=7",
+     "label": "Combo of 7 or more"
+    },
+    {
+     "value": "combo>=8",
+     "label": "Combo of 8 or more"
+    },
+    {
+     "value": "combo>=9",
+     "label": "Combo of 9 or more"
+    },
+    {
+     "value": "combo>=10",
+     "label": "Combo of 10 or more"
+    },
+    {
+     "value": "combo>=11",
+     "label": "Combo of 11 or more"
+    },
+    {
+     "value": "combo>=12",
+     "label": "Combo of 12 or more"
+    },
+    {
+     "value": "combo>=13",
+     "label": "Combo of 13 or more"
+    },
+    {
+     "value": "combo>=14",
+     "label": "Combo of 14 or more"
+    },
+    {
+     "value": "combo>=15",
+     "label": "Combo of 15 or more"
+    },
+    {
+     "value": "combo==4",
+     "label": "Combo of exactly 4"
+    },
+    {
+     "value": "combo==5",
+     "label": "Combo of exactly 5"
+    },
+    {
+     "value": "combo==6",
+     "label": "Combo of exactly 6"
+    },
+    {
+     "value": "combo==7",
+     "label": "Combo of exactly 7"
+    },
+    {
+     "value": "combo==8",
+     "label": "Combo of exactly 8"
+    },
+    {
+     "value": "combo==9",
+     "label": "Combo of exactly 9"
+    },
+    {
+     "value": "combo==10",
+     "label": "Combo of exactly 10"
+    },
+    {
+     "value": "combo==11",
+     "label": "Combo of exactly 11"
+    },
+    {
+     "value": "combo==12",
+     "label": "Combo of exactly 12"
+    },
+    {
+     "value": "combo==13",
+     "label": "Combo of exactly 13"
+    },
+    {
+     "value": "combo==14",
+     "label": "Combo of exactly 14"
+    },
+    {
+     "value": "combo==15",
+     "label": "Combo of exactly 15"
+    }
+   ],
+   "default": "chain>=8",
+   "help": "The opener's attack choice 1: it tries 1 first and falls back in order."
+  },
+  {
+   "key": "opener_aim_2",
+   "group": "Opener",
+   "label": "Opener: attack 2",
+   "type": "choice",
+   "options": [
+    {
+     "value": "none",
+     "label": "-- (none)"
+    },
+    {
+     "value": "fill",
+     "label": "Fill: chains sized to your stack"
+    },
+    {
+     "value": "chain>=2",
+     "label": "Chain of 2 or longer"
+    },
+    {
+     "value": "chain>=3",
+     "label": "Chain of 3 or longer"
+    },
+    {
+     "value": "chain>=4",
+     "label": "Chain of 4 or longer"
+    },
+    {
+     "value": "chain>=5",
+     "label": "Chain of 5 or longer"
+    },
+    {
+     "value": "chain>=6",
+     "label": "Chain of 6 or longer"
+    },
+    {
+     "value": "chain>=7",
+     "label": "Chain of 7 or longer"
+    },
+    {
+     "value": "chain>=8",
+     "label": "Chain of 8 or longer"
+    },
+    {
+     "value": "chain>=9",
+     "label": "Chain of 9 or longer"
+    },
+    {
+     "value": "chain>=10",
+     "label": "Chain of 10 or longer"
+    },
+    {
+     "value": "chain>=11",
+     "label": "Chain of 11 or longer"
+    },
+    {
+     "value": "chain>=12",
+     "label": "Chain of 12 or longer"
+    },
+    {
+     "value": "chain>=13",
+     "label": "Chain of 13 or longer"
+    },
+    {
+     "value": "chain==2",
+     "label": "Chain of exactly 2"
+    },
+    {
+     "value": "chain==3",
+     "label": "Chain of exactly 3"
+    },
+    {
+     "value": "chain==4",
+     "label": "Chain of exactly 4"
+    },
+    {
+     "value": "chain==5",
+     "label": "Chain of exactly 5"
+    },
+    {
+     "value": "chain==6",
+     "label": "Chain of exactly 6"
+    },
+    {
+     "value": "chain==7",
+     "label": "Chain of exactly 7"
+    },
+    {
+     "value": "chain==8",
+     "label": "Chain of exactly 8"
+    },
+    {
+     "value": "chain==9",
+     "label": "Chain of exactly 9"
+    },
+    {
+     "value": "chain==10",
+     "label": "Chain of exactly 10"
+    },
+    {
+     "value": "chain==11",
+     "label": "Chain of exactly 11"
+    },
+    {
+     "value": "chain==12",
+     "label": "Chain of exactly 12"
+    },
+    {
+     "value": "chain==13",
+     "label": "Chain of exactly 13"
+    },
+    {
+     "value": "combo>=4",
+     "label": "Combo of 4 or more"
+    },
+    {
+     "value": "combo>=5",
+     "label": "Combo of 5 or more"
+    },
+    {
+     "value": "combo>=6",
+     "label": "Combo of 6 or more"
+    },
+    {
+     "value": "combo>=7",
+     "label": "Combo of 7 or more"
+    },
+    {
+     "value": "combo>=8",
+     "label": "Combo of 8 or more"
+    },
+    {
+     "value": "combo>=9",
+     "label": "Combo of 9 or more"
+    },
+    {
+     "value": "combo>=10",
+     "label": "Combo of 10 or more"
+    },
+    {
+     "value": "combo>=11",
+     "label": "Combo of 11 or more"
+    },
+    {
+     "value": "combo>=12",
+     "label": "Combo of 12 or more"
+    },
+    {
+     "value": "combo>=13",
+     "label": "Combo of 13 or more"
+    },
+    {
+     "value": "combo>=14",
+     "label": "Combo of 14 or more"
+    },
+    {
+     "value": "combo>=15",
+     "label": "Combo of 15 or more"
+    },
+    {
+     "value": "combo==4",
+     "label": "Combo of exactly 4"
+    },
+    {
+     "value": "combo==5",
+     "label": "Combo of exactly 5"
+    },
+    {
+     "value": "combo==6",
+     "label": "Combo of exactly 6"
+    },
+    {
+     "value": "combo==7",
+     "label": "Combo of exactly 7"
+    },
+    {
+     "value": "combo==8",
+     "label": "Combo of exactly 8"
+    },
+    {
+     "value": "combo==9",
+     "label": "Combo of exactly 9"
+    },
+    {
+     "value": "combo==10",
+     "label": "Combo of exactly 10"
+    },
+    {
+     "value": "combo==11",
+     "label": "Combo of exactly 11"
+    },
+    {
+     "value": "combo==12",
+     "label": "Combo of exactly 12"
+    },
+    {
+     "value": "combo==13",
+     "label": "Combo of exactly 13"
+    },
+    {
+     "value": "combo==14",
+     "label": "Combo of exactly 14"
+    },
+    {
+     "value": "combo==15",
+     "label": "Combo of exactly 15"
+    }
+   ],
+   "default": "chain>=6",
+   "help": "The opener's attack choice 2: it tries 1 first and falls back in order."
+  },
+  {
+   "key": "opener_aim_3",
+   "group": "Opener",
+   "label": "Opener: attack 3",
+   "type": "choice",
+   "options": [
+    {
+     "value": "none",
+     "label": "-- (none)"
+    },
+    {
+     "value": "fill",
+     "label": "Fill: chains sized to your stack"
+    },
+    {
+     "value": "chain>=2",
+     "label": "Chain of 2 or longer"
+    },
+    {
+     "value": "chain>=3",
+     "label": "Chain of 3 or longer"
+    },
+    {
+     "value": "chain>=4",
+     "label": "Chain of 4 or longer"
+    },
+    {
+     "value": "chain>=5",
+     "label": "Chain of 5 or longer"
+    },
+    {
+     "value": "chain>=6",
+     "label": "Chain of 6 or longer"
+    },
+    {
+     "value": "chain>=7",
+     "label": "Chain of 7 or longer"
+    },
+    {
+     "value": "chain>=8",
+     "label": "Chain of 8 or longer"
+    },
+    {
+     "value": "chain>=9",
+     "label": "Chain of 9 or longer"
+    },
+    {
+     "value": "chain>=10",
+     "label": "Chain of 10 or longer"
+    },
+    {
+     "value": "chain>=11",
+     "label": "Chain of 11 or longer"
+    },
+    {
+     "value": "chain>=12",
+     "label": "Chain of 12 or longer"
+    },
+    {
+     "value": "chain>=13",
+     "label": "Chain of 13 or longer"
+    },
+    {
+     "value": "chain==2",
+     "label": "Chain of exactly 2"
+    },
+    {
+     "value": "chain==3",
+     "label": "Chain of exactly 3"
+    },
+    {
+     "value": "chain==4",
+     "label": "Chain of exactly 4"
+    },
+    {
+     "value": "chain==5",
+     "label": "Chain of exactly 5"
+    },
+    {
+     "value": "chain==6",
+     "label": "Chain of exactly 6"
+    },
+    {
+     "value": "chain==7",
+     "label": "Chain of exactly 7"
+    },
+    {
+     "value": "chain==8",
+     "label": "Chain of exactly 8"
+    },
+    {
+     "value": "chain==9",
+     "label": "Chain of exactly 9"
+    },
+    {
+     "value": "chain==10",
+     "label": "Chain of exactly 10"
+    },
+    {
+     "value": "chain==11",
+     "label": "Chain of exactly 11"
+    },
+    {
+     "value": "chain==12",
+     "label": "Chain of exactly 12"
+    },
+    {
+     "value": "chain==13",
+     "label": "Chain of exactly 13"
+    },
+    {
+     "value": "combo>=4",
+     "label": "Combo of 4 or more"
+    },
+    {
+     "value": "combo>=5",
+     "label": "Combo of 5 or more"
+    },
+    {
+     "value": "combo>=6",
+     "label": "Combo of 6 or more"
+    },
+    {
+     "value": "combo>=7",
+     "label": "Combo of 7 or more"
+    },
+    {
+     "value": "combo>=8",
+     "label": "Combo of 8 or more"
+    },
+    {
+     "value": "combo>=9",
+     "label": "Combo of 9 or more"
+    },
+    {
+     "value": "combo>=10",
+     "label": "Combo of 10 or more"
+    },
+    {
+     "value": "combo>=11",
+     "label": "Combo of 11 or more"
+    },
+    {
+     "value": "combo>=12",
+     "label": "Combo of 12 or more"
+    },
+    {
+     "value": "combo>=13",
+     "label": "Combo of 13 or more"
+    },
+    {
+     "value": "combo>=14",
+     "label": "Combo of 14 or more"
+    },
+    {
+     "value": "combo>=15",
+     "label": "Combo of 15 or more"
+    },
+    {
+     "value": "combo==4",
+     "label": "Combo of exactly 4"
+    },
+    {
+     "value": "combo==5",
+     "label": "Combo of exactly 5"
+    },
+    {
+     "value": "combo==6",
+     "label": "Combo of exactly 6"
+    },
+    {
+     "value": "combo==7",
+     "label": "Combo of exactly 7"
+    },
+    {
+     "value": "combo==8",
+     "label": "Combo of exactly 8"
+    },
+    {
+     "value": "combo==9",
+     "label": "Combo of exactly 9"
+    },
+    {
+     "value": "combo==10",
+     "label": "Combo of exactly 10"
+    },
+    {
+     "value": "combo==11",
+     "label": "Combo of exactly 11"
+    },
+    {
+     "value": "combo==12",
+     "label": "Combo of exactly 12"
+    },
+    {
+     "value": "combo==13",
+     "label": "Combo of exactly 13"
+    },
+    {
+     "value": "combo==14",
+     "label": "Combo of exactly 14"
+    },
+    {
+     "value": "combo==15",
+     "label": "Combo of exactly 15"
+    }
+   ],
+   "default": "chain>=4",
+   "help": "The opener's attack choice 3: it tries 1 first and falls back in order."
+  },
+  {
+   "key": "opener_aim_4",
+   "group": "Opener",
+   "label": "Opener: attack 4",
+   "type": "choice",
+   "options": [
+    {
+     "value": "none",
+     "label": "-- (none)"
+    },
+    {
+     "value": "fill",
+     "label": "Fill: chains sized to your stack"
+    },
+    {
+     "value": "chain>=2",
+     "label": "Chain of 2 or longer"
+    },
+    {
+     "value": "chain>=3",
+     "label": "Chain of 3 or longer"
+    },
+    {
+     "value": "chain>=4",
+     "label": "Chain of 4 or longer"
+    },
+    {
+     "value": "chain>=5",
+     "label": "Chain of 5 or longer"
+    },
+    {
+     "value": "chain>=6",
+     "label": "Chain of 6 or longer"
+    },
+    {
+     "value": "chain>=7",
+     "label": "Chain of 7 or longer"
+    },
+    {
+     "value": "chain>=8",
+     "label": "Chain of 8 or longer"
+    },
+    {
+     "value": "chain>=9",
+     "label": "Chain of 9 or longer"
+    },
+    {
+     "value": "chain>=10",
+     "label": "Chain of 10 or longer"
+    },
+    {
+     "value": "chain>=11",
+     "label": "Chain of 11 or longer"
+    },
+    {
+     "value": "chain>=12",
+     "label": "Chain of 12 or longer"
+    },
+    {
+     "value": "chain>=13",
+     "label": "Chain of 13 or longer"
+    },
+    {
+     "value": "chain==2",
+     "label": "Chain of exactly 2"
+    },
+    {
+     "value": "chain==3",
+     "label": "Chain of exactly 3"
+    },
+    {
+     "value": "chain==4",
+     "label": "Chain of exactly 4"
+    },
+    {
+     "value": "chain==5",
+     "label": "Chain of exactly 5"
+    },
+    {
+     "value": "chain==6",
+     "label": "Chain of exactly 6"
+    },
+    {
+     "value": "chain==7",
+     "label": "Chain of exactly 7"
+    },
+    {
+     "value": "chain==8",
+     "label": "Chain of exactly 8"
+    },
+    {
+     "value": "chain==9",
+     "label": "Chain of exactly 9"
+    },
+    {
+     "value": "chain==10",
+     "label": "Chain of exactly 10"
+    },
+    {
+     "value": "chain==11",
+     "label": "Chain of exactly 11"
+    },
+    {
+     "value": "chain==12",
+     "label": "Chain of exactly 12"
+    },
+    {
+     "value": "chain==13",
+     "label": "Chain of exactly 13"
+    },
+    {
+     "value": "combo>=4",
+     "label": "Combo of 4 or more"
+    },
+    {
+     "value": "combo>=5",
+     "label": "Combo of 5 or more"
+    },
+    {
+     "value": "combo>=6",
+     "label": "Combo of 6 or more"
+    },
+    {
+     "value": "combo>=7",
+     "label": "Combo of 7 or more"
+    },
+    {
+     "value": "combo>=8",
+     "label": "Combo of 8 or more"
+    },
+    {
+     "value": "combo>=9",
+     "label": "Combo of 9 or more"
+    },
+    {
+     "value": "combo>=10",
+     "label": "Combo of 10 or more"
+    },
+    {
+     "value": "combo>=11",
+     "label": "Combo of 11 or more"
+    },
+    {
+     "value": "combo>=12",
+     "label": "Combo of 12 or more"
+    },
+    {
+     "value": "combo>=13",
+     "label": "Combo of 13 or more"
+    },
+    {
+     "value": "combo>=14",
+     "label": "Combo of 14 or more"
+    },
+    {
+     "value": "combo>=15",
+     "label": "Combo of 15 or more"
+    },
+    {
+     "value": "combo==4",
+     "label": "Combo of exactly 4"
+    },
+    {
+     "value": "combo==5",
+     "label": "Combo of exactly 5"
+    },
+    {
+     "value": "combo==6",
+     "label": "Combo of exactly 6"
+    },
+    {
+     "value": "combo==7",
+     "label": "Combo of exactly 7"
+    },
+    {
+     "value": "combo==8",
+     "label": "Combo of exactly 8"
+    },
+    {
+     "value": "combo==9",
+     "label": "Combo of exactly 9"
+    },
+    {
+     "value": "combo==10",
+     "label": "Combo of exactly 10"
+    },
+    {
+     "value": "combo==11",
+     "label": "Combo of exactly 11"
+    },
+    {
+     "value": "combo==12",
+     "label": "Combo of exactly 12"
+    },
+    {
+     "value": "combo==13",
+     "label": "Combo of exactly 13"
+    },
+    {
+     "value": "combo==14",
+     "label": "Combo of exactly 14"
+    },
+    {
+     "value": "combo==15",
+     "label": "Combo of exactly 15"
+    }
+   ],
+   "default": "none",
+   "help": "The opener's attack choice 4: it tries 1 first and falls back in order."
+  },
+  {
+   "key": "opener_aim_5",
+   "group": "Opener",
+   "label": "Opener: attack 5",
+   "type": "choice",
+   "options": [
+    {
+     "value": "none",
+     "label": "-- (none)"
+    },
+    {
+     "value": "fill",
+     "label": "Fill: chains sized to your stack"
+    },
+    {
+     "value": "chain>=2",
+     "label": "Chain of 2 or longer"
+    },
+    {
+     "value": "chain>=3",
+     "label": "Chain of 3 or longer"
+    },
+    {
+     "value": "chain>=4",
+     "label": "Chain of 4 or longer"
+    },
+    {
+     "value": "chain>=5",
+     "label": "Chain of 5 or longer"
+    },
+    {
+     "value": "chain>=6",
+     "label": "Chain of 6 or longer"
+    },
+    {
+     "value": "chain>=7",
+     "label": "Chain of 7 or longer"
+    },
+    {
+     "value": "chain>=8",
+     "label": "Chain of 8 or longer"
+    },
+    {
+     "value": "chain>=9",
+     "label": "Chain of 9 or longer"
+    },
+    {
+     "value": "chain>=10",
+     "label": "Chain of 10 or longer"
+    },
+    {
+     "value": "chain>=11",
+     "label": "Chain of 11 or longer"
+    },
+    {
+     "value": "chain>=12",
+     "label": "Chain of 12 or longer"
+    },
+    {
+     "value": "chain>=13",
+     "label": "Chain of 13 or longer"
+    },
+    {
+     "value": "chain==2",
+     "label": "Chain of exactly 2"
+    },
+    {
+     "value": "chain==3",
+     "label": "Chain of exactly 3"
+    },
+    {
+     "value": "chain==4",
+     "label": "Chain of exactly 4"
+    },
+    {
+     "value": "chain==5",
+     "label": "Chain of exactly 5"
+    },
+    {
+     "value": "chain==6",
+     "label": "Chain of exactly 6"
+    },
+    {
+     "value": "chain==7",
+     "label": "Chain of exactly 7"
+    },
+    {
+     "value": "chain==8",
+     "label": "Chain of exactly 8"
+    },
+    {
+     "value": "chain==9",
+     "label": "Chain of exactly 9"
+    },
+    {
+     "value": "chain==10",
+     "label": "Chain of exactly 10"
+    },
+    {
+     "value": "chain==11",
+     "label": "Chain of exactly 11"
+    },
+    {
+     "value": "chain==12",
+     "label": "Chain of exactly 12"
+    },
+    {
+     "value": "chain==13",
+     "label": "Chain of exactly 13"
+    },
+    {
+     "value": "combo>=4",
+     "label": "Combo of 4 or more"
+    },
+    {
+     "value": "combo>=5",
+     "label": "Combo of 5 or more"
+    },
+    {
+     "value": "combo>=6",
+     "label": "Combo of 6 or more"
+    },
+    {
+     "value": "combo>=7",
+     "label": "Combo of 7 or more"
+    },
+    {
+     "value": "combo>=8",
+     "label": "Combo of 8 or more"
+    },
+    {
+     "value": "combo>=9",
+     "label": "Combo of 9 or more"
+    },
+    {
+     "value": "combo>=10",
+     "label": "Combo of 10 or more"
+    },
+    {
+     "value": "combo>=11",
+     "label": "Combo of 11 or more"
+    },
+    {
+     "value": "combo>=12",
+     "label": "Combo of 12 or more"
+    },
+    {
+     "value": "combo>=13",
+     "label": "Combo of 13 or more"
+    },
+    {
+     "value": "combo>=14",
+     "label": "Combo of 14 or more"
+    },
+    {
+     "value": "combo>=15",
+     "label": "Combo of 15 or more"
+    },
+    {
+     "value": "combo==4",
+     "label": "Combo of exactly 4"
+    },
+    {
+     "value": "combo==5",
+     "label": "Combo of exactly 5"
+    },
+    {
+     "value": "combo==6",
+     "label": "Combo of exactly 6"
+    },
+    {
+     "value": "combo==7",
+     "label": "Combo of exactly 7"
+    },
+    {
+     "value": "combo==8",
+     "label": "Combo of exactly 8"
+    },
+    {
+     "value": "combo==9",
+     "label": "Combo of exactly 9"
+    },
+    {
+     "value": "combo==10",
+     "label": "Combo of exactly 10"
+    },
+    {
+     "value": "combo==11",
+     "label": "Combo of exactly 11"
+    },
+    {
+     "value": "combo==12",
+     "label": "Combo of exactly 12"
+    },
+    {
+     "value": "combo==13",
+     "label": "Combo of exactly 13"
+    },
+    {
+     "value": "combo==14",
+     "label": "Combo of exactly 14"
+    },
+    {
+     "value": "combo==15",
+     "label": "Combo of exactly 15"
+    }
+   ],
+   "default": "none",
+   "help": "The opener's attack choice 5: it tries 1 first and falls back in order."
+  },
+  {
+   "key": "opener_aim_6",
+   "group": "Opener",
+   "label": "Opener: attack 6",
+   "type": "choice",
+   "options": [
+    {
+     "value": "none",
+     "label": "-- (none)"
+    },
+    {
+     "value": "fill",
+     "label": "Fill: chains sized to your stack"
+    },
+    {
+     "value": "chain>=2",
+     "label": "Chain of 2 or longer"
+    },
+    {
+     "value": "chain>=3",
+     "label": "Chain of 3 or longer"
+    },
+    {
+     "value": "chain>=4",
+     "label": "Chain of 4 or longer"
+    },
+    {
+     "value": "chain>=5",
+     "label": "Chain of 5 or longer"
+    },
+    {
+     "value": "chain>=6",
+     "label": "Chain of 6 or longer"
+    },
+    {
+     "value": "chain>=7",
+     "label": "Chain of 7 or longer"
+    },
+    {
+     "value": "chain>=8",
+     "label": "Chain of 8 or longer"
+    },
+    {
+     "value": "chain>=9",
+     "label": "Chain of 9 or longer"
+    },
+    {
+     "value": "chain>=10",
+     "label": "Chain of 10 or longer"
+    },
+    {
+     "value": "chain>=11",
+     "label": "Chain of 11 or longer"
+    },
+    {
+     "value": "chain>=12",
+     "label": "Chain of 12 or longer"
+    },
+    {
+     "value": "chain>=13",
+     "label": "Chain of 13 or longer"
+    },
+    {
+     "value": "chain==2",
+     "label": "Chain of exactly 2"
+    },
+    {
+     "value": "chain==3",
+     "label": "Chain of exactly 3"
+    },
+    {
+     "value": "chain==4",
+     "label": "Chain of exactly 4"
+    },
+    {
+     "value": "chain==5",
+     "label": "Chain of exactly 5"
+    },
+    {
+     "value": "chain==6",
+     "label": "Chain of exactly 6"
+    },
+    {
+     "value": "chain==7",
+     "label": "Chain of exactly 7"
+    },
+    {
+     "value": "chain==8",
+     "label": "Chain of exactly 8"
+    },
+    {
+     "value": "chain==9",
+     "label": "Chain of exactly 9"
+    },
+    {
+     "value": "chain==10",
+     "label": "Chain of exactly 10"
+    },
+    {
+     "value": "chain==11",
+     "label": "Chain of exactly 11"
+    },
+    {
+     "value": "chain==12",
+     "label": "Chain of exactly 12"
+    },
+    {
+     "value": "chain==13",
+     "label": "Chain of exactly 13"
+    },
+    {
+     "value": "combo>=4",
+     "label": "Combo of 4 or more"
+    },
+    {
+     "value": "combo>=5",
+     "label": "Combo of 5 or more"
+    },
+    {
+     "value": "combo>=6",
+     "label": "Combo of 6 or more"
+    },
+    {
+     "value": "combo>=7",
+     "label": "Combo of 7 or more"
+    },
+    {
+     "value": "combo>=8",
+     "label": "Combo of 8 or more"
+    },
+    {
+     "value": "combo>=9",
+     "label": "Combo of 9 or more"
+    },
+    {
+     "value": "combo>=10",
+     "label": "Combo of 10 or more"
+    },
+    {
+     "value": "combo>=11",
+     "label": "Combo of 11 or more"
+    },
+    {
+     "value": "combo>=12",
+     "label": "Combo of 12 or more"
+    },
+    {
+     "value": "combo>=13",
+     "label": "Combo of 13 or more"
+    },
+    {
+     "value": "combo>=14",
+     "label": "Combo of 14 or more"
+    },
+    {
+     "value": "combo>=15",
+     "label": "Combo of 15 or more"
+    },
+    {
+     "value": "combo==4",
+     "label": "Combo of exactly 4"
+    },
+    {
+     "value": "combo==5",
+     "label": "Combo of exactly 5"
+    },
+    {
+     "value": "combo==6",
+     "label": "Combo of exactly 6"
+    },
+    {
+     "value": "combo==7",
+     "label": "Combo of exactly 7"
+    },
+    {
+     "value": "combo==8",
+     "label": "Combo of exactly 8"
+    },
+    {
+     "value": "combo==9",
+     "label": "Combo of exactly 9"
+    },
+    {
+     "value": "combo==10",
+     "label": "Combo of exactly 10"
+    },
+    {
+     "value": "combo==11",
+     "label": "Combo of exactly 11"
+    },
+    {
+     "value": "combo==12",
+     "label": "Combo of exactly 12"
+    },
+    {
+     "value": "combo==13",
+     "label": "Combo of exactly 13"
+    },
+    {
+     "value": "combo==14",
+     "label": "Combo of exactly 14"
+    },
+    {
+     "value": "combo==15",
+     "label": "Combo of exactly 15"
+    }
+   ],
+   "default": "none",
+   "help": "The opener's attack choice 6: it tries 1 first and falls back in order."
+  },
+  {
+   "key": "opener_fire_by",
+   "group": "Opener",
+   "label": "Opener: must fire within (frames)",
+   "type": "int",
+   "min": 0,
+   "max": 1200,
+   "step": 30,
+   "default": 600,
+   "help": "The opener's deadline before garbage is coming; 0 has no deadline."
+  },
+  {
+   "key": "switch_min",
+   "group": "Styles",
+   "label": "Change style at random: at least (s)",
+   "type": "int",
+   "min": 0,
+   "max": 60,
+   "step": 1,
+   "default": 0,
+   "help": "In Auto, switch between its styles at random after at least this many seconds; 0 never switches."
+  },
+  {
+   "key": "switch_max",
+   "group": "Styles",
+   "label": "Change style at random: at most (s)",
+   "type": "int",
+   "min": 0,
+   "max": 60,
+   "step": 1,
+   "default": 0,
+   "help": "\u2026and at most this many seconds."
+  },
+  {
+   "key": "keep_panels",
+   "group": "Board",
+   "label": "Panels kept in hand",
+   "type": "int",
+   "min": 0,
+   "max": 72,
+   "step": 1,
+   "default": 40,
+   "help": "Once garbage has come, it keeps at least this many panels under it; 0 keeps none."
+  },
+  {
+   "key": "raise_to",
+   "group": "Board",
+   "label": "Raise its stack to (rows)",
+   "type": "int",
+   "min": 0,
+   "max": 11,
+   "step": 1,
+   "default": 11,
+   "help": "How high it raises its own stack by hand; 0 never raises."
+  },
+  {
+   "key": "under_garbage",
+   "group": "Board",
+   "label": "Under garbage",
+   "type": "choice",
+   "options": [
+    {
+     "value": "break",
+     "label": "Break it first"
+    },
+    {
+     "value": "ignore",
+     "label": "Keep attacking"
+    }
+   ],
+   "default": "break",
+   "help": "Whether garbage on its board comes first."
+  },
+  {
+   "key": "calm_needs_actions",
+   "group": "Speed",
+   "label": "Pause only with N actions free",
+   "type": "int",
+   "min": 0,
+   "max": 76,
+   "step": 1,
+   "default": 60,
+   "help": "It only takes its calm pause while this many actions are left in the window.",
+   "set": true
+  },
+  {
+   "key": "max_cursor_jump",
+   "group": "Speed",
+   "label": "Farthest swap from the cursor (cells)",
+   "type": "int",
+   "min": 2,
+   "max": 12,
+   "step": 1,
+   "default": 6,
+   "help": "It never plans a swap more than this many cells from the cursor or its last swap.",
+   "set": true
+  },
+  {
+   "key": "walk_cost",
+   "group": "Speed",
+   "label": "Life a cursor step costs (frames)",
+   "type": "int",
+   "min": 0,
+   "max": 24,
+   "step": 1,
+   "default": 8,
+   "help": "Comparing plans, each cursor step counts as this many frames less life; 0 walks anywhere, 24 plays close by.",
+   "set": true
+  },
+  {
+   "key": "far_walk_extra",
+   "group": "Speed",
+   "label": "Extra walk for the same attack (actions)",
+   "type": "int",
+   "min": 0,
+   "max": 20,
+   "step": 1,
+   "default": 6,
+   "help": "A farther plan may walk this many more steps than a nearer one making the same attack.",
+   "set": true
+  },
+  {
+   "key": "enemy_height_column",
+   "group": "Styles",
+   "label": "Your height = your Nth tallest column",
+   "type": "int",
+   "min": 1,
+   "max": 6,
+   "step": 1,
+   "default": 4,
+   "help": "How it reads your stack's height for the styles: the Nth tallest of your 6 columns; 1 is your tallest.",
+   "set": true
+  },
+  {
+   "key": "safe_if_alive",
+   "group": "Survival",
+   "label": "Safe if alive for (frames)",
+   "type": "int",
+   "min": 120,
+   "max": 480,
+   "step": 1,
+   "default": 240,
+   "help": "A plan counts as safe if its board is alive this far ahead; lower attacks more and gets caught by late garbage.",
+   "set": true
+  },
+  {
+   "key": "safe_after_swap",
+   "group": "Survival",
+   "label": "\u2026and after its last swap (frames)",
+   "type": "int",
+   "min": 60,
+   "max": 240,
+   "step": 1,
+   "default": 120,
+   "help": "A plan also has to stay alive this long after its last swap to count as safe.",
+   "set": true
+  },
+  {
+   "key": "losses_equal_beyond",
+   "group": "Survival",
+   "label": "Deaths alike beyond (breaks)",
+   "type": "int",
+   "min": 1,
+   "max": 6,
+   "step": 1,
+   "default": 3,
+   "help": "Deaths further off than this many break-times count as equal, so the attack decides; 1 gambles early.",
+   "set": true
+  },
+  {
+   "key": "danger_breaks",
+   "group": "Survival",
+   "label": "In danger when dying within (breaks)",
+   "type": "int",
+   "min": 1,
+   "max": 4,
+   "step": 1,
+   "default": 2,
+   "help": "In danger it saves itself for less, and drops a set-up it was sticking with.",
+   "set": true
+  },
+  {
+   "key": "endgame_grab",
+   "group": "Survival",
+   "label": "Near the end, take extra life of (frames)",
+   "type": "int",
+   "min": 0,
+   "max": 120,
+   "step": 1,
+   "default": 30,
+   "help": "With your stack topped out and its own close to dying, a plan living this much longer goes first.",
+   "set": true
+  },
+  {
+   "key": "endgame_window",
+   "group": "Survival",
+   "label": "Near the end = dying within (breaks)",
+   "type": "int",
+   "min": 1,
+   "max": 6,
+   "step": 1,
+   "default": 3,
+   "help": "How close to dying that endgame rule starts.",
+   "set": true
+  },
+  {
+   "key": "setup_deadline",
+   "group": "Threes",
+   "label": "A set-up must pay off within (frames)",
+   "type": "int",
+   "min": 60,
+   "max": 600,
+   "step": 1,
+   "default": 300,
+   "help": "A three counts as a set-up only if its own plan's attack comes this soon and clears a panel the three dropped.",
+   "set": true
+  },
+  {
+   "key": "commit_setup",
+   "group": "Threes",
+   "label": "Stick with a set-up for (frames)",
+   "type": "int",
+   "min": 0,
+   "max": 600,
+   "step": 1,
+   "default": 330,
+   "help": "Once a set-up three is pressed, new plans that would drop it are passed over this long; 0 changes its mind freely.",
+   "set": true
+  },
+  {
+   "key": "save_look",
+   "group": "Threes",
+   "label": "Save look-ahead at the press (frames)",
+   "type": "int",
+   "min": 30,
+   "max": 240,
+   "step": 1,
+   "default": 120,
+   "help": "A pointless three is let through as a save if the board dies within this many frames without it.",
+   "set": true
+  },
+  {
+   "key": "garbage_wait",
+   "group": "Threes",
+   "label": "Wait for falling garbage (frames)",
+   "type": "int",
+   "min": 0,
+   "max": 60,
+   "step": 1,
+   "default": 24,
+   "help": "A three next to garbage still falling waits up to this long, so it breaks the garbage when it lands.",
+   "set": true
+  },
+  {
+   "key": "refused_block",
+   "group": "Threes",
+   "label": "Block a refused swap (frames)",
+   "type": "int",
+   "min": 0,
+   "max": 120,
+   "step": 1,
+   "default": 60,
+   "help": "A swap refused for a pointless three is kept out of its plans this long.",
+   "set": true
+  },
+  {
+   "key": "repeat_block",
+   "group": "Threes",
+   "label": "Block a pair swapped 3 times (frames)",
+   "type": "int",
+   "min": 0,
+   "max": 300,
+   "step": 1,
+   "default": 60,
+   "help": "The same pair swapped three times running is blocked this long.",
+   "set": true
+  },
+  {
+   "key": "payoff_swaps",
+   "group": "Threes",
+   "label": "Swaps after a three that may pay it",
+   "type": "int",
+   "min": 1,
+   "max": 3,
+   "step": 1,
+   "default": 1,
+   "help": "At the press, how many of the plan's next swaps it plays out to see a three's set-up pay.",
+   "set": true
+  },
+  {
+   "key": "raise_low",
+   "group": "Board",
+   "label": "Raise when lower than (rows)",
+   "type": "int",
+   "min": 0,
+   "max": 10,
+   "step": 1,
+   "default": 6,
+   "help": "With no garbage coming and its stack this low, it raises.",
+   "set": true
+  },
+  {
+   "key": "opening_raise",
+   "group": "Board",
+   "label": "Opening raise up to (rows)",
+   "type": "int",
+   "min": 0,
+   "max": 11,
+   "step": 1,
+   "default": 6,
+   "help": "Before garbage first lands, it raises at most to this many rows (raising to 9 has lost games).",
+   "set": true
+  },
+  {
+   "key": "opening_raise_until",
+   "group": "Board",
+   "label": "Opening raise lasts (frames)",
+   "type": "int",
+   "min": 0,
+   "max": 900,
+   "step": 30,
+   "default": 600,
+   "help": "How long the opening raise lasts.",
+   "set": true
+  },
+  {
+   "key": "tower",
+   "group": "Board",
+   "label": "Tower = a column over the lowest by (rows)",
+   "type": "int",
+   "min": 2,
+   "max": 8,
+   "step": 1,
+   "default": 4,
+   "help": "A column this many rows over the lowest is a tower; plans that grow one rank lower.",
+   "set": true
+  },
+  {
+   "key": "tower_limit",
+   "group": "Board",
+   "label": "No tower taller than (rows) with garbage",
+   "type": "int",
+   "min": 4,
+   "max": 10,
+   "step": 1,
+   "default": 6,
+   "help": "With garbage coming or on its board, a plan with a tower this tall is dropped.",
+   "set": true
+  },
+  {
+   "key": "perch",
+   "group": "Board",
+   "label": "Garbage perched over (rows)",
+   "type": "int",
+   "min": 3,
+   "max": 8,
+   "step": 1,
+   "default": 5,
+   "help": "Garbage resting on one or two columns this high counts against a plan.",
+   "set": true
+  },
+  {
+   "key": "edge",
+   "group": "Board",
+   "label": "Edge over the middle (rows)",
+   "type": "int",
+   "min": 1,
+   "max": 4,
+   "step": 1,
+   "default": 2,
+   "help": "An edge column this much taller than the middle counts against a plan.",
+   "set": true
+  },
+  {
+   "key": "hollow",
+   "group": "Board",
+   "label": "Holes under garbage (cells)",
+   "type": "int",
+   "min": 6,
+   "max": 30,
+   "step": 1,
+   "default": 15,
+   "help": "This many empty cells under garbage counts against a plan.",
+   "set": true
+  },
+  {
+   "key": "flat",
+   "group": "Board",
+   "label": "Flat when calm (rows)",
+   "type": "int",
+   "min": 1,
+   "max": 4,
+   "step": 1,
+   "default": 2,
+   "help": "When calm, it keeps its stack within this many rows of flat.",
+   "set": true
+  },
+  {
+   "key": "break_reserve",
+   "group": "Defense",
+   "label": "Actions kept for the next break",
+   "type": "int",
+   "min": 5,
+   "max": 40,
+   "step": 1,
+   "default": 20,
+   "help": "It keeps this many actions free for its next garbage break (twice that for a break plan, three times otherwise).",
+   "set": true
+  },
+  {
+   "key": "reserve_margin",
+   "group": "Defense",
+   "label": "Reserve margin (actions)",
+   "type": "int",
+   "min": 0,
+   "max": 10,
+   "step": 1,
+   "default": 5,
+   "help": "Slack on that reserve.",
+   "set": true
+  },
+  {
+   "key": "dig_away",
+   "group": "Defense",
+   "label": "Dig no farther from garbage than (columns)",
+   "type": "int",
+   "min": 2,
+   "max": 8,
+   "step": 1,
+   "default": 4,
+   "help": "It does not dig farther than this from the garbage.",
+   "set": true
+  },
+  {
+   "key": "chain_under_garbage",
+   "group": "Defense",
+   "label": "Chain aimed for under garbage",
+   "type": "int",
+   "min": 3,
+   "max": 13,
+   "step": 1,
+   "default": 5,
+   "help": "Under garbage it aims its searches at chains of this length.",
+   "set": true
+  },
+  {
+   "key": "mode_delay",
+   "group": "Styles",
+   "label": "Style change delay (frames)",
+   "type": "int",
+   "min": 0,
+   "max": 300,
+   "step": 10,
+   "default": 60,
+   "help": "A change of style has to hold this long before it plays it; your topping out switches at once.",
+   "set": true
+  },
+  {
+   "key": "opener_ends_sum",
+   "group": "Opener",
+   "label": "Opener ends at total links",
+   "type": "int",
+   "min": 4,
+   "max": 13,
+   "step": 1,
+   "default": 8,
+   "help": "The opener ends when its chains' links add up to this (or a chain is thrown, or a stack tops out).",
+   "set": true
+  },
+  {
+   "key": "opener_min_chain",
+   "group": "Opener",
+   "label": "Shortest chain that ends it",
+   "type": "int",
+   "min": 2,
+   "max": 5,
+   "step": 1,
+   "default": 3,
+   "help": "Chains shorter than this do not end the opener.",
+   "set": true
+  },
+  {
+   "key": "opener_pause",
+   "group": "Opener",
+   "label": "Opener gives way when dying within (frames)",
+   "type": "int",
+   "min": 0,
+   "max": 300,
+   "step": 1,
+   "default": 90,
+   "help": "It leaves the opener to survive when its board would die this soon.",
+   "set": true
+  },
+  {
+   "key": "opener_trigger_by",
+   "group": "Opener",
+   "label": "Fire the opener by (frame)",
+   "type": "int",
+   "min": 200,
+   "max": 600,
+   "step": 1,
+   "default": 338,
+   "help": "The frame it fires its opener by while no garbage has shown (339 is when garbage can first land).",
+   "set": true
+  },
+  {
+   "key": "opener_keep_panels",
+   "group": "Opener",
+   "label": "Opener leaves at least (panels)",
+   "type": "int",
+   "min": 0,
+   "max": 60,
+   "step": 1,
+   "default": 36,
+   "help": "Its opening chain may not leave fewer panels than this.",
+   "set": true
+  },
+  {
+   "key": "finish_raise",
+   "group": "Finish them",
+   "label": "Raise to (rows) when low",
+   "type": "int",
+   "min": 0,
+   "max": 11,
+   "step": 1,
+   "default": 8,
+   "help": "With no garbage game and its stack under 6 rows, it raises to this, to have room for an eight.",
+   "set": true
+  },
+  {
+   "key": "eight_first",
+   "group": "Finish them",
+   "label": "Fire an eight if standing (breaks)",
+   "type": "int",
+   "min": 0,
+   "max": 6,
+   "step": 1,
+   "default": 2,
+   "help": "An eight goes first, even over plans that live longer, if its board stands this many break-times.",
+   "set": true
+  },
+  {
+   "key": "combo_hold",
+   "group": "Finish them",
+   "label": "Hold a combo for stop time (frames)",
+   "type": "int",
+   "min": 0,
+   "max": 240,
+   "step": 10,
+   "default": 120,
+   "help": "It holds a ready combo up to this long so it lands as your stop time runs out.",
+   "set": true
+  },
+  {
+   "key": "finish_safe",
+   "group": "Finish them",
+   "label": "Count a long-standing board as alive",
+   "type": "bool",
+   "default": false,
+   "help": "On: in finish them, a board standing twice the safe time counts as alive.",
+   "set": true
+  },
+  {
+   "key": "fill_free_rows",
+   "group": "Fill",
+   "label": "Rows left free on your stack",
+   "type": "int",
+   "min": 0,
+   "max": 3,
+   "step": 1,
+   "default": 1,
+   "help": "It picks chains that fill your stack to this many rows from the top.",
+   "set": true
+  },
+  {
+   "key": "fill_min_chain",
+   "group": "Fill",
+   "label": "Smallest fill chain",
+   "type": "int",
+   "min": 3,
+   "max": 5,
+   "step": 1,
+   "default": 3,
+   "help": "The shortest chain it fills with.",
+   "set": true
+  },
+  {
+   "key": "break_first",
+   "group": "Defense",
+   "label": "A break beats an attack",
+   "type": "bool",
+   "default": true,
+   "help": "Of two plans that survive alike, the one breaking garbage on its board goes first, even over its style's attack.",
+   "set": true
+  },
+  {
+   "key": "attack_first_margin",
+   "group": "Survival",
+   "label": "Attack even if it dies sooner by (% of a break's time)",
+   "type": "int",
+   "min": 0,
+   "max": 300,
+   "step": 10,
+   "default": 100,
+   "help": "When no plan lives, its style's attack goes first if it dies no more than this much sooner; 0 puts survival first, 300 trades three breaks' time.",
+   "set": true
+  },
+  {
+   "key": "switch_plan_margin",
+   "group": "Styles",
+   "label": "Change plans only for (% of a break's time) more life",
+   "type": "int",
+   "min": 0,
+   "max": 300,
+   "step": 10,
+   "default": 50,
+   "help": "Another plan replaces the one in progress only if it lives this much longer.",
+   "set": true
+  },
+  {
+   "key": "save_buys",
+   "group": "Threes",
+   "label": "A save must buy (% of a break's time)",
+   "type": "int",
+   "min": 0,
+   "max": 300,
+   "step": 10,
+   "default": 100,
+   "help": "A pointless three counts as a save when the board lives this much longer with it.",
+   "set": true
+  },
+  {
+   "key": "saves_pct",
+   "group": "Threes",
+   "label": "Saves itself with a pointless three (% of the time)",
+   "type": "int",
+   "min": 0,
+   "max": 100,
+   "step": 5,
+   "default": 100,
+   "help": "When only a pointless three keeps it alive longer: 100 always takes it, 0 never does and dies instead.",
+   "set": true
+  },
+  {
+   "key": "pointless_pct",
+   "group": "Threes",
+   "label": "Lets pointless threes into its plans (% of decisions)",
+   "type": "int",
+   "min": 0,
+   "max": 100,
+   "step": 5,
+   "default": 0,
+   "help": "On this share of its decisions, plans with a three that sets nothing up are allowed; 0 never.",
+   "set": true
+  },
+  {
+   "key": "abandon_pct",
+   "group": "Styles",
+   "label": "Drops its plan for a better one (% of decisions)",
+   "type": "int",
+   "min": 0,
+   "max": 100,
+   "step": 5,
+   "default": 0,
+   "help": "On this share of decisions it lets go of the plan in progress whenever another ranks better.",
+   "set": true
+  },
+  {
+   "key": "idle_pct",
+   "group": "Board",
+   "label": "Fills waiting time with a useful move (% of decisions)",
+   "type": "int",
+   "min": 0,
+   "max": 100,
+   "step": 5,
+   "default": 100,
+   "help": "When it would wait, it builds instead (flattens, lines up a four or an eight); 0 just waits.",
+   "set": true
+  },
+  {
+   "key": "repair",
+   "group": "Threes",
+   "label": "Move a refused swap aside",
+   "type": "bool",
+   "default": true,
+   "help": "A swap refused for a pointless three is replaced by the one beside it that lives as long.",
+   "set": true
+  },
+  {
+   "key": "protect_own_chain",
+   "group": "Threes",
+   "label": "Protect its own falling chain",
+   "type": "bool",
+   "default": true,
+   "help": "A swap that cuts short a chain already falling on its board is refused and counted as a pointless three.",
+   "set": true
+  },
+  {
+   "key": "flip_back",
+   "group": "Threes",
+   "label": "Allow swapping straight back",
+   "type": "bool",
+   "default": false,
+   "help": "Off: it never undoes its last swap unless that one cleared or broke something.",
+   "set": true
+  },
+  {
+   "key": "no_two_chains",
+   "group": "Styles",
+   "label": "No 2-chains",
+   "type": "bool",
+   "default": true,
+   "help": "Where its style asks for chains, a chain of exactly 2 is dropped when another plan lives as long.",
+   "set": true
+  },
+  {
+   "key": "needs_reason",
+   "group": "Board",
+   "label": "Every move needs a reason",
+   "type": "bool",
+   "default": true,
+   "help": "A plan that makes, shapes, sets up or buys nothing is replaced by one that does, or it waits.",
+   "set": true
+  }
+ ]
+}

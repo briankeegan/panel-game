@@ -776,6 +776,102 @@ html.set-custom .gs-nav a[href="#sec-opp"], html.set-custom .gs-nav a[href="#sec
 .cq-recent li { padding: 6px 0; border-bottom: 1px solid var(--color-border-line); font-size: 13px; display: flex; gap: 8px; }
 .cq-recent li span:first-child { flex: none; width: 1.2em; text-align: center; }
 .cq-recent time { margin-left: auto; color: var(--color-fg-muted); font-size: 12px; white-space: nowrap; padding-left: 8px; }
+/* the two custom cards open and close like the page's other sections; their insides */
+.cq-in { display: flex; flex-direction: column; gap: 12px; padding-bottom: 18px; }
+#sec-queue > summary .cq-pill { margin-left: auto; }
+.cq-plays { margin: 0; font-size: 14px; color: var(--color-fg-muted); } .cq-plays b { color: var(--color-fg); }
+.cq-plays a { color: var(--set-accent); font-weight: 600; }
+/* HOW IT PLAYS */
+.cqs { display: flex; flex-direction: column; gap: 10px; }
+.cqs-presets { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 6px; scroll-snap-type: x mandatory; }
+.cqs-pre { flex: none; scroll-snap-align: start; width: 158px; text-align: left; font: inherit; border: 1px solid var(--color-border-line); background: var(--color-panel); color: var(--color-fg); border-radius: 12px; padding: 10px 12px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; }
+.cqs-pre b { font-size: 14px; } .cqs-pre b i { font-style: normal; font-weight: 500; font-size: 11px; color: var(--color-fg-muted); }
+.cqs-pre small { color: var(--color-fg-muted); font-size: 12px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; min-height: 3.9em; }
+.cqs-pre.on { border-color: var(--set-accent); box-shadow: inset 0 0 0 1px var(--set-accent); background: color-mix(in srgb, var(--set-accent) 9%, var(--color-panel)); }
+.cqs .tag { align-self: flex-start; font-size: 11px; padding: 1px 8px; border-radius: 999px; background: color-mix(in srgb, #d68a2b 16%, transparent); color: color-mix(in srgb, #b26a10 80%, var(--color-fg)); }
+.cqs .tag.ok { background: color-mix(in srgb, var(--set-accent) 14%, transparent); color: var(--set-accent); }
+.cqs-pbtns { display: flex; gap: 6px; flex-wrap: wrap; }
+.cqs-sum { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 10px 12px; border-radius: 10px; background: color-mix(in srgb, var(--set-accent) 9%, transparent); font-size: 14px; min-height: 64px; box-sizing: border-box; align-content: center; }
+.cqs-sum .tag { align-self: center; } .cqs-chg { flex-basis: 100%; color: var(--color-fg-muted); font-size: 12.5px; min-height: 1.4em; }
+.cqs-h3 { font-size: 12px; font-weight: 600; color: var(--color-fg-muted); margin: 10px 0 2px; }
+.cqs-sec { border: 1px solid var(--color-border-line); border-radius: 12px; margin-top: 6px; background: var(--color-panel); }
+.cqs-sec > summary { list-style: none; display: flex; align-items: center; gap: 10px; padding: 11px 14px; cursor: pointer; min-height: 46px; box-sizing: border-box; }
+.cqs-sec > summary::-webkit-details-marker { display: none; }
+.cqs-sec > summary::before { content: ''; flex: none; width: 7px; height: 7px; border-right: 2px solid var(--color-fg-muted); border-bottom: 2px solid var(--color-fg-muted); transform: rotate(-45deg); transition: transform .15s; }
+.cqs-sec[open] > summary::before { transform: rotate(45deg); }
+.cqs-sec > summary b { font-size: 14.5px; } .cqs-sec > summary span { color: var(--color-fg-muted); font-size: 12.5px; flex: 1; min-width: 0; }
+.cqs-n { font-style: normal; font-size: 12px; color: #c0731a; white-space: nowrap; }
+.cqs-body { padding: 2px 14px 14px; display: flex; flex-direction: column; gap: 14px; }
+.cqs-sec.sub { margin-top: 6px; } .cqs-sec.xp > summary span { color: #c0731a; }
+.cqs-warn { margin: 0; font-size: 12.5px; color: #c0731a; }
+.cqs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 14px 22px; }
+.cqs-f { position: relative; padding-left: 14px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.cqs-f.wide { grid-column: 1 / -1; }
+.cqs-lab { display: flex; align-items: baseline; gap: 8px; font-weight: 600; font-size: 14px; } .cqs-lab label, .cqs-lab > span:first-child { min-width: 0; }
+.cqs-was { margin-left: auto; font-weight: 400; font-size: 12px; color: #c0731a; visibility: hidden; text-align: right; }
+.cqs-f.ch .cqs-was, .cqs-atkw.ch .cqs-was { visibility: visible; }
+.cqs-f:not(.ch) .cqs-was.always, .cqs-f .cqs-dstate { visibility: visible; }
+.cqs-dot { position: absolute; left: 0; top: 6px; width: 8px; height: 8px; border-radius: 50%; border: 0; padding: 0; background: #d68a2b; cursor: pointer; visibility: hidden; }
+.cqs-dot::after { content: ''; position: absolute; inset: -12px; }
+.cqs-f.ch .cqs-dot { visibility: visible; }
+.cqs-h { color: var(--color-fg-muted); font-size: 12.5px; line-height: 1.4; }
+.cqs-rng { display: flex; flex-direction: column; gap: 2px; }
+.cqs-rng output { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; overflow: hidden; font-weight: 600; font-variant-numeric: tabular-nums; min-height: 1.5em; color: var(--color-fg); }
+.cqs-rng output small { margin-left: auto; font-weight: 400; color: var(--color-fg-muted); font-size: 11.5px; }
+.cqs input[type=range] { width: 100%; margin: 0; accent-color: var(--set-accent); min-height: 30px; }
+.cqs input[type=range].byhand { opacity: .45; }
+.cqs-tog { display: flex; align-items: center; gap: 10px; min-height: 34px; cursor: pointer; font-weight: 500; font-size: 14px; color: var(--color-fg); }
+.cqs-tog input { width: 20px; height: 20px; accent-color: var(--set-accent); }
+.cqs select { max-width: 100%; }
+.cqs-rad { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 8px; }
+.cqs-rc { position: relative; display: block; padding: 10px 12px 10px 36px; border: 1px solid var(--color-border-line); border-radius: 10px; cursor: pointer; background: var(--color-panel); }
+.cqs-rc input { position: absolute; left: 12px; top: 13px; margin: 0; accent-color: var(--set-accent); width: 16px; height: 16px; }
+.cqs-rc b { display: block; font-size: 14px; color: var(--color-fg); } .cqs-rc small { display: block; color: var(--color-fg-muted); font-size: 12.5px; line-height: 1.35; margin-top: 2px; }
+.cqs-rc.on { border-color: var(--set-accent); box-shadow: inset 0 0 0 1px var(--set-accent); background: color-mix(in srgb, var(--set-accent) 9%, var(--color-panel)); }
+.cqs-dstate { margin-left: auto; font-weight: 400; font-size: 12px; color: var(--color-fg-muted); }
+.cqs-ends { display: flex; justify-content: space-between; font-size: 12px; color: var(--color-fg-muted); } .cqs-ends i { font-style: normal; }
+.cqs-what { font: inherit; font-size: 12px; border: 0; background: none; color: var(--set-accent); cursor: pointer; padding: 0; text-decoration: underline; }
+.cqs-whatl ul { margin: 4px 0 0; padding-left: 18px; font-size: 12.5px; color: var(--color-fg-muted); }
+/* pictures */
+.cqs-time { display: flex; height: 34px; border-radius: 8px; overflow: hidden; font-size: 11.5px; font-weight: 600; color: #fff; }
+.cqs-time > div { display: flex; align-items: center; justify-content: center; overflow: hidden; white-space: nowrap; min-width: 0; }
+.cqs-time .t-r { background: #6b8f8a; } .cqs-time .t-s { background: var(--color-fg); } .cqs-time .t-g { background: #3f8fd6; } .cqs-time .t-c { background: #8a5bd6; } .cqs-time .t-j { background: repeating-linear-gradient(45deg, #8a5bd6 0 4px, #a983e6 4px 8px); }
+.cqs-tl { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--color-fg-muted); margin-top: -8px; }
+.cqs-pic { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 560px) { .cqs-pic { grid-template-columns: minmax(0, 1fr); } }
+.cqs-bw { display: grid; grid-template-columns: 1.8em 190px; gap: 0 8px; user-select: none; -webkit-user-select: none; }
+.cqs-ax { display: grid; grid-template-rows: repeat(12, 26px); font-size: 11px; color: var(--color-fg-muted); text-align: right; align-items: center; }
+.cqs-board { position: relative; border: 2px solid var(--color-border-line); border-radius: 10px; overflow: hidden; background: var(--color-bg); touch-action: pan-y;
+  background-image: linear-gradient(color-mix(in srgb, var(--color-fg) 8%, transparent) 1px, transparent 1px); background-size: 100% 26px; }
+.cqs-z { position: absolute; left: 0; right: 0; display: flex; align-items: center; justify-content: center; }
+.cqs-z b { background: rgba(255,255,255,.92); color: #14262a; font-size: 12.5px; padding: 2px 9px; border-radius: 7px; }
+.cqs-hd { position: absolute; left: -2px; right: -2px; height: 22px; margin-top: -11px; cursor: ns-resize; touch-action: none; display: flex; align-items: center; justify-content: center; z-index: 2; outline: none; }
+.cqs-hd::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 3px; margin-top: -1.5px; background: var(--color-panel); box-shadow: 0 0 0 1px rgba(0,0,0,.3); }
+.cqs-hd span { position: relative; background: var(--color-panel); color: var(--color-fg); border: 1px solid var(--color-border-line); border-radius: 999px; font-size: 11px; font-weight: 700; padding: 1px 9px; white-space: nowrap; box-shadow: 0 1px 4px rgba(0,0,0,.25); }
+.cqs-hd:hover span, .cqs-hd:focus-visible span, .cqs-hd.drag span { background: var(--set-accent); color: var(--color-panel); border-color: var(--set-accent); }
+.cqs-read { font-size: 13.5px; color: var(--color-fg-muted); } .cqs-read p { margin: 0 0 8px; } .cqs-read ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.cqs-read li { display: flex; gap: 8px; align-items: center; padding: 8px 10px; border: 1px solid var(--color-border-line); border-radius: 9px; color: var(--color-fg); } .cqs-read li i { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+/* attack cards */
+.cqs-atkw { display: flex; flex-direction: column; gap: 6px; }
+.cqs-atk { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-width: 640px; }
+.cqs-atk li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 6px 8px; border: 1px solid var(--color-border-line); border-radius: 10px; background: var(--color-panel); }
+.cqs-atk li.dragging { box-shadow: 0 6px 18px rgba(0,0,0,.18); border-color: var(--set-accent); position: relative; z-index: 2; }
+.cqs-atk .grip { width: 28px; height: 36px; border: 0; background: none; cursor: grab; color: var(--color-fg-muted); font-size: 16px; letter-spacing: -3px; touch-action: none; border-radius: 6px; }
+.cqs-atk .n { width: 1.2em; color: var(--color-fg-muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+.cqs-seg { display: inline-flex; border: 1px solid var(--color-border-line); border-radius: 999px; padding: 2px; }
+.cqs-seg button { font: inherit; font-size: 13px; border: 0; background: none; padding: 5px 10px; border-radius: 999px; cursor: pointer; color: var(--color-fg-muted); min-height: 30px; }
+.cqs-seg button[aria-pressed=true] { background: var(--set-accent); color: var(--color-panel); }
+.cqs-sz { display: inline-flex; align-items: center; gap: 2px; } .cqs-sz.off { opacity: .35; pointer-events: none; }
+.cqs-sz button { font: inherit; width: 32px; height: 32px; border: 1px solid var(--color-border-line); background: var(--color-panel); color: var(--color-fg); border-radius: 8px; cursor: pointer; font-size: 15px; }
+.cqs-sz .cmp { font-weight: 700; margin-right: 4px; }
+.cqs-sz b { min-width: 2em; text-align: center; font-variant-numeric: tabular-nums; }
+.cqs-atk .mv { display: inline-flex; gap: 2px; margin-left: auto; }
+.cqs-atk .mv button { width: 34px; height: 34px; border: 1px solid var(--color-border-line); background: var(--color-panel); color: var(--color-fg); border-radius: 8px; cursor: pointer; font-size: 15px; }
+.cqs-atk .mv button:disabled { opacity: .3; cursor: default; }
+.cqs-atk .rm { width: 32px; height: 32px; border: 0; background: none; color: var(--color-fg-muted); cursor: pointer; border-radius: 7px; font-size: 14px; }
+.cqs-arow { display: flex; align-items: center; gap: 12px; } .cqs-said { font-size: 12.5px; color: var(--color-fg-muted); }
+.cqs-add { font: inherit; min-height: 36px; padding: 0 14px; border-radius: 9px; border: 1px dashed var(--color-border-line); background: none; cursor: pointer; font-weight: 600; color: var(--set-accent); }
+.cqs-add:disabled { color: var(--color-fg-muted); opacity: .6; cursor: default; }
 /* the games table on /custom/: the settings each game was played with */
 .cq-around { display: flex; gap: 8px; align-items: flex-start; min-height: 2.6em; margin: 10px 0 0; font-size: 13px; color: var(--color-fg-muted); line-height: 1.45; }
 .cq-around b { color: var(--color-fg); font-weight: 600; }
@@ -797,8 +893,9 @@ tr.gs-flash > td { animation: gsflash 2.4s ease-out; }
   <nav class="gs-setbar" id="gs-setbar" aria-label="Which bot" hidden><span class="gs-setname" id="gs-setname" hidden></span><span class="gs-switch" id="gs-switch"><a href="/" data-s="ranmaru">Ranmaru</a><a href="/custom/" data-s="custom">Custom bot</a></span></nav>
   <!-- THE CUSTOM BOT'S QUEUE (only on /custom/; docs/CUSTOM_BOT_PLAN.md). Everything is drawn by the script "CUSTOM QUEUE" below, from the
        queue service (worker/custom-queue); the form's options come from its settings list, so a new option needs no change here. -->
-  <section class="gs-card cq" id="sec-queue" hidden aria-labelledby="cq-h">
-    <div class="cq-top"><h2 id="cq-h">Play the custom bot</h2><span class="cq-pill" id="cq-bot" role="status">…</span></div>
+  <details class="gs-card gs-collapse cq" id="sec-queue" hidden open>
+    <summary><h2 id="cq-h">Play the custom bot</h2><span class="cq-pill" id="cq-bot" role="status">…</span></summary>
+    <div class="cq-in">
     <ol class="cq-how" aria-label="How it works">
       <li><span><b>Be in the lobby</b> in Panel Attack. Only players who are there can join.</span></li>
       <li><span><b>Pick your name</b>, how it plays and the set: first to 5 wins, first to 10, up to 20. Then join.</span></li>
@@ -814,10 +911,7 @@ tr.gs-flash > td { animation: gsflash 2.4s ease-out; }
         <label class="cq-f cq-games"><span>First to</span><span class="cq-step"><button type="button" data-d="-1" aria-label="One win fewer">−</button><input id="cq-games" type="number" inputmode="numeric" min="1" max="20" value="5" aria-label="First to how many wins"><button type="button" data-d="1" aria-label="One win more">+</button></span><small>wins. FT5 = whoever wins 5 games first.</small></label>
         </div>
       </fieldset>
-      <fieldset class="cq-box"><legend>How it plays</legend>
-        <div class="cq-presets" id="cq-presets"></div>
-        <div class="cq-settings" id="cq-settings"></div>
-      </fieldset>
+      <p class="cq-plays">Plays: <b id="cq-plays">Ranmaru</b> · <a href="#sec-howplays" id="cq-plays-go">Change how it plays</a></p>
       <div class="cq-actions"><button type="submit" class="cq-btn cq-primary" id="cq-join">Join the queue</button><button type="button" class="cq-btn" id="cq-leave" disabled title="You are not in the queue">Leave the queue</button></div>
       <p class="cq-msg" id="cq-msg" role="status" aria-live="polite"></p>
     </form>
@@ -825,7 +919,14 @@ tr.gs-flash > td { animation: gsflash 2.4s ease-out; }
       <div><h3 class="cq-h3">Queue <span id="cq-count"></span></h3><ol class="cq-queue" id="cq-queue"></ol></div>
       <div><h3 class="cq-h3">Recent</h3><ul class="cq-recent" id="cq-recent"></ul></div>
     </div>
-  </section>
+    </div>
+  </details>
+  <!-- HOW IT PLAYS: the settings a player joins with. Drawn by the script "HOW IT PLAYS" from the queue service's /api/settings: Gambit's
+       settings (copied from GameCreator), its presets, and worker/custom-queue/ui.json (the words, the dials, the sections, the pictures). -->
+  <details class="gs-card gs-collapse cq" id="sec-howplays" hidden open>
+    <summary><h2>How it plays</h2><span class="gs-count" id="cqs-head"></span></summary>
+    <div class="cq-in"><div id="cq-settings" class="cqs"><p class="gs-note">Loading the settings…</p></div></div>
+  </details>
   <section class="gs-card pod-card" id="sec-podium"><div class="lb-head"><h2>Leaderboard</h2><div class="lb-tabs" id="lb-tabs" role="tablist"><button type="button" data-p="week" role="tab">This week</button><button type="button" data-p="last" role="tab">Last week</button><button type="button" data-p="all" role="tab">All time</button></div><div class="lb-tabs" id="lb-lv" role="tablist" aria-label="Level" hidden></div><button type="button" class="lb-more" id="lb-more" aria-expanded="false">Show top 3 &amp; details ▾</button></div><p class="gs-note" id="lb-note"></p><div class="lb-grid" id="lb"></div></section>
   <section class="gs-card pod-card" id="sec-last"><h2>Last kill</h2><p class="gs-note" id="last-lv">Level 10 v 10</p><button type="button" class="pod-kill" id="pod-last"></button></section>
   <header class="gs-hero">
@@ -1423,12 +1524,14 @@ tr.gs-flash > td { animation: gsflash 2.4s ease-out; }
       const tbl = document.createElement('table'); tbl.className = 'gs-tbl gs-latest';
       // THE CUSTOM PAGE: each game's settings (first to N, then the settings list) instead of the levels, and a button that puts them in the queue's form
       const CUSTOM = document.documentElement.classList.contains('set-custom');
-      const csTxt = (g) => [g.ft ? 'FT' + g.ft : '', g.cs ? ((window.__cqSum && window.__cqSum(g.cs)) || Object.entries(g.cs).map(([k, v]) => k[0].toUpperCase() + k.slice(1) + ' ' + v).join(' · ')) : ''].filter(Boolean).join(' · ') || '—';
+      // (the levels stay in their own column, as on Ranmaru's page: the settings summary leaves the level out)
+      const noLv = (cs) => { const x = { ...(cs || {}) }; delete x.level; return x; };
+      const csTxt = (g) => [g.ft ? 'FT' + g.ft : '', g.cs ? ((window.__cqSum && window.__cqSum(noLv(g.cs))) || 'Ranmaru') : ''].filter(Boolean).join(' · ') || '—';
       const useBtn = (cell, cs) => { if (!cs || !window.__cqUse) return; const u = document.createElement('button'); u.type = 'button'; u.className = 'cq-use'; u.textContent = 'Use these'; u.title = 'Put these settings in the queue form, to play with them';
         u.addEventListener('click', (e) => { e.stopPropagation(); window.__cqUse(cs); u.textContent = 'Copied ✓'; setTimeout(() => { u.textContent = 'Use these'; }, 2000); });
         const t = document.createElement('span'); t.textContent = cell.textContent; cell.replaceChildren(u, t); };
       // each heading sorts the rows by its column: a click sorts (biggest / newest / A first for names), a second click flips it
-      const hr = tbl.createTHead().insertRow(); [['When', '', '', 'when'], ['Result', '', '', 'res'], ['Opponent', '', '', 'opp'], [CUSTOM ? 'Settings' : 'Levels', '', '', 'lv'], ['Mode', '', '', 'mode'], ['Length', 'n', '', 'len'], ['Garbage', 'n hide-s', 'How many rows high the garbage thrown at Ranmaru stacks (hover a game for chains and combos)', 'garb'], ['Version', 'hide-s', '', 'ver'], ['', 'n']].forEach(([h, c, ti, k]) => {
+      const hr = tbl.createTHead().insertRow(); [['When', '', '', 'when'], ['Result', '', '', 'res'], ['Opponent', '', '', 'opp'], ['Levels', '', '', 'lv'], ['Mode', '', '', 'mode'], ['Length', 'n', '', 'len'], ['Garbage', 'n hide-s', 'How many rows high the garbage thrown at Ranmaru stacks (hover a game for chains and combos)', 'garb'], ['Version', 'hide-s', '', 'ver'], ['', 'n']].forEach(([h, c, ti, k]) => {
         const th = document.createElement('th'); th.className = c; if (ti) th.title = ti; hr.appendChild(th);
         if (!k) { th.style.padding = '8px 10px'; return; }
         th.style.padding = '0';
@@ -1453,8 +1556,8 @@ tr.gs-flash > td { animation: gsflash 2.4s ease-out; }
         const rc = tr.insertCell(), pill = document.createElement('span'); pill.className = 'gw-res ' + resClass(g.res); pill.textContent = resText(g.res); rc.appendChild(pill);
         const oc = tr.insertCell(); oc.textContent = g.opp; oc.style.fontWeight = '500';
         const evc = tr.insertCell();
-        if (CUSTOM) { evc.textContent = csTxt(g); if (!cls) useBtn(evc, g.cs); }   // (the custom page: the settings it was played with; a set's row has the button)
-        else { evc.textContent = Array.isArray(g.lv) ? g.lv[0] + ' v ' + g.lv[1] : '—'; evc.title = 'Ranmaru v opponent'; }
+        evc.textContent = Array.isArray(g.lv) ? g.lv[0] + ' v ' + g.lv[1] : '—'; evc.title = 'Ranmaru v opponent';
+        if (CUSTOM) tr._cs = { txt: csTxt(g), cs: g.cs, btn: !cls };   // (the custom page: its settings, in their own column below; a set's row has the button)
         const mdc = tr.insertCell(); mdc.textContent = modeLabel(g.mode);
         const lc = tr.insertCell(); lc.className = 'n'; lc.textContent = dur(g.secs);
         const gbc = tr.insertCell(); gbc.className = 'n hide-s'; gbc.textContent = garbTxt(g); gbc.title = garbTitle(g);
@@ -1483,8 +1586,8 @@ tr.gs-flash > td { animation: gsflash 2.4s ease-out; }
         // (the set pill: green a sweep; orange won or tied but dropped games; red lost the set. Not blue or purple: those are the charts' version colours)
         const oc = tr.insertCell(); oc.textContent = newest.opp;
         const evc = tr.insertCell();
-        if (CUSTOM) { const cts = [...new Set(gs.map(csTxt))]; evc.textContent = cts.length === 1 ? cts[0] : 'mixed'; useBtn(evc, newest.cs); }
-        else evc.textContent = lvs.length === 1 ? lvs[0] : 'mixed';
+        evc.textContent = lvs.length === 1 ? lvs[0] : 'mixed';
+        if (CUSTOM) { const cts = [...new Set(gs.map(csTxt))]; tr._cs = { txt: cts.length === 1 ? cts[0] : 'mixed', cs: newest.cs, btn: true }; }
         const mdc = tr.insertCell(); mdc.textContent = modes.length === 1 ? modes[0] : 'mixed';
         const lc = tr.insertCell(); lc.className = 'n'; lc.textContent = dur(timed.reduce((t, g) => t + g.secs, 0)); lc.title = 'Time played in the set';
         const gbc = tr.insertCell(); gbc.className = 'n hide-s'; gbc.textContent = rowed.length ? String(Math.round(rowSum)) : land.length ? landSum + ' pcs' : '—'; gbc.title = rowed.length ? 'the garbage thrown at Ranmaru in the set stacks ' + Math.round(rowSum) + ' rows high, game by game' : '';
@@ -1543,7 +1646,11 @@ tr.gs-flash > td { animation: gsflash 2.4s ease-out; }
       else if (groupSets) (recentMore ? topSets : topSets.slice(0, 10)).forEach((set) => setRows(set, false, true));
       else recent.forEach((g) => gameRow(g));
       // (the custom page: the settings column right after When, so "Use these" is near the left)
-      if (CUSTOM) { const nh = tbl.rows[0].cells.length; [...tbl.rows].forEach((r) => { if (r.cells.length === nh) r.insertBefore(r.cells[3], r.cells[1]); }); }
+      // (the custom page: a Settings column right after When -- the summary and "Use these", near the left)
+      if (CUSTOM) { const nh = tbl.rows[0].cells.length; [...tbl.rows].forEach((r, i) => { if (r.cells.length !== nh) return;
+        const c = document.createElement(i === 0 ? 'th' : 'td'); r.insertBefore(c, r.cells[1]);
+        if (i === 0) { c.textContent = 'Settings'; c.style.padding = '8px 10px'; return; }
+        const x = r._cs; c.textContent = x ? x.txt : '—'; if (x && x.btn) useBtn(c, x.cs); }); }
       const wrap = document.createElement('div'); wrap.className = recentMore ? 'gs-scroll gs-latest-box' : 'gs-scroll'; wrap.appendChild(tbl); fm.appendChild(wrap);
       const total = groupPlayers ? players.length : groupSets ? sets.length : recentAll.length, unit = groupPlayers ? (total === 1 ? ' player' : ' players') : groupSets ? (total === 1 ? ' set' : ' sets') : '';
       if (total > 10) { const m = document.createElement('button'); m.type = 'button'; m.className = 'gs-more'; m.textContent = recentMore ? 'Show fewer' : 'Show all (' + total + unit + ')'; m.addEventListener('click', () => { recentMore = !recentMore; render(); }); fm.appendChild(m); }
@@ -3161,7 +3268,7 @@ function projectPlan(G, seq, cursor) {
     $('gs-title').textContent = S.title || (S.bot + (S.where ? ' on ' + S.where : ''));
     document.title = S.bot + ' stats';
     // (the custom bot's queue keeps its own words: its built-in preset is "Ranmaru default", as it is)
-    const sw = { contains: (n) => $('gs-setbar').contains(n) || $('sec-queue').contains(n) }, ATTR = ['title', 'aria-label', 'placeholder'];
+    const sw = { contains: (n) => $('gs-setbar').contains(n) || $('sec-queue').contains(n) || $('sec-howplays').contains(n) }, ATTR = ['title', 'aria-label', 'placeholder'];
     const fix = (root) => {
       if (root.nodeType === 3) { if (root.nodeValue.includes('Ranmaru') && !sw.contains(root)) root.nodeValue = root.nodeValue.replace(/Ranmaru/g, S.bot); return; }
       if (root.nodeType !== 1 || sw.contains(root)) return;
@@ -3365,109 +3472,326 @@ function projectPlan(G, seq, cursor) {
   const same = (a, b) => String(a || '').toLowerCase() === String(b || '').toLowerCase();
   let S = null, schema = null, readAt = 0, failed = 0;
 
-  // ---------- the settings form, from the schema
-  const defaults = () => Object.fromEntries((schema ? schema.settings : []).map((o) => [o.key, o.default]));
-  function clean(given) {   // what the schema has: its values kept when valid, the rest its default (an old preset, an edited link)
-    const out = {};
-    for (const o of schema.settings) {
-      let v = given ? given[o.key] : undefined;
-      if (o.type === 'int') { v = Math.round(Number(v)); if (!Number.isFinite(v)) v = o.default; if (o.min != null) v = Math.max(o.min, v); if (o.max != null) v = Math.min(o.max, v); }
-      else if (o.type === 'bool') v = v === undefined ? o.default : !!v;
-      else if (o.type === 'choice') v = o.options.some((x) => String(x.value) === String(v)) ? v : o.default;
-      out[o.key] = v;
-    }
+  // ---------- HOW IT PLAYS (the card #sec-howplays). Everything comes from the queue's /api/settings: the settings (Gambit's, with
+  // the queue's Level: key, type, range, default = Ranmaru), the presets, and ui (worker/custom-queue/ui.json: plain words, the
+  // Basic controls, the dials, the Advanced sections and their pictures). A setting ui does not place shows in Expert, in its own
+  // words: a new setting never needs this page changed. A player's settings travel as only what differs from Ranmaru.
+  const HP = $('sec-howplays'); if (HP) HP.hidden = false;
+  let V = {};                 // every setting's value now
+  const OPEN = new Set(store.get('open', ['basic']));   // which sections are open (kept in this browser)
+  const keepOpen = () => store.set('open', [...OPEN]);
+  const set$ = () => (schema ? schema.settings : []);
+  const BY = () => (schema._by = schema._by || Object.fromEntries(set$().map((o) => [o.key, o])));
+  const UI = () => schema.ui;
+  const defaults = () => Object.fromEntries(set$().map((o) => [o.key, o.default]));
+  // a value made valid for its setting (an old preset, a link, a slider): kept when it fits, else the nearest that does
+  function fit(o, v) {
+    if (o.type === 'int') { v = Math.round(Number(v)); if (!Number.isFinite(v)) return o.default; const st = o.step || 1; v = Math.round((v - o.min) / st) * st + o.min; return Math.max(o.min, Math.min(o.max, v)); }
+    if (o.type === 'bool') return v === true || v === false ? v : o.default;
+    return (o.options || []).some((x) => x.value === v) ? v : o.default;
+  }
+  function clean(given) { const out = defaults(), g = given || {}; for (const k of Object.keys(g)) { const o = BY()[k]; if (o) out[k] = fit(o, g[k]); } return out; }
+  const diffOf = (all) => { const d = {}; for (const o of set$()) if (all[o.key] !== undefined && all[o.key] !== o.default) d[o.key] = all[o.key]; return d; };
+  function getForm() { return diffOf(V); }
+  function setForm(st) { V = clean(st); drawSettings(); }
+  const eq = (a, b) => JSON.stringify(Object.entries(a).sort()) === JSON.stringify(Object.entries(b).sort());
+  const noLevel = (d) => { const x = { ...d }; delete x.level; return x; };
+
+  // ---------- words: a setting's name, help and value as a person reads them
+  const W = (k) => { const w = UI().words || {}; return w[k] || (/_fire_by$/.test(k) ? w.fire_by : null) || {}; };
+  const plainLabel = (o) => W(o.key).label || String(o.label || o.key).replace(/\s*\([^)]*\)\s*$/, '');
+  const helpOf = (o) => (W(o.key).help !== undefined ? W(o.key).help : o.help) || '';
+  const showOf = (o) => W(o.key).show || (/\(frames?\)/.test(o.label || '') ? 'seconds' : /\(%/.test(o.label || '') ? 'percent' : '');
+  const secs = (f) => { const s = f / 60; return (s >= 1 ? s.toFixed(1) : s.toFixed(2)).replace(/\.?0+$/, (m) => (m.startsWith('.') ? '' : m)) + ' s'; };
+  function valTxt(o, v) {
+    const w = W(o.key);
+    if (o.type === 'bool') return v ? 'On' : 'Off';
+    if (o.type === 'choice') { const c = (o.options || []).find((x) => x.value === v); return c ? c.label : String(v); }
+    if (v === 0 && w.zero) return w.zero;
+    if (v === o.max && w.max) return w.max;
+    const sh = showOf(o);
+    if (sh === 'seconds') return (w.prefix || '') + secs(v);
+    if (sh === 'moves') return (v / 10).toFixed(1) + ' moves/s · ' + v * 6 + ' APM';
+    if (sh === 'percent') return v + '%';
+    const u = w.unit !== undefined ? w.unit : ((/\(([^)]*)\)\s*$/.exec(o.label || '') || [])[1] || '');
+    return v + (u ? ' ' + (v === 1 && /s$/.test(u) && !/^(s|rows over the lowest)$/.test(u) ? u.slice(0, -1) : u) : '');
+  }
+  const rawTxt = (o, v) => { const sh = showOf(o); return sh === 'seconds' ? v + ' frames' : sh === 'moves' ? v + ' per 10 s' : ''; };
+
+  // ---------- presets: the built-in ones (Gambit's, and the queue's Overkill) and yours (this browser). A preset is a set of changes
+  // from Ranmaru; Level is never part of one (it is yours to pick, like First to).
+  const mine = () => store.get('presets', {});
+  const builtins = () => schema.presets || [];
+  const pid = (p) => (p.mine ? 'm:' + p.label : 'b:' + p.key);
+  const allPresets = () => [...builtins().map((p) => ({ ...p, settings: p.settings || {} })), ...Object.keys(mine()).sort((a, b) => a.localeCompare(b)).map((n) => ({ key: n, label: n, mine: true, settings: noLevel(mine()[n] || {}) }))];
+  const presetDiff = (p) => diffOf(clean(p.settings));
+  function matching() { const d = noLevel(getForm()); return allPresets().find((p) => eq(presetDiff(p), d)) || null; }
+  // what to call a set of settings: its preset, else the nearest preset and how many settings differ from it
+  function describe(st) {
+    if (!schema) return '';
+    const d = noLevel(diffOf(clean(st))), ps = allPresets().filter((p) => !p.mine || true);
+    let best = null, n = 1e9;
+    for (const p of ps) { const pd = presetDiff(p), keys = new Set([...Object.keys(pd), ...Object.keys(d)]); let c = 0; keys.forEach((k) => { if (pd[k] !== d[k]) c++; }); if (c < n) { n = c; best = p; } }
+    const lv = st && st.level && st.level !== 10 ? ' · level ' + st.level : '';
+    return (n === 0 ? best.label : best.label + ' + ' + n + (n === 1 ? ' change' : ' changes')) + lv;
+  }
+  const summary = (st) => describe(st || {});
+  let base = null;   // the preset the form last came from (Save overwrites it when it is yours)
+
+  // ---------- dials: a slider between presets, mixed as Gambit's author asks -- numbers blend with one weight (linked settings
+  // move together), choices and on/off take the nearer end. Ranmaru is the middle (or the end without a preset).
+  function dialOf(d) {
+    const P = (side) => side && side.preset ? (builtins().find((p) => p.key === side.preset) || { settings: {} }).settings : null;
+    const L = P(d.left), R = P(d.right), keys = new Set([...Object.keys(L || {}), ...Object.keys(R || {})]);
+    (d.skip || []).forEach((k) => keys.delete(k)); if (d.only) [...keys].forEach((k) => { if (!d.only.includes(k)) keys.delete(k); });
+    [...keys].forEach((k) => { if (!BY()[k] || k === 'level') keys.delete(k); });
+    return { d, L, R, keys: [...keys], lo: L ? -10 : 0, hi: R ? 10 : 0 };
+  }
+  function dialValues(D, pos) {   // pos: -10..10
+    const t = pos / 10, end = t < 0 ? D.L : D.R, w = Math.abs(t), out = {};
+    for (const k of D.keys) { const o = BY()[k], dv = o.default, ev = end && end[k] !== undefined ? fit(o, end[k]) : dv;
+      out[k] = o.type === 'int' ? fit(o, dv + w * (ev - dv)) : (w >= 0.5 ? ev : dv); }
     return out;
   }
-  const summary = (st) => (schema ? schema.settings : []).map((o) => {
-    const v = st ? st[o.key] : undefined; if (v === undefined) return '';
-    if (o.type === 'bool') return v ? o.label : ''; if (o.type === 'choice') { const c = o.options.find((x) => String(x.value) === String(v)); return o.label + ' ' + (c ? c.label : v); }
-    return o.label + ' ' + v; }).filter(Boolean).join(' · ');
-  function drawSettings() {
-    const box = $('cq-settings'); box.replaceChildren();
-    for (const o of schema.settings) {
-      const f = document.createElement('label'); f.className = 'cq-f'; f.innerHTML = '<span>' + esc(o.label) + '</span>';
-      let el;
-      if (o.type === 'int' && o.max - o.min <= 30) {
-        const w = document.createElement('div'); w.className = 'cq-range';
-        el = document.createElement('input'); el.type = 'range'; el.min = o.min; el.max = o.max; el.step = o.step || 1;
-        const out = document.createElement('output'); el.addEventListener('input', () => { out.textContent = el.value; dirty(); });
-        el._out = out; w.append(el, out); f.append(w);
-      } else if (o.type === 'int') { el = document.createElement('input'); el.type = 'number'; el.min = o.min; el.max = o.max; el.step = o.step || 1; el.addEventListener('input', dirty); f.append(el); }
-      else if (o.type === 'bool') { el = document.createElement('input'); el.type = 'checkbox'; el.addEventListener('change', dirty); f.append(el); }
-      else { el = document.createElement('select'); o.options.forEach((x) => el.append(new Option(x.label, x.value))); el.addEventListener('change', dirty); f.append(el); }
-      el.dataset.key = o.key; el.setAttribute('aria-label', o.label);
-      if (o.help) { const h = document.createElement('small'); h.textContent = o.help; f.append(h); }
-      box.append(f);
-    }
-  }
-  function getForm() { const g = {}; $('cq-settings').querySelectorAll('[data-key]').forEach((el) => { g[el.dataset.key] = el.type === 'checkbox' ? el.checked : el.type === 'range' || el.type === 'number' ? Number(el.value) : el.value; }); return clean(g); }
-  function setForm(st) { const v = clean(st); $('cq-settings').querySelectorAll('[data-key]').forEach((el) => { const x = v[el.dataset.key]; if (el.type === 'checkbox') el.checked = !!x; else el.value = x; if (el._out) el._out.textContent = x; }); }
+  const dialPos = (D) => { for (let p = D.lo; p <= D.hi; p++) { const v = dialValues(D, p); if (D.keys.every((k) => V[k] === v[k])) return p; } return null; };
 
-  // ---------- presets: built-in ("Ranmaru": the defaults) and yours (this browser).
-  // The picker always says what the form holds: the preset it matches, else "Custom (not saved)". Choosing a preset fills the form.
-  // Buttons only for what makes sense right now: unsaved settings can be saved as a preset (or update the one of yours they came
-  // from); one of yours can be renamed or deleted; any preset can be made the one this page opens with.
-  const BUILTIN = 'Ranmaru', UNSAVED = '\u0000unsaved';
-  let base = BUILTIN;   // the preset the form last came from (what "Update" overwrites)
-  const mine = () => store.get('presets', {});
-  const presetValue = (name) => name === BUILTIN ? defaults() : clean(mine()[name]);
-  const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-  function matching() {   // the preset the form holds now: the one it came from if still equal, else any equal one
-    const f = getForm(), m = mine();
-    if ((base === BUILTIN || base in m) && eq(f, presetValue(base))) return base;
-    if (eq(f, defaults())) return BUILTIN;
-    return Object.keys(m).sort().find((n) => eq(f, clean(m[n]))) || UNSAVED;
+  // ---------- drawing
+  const esa = (t) => esc(t).replace(/'/g, '&#39;');
+  const changed = (k) => schema && V[k] !== BY()[k].default;
+  function fieldHtml(o, opts) {
+    const k = o.key, v = V[k], id = 'cqs-' + k, ch = changed(k), was = 'Ranmaru: ' + valTxt(o, o.default), help = helpOf(o);
+    let ctl;
+    if (o.type === 'int') ctl = `<div class="cqs-rng"><output id="${id}-o"><span>${esc(valTxt(o, v))}</span><small>${esc(rawTxt(o, v))}</small></output><input type="range" id="${id}" data-k="${k}" min="${o.min}" max="${o.max}" step="${o.step || 1}" value="${v}" aria-label="${esa(plainLabel(o))}"></div>`;
+    else if (o.type === 'bool') ctl = `<label class="cqs-tog"><input type="checkbox" id="${id}" data-k="${k}" ${v ? 'checked' : ''}><span>${v ? 'On' : 'Off'}</span></label>`;
+    else ctl = `<select id="${id}" data-k="${k}">${(o.options || []).map((x) => `<option value="${esa(x.value)}" ${x.value === v ? 'selected' : ''}>${esc(x.label)}</option>`).join('')}</select>`;
+    return `<div class="cqs-f${ch ? ' ch' : ''}${opts && opts.wide ? ' wide' : ''}" data-f="${k}"><button type="button" class="cqs-dot" data-reset="${k}" title="Changed. Tap to put back Ranmaru's: ${esa(valTxt(o, o.default))}" aria-label="Put ${esa(plainLabel(o))} back to Ranmaru's"></button>
+      <div class="cqs-lab"><label for="${id}">${esc(plainLabel(o))}</label><span class="cqs-was">${esc(was)}</span></div>${ctl}${help ? `<small class="cqs-h">${esc(help)}</small>` : ''}</div>`;
   }
-  // (the same five buttons always, in the same place: one that does not apply right now is greyed out and says why)
-  function drawPresets() {
-    const p = $('cq-presets'), m = mine(), names = Object.keys(m).sort((a, b) => a.localeCompare(b)), def = store.get('default', BUILTIN);
-    if (base !== BUILTIN && !(base in m)) base = BUILTIN;
-    const sel0 = matching(); if (sel0 !== UNSAVED) base = sel0;   // (the form is that preset now: changes from here are changes to it)
-    const unsaved = sel0 === UNSAVED, ownBase = base !== BUILTIN, own = !unsaved && sel0 !== BUILTIN;
-    if (!p.firstChild) {
-      p.innerHTML = '<label class="cq-f" style="flex-direction:row;align-items:center;gap:8px"><span style="font-weight:500;color:var(--color-fg)">Preset</span><select aria-label="Preset"></select></label><div class="cq-pbtns"></div>';
-      p.querySelector('select').addEventListener('change', (e) => {
-        const v = e.target.value, was = matching(); if (v === UNSAVED) return;
-        if (was === UNSAVED && !confirm('Your settings are not saved. Switch to "' + v + '" anyway?')) { e.target.value = was; return; }
-        base = v; setForm(presetValue(base)); drawPresets();
-      });
-      const bx = p.querySelector('.cq-pbtns');
-      [['new', 'Save as new…'], ['save', 'Save'], ['ren', 'Rename…'], ['del', 'Delete'], ['def', 'Make default']].forEach(([k, t]) => {
-        const b = document.createElement('button'); b.type = 'button'; b.className = 'cq-btn sm'; b.dataset.k = k; b.textContent = t; b.addEventListener('click', () => act(k)); bx.append(b);
-      });
-    }
-    const sel = p.querySelector('select'), tag = (n) => n + (def === n ? ' (default)' : '');
-    sel.replaceChildren();
-    const u = new Option('Custom (not saved)', UNSAVED); u.disabled = !unsaved; sel.append(u);
-    sel.append(new Option(tag(BUILTIN), BUILTIN));
-    if (names.length) { const g = document.createElement('optgroup'); g.label = 'Yours (this browser)'; names.forEach((n) => g.append(new Option(tag(n), n))); sel.append(g); }
-    sel.value = sel0;
-    const set = (k, on, why) => { const b = p.querySelector('[data-k="' + k + '"]'); b.disabled = !on; b.title = on ? '' : why; };
-    set('new', unsaved, 'These settings are already saved as "' + sel0 + '"');
-    set('save', unsaved && ownBase, unsaved ? '"' + BUILTIN + '" cannot be changed: use Save as new' : 'Nothing has changed');
-    if (unsaved && ownBase) p.querySelector('[data-k="save"]').title = 'Save these settings to "' + base + '"';
-    set('ren', own, 'Only your own presets can be renamed');
-    set('del', own, 'Only your own presets can be deleted');
-    set('def', !unsaved && def !== sel0, unsaved ? 'Save these settings first' : 'This is already your default');
+  const secH = (key, title, sub, body, cls) => `<details class="cqs-sec${cls ? ' ' + cls : ''}" data-sec="${key}" ${OPEN.has(key) ? 'open' : ''}><summary><b>${esc(title)}</b><span>${esc(sub || '')}</span><em class="cqs-n" data-n="${key}"></em></summary><div class="cqs-body">${body}</div></details>`;
+  const styleOf = (name) => (UI().styles || {})[name] || { label: name, prefix: String(name).replace(/\s/g, ''), color: '#888' };
+  // the play style: one of ui.play's options when the settings are exactly its, else none (set in Expert)
+  const playNow = () => (UI().play.options || []).find((p) => Object.keys(p.set).every((k) => V[k] === p.set[k])) || null;
+  const stylesInUse = () => { if (V.mode !== 'auto') return [V.mode]; const u = []; for (let n = 1; n <= 4; n++) { const s = V['band_' + n + '_style']; if (s && s !== 'none' && !u.includes(s)) u.push(s); } return u; };
+
+  function basicHtml() {
+    const ui = UI(), p = playNow();
+    const lv = (ui.basic || []).map((k) => BY()[k] ? fieldHtml(BY()[k]) : '').join('');
+    const play = `<div class="cqs-f wide" data-f="play"><div class="cqs-lab"><span>${esc(ui.play.label)}</span>${p ? '' : `<span class="cqs-was">Set in Expert: ${esc(valTxt(BY().mode, V.mode))}</span>`}</div>
+      <div class="cqs-rad" role="radiogroup" aria-label="${esa(ui.play.label)}">${ui.play.options.map((o) => `<label class="cqs-rc${p === o ? ' on' : ''}"><input type="radio" name="cqs-play" value="${esa(o.key)}" ${p === o ? 'checked' : ''}><b>${esc(o.label)}</b><small>${esc(o.help)}</small></label>`).join('')}</div></div>`;
+    const dials = (ui.dials || []).map((d) => { const D = dialOf(d), pos = dialPos(D);
+      return `<div class="cqs-f cqs-dial" data-dial="${d.key}"><div class="cqs-lab"><span>${esc(d.label)}</span><span class="cqs-dstate">${pos === null ? 'Set by hand' : pos === 0 ? 'Ranmaru' : ''}</span></div>
+        <input type="range" min="${D.lo}" max="${D.hi}" step="1" value="${pos === null ? 0 : pos}" data-dial="${d.key}" aria-label="${esa(d.label)}" class="${pos === null ? 'byhand' : ''}">
+        <div class="cqs-ends"><span>${esc(d.left.label)}</span>${D.lo < 0 && D.hi > 0 ? '<i>Ranmaru</i>' : ''}<span>${esc(d.right.label)}</span></div>
+        <small class="cqs-h">${esc(d.help || '')} <button type="button" class="cqs-what" data-what="${d.key}">What this changes</button></small><div class="cqs-whatl" data-whatl="${d.key}" hidden></div></div>`; }).join('');
+    return `<div class="cqs-grid">${lv}${play}${dials}</div>`;
   }
-  function act(k) {
-    const sel0 = matching(), m2 = mine(), def = store.get('default', BUILTIN);
+  // ----- pictures
+  function timingHtml() {
+    const o = BY(), r = V.reaction, g = V.swap_gap, c = V.calm_pause, j = V.calm_jitter, tot = r + 4 + g + c + j || 1, pc = (x) => (x / tot * 100).toFixed(2) + '%';
+    return `<div class="cqs-time" aria-label="One move, in time"><div style="width:${pc(r)}" class="t-r"><span>Reaction ${esc(secs(r))}</span></div><div style="width:${pc(4)}" class="t-s" title="The swap"></div><div style="width:${pc(g)}" class="t-g"><span>Wait ${esc(secs(g))}</span></div><div style="width:${pc(c)}" class="t-c"><span>${c ? 'Rest ' + esc(secs(c)) : ''}</span></div><div style="width:${pc(j)}" class="t-j"><span>${j ? '+' + esc(secs(j)) : ''}</span></div></div>
+      <div class="cqs-tl"><span>decides</span><span>swaps</span><span>next move</span></div>`;
+  }
+  // a board of 12 rows (12 at the top) with zones and lines you drag; lines: [{k, at (row boundary 1..13), lo, hi, tag}]
+  function boardHtml(id, zones, lines) {
+    const RH = 26, top = (b) => (13 - b) * RH;   // boundary b: the bottom edge of row b
+    let ax = ''; for (let r = 12; r >= 1; r--) ax += `<div>${r}</div>`;
+    return `<div class="cqs-bw"><div class="cqs-ax">${ax}</div><div class="cqs-board" id="${id}" style="height:${12 * RH}px">${zones.map((z) => `<div class="cqs-z" style="top:${top(z.to + 1)}px;height:${(z.to - z.from + 1) * RH}px;background:${z.color}"><b>${esc(z.label)}</b></div>`).join('')}
+      ${lines.map((l) => `<div class="cqs-hd" tabindex="0" role="slider" aria-label="${esa(l.tag)}" aria-valuenow="${l.val}" data-line="${id}|${l.k}" style="top:${top(l.at)}px"><span>${esc(l.tag)}</span></div>`).join('')}</div></div>`;
+  }
+  const BOARD = {};   // how each board's lines map to settings: id -> { k: { val -> boundary, boundary -> val, lo, hi } }
+  function yourStackHtml() {
+    const bands = []; for (let n = 1; n <= 4; n++) { const s = V['band_' + n + '_style']; if (s && s !== 'none') bands.push({ n, s, from: Math.max(1, V['band_' + n + '_from']) }); }
+    bands.sort((a, b) => a.from - b.from);
+    const groups = []; bands.forEach((b) => { const g = groups[groups.length - 1]; if (g && g.from === b.from) g.items.push(b); else groups.push({ from: b.from, items: [b] }); });
+    const zones = groups.map((g, i) => ({ from: g.from, to: i + 1 < groups.length ? groups[i + 1].from - 1 : 12, label: g.items.map((b) => styleOf(b.s).label).join(' or '), color: styleOf(g.items[0].s).color }));
+    const lines = [], map = {};
+    groups.forEach((g, i) => { if (i === 0) return; const b = g.items[0], k = 'band_' + b.n + '_from', lo = groups[i - 1].from + 1, hi = i + 1 < groups.length ? groups[i + 1].from - 1 : 12;
+      lines.push({ k, at: g.from, val: g.from, tag: styleOf(b.s).label + ' from row ' + g.from }); map[k] = { toB: (v) => v, toV: (b2) => b2, lo, hi, also: g.items.slice(1).map((x) => 'band_' + x.n + '_from') }; });
+    BOARD['cqs-ys'] = map;
+    const read = zones.map((z) => `<li><i style="background:${z.color}"></i>${z.from === z.to ? 'Row ' + z.from : 'Rows ' + z.from + '–' + z.to}: <b>${esc(z.label)}</b></li>`).join('');
+    return `<div class="cqs-pic">${boardHtml('cqs-ys', zones, lines)}<div class="cqs-read"><p>Your stack's height picks the style. Drag a line.</p><ul>${read}</ul>${V.switch_max > 0 ? `<p>Mix it up: it also switches at random every ${V.switch_min}–${V.switch_max} s.</p>` : ''}</div></div>`;
+  }
+  function ownStackHtml() {
+    const lo = V.raise_low, to = V.raise_to, zones = [];
+    if (to > 0 && lo > 0) zones.push({ from: 1, to: Math.min(12, lo), label: 'Under ' + lo + ': it raises', color: '#2fa36b' });
+    const lines = [], map = {};
+    if (to > 0) { lines.push({ k: 'raise_to', at: Math.min(13, to + 1), val: to, tag: 'Up to ' + to + ' rows' }); map.raise_to = { toV: (b) => b - 1, lo: Math.max(1, lo) + 1, hi: 12 }; }
+    lines.push({ k: 'raise_low', at: Math.min(13, lo + 1), val: lo, tag: 'Raises when under ' + lo }); map.raise_low = { toV: (b) => b - 1, lo: 1, hi: Math.min(to || 11, BY().raise_low.max) + 1 };
+    BOARD['cqs-os'] = map;
+    return `<div class="cqs-pic">${boardHtml('cqs-os', zones, lines)}<div class="cqs-read"><p>Its own stack. With no garbage coming and its stack under ${lo} rows, it raises, up to ${to || 'never'}${to ? ' rows' : ''}. Drag a line.</p></div></div>`;
+  }
+  // ----- attacks: cards in the order it tries them (drag by the grip, or the arrows)
+  const AK = { combo: [4, 15], chain: [2, 13] };
+  const aimTxt = (v) => v === 'fill' ? 'Fill' : v === 'none' ? '' : v.replace(/^(chain|combo)(>=|==)(\d+)$/, (m, a, c, n) => (a === 'chain' ? 'Chain ' : 'Combo ') + (c === '>=' ? '≥ ' : '= ') + n);
+  const aims = (pre) => { const L = []; for (let n = 1; n <= 6; n++) { const v = V[pre + '_aim_' + n]; if (v && v !== 'none') L.push(v); } return L; };
+  const setAims = (pre, L) => { for (let n = 1; n <= 6; n++) { const k = pre + '_aim_' + n; if (BY()[k]) V[k] = fit(BY()[k], L[n - 1] || 'none'); } };
+  function attacksHtml(pre, title, sub) {
+    const L = aims(pre), D = []; for (let n = 1; n <= 6; n++) { const o = BY()[pre + '_aim_' + n]; if (o && o.default !== 'none') D.push(o.default); }
+    const same = L.length === D.length && L.every((x, i) => x === D[i]);
+    return `<div class="cqs-atkw${same ? '' : ' ch'}" data-pre="${pre}"><div class="cqs-lab"><span>${esc(title)}</span><span class="cqs-was">Ranmaru: ${esc(D.map(aimTxt).join(', ') || 'none')}</span></div>${sub ? `<small class="cqs-h">${esc(sub)}</small>` : ''}
+      <ol class="cqs-atk">${L.map((v, i) => { const m = /^(chain|combo)(>=|==)(\d+)$/.exec(v), kind = v === 'fill' ? 'fill' : m[1];
+        return `<li data-i="${i}"><button type="button" class="grip" data-grip="${pre}" data-i="${i}" aria-label="Drag to move">⋮⋮</button><span class="n">${i + 1}</span>
+        <span class="cqs-seg">${['combo', 'chain', 'fill'].map((k) => `<button type="button" data-ak="${pre}" data-i="${i}" data-kind="${k}" aria-pressed="${kind === k}">${{ combo: 'Combo', chain: 'Chain', fill: 'Fill' }[k]}</button>`).join('')}</span>
+        <span class="cqs-sz${kind === 'fill' ? ' off' : ''}"><button type="button" class="cmp" data-cmp="${pre}" data-i="${i}" title="${m && m[2] === '==' ? 'Exactly' : 'At least'}">${m && m[2] === '==' ? '=' : '≥'}</button><button type="button" data-sz="${pre}" data-i="${i}" data-d="-1" aria-label="Smaller">−</button><b>${m ? m[3] : '—'}</b><button type="button" data-sz="${pre}" data-i="${i}" data-d="1" aria-label="Bigger">+</button></span>
+        <span class="mv"><button type="button" data-mv="${pre}" data-i="${i}" data-d="-1" ${i === 0 ? 'disabled' : ''} aria-label="Move ${esa(aimTxt(v))} up">↑</button><button type="button" data-mv="${pre}" data-i="${i}" data-d="1" ${i === L.length - 1 ? 'disabled' : ''} aria-label="Move ${esa(aimTxt(v))} down">↓</button></span>
+        <button type="button" class="rm" data-rm="${pre}" data-i="${i}" aria-label="Remove ${esa(aimTxt(v))}">✕</button></li>`; }).join('')}</ol>
+      <div class="cqs-arow"><button type="button" class="cqs-add" data-add="${pre}" ${L.length >= 6 ? 'disabled' : ''}>+ Add</button><span class="cqs-said" id="said-${pre}" aria-live="polite"></span></div></div>`;
+  }
+  // which settings the sections place (the rest go to Expert)
+  function placed() {
+    const ui = UI(), p = new Set(['level', 'mode', ...(ui.basic || [])]);
+    (ui.sections || []).forEach((s) => (s.keys || []).forEach((k) => p.add(k)));
+    for (let n = 1; n <= 4; n++) p.add('band_' + n + '_from');
+    set$().forEach((o) => { if (/_aim_\d$/.test(o.key)) p.add(o.key); });
+    ['raise_low', 'raise_to'].forEach((k) => p.add(k));
+    return p;
+  }
+  function advancedHtml() {
+    const ui = UI();
+    return (ui.sections || []).filter((s) => !s.when || Object.keys(s.when).every((k) => V[k] === s.when[k])).map((s) => {
+      let body = '';
+      if (s.picture === 'timing') body += timingHtml();
+      if (s.picture === 'yourstack') body += yourStackHtml();
+      if (s.picture === 'ownstack') body += ownStackHtml();
+      if (s.picture === 'attacks') body += stylesInUse().map((st) => { const y = styleOf(st); return BY()[y.prefix + '_aim_1'] ? attacksHtml(y.prefix, y.label, 'Tries these, in order.') : ''; }).join('');
+      (s.attacks || []).forEach((pre) => { body += attacksHtml(pre, 'Opener attacks', 'Tries these, in order.'); });
+      const ks = (s.keys || []).filter((k) => BY()[k]);
+      if (ks.length) body += `<div class="cqs-grid">${ks.map((k) => fieldHtml(BY()[k])).join('')}</div>`;
+      return secH(s.key, s.label, s.help, body);
+    }).join('');
+  }
+  function expertHtml() {
+    const P = placed(), groups = new Map();
+    set$().forEach((o) => { if (P.has(o.key) && o.key !== 'mode') return; const g = o.group || 'Other'; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(o); });
+    const inner = [...groups].map(([g, os]) => secH('x:' + g, g, '', `<div class="cqs-grid">${os.map((o) => fieldHtml(o)).join('')}</div>`, 'sub')).join('');
+    return secH('expert', UI().expert.label, UI().expert.note, `<p class="cqs-warn">${esc(UI().expert.note)}</p>${inner}`, 'xp');
+  }
+  function presetsHtml() {
+    const m = matching(), def = store.get('default', 'b:ranmaru');
+    const cards = allPresets().map((p) => `<button type="button" class="cqs-pre${m && pid(m) === pid(p) ? ' on' : ''}" data-preset="${esa(pid(p))}" aria-pressed="${!!(m && pid(m) === pid(p))}"><b>${esc(p.label)}${def === pid(p) ? ' <i>default</i>' : ''}</b><small>${esc(p.mine ? 'Yours' : p.help || '')}</small><span class="tag${p.key === 'ranmaru' && !p.mine ? ' ok' : ''}">${p.mine ? 'Yours' : p.key === 'ranmaru' ? 'Measured' : 'Not measured yet'}</span></button>`).join('');
+    const own = m && m.mine, unsaved = !m, ownBase = base && base.startsWith('m:') && mine()[base.slice(2)] !== undefined;
+    const b = (k, t, on, why) => `<button type="button" class="cq-btn sm" data-pact="${k}" ${on ? '' : 'disabled'} title="${esa(on ? '' : why)}">${t}</button>`;
+    return `<div class="cqs-presets" role="group" aria-label="Presets">${cards}</div>
+      <div class="cqs-pbtns">${b('new', 'Save as new…', unsaved, 'These settings are a preset already')}${b('save', 'Save', unsaved && ownBase, unsaved ? 'Built-in presets cannot be changed: use Save as new' : 'Nothing has changed')}${b('ren', 'Rename…', own, 'Only your own presets')}${b('del', 'Delete', own, 'Only your own presets')}${b('def', 'Make default', !!m && def !== pid(m), m ? 'This is already your default' : 'Save these settings first')}</div>`;
+  }
+  function sumHtml() {
+    const d = noLevel(getForm()), m = matching(), n = Object.keys(d).length;
+    const ranm = n === 0;
+    return `<div class="cqs-sum"><b>${esc(describe(getForm()))}</b><span class="tag${ranm ? ' ok' : ''}">${ranm ? 'Measured' : 'Untested'}</span><span class="cqs-chg">${m ? esc(m.help || '') : n ? 'Changed from ' + esc((m || {}).label || 'Ranmaru') + ': ' + esc(Object.keys(d).slice(0, 5).map((k) => plainLabel(BY()[k])).join(', ')) + (n > 5 ? ' and ' + (n - 5) + ' more' : '') : ''}</span></div>`;
+  }
+  // which parts to draw again: everything but the control being dragged
+  function drawSettings(skip) {
+    if (!schema) return;
+    const box = $('cq-settings'), y = window.scrollY, f = document.activeElement && document.activeElement.id;
+    if (!box.querySelector('.cqs-top')) box.innerHTML = '<div class="cqs-top"></div><div class="cqs-basic"></div><div class="cqs-adv"></div><div class="cqs-exp"></div>';
+    box.querySelector('.cqs-top').innerHTML = presetsHtml() + sumHtml();
+    if (skip !== 'basic') box.querySelector('.cqs-basic').innerHTML = secH('basic', 'Basic', 'Level, speed, style and the dials', basicHtml());
+    else refreshDials();
+    box.querySelector('.cqs-adv').innerHTML = `<h3 class="cqs-h3">Advanced</h3>` + advancedHtml();
+    box.querySelector('.cqs-exp').innerHTML = expertHtml();
+    counts(); syncPlays();
+    if (f && $(f) && f !== 'cq-name') $(f).focus({ preventScroll: true }); window.scrollTo(0, y);
+  }
+  function refreshDials() { (UI().dials || []).forEach((d) => { const el = document.querySelector('[data-dial="' + d.key + '"].cqs-dial'); if (!el) return; const pos = dialPos(dialOf(d)); el.querySelector('.cqs-dstate').textContent = pos === null ? 'Set by hand' : pos === 0 ? 'Ranmaru' : ''; el.querySelector('input').classList.toggle('byhand', pos === null); }); }
+  // "N changed" on each section's line
+  function counts() {
+    document.querySelectorAll('#cq-settings [data-n]').forEach((em) => { const d = em.closest('details'); const n = new Set([...d.querySelectorAll('.cqs-f.ch, .cqs-atkw.ch')].map((x) => x.dataset.f || x.dataset.pre)).size; em.textContent = n ? n + ' changed' : ''; });
+    $('cqs-head').textContent = describe(getForm());
+  }
+  function syncPlays() { const el = $('cq-plays'); if (el) el.textContent = describe(getForm()); }
+  // after a value changes by hand: the cheap parts only (the full redraw comes when the slider is let go)
+  function touched(k) {
+    const o = BY()[k], f = document.querySelector('#cq-settings [data-f="' + k + '"]'); if (!f) return;
+    f.classList.toggle('ch', changed(k));
+    const out = $('cqs-' + k + '-o'); if (out) out.innerHTML = `<span>${esc(valTxt(o, V[k]))}</span><small>${esc(rawTxt(o, V[k]))}</small>`;
+    const tg = f.querySelector('.cqs-tog span'); if (tg) tg.textContent = V[k] ? 'On' : 'Off';
+    $('cq-settings').querySelector('.cqs-top').innerHTML = presetsHtml() + sumHtml(); refreshDials(); counts(); syncPlays();
+  }
+
+  // ---------- events (one listener each, on the card)
+  const box0 = $('cq-settings');
+  box0.addEventListener('input', (e) => {
+    const t = e.target;
+    if (t.dataset.dial) { const d = UI().dials.find((x) => x.key === t.dataset.dial), D = dialOf(d); Object.assign(V, dialValues(D, Number(t.value))); t.classList.remove('byhand'); drawSettings('basic'); return; }
+    if (t.dataset.k && t.type === 'range') { V[t.dataset.k] = fit(BY()[t.dataset.k], t.value); touched(t.dataset.k); }
+  });
+  box0.addEventListener('change', (e) => {
+    const t = e.target;
+    if (t.name === 'cqs-play') { const p = UI().play.options.find((x) => x.key === t.value); Object.assign(V, p.set); drawSettings(); return; }
+    if (t.dataset.k) { const o = BY()[t.dataset.k]; V[o.key] = o.type === 'bool' ? t.checked : fit(o, o.type === 'int' ? Number(t.value) : t.value); drawSettings(t.type === 'range' ? null : null); }
+  });
+  box0.addEventListener('toggle', (e) => { const d = e.target; if (!d.dataset || !d.dataset.sec) return; if (d.open) OPEN.add(d.dataset.sec); else OPEN.delete(d.dataset.sec); keepOpen(); }, true);
+  box0.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; const i = Number(b.dataset.i);
+    if (b.dataset.reset) { V[b.dataset.reset] = BY()[b.dataset.reset].default; drawSettings(); return; }
+    if (b.dataset.preset) { const p = allPresets().find((x) => pid(x) === b.dataset.preset), lv = V.level; V = clean(p.settings); V.level = lv; base = pid(p); drawSettings(); return; }
+    if (b.dataset.pact) { presetAct(b.dataset.pact); return; }
+    if (b.dataset.what) { const l = box0.querySelector('[data-whatl="' + b.dataset.what + '"]'), D = dialOf(UI().dials.find((x) => x.key === b.dataset.what));
+      l.innerHTML = '<ul>' + D.keys.map((k) => `<li>${esc(plainLabel(BY()[k]))}: <b>${esc(valTxt(BY()[k], V[k]))}</b></li>`).join('') + '</ul>'; l.hidden = !l.hidden; return; }
+    if (b.dataset.ak) { const L = aims(b.dataset.ak), m = /^(chain|combo)(>=|==)(\d+)$/.exec(L[i]) || [], kind = b.dataset.kind, cmp = m[2] || '>=';
+      L[i] = kind === 'fill' ? 'fill' : kind + cmp + Math.max(AK[kind][0], Math.min(AK[kind][1], Number(m[3]) || (kind === 'chain' ? 3 : 4))); setAims(b.dataset.ak, L); drawSettings(); return; }
+    if (b.dataset.cmp) { const L = aims(b.dataset.cmp); L[i] = L[i].includes('>=') ? L[i].replace('>=', '==') : L[i].replace('==', '>='); setAims(b.dataset.cmp, L); drawSettings(); return; }
+    if (b.dataset.sz) { const L = aims(b.dataset.sz), m = /^(chain|combo)(>=|==)(\d+)$/.exec(L[i]); if (!m) return; const n = Math.max(AK[m[1]][0], Math.min(AK[m[1]][1], Number(m[3]) + Number(b.dataset.d))); L[i] = m[1] + m[2] + n; setAims(b.dataset.sz, L); drawSettings(); return; }
+    if (b.dataset.mv) { const pre = b.dataset.mv, L = aims(pre), j = i + Number(b.dataset.d); if (j < 0 || j >= L.length) return; [L[i], L[j]] = [L[j], L[i]]; setAims(pre, L); drawSettings();
+      const s2 = $('said-' + pre); if (s2) s2.textContent = 'Moved to ' + ['1st', '2nd', '3rd', '4th', '5th', '6th'][j] + '.'; const n = box0.querySelector(`[data-mv="${pre}"][data-i="${j}"][data-d="${b.dataset.d}"]`); if (n && !n.disabled) n.focus(); return; }
+    if (b.dataset.rm) { const L = aims(b.dataset.rm); L.splice(i, 1); setAims(b.dataset.rm, L); drawSettings(); return; }
+    if (b.dataset.add) { const L = aims(b.dataset.add); if (L.length < 6) { L.push('combo>=4'); setAims(b.dataset.add, L); drawSettings(); } return; }
+  });
+  // dragging: attack cards (the others move out of the way; the order is saved when you let go) and board lines
+  let drag = null;
+  box0.addEventListener('pointerdown', (e) => {
+    const g = e.target.closest('.grip'); if (g) { e.preventDefault(); const li = g.closest('li'); drag = { kind: 'atk', pre: g.dataset.grip, li, from: Number(g.dataset.i) }; li.classList.add('dragging'); return; }
+    const h = e.target.closest('.cqs-hd'); if (h) { e.preventDefault(); const [id, k] = h.dataset.line.split('|'); drag = { kind: 'line', id, k, h }; h.classList.add('drag'); }
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    if (drag.kind === 'atk') { const li = drag.li, pv = li.previousElementSibling, nx = li.nextElementSibling;
+      if (pv && e.clientY < pv.getBoundingClientRect().top + pv.offsetHeight / 2) li.parentNode.insertBefore(pv, li.nextSibling);
+      else if (nx && e.clientY > nx.getBoundingClientRect().top + nx.offsetHeight / 2) li.parentNode.insertBefore(nx, li); return; }
+    const bd = $(drag.id); if (!bd) return; const r = bd.getBoundingClientRect(), RH = r.height / 12, map = BOARD[drag.id][drag.k];
+    const bnd = Math.round((r.bottom - e.clientY) / RH) + 1, v = Math.max(map.lo, Math.min(map.hi, map.toV(bnd)));
+    if (v !== V[drag.k]) { V[drag.k] = v; (map.also || []).forEach((k2) => { V[k2] = v; }); drag.moved = true;
+      // (only this picture is drawn again while dragging)
+      const pic = bd.closest('.cqs-pic'), t = document.createElement('div'); t.innerHTML = drag.id === 'cqs-ys' ? yourStackHtml() : ownStackHtml(); pic.replaceWith(t.firstElementChild);
+      const nh = document.querySelector(`[data-line="${drag.id}|${drag.k}"]`); if (nh) { nh.classList.add('drag'); } }
+  });
+  const drop = () => { if (!drag) return; const d = drag; drag = null;
+    if (d.kind === 'atk') { const order = [...d.li.parentNode.children].map((x) => Number(x.dataset.i)), L = aims(d.pre); setAims(d.pre, order.map((n) => L[n])); }
+    drawSettings(); };
+  window.addEventListener('pointerup', drop); window.addEventListener('pointercancel', drop);
+  box0.addEventListener('keydown', (e) => {
+    const h = e.target.closest && e.target.closest('.cqs-hd'), g = e.target.closest && e.target.closest('.grip');
+    const d = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[e.key]; if (!d) return;
+    if (h) { e.preventDefault(); const [id, k] = h.dataset.line.split('|'), map = BOARD[id][k], v = Math.max(map.lo, Math.min(map.hi, V[k] + d)); V[k] = v; (map.also || []).forEach((k2) => { V[k2] = v; }); drawSettings(); const n = document.querySelector(`[data-line="${id}|${k}"]`); if (n) n.focus(); return; }
+    if (g) { e.preventDefault(); const pre = g.dataset.grip, i = Number(g.dataset.i), L = aims(pre), j = i - d; if (j < 0 || j >= L.length) return; [L[i], L[j]] = [L[j], L[i]]; setAims(pre, L); drawSettings(); const n = box0.querySelector(`.grip[data-grip="${pre}"][data-i="${j}"]`); if (n) n.focus(); }
+  });
+
+  // ---------- your presets
+  function presetAct(k) {
+    const m = matching(), my = mine(), def = store.get('default', 'b:ranmaru'), names = new Set(builtins().map((p) => p.label.toLowerCase()));
     const ask = (q, v) => { const n = (prompt(q, v || '') || '').trim().slice(0, 40); if (!n) return null;
-      if (n.toLowerCase() === BUILTIN.toLowerCase()) { alert('"' + BUILTIN + '" is the built-in preset: pick another name.'); return null; }
-      if (m2[n] && n !== v && !confirm('You already have "' + n + '". Replace it?')) return null; return n; };
-    if (k === 'new') { const n = ask('Name this preset:'); if (!n) return; m2[n] = getForm(); store.set('presets', m2); base = n; say('Saved "' + n + '".', 'ok'); }
-    if (k === 'save') { m2[base] = getForm(); store.set('presets', m2); say('Saved "' + base + '".', 'ok'); }
-    if (k === 'ren') { const n = ask('New name for "' + sel0 + '":', sel0); if (!n || n === sel0) return; m2[n] = m2[sel0]; delete m2[sel0]; store.set('presets', m2); if (def === sel0) store.set('default', n); base = n; say('Renamed to "' + n + '".', 'ok'); }
-    if (k === 'del') { if (!confirm('Delete your preset "' + sel0 + '"?')) return; delete m2[sel0]; store.set('presets', m2); if (def === sel0) store.set('default', BUILTIN); base = BUILTIN; say('Deleted "' + sel0 + '". Its settings are still in the form.', 'ok'); }
-    if (k === 'def') { store.set('default', sel0); say('"' + sel0 + '" is what this page opens with now.', 'ok'); }
-    drawPresets();
+      if (names.has(n.toLowerCase())) { alert('"' + n + '" is a built-in preset: pick another name.'); return null; }
+      if (my[n] && n !== v && !confirm('You already have "' + n + '". Replace it?')) return null; return n; };
+    if (k === 'new') { const n = ask('Name this preset:'); if (!n) return; my[n] = noLevel(getForm()); store.set('presets', my); base = 'm:' + n; say('Saved "' + n + '".', 'ok'); }
+    if (k === 'save') { const n = base.slice(2); my[n] = noLevel(getForm()); store.set('presets', my); say('Saved "' + n + '".', 'ok'); }
+    if (k === 'ren' && m && m.mine) { const n = ask('New name for "' + m.label + '":', m.label); if (!n || n === m.label) return; my[n] = my[m.label]; delete my[m.label]; store.set('presets', my); if (def === pid(m)) store.set('default', 'm:' + n); base = 'm:' + n; say('Renamed to "' + n + '".', 'ok'); }
+    if (k === 'del' && m && m.mine) { if (!confirm('Delete your preset "' + m.label + '"?')) return; delete my[m.label]; store.set('presets', my); if (def === pid(m)) store.set('default', 'b:ranmaru'); base = null; say('Deleted "' + m.label + '". Its settings are still in the form.', 'ok'); }
+    if (k === 'def' && m) { store.set('default', pid(m)); say('"' + m.label + '" is what this page opens with now.', 'ok'); }
+    drawSettings();
   }
-
-  let dirtyT = 0; function dirty() { clearTimeout(dirtyT); dirtyT = setTimeout(drawPresets, 120); }
+  // the preset this page opens with (yours, or a built-in; an old "Ranmaru" means Ranmaru)
+  function openingSettings() { let d = store.get('default', 'b:ranmaru'); if (d === 'Ranmaru') d = 'b:ranmaru'; if (!d.includes(':')) d = 'm:' + d; const p = allPresets().find((x) => pid(x) === d); base = p ? pid(p) : 'b:ranmaru'; return p ? p.settings : {}; }
+  async function loadSchema() {
+    try { const r = await fetch(Q + '/api/settings', { cache: 'no-store' }); if (!r.ok) throw new Error(r.status); const j = await r.json();
+      const keep = schema ? getForm() : null; schema = j; schema._by = null; setForm(keep || openingSettings());
+      const e = myEntry(); if (e) { setForm(e.settings); loadedFor = e.name.toLowerCase(); }
+    } catch (err) { $('cq-settings').innerHTML = '<p class="gs-note">The settings did not load. They load again on their own.</p>'; schema = null; }
+  }
+  $('cq-plays-go').addEventListener('click', (e) => { e.preventDefault(); HP.open = true; HP.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   window.__cqSum = (st) => schema ? summary(st) : null;
-  // "Use settings" in the games table: the settings go into the form, and the form comes into view, flashing, so it is plain what changed
-  window.__cqUse = (st) => { if (!schema) return; setForm(st || {}); drawPresets(); say('Settings from that game are in the form: join with them, or save them as a preset.', 'ok');
-    const box = $('cq-settings').closest('fieldset'); box.scrollIntoView({ behavior: 'smooth', block: 'center' }); box.classList.remove('cq-flash'); void box.offsetWidth; box.classList.add('cq-flash'); };
+  // "Use these" in the games table: the settings go into the form, and the form comes into view, flashing, so it is plain what changed
+  window.__cqUse = (st) => { if (!schema) return; const lv = V.level; setForm(st || {}); if (!(st && st.level)) { V.level = lv; drawSettings(); } say('Settings from that game are in the form: join with them, or save them as a preset.', 'ok');
+    HP.open = true; HP.scrollIntoView({ behavior: 'smooth', block: 'start' }); HP.classList.remove('cq-flash'); void HP.offsetWidth; HP.classList.add('cq-flash'); };
 
   // ---------- messages, the form's own fields
   function say(t, kind) { const m = $('cq-msg'); m.textContent = t || ''; m.className = 'cq-msg' + (kind ? ' ' + kind : ''); }
@@ -3571,20 +3895,16 @@ function projectPlan(G, seq, cursor) {
   }
   function take(j) {
     S = j; readAt = Date.now(); failed = 0;
-    if (j.schema && (!schema || JSON.stringify(j.schema) !== JSON.stringify(schema))) {
-      const keep = schema ? getForm() : null; schema = j.schema; drawSettings();
-      const def = store.get('default', BUILTIN); base = def in mine() || def === BUILTIN ? def : BUILTIN;
-      setForm(keep || presetValue(base));
-      drawPresets();
-    }
+    // (the settings list: read once, and again only when the queue says it changed)
+    if (j.schemaVersion && (!schema || schema.version !== j.schemaVersion) && !loadingSchema) { loadingSchema = true; loadSchema().finally(() => { loadingSchema = false; }); }
     drawNames(j);
     // you are in the queue: the form shows YOUR entry (its games and settings), once, until you change it
     const e = myEntry();
-    if (e && loadedFor !== e.name.toLowerCase()) { loadedFor = e.name.toLowerCase(); gamesEl.value = e.games; setForm(e.settings); drawPresets(); }
+    if (e && schema && loadedFor !== e.name.toLowerCase()) { loadedFor = e.name.toLowerCase(); gamesEl.value = e.games; setForm(e.settings); }
     if (!e) loadedFor = null;
     draw();
   }
-  let loadedFor = null;
+  let loadedFor = null, loadingSchema = false;
   // DEEP LINKS: a player's games (#opp=Name), or one set of theirs opened (&set=<when it ended, ms>); the page below follows the
   // address, so the link can be shared. The section is scrolled to (sec=sec-form).
   const setLink = (name, t) => '#opp=' + encodeURIComponent(name) + (t ? '&set=' + Math.round(t) : '') + '&sec=sec-form';

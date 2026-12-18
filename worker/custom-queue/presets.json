@@ -59,18 +59,27 @@
     {
       "key": "turtle",
       "label": "Turtle",
-      "help": "Survival first: plays safe, keeps a flat stack and many panels, breaks garbage first, steady small chains.",
+      "help": "Never goes for an attack: it only survives. Flat stack, many panels kept, garbage broken first, every save taken. (Clearing still sends a little garbage now and then.)",
       "settings": {
+        "mode": "pressure",
+        "pressure_aim_1": "none",
+        "pressure_aim_2": "none",
+        "pressure_aim_3": "none",
+        "pressure_aim_4": "none",
+        "pressure_aim_5": "none",
+        "pressure_aim_6": "none",
+        "opener_on": false,
         "safe_if_alive": 600,
         "attack_first_margin": 0,
+        "attack_over_living": 0,
         "losses_equal_beyond": 8,
+        "danger_breaks": 4,
         "keep_panels": 46,
         "tower": 3,
         "tower_limit": 5,
         "break_reserve": 40,
-        "band_2_style": "pressure",
-        "danger_breaks": 4,
-        "saves_pct": 100
+        "saves_pct": 100,
+        "break_first": true
       }
     },
     {

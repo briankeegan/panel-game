@@ -1,11 +1,4 @@
-run 50258798352, as of 2026-12-18T09:27:25Z
-match against: Melty
-match against id: 12227
-match over — bot won (pace: worst 0.15 frames off schedule); waiting for a rematch
-memory after match: rss 3604128 kB, threads 9, lua 38718 kB
-game about to start: both players are ready
-match opponent: Melty
-match start: building the match (seed nil, stage nil, opponent ?)
+run 50258798352, as of 2026-12-18T09:29:29Z
 match start: the match is built
 match start: the match is started
 match start: gambit: creating the link
@@ -149,6 +142,13 @@ lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_J
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Union","playing"],["mrbad","playing"]],"rooms":[{"names":["mrbad","Union"],"wins":[7,4],"stat
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Union","character select"],["mrbad","character select"]],"rooms":[{"names":["mrbad","Union"],
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Union","playing"],["mrbad","playing"]],"rooms":[{"names":["mrbad","Union"],"wins":[8,4],"stat
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Union","character select"],["mrbad","character select"]],"rooms":[{"names":["mrbad","Union"],
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Union","playing"],["mrbad","playing"]],"rooms":[{"names":["mrbad","Union"],"wins":[9,4],"stat
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Union","playing"],["lobby_bot","lobby"],["mrbad","playing"]],"rooms":[{"names":["mrbad","Unio
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Union","playing"],["mrbad","playing"]],"rooms":[{"names":["mrbad","Union"],"wins":[9,4],"stat
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Union","character select"],["mrbad","character select"]],"rooms":[{"names":["mrbad","Union"],
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Union","playing"],["mrbad","playing"]],"rooms":[{"names":["mrbad","Union"],"wins":[10,4],"sta
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Union","character select"],["mrbad","character select"]],"rooms":[{"names":["mrbad","Union"],
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1797583558,"at":1797583558,"others":null}
 live: {"state":"playing","opp":null,"since":1797584211,"at":1797584211,"others":{"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Melty","lobby"],["Unio

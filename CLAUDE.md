@@ -191,7 +191,7 @@ here" is never the answer — check the workflows first.
 
 - **Stats page changes (`dashboard/page.html`):** always check a phone width (an emulated iPhone) as well as desktop, light and dark, and
   that the chaos page (`/chaos/`) is unaffected, before publishing. A page change goes live with `mode: stats-rebuild` (it rebuilds
-  the page from the newest `dashboard/` and copies it to Cloudflare); `mode: ranmaru-site` only re-copies the page already built.
+  the page from the newest `dashboard/` and copies it to Cloudflare, and takes in finished runs' games -- no deploy needed, no bot stopped); `mode: ranmaru-site` only re-copies the page already built.
 
 - **The deployed bot's lobby name is `CPU_BRAMP_GM`** (since 2026-12-10): one name, one account, no number. A deploy's new bot
   waits logged out, then logs in under the same name as the old one leaves (`bot/playBot.lua` retries "same name twice" for 3 min).

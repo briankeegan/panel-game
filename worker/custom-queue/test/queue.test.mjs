@@ -32,7 +32,9 @@ r = await post('/bot/heartbeat', { inst: '100', state: 'room', lobby: [], events
 r = await hb('100', 'room', [{ type: 'game', name: 'Mako', res: 'U' }]); s = await st(); ok(s.cur.played === 1, 'cut-short game not counted');
 // a newer instance appears mid-set: the serving one keeps it
 r = await hb('200', 'staged'); ok(r[1].retire === true && r[1].online === false, 'newer bot waits while a set is on (retire=not serving)');
-r = await hb('100', 'room', [{ type: 'game', name: 'Mako', res: 'L' }]); s = await st(); ok(!s.cur && s.recent[0].kind === 'done', 'set finished: ' + s.recent[0].text);
+r = await hb('100', 'room', [{ type: 'game', name: 'Mako', res: 'L' }]); s = await st(); ok(s.cur && s.cur.pw === 1 && s.cur.bw === 1, 'first to 2 at 1-1: not over');
+r = await hb('100', 'room', [{ type: 'game', name: 'Mako', res: 'D' }]); s = await st(); ok(s.cur && s.cur.played === 3, 'a draw counts for nobody');
+r = await hb('100', 'room', [{ type: 'game', name: 'Mako', res: 'L' }]); s = await st(); ok(!s.cur && s.recent[0].kind === 'done' && /won a first to 2, 2-1/.test(s.recent[0].text), 'set finished: ' + s.recent[0].text);
 // now the newer instance takes over
 r = await hb('100', 'lobby'); ok(r[1].retire === true, 'old bot told to retire after the set');
 r = await hb('200', 'staged'); ok(r[1].online === true, 'new bot told to log in');
@@ -44,7 +46,9 @@ await sleep(3500); r = await hb('200', 'lobby'); s = await st(); ok(!s.cur && s.
 ok(r[1].online === true, 'still online during grace'); await sleep(4300); r = await hb('200', 'lobby'); ok(r[1].online === false, 'after grace: log out');
 // bot lost mid-set
 await post('/api/join', { name: 'Kai', games: 3 }); await hb('200', 'lobby'); await hb('200', 'room', [{ type: 'accepted', name: 'Kai' }]); await hb('200', 'room', [{ type: 'game', name: 'Kai', res: 'L' }]);
-await sleep(5500); s = await st(); ok(!s.cur && s.queue[0] && s.queue[0].name === 'Kai' && s.queue[0].games === 2, 'bot lost: Kai keeps front with 2 games left');
+await sleep(5500); s = await st(); ok(!s.cur && s.queue[0] && s.queue[0].name === 'Kai' && s.queue[0].games === 3 && s.queue[0].pw === 1 && s.queue[0].bw === 0, 'bot lost: Kai keeps front at 1-0 of a first to 3');
+r = await post('/api/edit', { name: 'Kai', games: 1 }); ok(r[0] === 400, 'cannot shorten below the score: ' + r[1].error);
+r = await hb('200', 'lobby'); ok(r[1].serve && r[1].serve.pw === 1 && r[1].serve.bw === 0, 'resumed set serves the score 1-0');
 // left early
 await hb('200', 'lobby'); await hb('200', 'room', [{ type: 'accepted', name: 'Kai' }]); r = await hb('200', 'lobby', [{ type: 'left', name: 'Kai' }]); s = await st(); ok(!s.cur && s.recent[0].kind === 'left', 'left early: ' + s.recent[0].text);
 // remove

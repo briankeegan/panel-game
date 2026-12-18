@@ -20,7 +20,7 @@ import gzip, json, os, re, sys, datetime, time, urllib.request, urllib.error
 
 BASE = os.environ.get("PA_REPLAYS", "https://panelattack.com/replays/").rstrip("/") + "/"
 ANON = "Name not shared"      # the opponent becomes "Name not shared 1", "Name not shared 2", ... (one number per player within a run)
-BOT = ("Ranmaru", "CPU_BRAMP_GM", "CPU_BRAMP_CUSTOM")   # the bot's account names start with one of these (Ranmaru_p88_CPU; CPU_BRAMP_GM from 2026-12-10)
+BOT = ("Ranmaru", "CPU_BRAMP_GM", "CPU_BRAMP_CUSTOM", "CPU_vs_")   # the bot's account names start with one of these (Ranmaru_p88_CPU; CPU_BRAMP_GM from 2026-12-10; the custom bot logs in as CPU_vs_<player>)
 
 
 def get(url):

@@ -2,8 +2,9 @@
 // the recent endings (no-shows, early stops), and the custom bot's last word. The page reads and writes it through /api/*;
 // the bot (through bot/custom_link.sh) through /bot/*, with the shared key (the Worker secret BOT_KEY).
 //
-// A player joins with their in-game name, their settings (settings.json) and a number of games. At the front, the bot (logged in) gives them a
-// minute to challenge; it answers only that name. Each finished game counts; when the number is played, the next player is up.
+// A player joins with their in-game name, their settings (settings.json) and a set length N: first to N wins (FT5, FT10; the field is
+// still called games). At the front, the bot (logged in) gives them a minute to challenge; it answers only that name. When either side
+// reaches N wins the set is over and the next player is up. A draw counts for nobody.
 // Nothing here proves who anyone is: a fake entry costs the queue at most a minute.
 
 import SCHEMA from '../settings.json';
@@ -123,16 +124,16 @@ export class Queue {
       s.cur = null;
     }
     if (s.cur && s.cur.phase === 'playing' && !this.botUp()) {
-      // the bot went down mid-set: the player keeps the front of the queue with the games they had left
-      this.note('restart', s.cur.name, 'the bot is restarting: ' + s.cur.name + ' keeps the front of the queue');
-      const left = s.cur.games - s.cur.played;
-      if (left > 0) s.queue.unshift({ name: s.cur.name, settings: s.cur.settings, games: left, joined: s.cur.joined });
+      // the bot went down mid-set: the player keeps the front of the queue, and the score so far (the set carries on from it)
+      this.note('restart', s.cur.name, 'the bot is restarting: ' + s.cur.name + ' keeps the front of the queue at ' + s.cur.pw + '-' + s.cur.bw);
+      const c = s.cur;
+      s.queue.unshift({ name: c.name, settings: c.settings, games: c.games, joined: c.joined, pw: c.pw, bw: c.bw, played: c.played });
       s.cur = null;
     }
     // the next turn starts only with the bot in the lobby: a minute never runs while it is logging in
     if (!s.cur && s.queue.length && this.botUp() && s.bot.state === 'lobby') {
       const e = s.queue.shift();
-      s.cur = { ...e, settings: settingsSafe(e.settings), played: 0, pw: 0, bw: 0, phase: 'turn', turnEnds: now + TURN_MS };
+      s.cur = { ...e, settings: settingsSafe(e.settings), played: e.played || 0, pw: e.pw || 0, bw: e.bw || 0, phase: 'turn', turnEnds: now + TURN_MS };
     }
     if (s.cur || s.queue.length) s.idleSince = 0; else if (!s.idleSince) s.idleSince = now;
   }
@@ -145,7 +146,7 @@ export class Queue {
   view() {   // what the page sees
     const s = this.s, now = Date.now();
     return {
-      now, schema: SCHEMA, queue: s.queue.map((e) => ({ name: e.name, settings: e.settings, games: e.games })),
+      now, schema: SCHEMA, queue: s.queue.map((e) => ({ name: e.name, settings: e.settings, games: e.games, pw: e.pw || 0, bw: e.bw || 0 })),
       cur: s.cur && { name: s.cur.name, settings: s.cur.settings, games: s.cur.games, played: s.cur.played, pw: s.cur.pw, bw: s.cur.bw,
         phase: s.cur.phase, turnLeft: s.cur.phase === 'turn' ? Math.max(0, s.cur.turnEnds - now) : null, gameStart: s.cur.gameStart || null },
       recent: s.recent.filter((r) => now - r.t < RECENT_MS),
@@ -188,7 +189,7 @@ export class Queue {
     }
     if (this.limited(req.headers.get('cf-connecting-ip') || '?')) return json({ error: 'Too many tries: wait a minute.' }, 429);
     const games = Math.round(Number(b.games));
-    if (!(games >= 1 && games <= MAX_GAMES)) return json({ error: '1 to ' + MAX_GAMES + ' games.' }, 400);
+    if (!(games >= 1 && games <= MAX_GAMES)) return json({ error: 'A set is first to 1 to ' + MAX_GAMES + ' wins.' }, 400);
     const settings = settingsOf(b.settings);
     if (rude(name)) return json({ error: 'Pick another name.' }, 400);
     if (p === '/api/join') {
@@ -208,6 +209,7 @@ export class Queue {
     if (p === '/api/edit') {
       const e = s.queue.find((x) => has(x.name));
       if (!e) return json({ error: name + ' is not waiting in the queue (an entry can be changed until its turn).' }, 400);
+      if (games <= Math.max(e.pw || 0, e.bw || 0)) return json({ error: 'Your set is already at ' + (e.pw || 0) + '-' + (e.bw || 0) + ': pick a first to ' + (Math.max(e.pw || 0, e.bw || 0) + 1) + ' or more.' }, 400);
       e.settings = settings; e.games = games; return json(this.view());
     }
     return json({ error: 'not found' }, 404);
@@ -237,7 +239,7 @@ export class Queue {
       next: s.cur ? s.cur.name : (s.queue[0] ? s.queue[0].name : null),
       seen: me.seen,                         // the last event taken: the bot drops everything up to it
       retire: !active,                       // an older instance: finish what it is doing and leave
-      serve: active && s.cur ? { name: s.cur.name, settings: s.cur.settings, games: s.cur.games, played: s.cur.played, phase: s.cur.phase } : null,
+      serve: active && s.cur ? { name: s.cur.name, settings: s.cur.settings, games: s.cur.games, played: s.cur.played, pw: s.cur.pw, bw: s.cur.bw, phase: s.cur.phase } : null,
     });
   }
 
@@ -250,9 +252,9 @@ export class Queue {
       c.gameStart = null;
       if (ev.res === 'W') c.bw++; else if (ev.res === 'L') c.pw++;
       if (ev.res === 'W' || ev.res === 'L' || ev.res === 'D') c.played++;   // (a game cut short does not count)
-      if (c.played >= c.games) { this.note('done', c.name, c.name + ' finished ' + c.games + (c.games === 1 ? ' game' : ' games') + ': ' + c.pw + '-' + c.bw); s.cur = null; }
+      if (c.pw >= c.games || c.bw >= c.games) { this.note('done', c.name, c.name + (c.pw >= c.games ? ' won' : ' lost') + ' a first to ' + c.games + ', ' + c.pw + '-' + c.bw); s.cur = null; }
     } else if (ev.type === 'left' && c.phase === 'playing') {
-      this.note('left', c.name, c.name + ' stopped after ' + c.played + ' of ' + c.games + ' (' + c.pw + '-' + c.bw + ')'); s.cur = null;
+      this.note('left', c.name, c.name + ' stopped at ' + c.pw + '-' + c.bw + ' in a first to ' + c.games); s.cur = null;
     }
   }
 }

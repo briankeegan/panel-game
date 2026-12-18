@@ -3,7 +3,7 @@
 -- It plays whoever is at the front of the custom queue (a Cloudflare Worker), with their settings, for their number of games,
 -- and is not in the lobby at all while nobody is queued. It never talks to the queue itself: bot/custom_link.sh does, every 2 s,
 -- through three small files in PA_CUSTOM_DIR:
---   cmd.json     (the link writes, the bot reads)  {"online":bool, "retire":bool, "serve":{name, settings, games, played, phase}|null}
+--   cmd.json     (the link writes, the bot reads)  {"online":bool, "retire":bool, "serve":{name, settings, games (first to), played, pw, bw, phase}|null}
 --   state        (the bot writes, the link reads)  one line: staged | lobby | room | playing, then the lobby's names as JSON
 --   events.jsonl (the bot appends, the link sends) {"seq":n, "type":"accepted"|"start"|"game"|"left", "name":..., "res":...}
 --     seq goes on across restarts of this process (PA_CUSTOM_DIR/seq), so the queue can drop an event it already has.
@@ -88,7 +88,9 @@ function M.matches(entry, name)
   return n == e or (#e >= 3 and n:find(e, 1, true) ~= nil)
 end
 local wasInRoom, wasMatch, serving = false, false, nil
-local toPlay = 0   -- games left in the set being played (counted here too, so the bot never readies for one game too many)
+-- the set is FIRST TO `target` wins (FT5, FT10): its score is counted here too (from the queue's at the start, so a set resumed
+-- after a restart carries on), so the bot never readies for a game past the end. A draw counts for nobody.
+local target, pw, bw = 0, 0, 0
 local leaveAt = nil   -- after the last game: the bot stays this long (not readying), so the player sees the result, then leaves
 local LINGER = tonumber(os.getenv("PA_CUSTOM_LINGER") or "") or 10
 
@@ -111,7 +113,7 @@ function M.tick(bot)
     for _, p in pairs(bot.players or {}) do if type(p) == "table" and p.name ~= bot.name and M.matches(want, p.name) then inIt = p.name end end
     if inIt then
       if inIt ~= want then print("custom: " .. want .. " is " .. inIt .. " in the game") end
-      serving = want; toPlay = math.max(1, (tonumber(s.games) or 1) - (tonumber(s.played) or 0))
+      serving = want; target = math.max(1, tonumber(s.games) or 1); pw = tonumber(s.pw) or 0; bw = tonumber(s.bw) or 0
       apply(bot, s.settings); event({ type = "accepted", name = serving })
     else print("custom: in a room with someone not at the front of the queue: leaving"); bot:leaveRoom() end
   end
@@ -141,21 +143,21 @@ function M.tick(bot)
   end
 end
 
--- after each game (playBot's "match over"): its result counts toward the player's games (a game cut short does not); after the
--- last one the bot leaves the room at once
+-- after each game (playBot's "match over"): its result counts toward the score (a game cut short does not); once either side has
+-- `target` wins the bot stays LINGER seconds (so the player sees the result), then leaves
 function M.gameOver(bot)
   if not serving then return end
   local o = bot.outcome
   local res = o == "won" and "W" or o == "lost" and "L" or o == "draw" and "D" or "U"
   event({ type = "game", name = serving, res = res })
-  if res ~= "U" then toPlay = toPlay - 1 end
-  if toPlay <= 0 then
-    print(string.format("custom: %s's games are played: leaving the room in %d s", serving, LINGER))
+  if res == "W" then bw = bw + 1 elseif res == "L" then pw = pw + 1 end
+  if pw >= target or bw >= target then
+    print(string.format("custom: %s's first to %d is over, %d-%d: leaving the room in %d s", serving, target, pw, bw, LINGER))
     serving = nil; leaveAt = socket.gettime() + LINGER
   end
 end
 
 -- playBot readies for the next game only when this says so (never past the player's last game)
-function M.mayReady() return serving ~= nil and toPlay > 0 end
+function M.mayReady() return serving ~= nil and pw < target and bw < target end
 
 return M

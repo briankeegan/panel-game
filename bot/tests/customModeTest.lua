@@ -27,17 +27,25 @@ cmd({ online = true, next = "mako", serve = { name = "Mako", settings = { level 
 bot.match = {}; tick(); bot.outcome = "won"; C.gameOver(bot); bot.match = nil; tick()
 ok(bot.inRoom and C.mayReady(), "after game 1 of 2: stays, may ready")
 bot.match = {}; tick(); bot.outcome = "aborted"; C.gameOver(bot); bot.match = nil; tick(); ok(bot.inRoom and C.mayReady(), "cut short game does not count")
-bot.match = {}; tick(); bot.outcome = "lost"; C.gameOver(bot); bot.match = nil
-ok(bot.inRoom and not C.mayReady(), "after last game: stays (linger), no ready"); for i = 1, 6 do tick() end; ok(not bot.inRoom, "left after the linger")
+bot.match = {}; tick(); bot.outcome = "lost"; C.gameOver(bot); bot.match = nil; tick(); ok(bot.inRoom and C.mayReady(), "first to 2 at 1-1: plays on")
+bot.match = {}; tick(); bot.outcome = "draw"; C.gameOver(bot); bot.match = nil; tick(); ok(bot.inRoom and C.mayReady(), "a draw counts for nobody")
+bot.match = {}; tick(); bot.outcome = "won"; C.gameOver(bot); bot.match = nil
+ok(bot.inRoom and not C.mayReady(), "after the deciding game: stays (linger), no ready"); for i = 1, 6 do tick() end; ok(not bot.inRoom, "left after the linger")
 tick()
 local ev = events(); local types = {}; for _, e in ipairs(ev) do types[#types+1] = e.type .. (e.res or "") end
-ok(table.concat(types, ",") == "accepted,start,gameW,start,gameU,start,gameL", "events: " .. table.concat(types, ","))
+ok(table.concat(types, ",") == "accepted,start,gameW,start,gameU,start,gameL,start,gameD,start,gameW", "events: " .. table.concat(types, ","))
 ok(ev[#ev].seq == #ev, "seq numbered 1.." .. #ev)
 -- next: Kai's turn; Kai leaves early
 cmd({ online = true, next = "Kai", serve = { name = "Kai", settings = {}, games = 5, played = 0, phase = "turn" } }); ok(tick() == "offline", "next is Kai: log in again as CPU_vs_Kai"); bot.name = "CPU_vs_Kai"; tick(); ok(bot.acceptMatch("Kai") and not bot.acceptMatch("MakoGold"), "next player Kai")
 bot.inRoom = true; bot.players = { { name = "CPU_BRAMP_CUSTOM" }, { name = "Kai" } }; tick(); ok(bot.level == 7, "no level setting: level unchanged (default from bot)")
 cmd({ online = true, next = "Kai", serve = { name = "Kai", settings = {}, games = 5, played = 0, phase = "playing" } }); tick()
 bot.inRoom = false; tick(); ev = events(); ok(ev[#ev].type == "left" and ev[#ev].name == "Kai", "Kai left the room: left event")
+-- a set resumed after a restart carries on from its score: Kai at 2-1 in a first to 3
+cmd({ online = true, next = "Kai", serve = { name = "Kai", settings = {}, games = 3, played = 3, pw = 2, bw = 1, phase = "turn" } }); tick()
+bot.inRoom = true; bot.players = { { name = "CPU_vs_Kai" }, { name = "Kai" } }; tick(); ok(C.mayReady(), "resumed at 2-1: may ready")
+bot.match = {}; tick(); bot.outcome = "won"; C.gameOver(bot); bot.match = nil; tick(); ok(C.mayReady(), "2-2: plays on")
+bot.match = {}; tick(); bot.outcome = "lost"; C.gameOver(bot); bot.match = nil; ok(not C.mayReady(), "3-2: Kai won the first to 3")
+for i = 1, 12 do tick() end; ok(not bot.inRoom, "left after the linger")
 cmd({ online = false, serve = nil }); ok(tick() == "offline", "queue empty: offline")
 cmd({ online = false, retire = true }); ok(tick() == "exit", "retired: exit")
 cmd({ online = true, serve = nil }); ok(tick() == nil and not bot.acceptMatch("Kai") and not bot.acceptMatch("MakoGold"), "online, nobody at front: accept nobody")

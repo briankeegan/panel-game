@@ -1,4 +1,34 @@
-run 50379749524, as of 2026-12-18T20:40:46Z
+run 50379749524, as of 2026-12-18T20:42:51Z
 custom: staged (logged out) until someone is in the queue
+custom: CPU_BRAMP_GM is queued: their settings {"actions":150,"reaction":0,"swap_gap":0,"safe_if_alive":150,"calm_jitter":0,"losses_equal_beyond":1,"danger_breaks":1,"opening_raise":11,"finish_aim_3":"none","edge":8,"finish_aim_5":"none","finish_aim_6":"none","calm_needs_actions":0,"break_reserve":1
+lobby now: {"players":[["CPU_BRAMP_GM","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","playing"],["ThunderMaster","playing"],["borek91","play
+
+=== Bot 'CPU_vs_CPU_BRAMP' (gambit, L10, cursor 4/12, unranked) is idle in the lobby on panelattack.com:49569 ===
+    Open your client, CHALLENGE 'CPU_vs_CPU_BRAMP' in the lobby, and play — it auto-accepts.
+    Ctrl+C to stop.
+
+custom: challenging CPU_BRAMP_GM
+custom settings: {"actions":150,"reaction":0,"swap_gap":0,"safe_if_alive":150,"calm_jitter":0,"losses_equal_beyond":1,"danger_breaks":1,"opening_raise":11,"finish_aim_3":"none","edge":8,"finish_aim_5":"none","finish_aim_6":"none","calm_needs_actions":0,"break_reserve":12,"opener_pause":30,"far_walk_
+custom set: first to 1, at 0-0
+custom: {"name":"CPU_BRAMP_GM","seq":1,"type":"accepted"}
+game about to start: both players are ready
+match opponent: CPU_BRAMP_GM
+match start: building the match (seed nil, stage nil, opponent ?)
+match start: the match is built
+match start: the match is started
+match start: gambit: creating the link
+match start: gambit: the link is created
+match start: gambit: the link is starting the match
+match start: gambit: the link has started the match
+both ready — match starting
+custom: {"name":"CPU_BRAMP_GM","seq":2,"type":"start"}
+garbage landed: our stopWatch 367 clock 555, transits in flight before this frame {}, opponent copy 4 frames behind, rollbacks so far 0
+opponent topped out: clock 990 stopWatch 802 stop 0 pre-stop 19 shake 56 health 1, top rows r12=gggggg r11=gggggg r10=420400
+opponent topped out: clock 1020 stopWatch 832 stop 90 pre-stop 58 shake 26 health 1, top rows r12=gggggg r11=gggggg r10=420400
+opponent topped out: clock 1050 stopWatch 862 stop 90 pre-stop 28 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=420400
+opponent topped out: clock 1080 stopWatch 892 stop 92 pre-stop 58 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=420400
+garbage landed: our stopWatch 1048 clock 1236, transits in flight before this frame {1048}, opponent copy 4 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1522 clock 1710, transits in flight before this frame {}, opponent copy 4 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1529 clock 1717, transits in flight before this frame {}, opponent copy 4 frames behind, rollbacks so far 0
 --- publish (the last 30 lines) ---
 

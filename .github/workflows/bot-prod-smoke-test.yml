@@ -1660,11 +1660,16 @@ jobs:
               for _ in range(6):
                   d = call('GET', '/accounts/%s/pages/projects/%s/deployments?per_page=25' % (acct, proj))['result']
                   d.sort(key=lambda x: x['created_on'], reverse=True)
-                  # the newest of each environment stays: the live one (production) and the preview (a preview never removes the live page)
+                  # the newest of each environment stays: the live one (production) and the preview (a preview never removes the live page).
+                  # An older one goes only once it is 30 minutes old: Cloudflare takes a while to move every server to the new one, and a
+                  # visitor sent to one deleted at once got "Internal Error" instead of the page (2026-12-18: 1 load in 6 during deploys).
+                  import datetime
+                  now = datetime.datetime.now(datetime.timezone.utc)
+                  age = lambda x: (now - datetime.datetime.fromisoformat(x['created_on'].replace('Z', '+00:00'))).total_seconds()
                   seen, old = set(), []
                   for x in d:
                       env = x.get('environment') or 'production'
-                      if env in seen: old.append(x)
+                      if env in seen: (old.append(x) if age(x) > 1800 else None)
                       else: seen.add(env)
                   if not old: break
                   for x in old:

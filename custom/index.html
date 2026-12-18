@@ -913,7 +913,7 @@ html.set-custom .gs-nav a[href="#sec-opp"], html.set-custom .gs-nav a[href="#sec
 .cqs-cust i { width: 30px; height: 18px; border-radius: 999px; background: color-mix(in srgb, var(--color-fg) 22%, transparent); position: relative; transition: background .15s; }
 .cqs-cust i::after { content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: left .15s; }
 .cqs-cust.on i { background: var(--set-accent); } .cqs-cust.on i::after { left: 14px; }
-.cqs-sec > summary .cqs-cust span { color: var(--color-fg-muted); width: 62px; text-align: left; } .cqs-sec > summary .cqs-cust.on span { color: var(--set-accent); font-weight: 600; }
+.cqs-sec > summary .cqs-cust span { color: var(--color-fg-muted); } .cqs-sec > summary .cqs-cust.on span { color: var(--set-accent); font-weight: 600; }
 .cqs-sec.ranm .cqs-secb { opacity: .55; }
 .cqs-rm { margin: 0 0 8px; font-size: 12.5px; color: var(--color-fg-muted); }
 .cqs-sec.mini { border: 0; background: none; margin: 0; } .cqs-sec.mini > summary { min-height: 34px; padding: 4px 0; } .cqs-sec.mini > summary b { font-size: 13px; color: var(--set-accent); } .cqs-sec.mini > .cqs-body { padding: 6px 0 0; }
@@ -3862,8 +3862,8 @@ function projectPlan(G, seq, cursor) {
       let b = (warn ? `<p class="cqs-warn">${esc(warn)}</p>` : '') + body;
       // (one level only: a section, opened, shows all of its settings -- the main ones first)
       if (ks.length || mk.length) b += `<div class="cqs-grid">${[...ks, ...mk].map((k) => fieldHtml(BY()[k])).join('')}</div>`;
-      const sw = `<button type="button" class="cqs-cust${cu ? ' on' : ''}" data-custom="${esa(key)}" aria-pressed="${cu}" title="${cu ? 'Custom: tap to put this section back to Ranmaru\'s' : 'Ranmaru\'s: tap to change this section'}"><i aria-hidden="true"></i><span>${cu ? 'Custom' : 'Ranmaru\'s'}</span></button>`;
-      return secH(key, label, help, (cu ? '' : `<p class="cqs-rm">Ranmaru's settings. Switch to <b>Custom</b> to change them.</p>`) + `<div class="cqs-secb"${cu ? '' : ' inert'}>${b}</div>`, cu ? 'custom' : 'ranm', sw);
+      const sw = `<button type="button" class="cqs-cust${cu ? ' on' : ''}" data-custom="${esa(key)}" aria-pressed="${cu}" title="${cu ? 'Turn off to put this section back to Ranmaru\'s' : 'Turn on to change this section'}"><i aria-hidden="true"></i><span>Customize</span></button>`;
+      return secH(key, label, help, (cu ? '' : `<p class="cqs-rm">Using Ranmaru's settings. Turn on <b>Customize</b> to change them.</p>`) + `<div class="cqs-secb"${cu ? '' : ' inert'}>${b}</div>`, cu ? 'custom' : 'ranm', sw);
     };
     // (the sections in a few plain groups -- Moving, Attacking, Defending, Habits -- each a heading, not a folder: still one level)
     const html = (ui.sections || []).filter((s) => !s.when || Object.keys(s.when).every((k) => V[k] === s.when[k])).map((s) => {

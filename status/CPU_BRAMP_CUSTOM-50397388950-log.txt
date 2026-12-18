@@ -1,4 +1,27 @@
-run 50397388950, as of 2026-12-18T22:03:29Z
+run 50397388950, as of 2026-12-18T22:05:33Z
 custom: staged (logged out) until someone is in the queue
+custom: CPU_JB_Gold is queued: their settings {"actions":10,"break_reserve":0}; logging in as CPU_vs_CPU_JB_Go
+lobby now: {"players":[["CPU_BRAMP_GM","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Serra","playing"]],"rooms":[{"names":["CPU_JB_Master","Serra"],"wi
+
+=== Bot 'CPU_vs_CPU_JB_Go' (gambit, L10, cursor 4/12, unranked) is idle in the lobby on panelattack.com:49569 ===
+    Open your client, CHALLENGE 'CPU_vs_CPU_JB_Go' in the lobby, and play — it auto-accepts.
+    Ctrl+C to stop.
+
+custom: challenging CPU_JB_Gold
+custom settings: {"actions":10,"break_reserve":0}
+custom set: first to 5, at 0-0
+custom: {"name":"CPU_JB_Gold","type":"accepted","seq":1}
+game about to start: both players are ready
+match opponent: CPU_JB_Gold
+match start: building the match (seed nil, stage nil, opponent ?)
+match start: the match is built
+match start: the match is started
+match start: gambit: creating the link
+match start: gambit: the link is created
+match start: gambit: the link is starting the match
+match start: gambit: the link has started the match
+both ready — match starting
+custom: {"name":"CPU_JB_Gold","type":"start","seq":2}
+garbage landed: our stopWatch 458 clock 646, transits in flight before this frame {458,489}, opponent copy 4 frames behind, rollbacks so far 0
 --- publish (the last 30 lines) ---
 

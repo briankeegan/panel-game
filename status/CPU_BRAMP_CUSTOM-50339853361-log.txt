@@ -1,6 +1,4 @@
-run 50339853361, as of 2026-12-18T16:46:28Z
-match start: gambit: the link has started the match
-both ready — match starting
+run 50339853361, as of 2026-12-18T16:48:33Z
 custom: {"name":"brampTouchScrn","seq":6,"type":"start"}
 REPLAY {"settings":{"stacks":[{"stackType":1,"stackBehaviours":{"swapStallingPunish":4,"passiveRaise":true,"allowManualRaise":true,"swapStallingMode":1},"inputs":"","levelData":{"speedIncreaseMode":1,"startingSpeed":29,"shockFrequency":33,"shockCap":6,"colors":5,"maxHealth":21,"adjacentDenialFrequen
 engine rolled our stack back 0 times for late garbage this match
@@ -149,6 +147,8 @@ custom: leaving the room
 set over: the room is closed, back in the lobby
 level: CPU_vs_brampTouc plays level 10 (the set is over)
 lobby now: {"players":[["CPU_BRAMP_GM","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"]],"rooms":[]}
+custom: the queue is empty: logging out
+custom: staged (logged out) until someone is in the queue
 --- publish (the last 30 lines) ---
 [publish] 1 games finished so far; between two games of a set; the last publish 286 s ago
 [publish] publishing the games so far (1 finished)

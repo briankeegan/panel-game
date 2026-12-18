@@ -352,11 +352,13 @@ function BotClient:dispatch(msg)
       -- (a name with a * in it is the part every name must hold: *PDR* answers PDRLava and PDRPoop -- nameMatches)
       local declined = false
       local only = self.acceptOnly   -- set by playBot from PA_ACCEPT_ONLY; cleared when a series against that player ends
+      local who
+      for _, p in pairs(self.lobbyPlayers or {}) do if p.publicId == ch.senderId then who = p.name end end
       if only and only ~= "" then
-        local who
-        for _, p in pairs(self.lobbyPlayers or {}) do if p.publicId == ch.senderId then who = p.name end end
         if not BotClient.nameMatches(only, who) then declined = true end
       end
+      -- acceptMatch: a function a mode sets to choose whose challenges are answered (the custom bot: the front of its queue)
+      if self.acceptMatch and not self.acceptMatch(who) then declined = true end
       -- PA_DECLINE_MODES="MODE_ID,MODE_ID": game modes this bot leaves unanswered
       for mode in (os.getenv("PA_DECLINE_MODES") or ""):gmatch("[^,%s]+") do
         if mode == ch.gameModeId then declined = true end

@@ -31,6 +31,11 @@ local bot = BotClient({
   mirrorFrom = os.getenv("PA_LEVEL_MIRROR"),   -- (the chaos bot: the other player's level, from this one up)
 })
 
+-- THE CUSTOM BOT (PA_CUSTOM_DIR, bot/customMode.lua): logged out until someone is in its queue; retired (exit 0) when a newer
+-- one serves the queue
+local Custom = require("bot.customMode")
+if Custom.on and not Custom.waitOnline() then os.exit(0) end
+
 local ok, err = bot:login()
 -- THE SAME NAME, A HANDOVER: a deploy's new bot logs in under the old one's name (CPU_BRAMP_GM: one name, one account), and the
 -- server refuses a name that is still connected ("Cannot login with the same name twice") until the old bot has gone -- a few
@@ -155,6 +160,12 @@ while true do
   challengeIfFree()
   writeStatus()
   if bot.disconnected then print("disconnected from the server"); os.exit(75) end   -- 75: the workflow logs the bot back in (any other exit ends the run)
+  if Custom.on then
+    local r = Custom.tick(bot)
+    -- (76: the queue is empty -- logged out, the workflow starts this again, staged; 0: retired, the run ends)
+    if r == "exit" then print("custom: retiring"); pcall(function() bot:disconnect() end); os.exit(0) end
+    if r == "offline" then print("custom: the queue is empty: logging out"); pcall(function() bot:disconnect() end); os.exit(76) end
+  end
 
   -- Stop once no game is running: the file says a stop or a deploy is waiting on this bot
   if STOP_FILE and (bot.match or bot.matchStart) then stopAt = nil end
@@ -183,7 +194,7 @@ while true do
   -- (Re)ready every 1.5s while in a room with an opponent and no match running;
   -- retrying survives the post-match reset back to character select.
   local gapOver = not lastMatchEndAt or socket.gettime() - lastMatchEndAt >= GAME_GAP
-  if not stopAt and not bot.match and not bot.matchStart and bot.inRoom and playerCount() >= 2 and gapOver then
+  if not stopAt and not bot.match and not bot.matchStart and bot.inRoom and playerCount() >= 2 and gapOver and (not Custom.on or Custom.mayReady()) then
     local now = socket.gettime()
     idleSince = idleSince or now
     local idle = now - idleSince
@@ -251,6 +262,7 @@ while true do
     print(string.format("match over — bot %s (pace: worst %.2f frames off schedule); waiting for a rematch",
       tostring(bot.outcome), worstOffSchedule))
     lastMatchEndAt = socket.gettime()
+    if Custom.on then Custom.gameOver(bot) end
     -- memory and threads of this process, after every match (Linux): a steady climb here is what runs out before a crash
     do
       local f = io.open("/proc/self/status")

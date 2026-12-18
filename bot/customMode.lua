@@ -1,0 +1,150 @@
+-- THE CUSTOM BOT (CPU_BRAMP_CUSTOM; docs/CUSTOM_BOT_PLAN.md on bramp/multi-player). On only when PA_CUSTOM_DIR is set.
+--
+-- It plays whoever is at the front of the custom queue (a Cloudflare Worker), with their settings, for their number of games,
+-- and is not in the lobby at all while nobody is queued. It never talks to the queue itself: bot/custom_link.sh does, every 2 s,
+-- through three small files in PA_CUSTOM_DIR:
+--   cmd.json     (the link writes, the bot reads)  {"online":bool, "retire":bool, "serve":{name, settings, games, played, phase}|null}
+--   state        (the bot writes, the link reads)  one line: staged | lobby | room | playing, then the lobby's names as JSON
+--   events.jsonl (the bot appends, the link sends) {"seq":n, "type":"accepted"|"start"|"game"|"left", "name":..., "res":...}
+--     seq goes on across restarts of this process (PA_CUSTOM_DIR/seq), so the queue can drop an event it already has.
+--
+-- The settings are applied when the player's set starts (their challenge accepted) and kept for the whole set. Every setting
+-- reaches the bot: the ones it knows are applied below (apply); all of them are also written to PA_CUSTOM_DIR/settings.json,
+-- for a brain that reads more. A setting the bot does not know yet is kept and ignored, never an error.
+local socket = require("socket")
+local json = require("common.lib.dkjson")
+
+local M = {}
+local DIR = os.getenv("PA_CUSTOM_DIR")
+M.on = DIR ~= nil and DIR ~= ""
+if not M.on then return M end
+
+local function readAll(p) local f = io.open(p); if not f then return nil end; local t = f:read("*a"); f:close(); return t end
+local function writeAtomic(p, t) local tmp = p .. ".tmp"; local f = io.open(tmp, "w"); if not f then return end; f:write(t); f:close(); os.rename(tmp, p) end
+
+local seq = tonumber(readAll(DIR .. "/seq") or "") or 0
+local function event(ev)
+  seq = seq + 1; ev.seq = seq
+  writeAtomic(DIR .. "/seq", tostring(seq))
+  local f = io.open(DIR .. "/events.jsonl", "a"); if f then f:write(json.encode(ev) .. "\n"); f:close() end
+  print("custom: " .. json.encode(ev))
+end
+
+local cmd, cmdAt = { online = false, retire = false }, 0
+local function readCmd()
+  local t = readAll(DIR .. "/cmd.json")
+  local ok, c = pcall(json.decode, t or "")
+  if ok and type(c) == "table" then cmd = c end
+  return cmd
+end
+
+local function writeState(st, bot)
+  local names = {}
+  for _, p in pairs(bot and bot.lobbyPlayers or {}) do if type(p) == "table" and p.name and p.name ~= (bot and bot.name) then names[#names + 1] = tostring(p.name) end end
+  writeAtomic(DIR .. "/state", st .. " " .. json.encode(names) .. "\n")
+end
+
+-- the workflow's watchdog restarts a bot whose status file goes stale while idle: a staged bot says idle too
+local STATUS_FILE = os.getenv("PA_STATUS_FILE")
+local function statusIdle()
+  if STATUS_FILE and STATUS_FILE ~= "" then writeAtomic(STATUS_FILE, string.format("%.0f idle\n", socket.gettime())) end
+end
+
+-- BEFORE LOGGING IN: wait, logged out, until the queue wants the bot online. Returns false when this bot is retired (a newer
+-- one serves the queue now): the caller exits for good.
+function M.waitOnline()
+  print("custom: staged (logged out) until someone is in the queue")
+  local last = 0
+  while true do
+    writeState("staged", nil)
+    if socket.gettime() - last > 2 then statusIdle(); last = socket.gettime() end
+    local c = readCmd()
+    if c.retire and not c.online then print("custom: a newer bot serves the queue: retiring"); return false end
+    if c.online then print("custom: someone is queued: logging in"); return true end
+    socket.sleep(1)
+  end
+end
+
+-- the settings the bot knows how to apply (the rest are in settings.json for whatever reads them)
+local function apply(bot, settings)
+  writeAtomic(DIR .. "/settings.json", json.encode(settings or {}))
+  print("custom settings: " .. json.encode(settings or {}))
+  local lv = tonumber(settings and settings.level)
+  if lv then bot:setLevel(math.floor(lv), "the custom queue's setting") end
+end
+
+-- WHICH IN-GAME NAMES A QUEUED NAME MEANS: the same name in any case, or -- 3 letters or more -- any name holding it
+-- ("Mako" is MakoGold, Mako_2, ...). Nothing is proved anyway: the queue only says whose turn it is.
+function M.matches(entry, name)
+  if type(entry) ~= "string" or type(name) ~= "string" or entry == "" then return false end
+  local e, n = entry:lower(), name:lower()
+  return n == e or (#e >= 3 and n:find(e, 1, true) ~= nil)
+end
+local wasInRoom, wasMatch, serving = false, false, nil
+local toPlay = 0   -- games left in the set being played (counted here too, so the bot never readies for one game too many)
+local leaveAt = nil   -- after the last game: the bot stays this long (not readying), so the player sees the result, then leaves
+local LINGER = tonumber(os.getenv("PA_CUSTOM_LINGER") or "") or 10
+
+-- EVERY LOOP, logged in. Returns "exit" (retired), "offline" (back to staged), or nil.
+function M.tick(bot)
+  local now = socket.gettime()
+  if now - cmdAt >= 1 then
+    cmdAt = now; readCmd()
+    writeState(bot.match and "playing" or (bot.inRoom and "room" or "lobby"), bot)
+  end
+  local s = type(cmd.serve) == "table" and cmd.serve or nil
+  local want = s and (s.phase == "turn" or s.phase == "playing") and s.name or nil
+
+  -- whose challenge is answered: only the player at the front (during their minute; during their set nobody can challenge anyway)
+  if not bot.inRoom then bot.acceptMatch = function(name) return want ~= nil and M.matches(want, name) end end
+
+  -- their set starts: the challenge was accepted (we are in a room with them)
+  if bot.inRoom and not wasInRoom then
+    local inIt = nil
+    for _, p in pairs(bot.players or {}) do if type(p) == "table" and p.name ~= bot.name and M.matches(want, p.name) then inIt = p.name end end
+    if inIt then
+      if inIt ~= want then print("custom: " .. want .. " is " .. inIt .. " in the game") end
+      serving = want; toPlay = math.max(1, (tonumber(s.games) or 1) - (tonumber(s.played) or 0))
+      apply(bot, s.settings); event({ type = "accepted", name = serving })
+    else print("custom: in a room with someone not at the front of the queue: leaving"); bot:leaveRoom() end
+  end
+  -- they left the room (or the idle limit sent the bot out) before their games were played
+  if not bot.inRoom and wasInRoom and serving then
+    if s and s.name and s.name:lower() == serving:lower() then event({ type = "left", name = serving }) end
+    serving = nil
+  end
+  if bot.match and not wasMatch and serving then event({ type = "start", name = serving }) end
+  if leaveAt and (now >= leaveAt or not bot.inRoom) then
+    if bot.inRoom then print("custom: leaving the room"); bot:leaveRoom() end
+    leaveAt = nil; wasInRoom = false
+  end
+  wasInRoom, wasMatch = bot.inRoom, bot.match ~= nil
+
+  -- the set is over (the queue moved on): leave the room once no game is running
+  if bot.inRoom and serving and not leaveAt and not bot.match and not bot.matchStart and not (s and s.name and s.name:lower() == serving:lower()) then
+    print("custom: " .. serving .. "'s games are played: leaving the room"); bot:leaveRoom(); serving = nil; wasInRoom = false
+  end
+  if not bot.inRoom and not bot.match and not leaveAt then
+    if cmd.retire then return "exit" end
+    if not cmd.online then return "offline" end
+  end
+end
+
+-- after each game (playBot's "match over"): its result counts toward the player's games (a game cut short does not); after the
+-- last one the bot leaves the room at once
+function M.gameOver(bot)
+  if not serving then return end
+  local o = bot.outcome
+  local res = o == "won" and "W" or o == "lost" and "L" or o == "draw" and "D" or "U"
+  event({ type = "game", name = serving, res = res })
+  if res ~= "U" then toPlay = toPlay - 1 end
+  if toPlay <= 0 then
+    print(string.format("custom: %s's games are played: leaving the room in %d s", serving, LINGER))
+    serving = nil; leaveAt = socket.gettime() + LINGER
+  end
+end
+
+-- playBot readies for the next game only when this says so (never past the player's last game)
+function M.mayReady() return serving ~= nil and toPlay > 0 end
+
+return M

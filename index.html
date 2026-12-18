@@ -1479,6 +1479,7 @@ tr.gs-flash > td { animation: gsflash 2.4s ease-out; }
   $('form-reset').addEventListener('click', () => resetAll());
   const toggle = (name, val) => dash.setParams({ [name]: (dash.params()[name] || '') === val ? '' : val });
 
+  window.__gsRender = () => render();   // (the custom queue's code draws the list again once the presets it names sets by have come)
   function render() {
     const gd = dash.data('games'), vd = dash.data('versions');
     const ready = gd.status === 'ok' && vd.status === 'ok';
@@ -1665,7 +1666,7 @@ tr.gs-flash > td { animation: gsflash 2.4s ease-out; }
       const CUSTOM = document.documentElement.classList.contains('set-custom');
       // (the levels stay in their own column, as on Ranmaru's page: the settings summary leaves the level out)
       const noLv = (cs) => { const x = { ...(cs || {}) }; delete x.level; return x; };
-      const csTxt = (g) => [g.ft ? 'FT' + g.ft : '', g.cs ? ((window.__cqSum && window.__cqSum(noLv(g.cs))) || 'Ranmaru') : ''].filter(Boolean).join(' · ') || '—';
+      const csTxt = (g) => [g.ft ? 'FT' + g.ft : '', g.cs ? ((window.__cqSum && window.__cqSum(noLv(g.cs))) || '') : ''].filter(Boolean).join(' · ') || '—';
       const useBtn = (cell, cs) => { if (!cs || !window.__cqUse) return; const u = document.createElement('button'); u.type = 'button'; u.className = 'cq-use'; u.textContent = 'Use these'; u.title = 'Put these settings in the queue form, to play with them';
         u.addEventListener('click', (e) => { e.stopPropagation(); window.__cqUse(cs); u.textContent = 'Copied ✓'; setTimeout(() => { u.textContent = 'Use these'; }, 2000); });
         const t = document.createElement('span'); t.textContent = cell.textContent; cell.replaceChildren(u, t); };
@@ -4062,6 +4063,8 @@ function projectPlan(G, seq, cursor) {
       // (data newer than this page -- the queue deployed first -- fills what it can: missing parts of ui.json get empty defaults)
       j.ui = Object.assign({ words: {}, play: { label: 'Play style', options: [] }, basic: [], dials: [], sections: [], styles: {}, groupTo: {} }, j.ui || {});
       const keep = schema ? getForm() : null; schema = j; schema._by = null; setForm(keep || openingSettings());
+      // (the games list names each set's settings by its preset: drawn before the presets came, it is drawn again now)
+      if (window.__gsRender) try { window.__gsRender(); } catch (x) {}
       const e = myEntry(); if (e) { setForm(e.settings); loadedFor = e.name.toLowerCase(); }
     } catch (err) {
       // (something this browser kept from before -- an old preset, old open/closed states -- does not fit: draw once more without it)

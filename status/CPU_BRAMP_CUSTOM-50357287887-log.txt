@@ -1,4 +1,4 @@
-run 50357287887, as of 2026-12-18T18:54:52Z
+run 50357287887, as of 2026-12-18T18:56:57Z
 custom: staged (logged out) until someone is in the queue
 custom: brampTouchScrn is queued: their settings {"saves_pct":40,"pointless_pct":50,"idle_pct":70,"repair":false,"actions":40,"full_board":false,"flip_back":true,"reaction":30,"attack_over_living":180,"saving_below":0,"survival_line":false,"think_ahead":45,"safe_if_alive":150,"search_depth":4,"needs
 lobby now: {"players":[["CPU_BRAMP_GM","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["paneleitor","playing"]],"rooms":[{"names":["CPU_JB_Master","panele
@@ -73,6 +73,50 @@ set over: the room is closed, back in the lobby
 custom: the set is over: a fresh process for the next one
 custom: the queue is empty: logging out
 custom: staged (logged out) until someone is in the queue
+custom: CPU_BRAMP_GM is queued: their settings {"swap_gap":4,"actions":150,"calm_pause":0,"reaction":8,"calm_jitter":0}; logging in as CPU_vs_CPU_BRAMP
+lobby now: {"players":[["CPU_BRAMP_GM","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"]],"rooms":[]}
+
+=== Bot 'CPU_vs_CPU_BRAMP' (gambit, L10, cursor 4/12, unranked) is idle in the lobby on panelattack.com:49569 ===
+    Open your client, CHALLENGE 'CPU_vs_CPU_BRAMP' in the lobby, and play — it auto-accepts.
+    Ctrl+C to stop.
+
+custom: challenging CPU_BRAMP_GM
+custom settings: {"swap_gap":4,"actions":150,"calm_pause":0,"reaction":8,"calm_jitter":0}
+custom set: first to 2, at 0-0
+custom: {"type":"accepted","seq":6,"name":"CPU_BRAMP_GM"}
+game about to start: both players are ready
+match opponent: CPU_BRAMP_GM
+match start: building the match (seed nil, stage nil, opponent ?)
+match start: the match is built
+match start: the match is started
+match start: gambit: creating the link
+match start: gambit: the link is created
+match start: gambit: the link is starting the match
+match start: gambit: the link has started the match
+both ready — match starting
+custom: {"type":"start","seq":7,"name":"CPU_BRAMP_GM"}
+garbage landed: our stopWatch 433 clock 621, transits in flight before this frame {433}, opponent copy 3 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 656 clock 844, transits in flight before this frame {656}, opponent copy 3 frames behind, rollbacks so far 0
+opponent topped out: clock 1290 stopWatch 1102 stop 62 pre-stop 130 shake 59 health 1, top rows r12=gggggg r11=gggggg r10=316000
+opponent topped out: clock 1320 stopWatch 1132 stop 62 pre-stop 100 shake 29 health 1, top rows r12=gggggg r11=gggggg r10=316000
+opponent topped out: clock 1350 stopWatch 1162 stop 62 pre-stop 70 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=316000
+opponent topped out: clock 1380 stopWatch 1192 stop 62 pre-stop 40 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=316000
+opponent topped out: clock 1410 stopWatch 1222 stop 62 pre-stop 10 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=316000
+opponent topped out: clock 1440 stopWatch 1252 stop 94 pre-stop 171 shake 62 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 1470 stopWatch 1282 stop 94 pre-stop 141 shake 32 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 1500 stopWatch 1312 stop 94 pre-stop 111 shake 2 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 1530 stopWatch 1342 stop 94 pre-stop 81 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 1560 stopWatch 1372 stop 94 pre-stop 51 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 1590 stopWatch 1402 stop 94 pre-stop 21 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 1650 stopWatch 1462 stop 98 pre-stop 114 shake 43 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 1680 stopWatch 1492 stop 98 pre-stop 84 shake 13 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 1710 stopWatch 1522 stop 98 pre-stop 54 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 1740 stopWatch 1552 stop 98 pre-stop 24 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 1770 stopWatch 1582 stop 92 pre-stop 0 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 1800 stopWatch 1612 stop 63 pre-stop 100 shake 29 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+garbage landed: our stopWatch 1642 clock 1830, transits in flight before this frame {1642}, opponent copy 4 frames behind, rollbacks so far 0
+opponent topped out: clock 1830 stopWatch 1642 stop 63 pre-stop 70 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 1860 stopWatch 1672 stop 63 pre-stop 40 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 --- publish (the last 30 lines) ---
 [publish] 1 games finished so far; between two games of a set; the last publish 1651 s ago
 [publish] publishing the games so far (1 finished)

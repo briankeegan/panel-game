@@ -213,7 +213,7 @@
   {
    "key": "tidy",
    "label": "Mistakes",
-   "help": "Pointless moves and swapping back, like a person.",
+   "help": "Wasted moves and swapping back, like a person.",
    "left": {
     "label": "None"
    },
@@ -225,8 +225,8 @@
    "says": [
     {
      "key": "pointless_pct",
-     "text": "{v} of its moves can be pointless",
-     "zero": "never makes a pointless move"
+     "text": "{v} of its moves can be wasted",
+     "zero": "never wastes a move"
     },
     {
      "key": "flip_back",
@@ -244,8 +244,8 @@
  "sections": [
   {
    "key": "timing",
-   "label": "Timing",
-   "help": "Speed, reaction and pauses",
+   "label": "Speed and timing",
+   "help": "How fast it moves, and its pauses",
    "picture": "timing",
    "keys": [
     "actions",
@@ -259,8 +259,8 @@
   },
   {
    "key": "switch",
-   "label": "When to switch",
-   "help": "Your stack's height picks the style",
+   "label": "When it switches style",
+   "help": "Your stack's height decides",
    "when": {
     "mode": "auto"
    },
@@ -269,14 +269,14 @@
   },
   {
    "key": "attacks",
-   "label": "What it sends",
-   "help": "Each style's attacks, in order",
+   "label": "Attacks",
+   "help": "In order",
    "picture": "attacks"
   },
   {
    "key": "build",
-   "label": "Its own stack",
-   "help": "When it raises",
+   "label": "Raising its stack",
+   "help": "When it raises its own stack",
    "picture": "ownstack",
    "keys": [
     "opening_raise"
@@ -309,7 +309,7 @@
   },
   {
    "key": "opener",
-   "label": "Opener",
+   "label": "Opening attack",
    "help": "Its first attack each game",
    "keys": [
     "opener_on",
@@ -322,14 +322,14 @@
   },
   {
    "key": "thinking",
-   "label": "Thinking",
-   "help": "How hard it plans",
+   "label": "Planning",
+   "help": "How hard it thinks",
    "warn": "Hard to predict. Can make it lag and play worse."
   },
   {
    "key": "threes",
-   "label": "Pointless moves",
-   "help": "Threes, saves, swapping back"
+   "label": "Habits",
+   "help": "Swapping back, wasted moves, sticking with a plan"
   }
  ],
  "words": {
@@ -364,7 +364,7 @@
   "calm_needs_actions": {
    "label": "Rests only with moves to spare",
    "unit": "moves",
-   "help": "It rests only while this many moves are left in its 10 s."
+   "help": "At least this many left in its 10 seconds."
   },
   "max_cursor_jump": {
    "label": "Farthest swap from its cursor",
@@ -398,11 +398,12 @@
    "unit": "positions"
   },
   "break_share": {
-   "label": "Thinking on clearing garbage (none on its board)",
-   "show": "percent"
+   "label": "Thinking spent on clearing garbage",
+   "show": "percent",
+   "help": "With no garbage on its board."
   },
   "break_share_under": {
-   "label": "Thinking on clearing garbage (garbage on its board)",
+   "label": "…with garbage on its board",
    "show": "percent"
   },
   "switch_min": {
@@ -416,9 +417,9 @@
    "zero": "Off"
   },
   "enemy_height_column": {
-   "label": "Your height is your Nth tallest column",
+   "label": "Measures your stack at your Nth tallest column",
    "unit": "",
-   "help": "1 is your tallest of 6."
+   "help": "1 is your tallest of 6. Higher ignores a few tall columns."
   },
   "mode_delay": {
    "label": "A style change must hold for",
@@ -426,17 +427,18 @@
    "help": "Your topping out switches at once."
   },
   "switch_plan_margin": {
-   "label": "Changes plans only for more life",
-   "show": "percent",
-   "help": "Of a break's time."
+   "label": "Changes plans only for this much more life",
+   "show": "breaks",
+   "help": "A break: the time it takes to clear garbage."
   },
   "abandon_pct": {
    "label": "Drops its plan for a better one",
    "show": "percent",
-   "help": "Share of decisions."
+   "help": "How often. 0%: it finishes what it starts."
   },
   "no_two_chains": {
-   "label": "No 2-chains"
+   "label": "Skips 2-chains",
+   "help": "When something else is just as safe."
   },
   "fill_free_rows": {
    "label": "Fill leaves you free",
@@ -444,7 +446,7 @@
    "help": "It fills your stack to this many rows from the top."
   },
   "fill_min_chain": {
-   "label": "Smallest fill chain",
+   "label": "Smallest chain Fill uses",
    "unit": ""
   },
   "finish_raise": {
@@ -453,8 +455,9 @@
    "help": "When its stack is low, to have room for an 8-combo."
   },
   "eight_first": {
-   "label": "Fires an 8-combo first if it can stand",
-   "unit": "breaks"
+   "label": "Fires an 8-combo first if it survives",
+   "unit": "breaks",
+   "help": "Even over safer plans, if its board stands this long."
   },
   "combo_hold": {
    "label": "Holds a ready combo",
@@ -462,7 +465,8 @@
    "help": "So it lands as your stop time runs out."
   },
   "finish_safe": {
-   "label": "Finish them: a long-standing board counts as alive"
+   "label": "Takes bolder kills",
+   "help": "Counts a board that stands a long time as safe."
   },
   "opener_on": {
    "label": "Use an opener",
@@ -521,22 +525,24 @@
   },
   "tower": {
    "label": "A column counts as a tower at",
-   "unit": "rows over the lowest"
+   "unit": "rows over the lowest",
+   "help": "Plans that grow a tower count against it."
   },
   "tower_limit": {
    "label": "No tower taller than, with garbage",
    "unit": "rows"
   },
   "perch": {
-   "label": "Garbage perched over",
-   "unit": "rows"
+   "label": "Avoids garbage perched over",
+   "unit": "rows",
+   "help": "Garbage resting on one or two tall columns."
   },
   "edge": {
-   "label": "Edge column over the middle",
+   "label": "Avoids an edge column taller than the middle by",
    "unit": "rows"
   },
   "hollow": {
-   "label": "Holes under garbage",
+   "label": "Avoids holes under garbage over",
    "unit": "cells"
   },
   "flat": {
@@ -544,11 +550,13 @@
    "unit": "rows"
   },
   "idle_pct": {
-   "label": "Uses waiting time for a useful move",
-   "show": "percent"
+   "label": "Uses waiting time to build",
+   "show": "percent",
+   "help": "Flattens, lines up a 4 or an 8. 0%: just waits."
   },
   "needs_reason": {
-   "label": "Every move needs a reason"
+   "label": "Every move needs a reason",
+   "help": "A move that builds, shapes or sets up nothing is skipped."
   },
   "safe_if_alive": {
    "label": "Safe if alive for",
@@ -570,70 +578,79 @@
    "help": "Then it saves itself for less and drops a set-up."
   },
   "endgame_grab": {
-   "label": "Near the end, takes extra life of",
-   "show": "seconds"
+   "label": "Near the end, grabs extra life of",
+   "show": "seconds",
+   "help": "When your stack is topped out and its own is close to dying."
   },
   "endgame_window": {
    "label": "Near the end means dying within",
    "unit": "breaks"
   },
   "attack_first_margin": {
-   "label": "Attacks even if it dies sooner",
-   "show": "percent",
-   "help": "Of a break's time. 0 never attacks when it might die."
+   "label": "Attacks even if it dies sooner by",
+   "show": "breaks",
+   "zero": "Never: survival first",
+   "help": "A break: the time it takes to clear garbage."
   },
   "setup_deadline": {
    "label": "A set-up must pay off within",
-   "show": "seconds"
+   "show": "seconds",
+   "help": "Otherwise it doesn't count as a set-up."
   },
   "commit_setup": {
    "label": "Sticks with a set-up for",
    "show": "seconds",
-   "zero": "Changes its mind freely"
+   "zero": "Changes its mind freely",
+   "help": "Ignores new plans that would drop it, for this long."
   },
   "save_look": {
-   "label": "Looks this far ahead for a save",
-   "show": "seconds"
+   "label": "Allows a wasted move to save itself within",
+   "show": "seconds",
+   "help": "If it would die this soon without it."
   },
   "garbage_wait": {
    "label": "Waits for falling garbage",
-   "show": "seconds"
+   "show": "seconds",
+   "help": "So it breaks the garbage as it lands."
   },
   "refused_block": {
-   "label": "Blocks a refused swap for",
+   "label": "Keeps a refused swap off its list for",
    "show": "seconds"
   },
   "repeat_block": {
-   "label": "Blocks a pair swapped 3 times for",
+   "label": "Stops swapping the same pair back and forth for",
    "show": "seconds"
   },
   "payoff_swaps": {
-   "label": "Swaps after a three that may pay it",
+   "label": "Moves it looks ahead to see a set-up pay off",
    "unit": ""
   },
   "save_buys": {
-   "label": "A save must buy",
-   "show": "percent",
-   "help": "Of a break's time."
+   "label": "A save must buy at least",
+   "show": "breaks",
+   "help": "A break: the time it takes to clear garbage."
   },
   "saves_pct": {
    "label": "Saves itself",
    "show": "percent",
-   "help": "With a pointless three, when only that keeps it alive. 0: it dies instead."
+   "help": "Makes a wasted move when only that keeps it alive. 0%: it dies instead."
   },
   "pointless_pct": {
-   "label": "Pointless threes",
+   "label": "Wasted moves allowed",
    "show": "percent",
-   "help": "Share of decisions that allow them."
+   "help": "Share of its decisions that may include a move that sets nothing up."
   },
   "repair": {
-   "label": "Moves a refused swap aside"
+   "label": "Fixes a refused swap",
+   "help": "Tries the swap beside it instead."
   },
   "protect_own_chain": {
-   "label": "Protects its own falling chain"
+   "label": "Protects its own falling chain",
+   "help": "Never cuts it short."
   },
   "flip_back": {
-   "label": "Swaps straight back"
+   "label": "Swaps straight back",
+   "help": "On: it may undo its last swap, like a person."
   },
   "break_reserve": {
    "label": "Moves kept for the next break",
@@ -641,7 +658,7 @@
    "help": "Held back to clear garbage."
   },
   "reserve_margin": {
-   "label": "Reserve slack",
+   "label": "Extra moves on top of that",
    "unit": "moves"
   },
   "dig_away": {
@@ -649,7 +666,7 @@
    "unit": "columns"
   },
   "chain_under_garbage": {
-   "label": "Chain it aims for under garbage",
+   "label": "Under garbage, aims for chains of",
    "unit": ""
   },
   "break_first": {
@@ -659,7 +676,8 @@
   "fire_by": {
    "label": "Only plans that land within",
    "show": "seconds",
-   "zero": "No limit"
+   "zero": "No limit",
+   "help": "Slower plans are dropped."
   },
   "level": {
    "label": "Level",
@@ -688,6 +706,27 @@
   "full_board": {
    "label": "A full board puts panels first",
    "help": "Over 33 panels, or near the top with garbage coming."
+  },
+  "band_1_style": {
+   "label": "Style 1",
+   "help": ""
+  },
+  "band_2_style": {
+   "label": "Style 2",
+   "help": ""
+  },
+  "band_3_style": {
+   "label": "Style 3",
+   "help": ""
+  },
+  "band_4_style": {
+   "label": "Style 4",
+   "help": "The styles Auto uses. Their heights are the lines on the picture above."
+  },
+  "opener_fire_by": {
+   "label": "Opener must land within",
+   "show": "seconds",
+   "zero": "No limit"
   }
  },
  "extraPresets": [

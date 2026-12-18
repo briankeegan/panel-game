@@ -8683,6 +8683,60 @@
    "default": true,
    "help": "A plan that makes, shapes, sets up or buys nothing is replaced by one that does, or it waits.",
    "set": true
+  },
+  {
+   "key": "attack_over_living",
+   "group": "Survival",
+   "label": "Attack over a plan that lives, if it still stands (frames)",
+   "type": "int",
+   "min": 0,
+   "max": 600,
+   "step": 10,
+   "default": 0,
+   "help": "Its style's attack beats a plan that lives when the attack's own board still stands this long; 0: a plan that lives always wins.",
+   "set": true
+  },
+  {
+   "key": "survival_line",
+   "group": "Survival",
+   "label": "Offer its survival line",
+   "type": "bool",
+   "default": true,
+   "help": "When nothing it plans lives, it offers the line its survival search found, which usually wins; off leaves only its own plans.",
+   "set": true
+  },
+  {
+   "key": "saving_below",
+   "group": "Board",
+   "label": "Save panels when topped with at most (panels)",
+   "type": "int",
+   "min": 0,
+   "max": 48,
+   "step": 2,
+   "default": 24,
+   "help": "Topped out with this few panels, it saves panels up before attacking; 0 never does.",
+   "set": true
+  },
+  {
+   "key": "saving_until",
+   "group": "Board",
+   "label": "\u2026until it holds (panels)",
+   "type": "int",
+   "min": 24,
+   "max": 72,
+   "step": 2,
+   "default": 48,
+   "help": "It saves panels until it holds this many (and enough for its biggest combo).",
+   "set": true
+  },
+  {
+   "key": "full_board",
+   "group": "Board",
+   "label": "Play for panels when full",
+   "type": "bool",
+   "default": true,
+   "help": "Above 33 panels, or near the top with garbage coming, panels left outranks its style's attacks; off keeps the style first.",
+   "set": true
   }
  ]
 }

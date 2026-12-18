@@ -19,6 +19,8 @@ const PRESETS = [...GPRESETS.presets, ...(UI.extraPresets || [])];
 // (the page asks for the whole description only when this changes: the state it reads every 3 s carries just this)
 const VERSION = (() => { const t = JSON.stringify([LIST, PRESETS, UI]); let h = 5381; for (let i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0; return h.toString(36); })();
 const SCHEMA = { version: VERSION, settings: LIST, presets: PRESETS, ui: UI };
+// (made once: the settings answer is the same until the next deploy, so it is served straight from here, cached, without the queue)
+const SCHEMA_BODY = JSON.stringify(SCHEMA);
 
 // (the times can be shortened for a test: the Worker variables TURN_MS, GRACE_MS, BOT_LOST_MS)
 let TURN_MS = 60_000;            // a player's minute to challenge
@@ -96,6 +98,8 @@ export default {
   async fetch(req, env) {
     if (req.method === 'OPTIONS') return new Response(null, { headers: {
       'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, POST', 'access-control-allow-headers': 'content-type, x-key' } });
+    if (new URL(req.url).pathname === '/api/settings' && req.method === 'GET')
+      return new Response(SCHEMA_BODY, { headers: { 'content-type': 'application/json', 'access-control-allow-origin': '*', 'cache-control': 'public, max-age=300', etag: '"' + VERSION + '"' } });
     try {
       const id = env.QUEUE.idFromName('custom');
       return await env.QUEUE.get(id).fetch(req);

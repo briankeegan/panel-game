@@ -845,6 +845,7 @@ html.set-custom .gs-nav a[href="#sec-opp"], html.set-custom .gs-nav a[href="#sec
 .cqs-rc input { position: absolute; left: 12px; top: 13px; margin: 0; accent-color: var(--set-accent); width: 16px; height: 16px; }
 .cqs-rc b { display: block; font-size: 14px; color: var(--color-fg); } .cqs-rc small { display: block; color: var(--color-fg-muted); font-size: 12.5px; line-height: 1.35; margin-top: 2px; }
 .cqs-rc.on { border-color: var(--set-accent); box-shadow: inset 0 0 0 1px var(--set-accent); background: color-mix(in srgb, var(--set-accent) 9%, var(--color-panel)); }
+.cqs-says { font-size: 14px; color: var(--color-fg); min-height: 2.8em; line-height: 1.4; }
 .cqs-dstate { margin-left: auto; font-weight: 400; font-size: 12px; color: var(--color-fg-muted); }
 .cqs-ends { display: flex; justify-content: space-between; font-size: 12px; color: var(--color-fg-muted); } .cqs-ends i { font-style: normal; }
 .cqs-what { font: inherit; font-size: 12px; border: 0; background: none; color: var(--set-accent); cursor: pointer; padding: 0; text-decoration: underline; }
@@ -3578,6 +3579,9 @@ function projectPlan(G, seq, cursor) {
       out[k] = o.type === 'int' ? fit(o, dv + w * (ev - dv)) : (w >= 0.5 ? ev : dv); }
     return out;
   }
+  // (settings changed underneath, in Advanced: the slider sits where they come closest, each setting measured across its own range)
+  const dialNear = (D) => { let best = 0, bd = 1e9; for (let p = D.lo; p <= D.hi; p++) { const v = dialValues(D, p); let dd = 0;
+    D.keys.forEach((k) => { const o = BY()[k]; dd += o.type === 'int' ? Math.abs(V[k] - v[k]) / ((o.max - o.min) || 1) : (V[k] === v[k] ? 0 : 1); }); if (dd < bd) { bd = dd; best = p; } } return best; };
   const dialPos = (D) => { for (let p = D.lo; p <= D.hi; p++) { const v = dialValues(D, p); if (D.keys.every((k) => V[k] === v[k])) return p; } return null; };
 
   // ---------- drawing
@@ -3604,10 +3608,11 @@ function projectPlan(G, seq, cursor) {
     const play = `<div class="cqs-f wide" data-f="play"><div class="cqs-lab"><span>${esc(ui.play.label)}</span>${p ? '' : `<span class="cqs-was">Set in Expert: ${esc(valTxt(BY().mode, V.mode))}</span>`}</div>
       <div class="cqs-rad" role="radiogroup" aria-label="${esa(ui.play.label)}">${ui.play.options.map((o) => `<label class="cqs-rc${p === o ? ' on' : ''}"><input type="radio" name="cqs-play" value="${esa(o.key)}" ${p === o ? 'checked' : ''}><b>${esc(o.label)}</b><small>${esc(o.help)}</small></label>`).join('')}</div></div>`;
     const dials = (ui.dials || []).map((d) => { const D = dialOf(d), pos = dialPos(D);
-      return `<div class="cqs-f cqs-dial" data-dial="${d.key}"><div class="cqs-lab"><span>${esc(d.label)}</span><span class="cqs-dstate">${pos === null ? 'Set by hand' : pos === 0 ? 'Ranmaru' : ''}</span></div>
-        <input type="range" min="${D.lo}" max="${D.hi}" step="1" value="${pos === null ? 0 : pos}" data-dial="${d.key}" aria-label="${esa(d.label)}" class="${pos === null ? 'byhand' : ''}">
-        <div class="cqs-ends"><span>${esc(d.left.label)}</span>${D.lo < 0 && D.hi > 0 ? '<i>Ranmaru</i>' : ''}<span>${esc(d.right.label)}</span></div>
-        <small class="cqs-h">${esc(d.help || '')} <button type="button" class="cqs-what" data-what="${d.key}">What this changes</button></small><div class="cqs-whatl" data-whatl="${d.key}" hidden></div></div>`; }).join('');
+      return `<div class="cqs-f wide cqs-dial" data-dial="${d.key}"><div class="cqs-lab"><span>${esc(d.label)}</span><span class="cqs-dstate">${pos === null ? 'Changed in Advanced' : ''}</span></div>
+        <div class="cqs-says" data-says="${d.key}">${esc(saysOf(d))}</div>
+        <input type="range" min="${D.lo}" max="${D.hi}" step="1" value="${pos === null ? dialNear(D) : pos}" data-dial="${d.key}" aria-label="${esa(d.label)}" class="${pos === null ? 'byhand' : ''}">
+        <div class="cqs-ends"><span>${esc(d.left.label)}</span>${D.lo < 0 && D.hi > 0 && d.mid ? `<i>${esc(d.mid)}</i>` : ''}<span>${esc(d.right.label)}</span></div>
+        <small class="cqs-h">${esc(d.help || '')} <button type="button" class="cqs-what" data-what="${d.key}">Every setting it moves</button></small><div class="cqs-whatl" data-whatl="${d.key}" hidden></div></div>`; }).join('');
     return `<div class="cqs-grid">${lv}${play}${dials}</div>`;
   }
   // ----- pictures
@@ -3710,14 +3715,21 @@ function projectPlan(G, seq, cursor) {
     const box = $('cq-settings'), y = window.scrollY, f = document.activeElement && document.activeElement.id;
     if (!box.querySelector('.cqs-top')) box.innerHTML = '<div class="cqs-top"></div><div class="cqs-basic"></div><div class="cqs-adv"></div><div class="cqs-exp"></div>';
     box.querySelector('.cqs-top').innerHTML = presetsHtml() + sumHtml();
-    if (skip !== 'basic') box.querySelector('.cqs-basic').innerHTML = secH('basic', 'Basic', 'Level, speed, style and the dials', basicHtml());
+    if (skip !== 'basic') box.querySelector('.cqs-basic').innerHTML = secH('basic', 'Basic', 'Level, style, how good, attitude, mistakes', basicHtml());
     else refreshDials();
     box.querySelector('.cqs-adv').innerHTML = `<h3 class="cqs-h3">Advanced</h3>` + advancedHtml();
     box.querySelector('.cqs-exp').innerHTML = expertHtml();
     counts(); syncPlays();
     if (f && $(f) && f !== 'cq-name') $(f).focus({ preventScroll: true }); window.scrollTo(0, y);
   }
-  function refreshDials() { (UI().dials || []).forEach((d) => { const el = document.querySelector('[data-dial="' + d.key + '"].cqs-dial'); if (!el) return; const pos = dialPos(dialOf(d)); el.querySelector('.cqs-dstate').textContent = pos === null ? 'Set by hand' : pos === 0 ? 'Ranmaru' : ''; el.querySelector('input').classList.toggle('byhand', pos === null); }); }
+  // what a dial's settings are now, in plain words (ui.json says: each a setting and how to say it)
+  function saysOf(d) {
+    return (d.says || []).map((x) => { const o = BY()[x.key]; if (!o) return ''; const v = V[x.key];
+      if (o.type === 'bool') return v ? x.text : (x.off || '');
+      if (v === 0 && x.zero) return x.zero;
+      return x.text.replace('{v}', valTxt(o, v)); }).filter(Boolean).join(' · ').replace(/^./, (c) => c.toUpperCase());
+  }
+  function refreshDials() { (UI().dials || []).forEach((d) => { const el = document.querySelector('[data-dial="' + d.key + '"].cqs-dial'); if (!el) return; const pos = dialPos(dialOf(d)); el.querySelector('.cqs-dstate').textContent = pos === null ? 'Changed in Advanced' : ''; const sy = el.querySelector('.cqs-says'); if (sy) sy.textContent = saysOf(d); const inp = el.querySelector('input'); inp.classList.toggle('byhand', pos === null); if (pos === null && document.activeElement !== inp) inp.value = dialNear(dialOf(d)); else if (pos !== null && document.activeElement !== inp) inp.value = pos; }); }
   // "N changed" on each section's line
   function counts() {
     document.querySelectorAll('#cq-settings [data-n]').forEach((em) => { const d = em.closest('details'); const n = new Set([...d.querySelectorAll('.cqs-f.ch, .cqs-atkw.ch')].map((x) => x.dataset.f || x.dataset.pre)).size; em.textContent = n ? n + ' changed' : ''; });

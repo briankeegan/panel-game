@@ -71,56 +71,110 @@
   ]
  },
  "basic": [
-  "level",
-  "actions",
-  "reaction"
+  "level"
  ],
  "dials": [
   {
-   "key": "risk",
-   "label": "Risk",
+   "key": "skill",
+   "label": "How good",
+   "help": "How fast it moves and how far it plans.",
    "left": {
-    "label": "Safe",
+    "label": "Beginner",
+    "preset": "beginner"
+   },
+   "mid": "Ranmaru",
+   "right": {
+    "label": "Overkill",
+    "preset": "overkill"
+   },
+   "only": [
+    "actions",
+    "reaction",
+    "swap_gap",
+    "calm_pause",
+    "calm_jitter",
+    "think_ahead",
+    "max_cursor_jump",
+    "search_depth",
+    "search_width",
+    "search_pool"
+   ],
+   "says": [
+    {
+     "key": "actions",
+     "text": "{v}"
+    },
+    {
+     "key": "reaction",
+     "text": "reacts in {v}"
+    },
+    {
+     "key": "search_depth",
+     "text": "plans {v} ahead"
+    }
+   ]
+  },
+  {
+   "key": "risk",
+   "label": "Attitude",
+   "help": "How much it risks its own life to attack.",
+   "left": {
+    "label": "Careful",
     "preset": "turtle"
    },
+   "mid": "Ranmaru",
    "right": {
     "label": "Reckless",
     "preset": "reckless"
    },
-   "help": "Between Turtle and Reckless. The middle is Ranmaru.",
    "skip": [
     "band_2_style"
+   ],
+   "says": [
+    {
+     "key": "saves_pct",
+     "text": "saves itself {v} of the time",
+     "zero": "never saves itself"
+    },
+    {
+     "key": "keep_panels",
+     "text": "keeps {v} on its board"
+    },
+    {
+     "key": "break_first",
+     "text": "clears garbage before attacking",
+     "off": "attacks before clearing garbage"
+    }
    ]
   },
   {
    "key": "tidy",
-   "label": "Tidiness",
+   "label": "Mistakes",
+   "help": "Pointless moves and swapping back, like a person.",
    "left": {
-    "label": "Clean"
+    "label": "None"
    },
+   "mid": "",
    "right": {
-    "label": "Sloppy",
+    "label": "Lots",
     "preset": "sloppy"
    },
-   "help": "Pointless threes, swapping back, moves for no reason."
-  },
-  {
-   "key": "brains",
-   "label": "Planning",
-   "left": {
-    "label": "Simple",
-    "preset": "beginner"
-   },
-   "right": {
-    "label": "Full"
-   },
-   "help": "How far ahead it plans. Full is Ranmaru.",
-   "only": [
-    "think_ahead",
-    "search_depth",
-    "search_width",
-    "search_pool",
-    "max_cursor_jump"
+   "says": [
+    {
+     "key": "pointless_pct",
+     "text": "{v} of its moves can be pointless",
+     "zero": "never makes a pointless move"
+    },
+    {
+     "key": "flip_back",
+     "text": "swaps straight back",
+     "off": ""
+    },
+    {
+     "key": "protect_own_chain",
+     "text": "",
+     "off": "breaks its own chains"
+    }
    ]
   }
  ],
@@ -128,9 +182,11 @@
   {
    "key": "timing",
    "label": "Timing",
-   "help": "One move, start to finish",
+   "help": "Speed, reaction and pauses",
    "picture": "timing",
    "keys": [
+    "actions",
+    "reaction",
     "swap_gap",
     "calm_pause",
     "calm_jitter"
@@ -439,7 +495,7 @@
   "attack_first_margin": {
    "label": "Attacks even if it dies sooner",
    "show": "percent",
-   "help": "Of a break's time. 0 puts survival first."
+   "help": "Of a break's time. 0 never attacks when it might die."
   },
   "setup_deadline": {
    "label": "A set-up must pay off within",

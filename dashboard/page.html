@@ -1543,14 +1543,15 @@ tr.gs-flash > td { animation: gsflash 2.4s ease-out; }
 
     // latest results: the newest games of the selection as a table; a row with a replay opens it
     const recentAll = fg.slice().sort((a, b) => b.idx - a.idx);
-    // A SET: the custom bot's games say which queue set they were (cset). Others: games in a row by the same bot against the same
-    // opponent, each starting within 10 minutes of the last one's end (a room the two sat in). Newest set first; its games newest first, as the plain list has them.
+    // A SET: the games of one set as the data records it -- the custom queue's set (cset), else the room they were played in (set).
+    // Games from before either was recorded: in a row, same bot and opponent, each within 10 minutes of the last (a guess). Newest set first; its games newest first, as the plain list has them.
     const setsOf = (list) => { const out = [];
       list.forEach((g) => {
         const s = out[out.length - 1], last = s && s.games[s.games.length - 1];
         const near = last && (g.at && last.at ? playedMs(last) - new Date(g.at).getTime() <= 600e3 : g.date === last.date);
         // (the custom bot's games carry their real set, cset: one queue set, whatever the gap; only games without it are guessed)
-        const same = last && (g.cset || last.cset ? g.cset === last.cset : last.opp === g.opp && last.bot === g.bot && near
+        const sk = (x) => x.cset || x.set;   // (its real set, where the data has it: the custom queue's set, else the room it was played in)
+        const same = last && (sk(g) || sk(last) ? sk(g) === sk(last) : last.opp === g.opp && last.bot === g.bot && near
           && (last.ft || 0) === (g.ft || 0) && JSON.stringify(last.cs || null) === JSON.stringify(g.cs || null));   // (a guess never joins two first-tos or two settings)
         if (s && same) s.games.push(g); else out.push({ games: [g] });
       });

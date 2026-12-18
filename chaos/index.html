@@ -3721,13 +3721,15 @@ function projectPlan(G, seq, cursor) {
   const styleOf = (name) => (UI().styles || {})[name] || { label: name, prefix: String(name).replace(/\s/g, ''), color: '#888' };
   // the play style: one of ui.play's options when the settings are exactly its, else none (set in Expert)
   // (Mix it up is Mix it up at any timing: its two times are set on the picture)
-  const playNow = () => (UI().play.options || []).find((p) => Object.keys(p.set).every((k) => V[k] === p.set[k] || (/^switch_/.test(k) && p.set.switch_max > 0 && V.switch_max > 0))) || null;
+  // the style picked: by its mode (Auto and Mix it up both play auto: Mix is the one that switches at random). Tuning its attacks
+  // underneath keeps it picked; picking a style sets every style setting, so nothing is left over from the one before.
+  const playNow = () => (UI().play.options || []).find((p) => V.mode === p.set.mode && (V.mode !== 'auto' || (Number(V.switch_max) > 0) === (Number(p.set.switch_max) > 0))) || null;
   const stylesInUse = () => { if (V.mode !== 'auto') return [V.mode]; const u = []; for (let n = 1; n <= 4; n++) { const s = V['band_' + n + '_style']; if (s && s !== 'none' && !u.includes(s)) u.push(s); } return u; };
 
   function basicHtml() {
     const ui = UI(), p = playNow();
     const lv = (ui.basic || []).map((k) => BY()[k] ? fieldHtml(BY()[k]) : '').join('');
-    const play = `<div class="cqs-f wide" data-f="play"><div class="cqs-lab"><span>${esc(ui.play.label)}</span>${p ? '' : `<span class="cqs-was">Set in Expert: ${esc(valTxt(BY().mode, V.mode))}</span>`}</div>
+    const play = `<div class="cqs-f wide" data-f="play"><div class="cqs-lab"><span>${esc(ui.play.label)}</span>${p ? '' : `<span class="cqs-was">Set in Advanced: ${esc(valTxt(BY().mode, V.mode))}</span>`}</div>
       <div class="cqs-rad" role="radiogroup" aria-label="${esa(ui.play.label)}">${ui.play.options.map((o) => `<label class="cqs-rc${p === o ? ' on' : ''}"><input type="radio" name="cqs-play" value="${esa(o.key)}" ${p === o ? 'checked' : ''}><b>${esc(o.label)}</b><small>${esc(o.help)}</small></label>`).join('')}</div></div>`;
     const dials = (ui.dials || []).map((d) => { const D = dialOf(d), pos = dialPos(D);
       return `<div class="cqs-f wide cqs-dial" data-dial="${d.key}"><div class="cqs-lab"><span>${esc(d.label)}</span><span class="cqs-dstate">${pos === null ? 'Changed in Advanced' : ''}</span></div>

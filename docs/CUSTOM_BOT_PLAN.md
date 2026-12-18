@@ -91,11 +91,40 @@ A section (or tab) of the custom bot's page where a player picks, edits and keep
 - No new account per player: a few spare accounts renamed at login (the deploy already renames accounts), or just the
   one custom account with the queue (the current plan).
 
+## Decisions so far (everything but the settings)
+
+**The bot**
+1. Name: `CPU_BRAMP_CUSTOM` (16 characters, the limit).
+2. **Staged, not in the lobby.** It is always built and ready on a Xeon 6975P-C runner, logged OUT, out of the lobby.
+   It logs in (a few seconds) only when someone is in the queue, and logs out again when the queue is empty (after the
+   last set, plus a short grace). Same runner rule and handover as CPU_BRAMP_GM.
+3. Restarts never cut a set: a run is capped at a few hours, so a new staged bot takes over between sets. The queue lives
+   in the Worker, so it survives restarts.
+
+**The queue**
+4. Join with in-game name, games (1-20), settings. One entry per name; queue capped at 20.
+5. Your turn: 30 s to challenge. No challenge: skipped, out of the queue (rejoin at the back).
+6. Mid-set: leaving, or 2 min without starting the next game, ends your set; next player up.
+7. While the front player has their 30 s, everyone else's challenges are ignored.
+8. Empty queue: the bot is not in the lobby at all (see 2). The page says "queue empty: join to play".
+9. Only finished games count toward your number; a game the server aborts or cuts short does not.
+
+**The page (`/custom/`)**
+10. Live queue: who is playing now and the score, who is next, a countdown. Read from the Worker every few seconds.
+11. Anyone can remove an entry (there are no accounts); every removal is shown publicly.
+12. Privacy as on the main page: a player who hides their name in the game is hidden here too.
+
+**Behind the scenes**
+13. The Worker holds the queue and the current set, answers the page and the bot, and rate-limits joins.
+14. The bot is the referee (challenge accepted, each game result, set over); the Worker moves the queue.
+15. Data: its own set, `data/custom/`, on the same pipeline as today, each game with the settings it was played with.
+
+**Build order**
+1. The Worker and the queue, and the custom bot (staged, logs in on demand) with one fixed setting.
+2. The `/custom/` page: queue and replays.
+3. Presets.
+4. The real settings (with the other agent).
+
 ## Open questions
 
-1. The custom bot's name.
-2. Online all the time, or only when someone is queued (cleaner; 3-15 min to start cold)?
-3. Empty queue: accept nobody, or anyone?
-4. Games: a number of games (max 20), or first-to-N sets? Fixed or chosen within limits?
-5. The settings players can choose.
-6. Between turns: while the front of the queue hasn't challenged yet, are other challenges ignored?
+1. The settings players can choose (last; needs the other agent).

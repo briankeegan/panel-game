@@ -122,7 +122,7 @@
     {
       "key": "overkill",
       "label": "Overkill",
-      "help": "Everything at its fastest, and never idle: no reaction wait, no rests, every spare moment spent flattening, raising and setting up.",
+      "help": "As hard as it goes: its fastest hands, no reaction wait, no rests, swaps anywhere on the board, the biggest planner, and every spare moment spent flattening, raising and setting up.",
       "settings": {
         "actions": 150,
         "reaction": 0,
@@ -131,6 +131,9 @@
         "calm_jitter": 0,
         "calm_needs_actions": 0,
         "garbage_wait": 0,
+        "max_cursor_jump": 16,
+        "walk_cost": 2,
+        "far_walk_extra": 20,
         "flat": 0,
         "raise_low": 8,
         "idle_pct": 100

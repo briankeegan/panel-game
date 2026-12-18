@@ -59,14 +59,15 @@ A section (or tab) of the custom bot's page where a player picks, edits and keep
 - **Bad values** (an edited link, an old preset): each setting is clamped to its allowed range before it is used.
 - **The queue takes a copy** of the settings when you join, not a link to the preset: editing or deleting the preset
   afterwards does not change your entry. You can still edit your entry until your turn starts; it locks then.
-- **History shows the settings each set was played with**, and its preset name, so a result can be read back
-  (and saved as a new preset of your own, "play it like that again").
+- **Taking anyone's settings:** every custom game's replay (see below) carries the settings it was played with.
+  "Use these settings" on any replay loads them into the form, to play with or save as one of your presets.
 
-## History
+## The custom page
 
-- Custom games are kept separate: their own section/page, never in the main leaderboard, records or win rates.
-- Reuse the page's game sets: the chaos bot's games already live apart at `/chaos/` (data in `data/chaos/`), so a
-  custom set would be `data/custom/` and its own page section.
+- Its own page, like the chaos bot's: the same stats page as a separate set, at its own address (`/custom/`, data in
+  `data/custom/`). Not mixed into CPU_BRAMP_GM's page, leaderboard, records or win rates.
+- It holds: the queue, the presets section, and the custom games with their replays.
+- Every custom replay shows the settings it was played with, with **Use these settings** (see Presets).
 
 ## Communication: site <-> bot
 

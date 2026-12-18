@@ -116,7 +116,7 @@ select.dash-select{font:inherit;padding:6px 8px;border-radius:8px;border:1px sol
 .gs-th { font: inherit; color: inherit; background: none; border: 0; padding: 8px 10px; cursor: pointer; width: 100%; text-align: inherit; }
 .gs-th[aria-sort]::after { content: ' ↓'; } .gs-th[aria-sort=ascending]::after { content: ' ↑'; }
 /* Latest results: a faint ↕ on the headings it is not sorted by, so they read as sortable */
-.gs-latest .gs-th:not([aria-sort])::after { content: ' ↕'; opacity: .45; } .gs-latest th .gs-th { white-space: nowrap; }
+.gs-latest .gs-th:not([aria-sort])::after { content: ' ↕'; opacity: .45; } .gs-latest .gs-th.nosort::after { content: none; } .gs-latest th .gs-th { white-space: nowrap; }
 .gs-tbl td { padding: 7px 10px; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
 .gs-tbl tbody tr { cursor: pointer; } .gs-tbl tbody tr:hover { background: color-mix(in srgb, var(--color-fg) 5%, transparent); }
 .gs-tbl tbody tr.sel { background: color-mix(in srgb, var(--color-fg) 9%, transparent); box-shadow: inset 3px 0 0 var(--color-fg); }
@@ -1713,7 +1713,7 @@ tr.gs-flash > td { animation: gsflash 2.4s ease-out; }
       // (the custom page: a Settings column right after When -- the summary and "Use these", near the left)
       if (CUSTOM) { const nh = tbl.rows[0].cells.length; [...tbl.rows].forEach((r, i) => { if (r.cells.length !== nh) return;
         const c = document.createElement(i === 0 ? 'th' : 'td'); r.insertBefore(c, r.cells[1]);
-        if (i === 0) { c.textContent = 'Settings'; c.style.padding = '8px 10px'; return; }
+        if (i === 0) { const sp = document.createElement('span'); sp.className = 'gs-th nosort'; sp.textContent = 'Settings'; sp.style.cursor = 'default'; c.style.padding = '0'; c.appendChild(sp); return; }   // (looks like the other headings; not sortable)
         const x = r._cs; c.textContent = x ? x.txt : '—'; if (x && x.btn) useBtn(c, x.cs); }); }
       const wrap = document.createElement('div'); wrap.className = recentMore ? 'gs-scroll gs-latest-box' : 'gs-scroll'; wrap.appendChild(tbl); fm.appendChild(wrap);
       const total = groupPlayers ? players.length : groupSets ? sets.length : recentAll.length, unit = groupPlayers ? (total === 1 ? ' player' : ' players') : groupSets ? (total === 1 ? ' set' : ' sets') : '';

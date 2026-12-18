@@ -29,6 +29,39 @@ Let players reserve a bot from the stats site and choose how it plays, for a set
 - An edit made during a set applies to the player's next set only.
 - WHAT can be chosen: still open (level? speed? play style? deeper?). This decides most of the bot-side work.
 
+## Presets (saved settings)
+
+A section (or tab) of the custom bot's page where a player picks, edits and keeps their settings.
+
+**Two kinds**
+- **Built-in presets**, read-only: "Ranmaru default" (what CPU_BRAMP_GM plays), and more later as we find ones that
+  work. Anyone can start from one; nobody can change or delete one.
+- **My presets**: a player's own, saved in their browser (localStorage). No account, no login.
+
+**What a player can do**
+- **Pick** a preset: the settings form fills in with it.
+- **Edit** the form. A marker shows "unsaved changes" until they save or undo.
+- **Save**: overwrites the preset they started from, if it is one of theirs.
+- **Save as new**: asks for a name; a name already used asks "replace it?".
+- **Rename**, **duplicate**, **delete** their own presets. Delete asks to confirm. Built-ins show none of these.
+- **Undo changes**: back to the preset as last saved.
+- **Reset to Ranmaru default**: the form goes back to the default settings (their saved presets are untouched).
+- **Set as my default**: the preset the form opens with next time. Without one, it opens on Ranmaru default.
+- **Join the queue** with whatever the form shows now (saved or not).
+
+**Cases to handle**
+- **Stored in the browser only**: a different phone/computer, or cleared site data, has none of them. So each preset
+  gets **share/export** (a link or a short text with the settings in it) and **import** (open the link, or paste).
+  That also lets players swap presets with each other.
+- Not synced through the server by name: with no proof of who someone is, anyone could overwrite "Mako's" presets.
+- **The settings change over time** (a knob added or removed): a saved preset keeps what still exists, fills anything
+  new with the default, drops what no longer exists, and says so once ("2 settings were updated").
+- **Bad values** (an edited link, an old preset): each setting is clamped to its allowed range before it is used.
+- **The queue takes a copy** of the settings when you join, not a link to the preset: editing or deleting the preset
+  afterwards does not change your entry. You can still edit your entry until your turn starts; it locks then.
+- **History shows the settings each set was played with**, and its preset name, so a result can be read back
+  (and saved as a new preset of your own, "play it like that again").
+
 ## History
 
 - Custom games are kept separate: their own section/page, never in the main leaderboard, records or win rates.

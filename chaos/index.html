@@ -754,6 +754,9 @@ html.set-custom { --set-accent: #0f8a7e; }
 @media (prefers-color-scheme: dark) { html.set-custom { --set-accent: #3cc7b6; } }
 html.set-custom .gs h1 { color: var(--set-accent); }
 html.set-custom #sec-podium, html.set-custom #sec-last, html.set-custom .gs-now { display: none; }
+/* the custom page is the games, their replays and the settings they were played with: no win rates (every set is played to the player's own settings) */
+html.set-custom .gs-kpis, html.set-custom #gs-take, html.set-custom #gs-dep, html.set-custom #sec-opp, html.set-custom #sec-table, html.set-custom #sec-len, html.set-custom #sec-loss,
+html.set-custom .gs-nav a[href="#sec-opp"], html.set-custom .gs-nav a[href="#sec-table"], html.set-custom .gs-nav a[href="#sec-len"] { display: none; }
 .cq { gap: 12px; }
 .cq-how { margin: 0; padding: 0; list-style: none; counter-reset: cq; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.4; }
 .cq-how li { counter-increment: cq; display: grid; grid-template-columns: 20px 1fr; gap: 8px; align-items: start; }
@@ -840,16 +843,16 @@ html.set-custom #sec-podium, html.set-custom #sec-last, html.set-custom .gs-now 
     <div class="cq-top"><h2 id="cq-h">Play the custom bot</h2><span class="cq-pill" id="cq-bot" role="status">…</span></div>
     <ol class="cq-how" aria-label="How it works">
       <li><span><b>Be in the lobby</b> in Panel Attack. Only players who are there can join.</span></li>
-      <li><span><b>Pick your name</b>, how it plays and how many games, then join.</span></li>
+      <li><span><b>Pick your name</b>, how it plays and the set: first to 5 wins, first to 10, up to 20. Then join.</span></li>
       <li><span><b>On your turn</b>, the bot comes into the lobby as <b>CPU_vs_</b>&#8203;your name. Challenge it within 1 minute.</span></li>
-      <li><span><b>Play your games.</b> Then the next player is up.</span></li>
+      <li><span><b>Play your set.</b> It ends when you or the bot reaches that many wins. Then the next player is up.</span></li>
     </ol>
     <div class="cq-now" id="cq-now" aria-live="polite"></div>
     <form class="cq-form" id="cq-form" autocomplete="off" novalidate>
       <fieldset class="cq-box"><legend>You</legend>
         <div class="cq-row">
         <label class="cq-f cq-name"><span>Your name</span><select id="cq-name" name="name" required aria-describedby="cq-name-hint"><option value="">Pick your name…</option></select><small id="cq-name-hint">Everyone in the lobby right now. Not there? Join the lobby; the list updates every minute.</small></label>
-        <label class="cq-f cq-games"><span>Games</span><span class="cq-step"><button type="button" data-d="-1" aria-label="One game fewer">−</button><input id="cq-games" type="number" inputmode="numeric" min="1" max="20" value="5" aria-label="Games"><button type="button" data-d="1" aria-label="One game more">+</button></span></label>
+        <label class="cq-f cq-games"><span>First to</span><span class="cq-step"><button type="button" data-d="-1" aria-label="One win fewer">−</button><input id="cq-games" type="number" inputmode="numeric" min="1" max="20" value="5" aria-label="First to how many wins"><button type="button" data-d="1" aria-label="One win more">+</button></span><small>wins. FT5 = whoever wins 5 games first.</small></label>
         </div>
       </fieldset>
       <fieldset class="cq-box"><legend>How it plays</legend>
@@ -1459,8 +1462,13 @@ html.set-custom #sec-podium, html.set-custom #sec-last, html.set-custom .gs-now 
       // the game's mode from the bot's log: time attack (nobody across) or versus; older games have none
       const modeLabel = (m) => { if (!m) return '—'; const t = String(m).toLowerCase(); if (/time/.test(t)) return 'Time attack'; if (/versus|\bvs\b/.test(t)) return 'Versus'; return String(m); };
       const tbl = document.createElement('table'); tbl.className = 'gs-tbl gs-latest';
+      // THE CUSTOM PAGE: each game's settings (first to N, then the settings list) instead of the levels, and a button that puts them in the queue's form
+      const CUSTOM = document.documentElement.classList.contains('set-custom');
+      const csTxt = (g) => [g.ft ? 'FT' + g.ft : '', g.cs ? ((window.__cqSum && window.__cqSum(g.cs)) || Object.entries(g.cs).map(([k, v]) => k[0].toUpperCase() + k.slice(1) + ' ' + v).join(' · ')) : ''].filter(Boolean).join(' · ') || '—';
+      const useBtn = (cell, cs) => { if (!cs || !window.__cqUse) return; const u = document.createElement('button'); u.type = 'button'; u.className = 'cq-use'; u.textContent = 'Use settings'; u.title = 'Put these settings in the queue form';
+        u.style.marginLeft = '8px'; u.addEventListener('click', (e) => { e.stopPropagation(); window.__cqUse(cs); }); cell.appendChild(u); };
       // each heading sorts the rows by its column: a click sorts (biggest / newest / A first for names), a second click flips it
-      const hr = tbl.createTHead().insertRow(); [['When', '', '', 'when'], ['Result', '', '', 'res'], ['Opponent', '', '', 'opp'], ['Levels', '', '', 'lv'], ['Mode', '', '', 'mode'], ['Length', 'n', '', 'len'], ['Garbage', 'n hide-s', 'How many rows high the garbage thrown at Ranmaru stacks (hover a game for chains and combos)', 'garb'], ['Version', 'hide-s', '', 'ver'], ['', 'n']].forEach(([h, c, ti, k]) => {
+      const hr = tbl.createTHead().insertRow(); [['When', '', '', 'when'], ['Result', '', '', 'res'], ['Opponent', '', '', 'opp'], [CUSTOM ? 'Settings' : 'Levels', '', '', 'lv'], ['Mode', '', '', 'mode'], ['Length', 'n', '', 'len'], ['Garbage', 'n hide-s', 'How many rows high the garbage thrown at Ranmaru stacks (hover a game for chains and combos)', 'garb'], ['Version', 'hide-s', '', 'ver'], ['', 'n']].forEach(([h, c, ti, k]) => {
         const th = document.createElement('th'); th.className = c; if (ti) th.title = ti; hr.appendChild(th);
         if (!k) { th.style.padding = '8px 10px'; return; }
         th.style.padding = '0';
@@ -1484,10 +1492,9 @@ html.set-custom #sec-podium, html.set-custom #sec-last, html.set-custom .gs-now 
         whenCell(tr, t, g);
         const rc = tr.insertCell(), pill = document.createElement('span'); pill.className = 'gw-res ' + resClass(g.res); pill.textContent = resText(g.res); rc.appendChild(pill);
         const oc = tr.insertCell(); oc.textContent = g.opp; oc.style.fontWeight = '500';
-        const evc = tr.insertCell(); evc.textContent = Array.isArray(g.lv) ? g.lv[0] + ' v ' + g.lv[1] : '—'; evc.title = 'Ranmaru v opponent';
-        // (the custom bot's page: the settings this game was played with, one click into the queue's form)
-        if (g.cs && window.__cqUse) { const u = document.createElement('button'); u.type = 'button'; u.className = 'cq-use'; u.textContent = 'Use settings'; u.title = 'Put the settings of this game in the queue form';
-          u.style.marginLeft = '8px'; u.addEventListener('click', (e) => { e.stopPropagation(); window.__cqUse(g.cs); }); evc.appendChild(u); }
+        const evc = tr.insertCell();
+        if (CUSTOM) { evc.textContent = csTxt(g); if (!cls) useBtn(evc, g.cs); }   // (the custom page: the settings it was played with; a set's row has the button)
+        else { evc.textContent = Array.isArray(g.lv) ? g.lv[0] + ' v ' + g.lv[1] : '—'; evc.title = 'Ranmaru v opponent'; }
         const mdc = tr.insertCell(); mdc.textContent = modeLabel(g.mode);
         const lc = tr.insertCell(); lc.className = 'n'; lc.textContent = dur(g.secs);
         const gbc = tr.insertCell(); gbc.className = 'n hide-s'; gbc.textContent = garbTxt(g); gbc.title = garbTitle(g);
@@ -1511,7 +1518,9 @@ html.set-custom #sec-podium, html.set-custom #sec-last, html.set-custom .gs-now 
         const rc = tr.insertCell(), pill = document.createElement('span'); pill.className = 'gw-res ' + (w + l === 0 ? 'd' : l === 0 ? 'w' : l > w ? 'l' : 'o'); pill.innerHTML = '<span class="gs-rec">' + recTxt3(gs) + '</span>'; pill.title = w + ' won, ' + l + ' lost' + (l === 0 ? ': a sweep' : l > w ? ': lost the set' : ': won the set, dropped games'); rc.appendChild(pill);
         // (the set pill: green a sweep; orange won or tied but dropped games; red lost the set. Not blue or purple: those are the charts' version colours)
         const oc = tr.insertCell(); oc.textContent = newest.opp;
-        const evc = tr.insertCell(); evc.textContent = lvs.length === 1 ? lvs[0] : 'mixed';
+        const evc = tr.insertCell();
+        if (CUSTOM) { const cts = [...new Set(gs.map(csTxt))]; evc.textContent = cts.length === 1 ? cts[0] : 'mixed'; useBtn(evc, newest.cs); }
+        else evc.textContent = lvs.length === 1 ? lvs[0] : 'mixed';
         const mdc = tr.insertCell(); mdc.textContent = modes.length === 1 ? modes[0] : 'mixed';
         const lc = tr.insertCell(); lc.className = 'n'; lc.textContent = dur(timed.reduce((t, g) => t + g.secs, 0)); lc.title = 'Time played in the set';
         const gbc = tr.insertCell(); gbc.className = 'n hide-s'; gbc.textContent = rowed.length ? String(Math.round(rowSum)) : land.length ? landSum + ' pcs' : '—'; gbc.title = rowed.length ? 'the garbage thrown at Ranmaru in the set stacks ' + Math.round(rowSum) + ' rows high, game by game' : '';
@@ -3480,6 +3489,7 @@ function projectPlan(G, seq, cursor) {
   }
 
   let dirtyT = 0; function dirty() { clearTimeout(dirtyT); dirtyT = setTimeout(drawPresets, 120); }
+  window.__cqSum = (st) => schema ? summary(st) : null;
   window.__cqUse = (st) => { if (!schema) return; setForm(st || {}); drawPresets(); say('Settings from that game are in the form: join with them, or save them as a preset.', 'ok'); $('sec-queue').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
 
   // ---------- messages, the form's own fields
@@ -3518,6 +3528,8 @@ function projectPlan(G, seq, cursor) {
   // ---------- drawing
   const ago = (t) => { const s = Math.max(0, (Date.now() - t) / 1000); return s < 60 ? 'just now' : s < 3600 ? Math.floor(s / 60) + ' min ago' : Math.floor(s / 3600) + ' h ago'; };
   const ICON = { done: '✓', noshow: '⏱', left: '↩', removed: '⊘', restart: '⟳' };
+  // games a first-to-N set still has: halfway between the fewest (one side wins them all) and the most (it goes the distance)
+  const left = (e) => { const pw = e.pw || 0, bw = e.bw || 0; return ((e.games - Math.max(pw, bw)) + (2 * e.games - 1 - pw - bw)) / 2; };
   const AVG_GAME_S = 100;   // (a rough game, with the time between games: for the "about N min" in the queue)
   function draw() {
     if (!S) return;
@@ -3539,25 +3551,24 @@ function projectPlan(G, seq, cursor) {
       nowEl.classList.toggle('mine', same(c.name, me));
       nowEl.innerHTML = '<div class="cq-ring" style="--p:' + (inLobby ? (left / 60).toFixed(3) : 1) + '">' + (inLobby ? mm + ':' + ss : '…') + '</div><div><div class="big">' +
         (same(c.name, me) ? 'Your turn, ' + esc(c.name) + '!' : esc(c.name) + "'s turn") + '</div><div class="sub">' +
- (inLobby ? 'Challenge <b>' + esc(botName(c.name)) + '</b> in the lobby now. ' + esc(summary(c.settings)) + ' · ' + c.games + (c.games === 1 ? ' game' : ' games')
+ (inLobby ? 'Challenge <b>' + esc(botName(c.name)) + '</b> in the lobby now. ' + esc(summary(c.settings)) + ' · FT' + c.games + (c.pw || c.bw ? ', now ' + c.pw + '-' + c.bw : '')
                  : 'The bot is coming into the lobby; the minute starts once it is there.') + '</div></div>';
     } else {
       nowEl.classList.toggle('mine', same(c.name, me));
-      nowEl.innerHTML = '<div><div class="big">' + esc(c.name) + ' ' + c.pw + ' – ' + c.bw + ' <span class="sub">bot</span></div><div class="sub">Game ' +
-        Math.min(c.games, c.played + 1) + ' of ' + c.games + ' · ' + esc(summary(c.settings)) + '</div></div>';
+      nowEl.innerHTML = '<div><div class="big">' + esc(c.name) + ' ' + c.pw + ' – ' + c.bw + ' <span class="sub">bot</span></div><div class="sub">First to ' + c.games + ' · game ' + (c.played + 1) + ' · ' + esc(summary(c.settings)) + '</div></div>';
     }
     // the queue
-    const ol = $('cq-queue'); ol.replaceChildren(); let ahead = c ? Math.max(0, c.games - c.played) : 0;
+    const ol = $('cq-queue'); ol.replaceChildren(); let ahead = c ? left(c) : 0;
     $('cq-count').textContent = S.queue.length ? '(' + S.queue.length + ')' : '';
     if (!S.queue.length) { const li = document.createElement('li'); li.className = 'cq-empty'; li.textContent = 'Empty.'; ol.append(li); }
     S.queue.forEach((e, i) => {
       const li = document.createElement('li'), isMe = same(e.name, me); if (isMe) li.className = 'me';
       const wait = Math.round(ahead * AVG_GAME_S / 60);
-      li.innerHTML = '<span class="n">' + (i + 1) + '</span><span class="who"><b>' + esc(e.name) + '</b>' + (isMe ? ' (you)' : '') + '<small>' + e.games + (e.games === 1 ? ' game' : ' games') + ' · ' + esc(summary(e.settings)) +
+      li.innerHTML = '<span class="n">' + (i + 1) + '</span><span class="who"><b>' + esc(e.name) + '</b>' + (isMe ? ' (you)' : '') + '<small>FT' + e.games + (e.pw || e.bw ? ' at ' + e.pw + '-' + e.bw : '') + ' · ' + esc(summary(e.settings)) +
         (i === 0 && !c ? ' · next' : ' · about ' + (wait < 1 ? '1' : wait) + ' min') + '</small></span>';
       const x = document.createElement('button'); x.type = 'button'; x.className = 'x'; x.textContent = '✕'; x.title = 'Remove ' + e.name; x.setAttribute('aria-label', 'Remove ' + e.name + ' from the queue');
       x.addEventListener('click', async () => { if (!confirm('Remove ' + e.name + ' from the queue? Everyone sees that an entry was removed.')) return; try { take(await call('/api/remove', { name: e.name })); } catch (err) { say(err.message, 'err'); } });
-      li.append(x); ol.append(li); ahead += e.games;
+      li.append(x); ol.append(li); ahead += left(e);
     });
     // recent
     const ul = $('cq-recent'); ul.replaceChildren();

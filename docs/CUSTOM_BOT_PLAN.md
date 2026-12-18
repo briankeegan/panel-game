@@ -1,4 +1,4 @@
-# Custom bot: plan (ideas, not built yet)
+# Custom bot: plan and what was built
 
 Started 2026-12-18. A place to keep the ideas so none are lost. Nothing here is built yet.
 
@@ -160,3 +160,20 @@ A section (or tab) of the custom bot's page where a player picks, edits and keep
 ## Open questions
 
 1. The settings players can choose (last; needs the other agent).
+
+## As built (2026-12-18)
+
+- **Live:** page `https://ranmaru-stats.pages.dev/custom/`, queue `https://bramp-custom-queue.bramp-games.workers.dev`
+  (`worker/custom-queue`, a Durable Object). Workflow modes: `custom-worker` deploys the queue; `custom-live` runs the bot
+  (titled `custom · panelattack.com:49569 · CPU_BRAMP_CUSTOM`). Each run starts its successor 30 min before its hours end.
+- **Lobby name:** `CPU_vs_` + the player's name (letters, digits, _), cut to 9 characters. The account stays one
+  (`CPU_BRAMP_CUSTOM`'s saved id); the server renames it on login.
+- **Joining:** only a player in the lobby (the name is picked from a list of who is there). Rude names are refused.
+- **A set is first to N wins** (FT1 to FT20; the API field is still `games`). A draw counts for nobody. If the bot goes down
+  mid-set, the player keeps the front of the queue and the score. After the deciding game the bot stays 10 s, then leaves.
+- **Bot key:** derived, `sha256("custom-queue:" + CLOUDFLARE_API_TOKEN)` cut to 48, in both the deploy and the run.
+- **Data:** `data/custom/` on stats-data, apart from the main stats. Each game keeps `cs` (settings) and `ft` (first to).
+  privacy.py treats `CPU_vs_` folders as the bot's. The page shows games, replays and each set's settings (with "Use
+  settings"); no win rates, versions or opponent tables.
+- **UI:** nothing appears or disappears; controls are greyed out with a reason. Presets: built-in "Ranmaru" plus the
+  player's own (saved in the browser).

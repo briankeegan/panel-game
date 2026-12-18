@@ -691,6 +691,10 @@ html.set-custom { --set-accent: #0f8a7e; }
 html.set-custom .gs h1 { color: var(--set-accent); }
 html.set-custom #sec-podium, html.set-custom #sec-last, html.set-custom .gs-now { display: none; }
 .cq { gap: 12px; }
+.cq-how { margin: 0; padding: 0; list-style: none; counter-reset: cq; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.4; }
+.cq-how li { counter-increment: cq; display: grid; grid-template-columns: 20px 1fr; gap: 8px; align-items: start; }
+.cq-how li::before { content: counter(cq); flex: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 11.5px; font-weight: 700; color: var(--set-accent); border: 1.5px solid var(--set-accent); }
+.cq-how b { color: var(--color-fg); font-weight: 600; }
 .cq-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding-right: 44px; }   /* (the card's link button sits top right) */
 .cq-pill { font-size: var(--cds-font-size-caption); padding: 3px 10px; border-radius: 999px; border: 1px solid var(--color-border-line); color: var(--color-fg-muted); white-space: nowrap; }
 .cq-pill::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; background: color-mix(in srgb, var(--color-fg) 30%, transparent); }
@@ -764,11 +768,16 @@ html.set-custom #sec-podium, html.set-custom #sec-last, html.set-custom .gs-now 
        queue service (worker/custom-queue); the form's options come from its settings list, so a new option needs no change here. -->
   <section class="gs-card cq" id="sec-queue" hidden aria-labelledby="cq-h">
     <div class="cq-top"><h2 id="cq-h">Play the custom bot</h2><span class="cq-pill" id="cq-bot" role="status">…</span></div>
-    <p class="gs-note">Join the queue with your in-game name, pick how it plays and how many games. When it is your turn, challenge <b>CPU_BRAMP_CUSTOM</b> in the lobby within a minute.</p>
+    <ol class="cq-how" aria-label="How it works">
+      <li><span><b>Be in the lobby</b> in Panel Attack. Only players who are there can join.</span></li>
+      <li><span><b>Pick your name</b>, how it plays and how many games, then join.</span></li>
+      <li><span><b>On your turn</b>, the bot comes into the lobby as <b>CPU_vs_</b>&#8203;your name. Challenge it within 1 minute.</span></li>
+      <li><span><b>Play your games.</b> Then the next player is up.</span></li>
+    </ol>
     <div class="cq-now" id="cq-now" aria-live="polite"></div>
     <form class="cq-form" id="cq-form" autocomplete="off" novalidate>
       <div class="cq-row">
-        <label class="cq-f cq-name"><span>Your in-game name</span><input id="cq-name" name="name" maxlength="16" required spellcheck="false" autocapitalize="off" list="cq-lobby" placeholder="e.g. Mako" aria-describedby="cq-name-hint"><datalist id="cq-lobby"></datalist><small id="cq-name-hint">Part of your name works too (3+ letters).</small></label>
+        <label class="cq-f cq-name"><span>You</span><select id="cq-name" name="name" required aria-describedby="cq-name-hint"><option value="">Pick your name…</option></select><small id="cq-name-hint">Everyone in the lobby right now. Not there? Join the lobby; the list updates every minute.</small></label>
         <label class="cq-f cq-games"><span>Games</span><span class="cq-step"><button type="button" data-d="-1" aria-label="One game fewer">−</button><input id="cq-games" type="number" inputmode="numeric" min="1" max="20" value="5" aria-label="Games"><button type="button" data-d="1" aria-label="One game more">+</button></span></label>
       </div>
       <div class="cq-presets" id="cq-presets"></div>
@@ -3085,12 +3094,12 @@ function projectPlan(G, seq, cursor) {
   })();
   // THE SETS: each bot's own name and where it plays (each its own address: / is Ranmaru's page, /chaos/ the chaos bot's). Every string
   // on the page says "Ranmaru" (it was the only bot); on another set the page's words are rewritten to that bot's name as they appear.
-  const SETS = { ranmaru: { bot: 'Ranmaru', where: 'panelattack.com' }, chaos: { bot: 'Chaos', where: 'the chaos server' }, custom: { bot: 'The custom bot', where: 'panelattack.com' } };
+  const SETS = { ranmaru: { bot: 'Ranmaru', where: 'panelattack.com' }, chaos: { bot: 'Chaos', where: 'the chaos server' }, custom: { bot: 'Custom', where: 'panelattack.com', title: 'Custom games on panelattack.com' } };
   (() => {
     const S = SETS[dash.set] || { bot: dash.set, where: '' };
     if (dash.set === 'ranmaru') return;
     $('gs-setname').textContent = S.bot; $('gs-setname').hidden = false; $('gs-setbar').hidden = false;
-    $('gs-title').textContent = S.bot + (S.where ? ' on ' + S.where : '');
+    $('gs-title').textContent = S.title || (S.bot + (S.where ? ' on ' + S.where : ''));
     document.title = S.bot + ' stats';
     // (the custom bot's queue keeps its own words: its built-in preset is "Ranmaru default", as it is)
     const sw = { contains: (n) => $('gs-setbar').contains(n) || $('sec-queue').contains(n) }, ATTR = ['title', 'aria-label', 'placeholder'];
@@ -3287,7 +3296,9 @@ function projectPlan(G, seq, cursor) {
 // Kept in this browser only (localStorage): your name, your games, your presets and which one is your default.
 (function () {
   if (!window.dash || dash.set !== 'custom') return;
-  const Q = 'https://bramp-custom-queue.bramp-games.workers.dev', BOT = 'CPU_BRAMP_CUSTOM', $ = (id) => document.getElementById(id);
+  const Q = 'https://bramp-custom-queue.bramp-games.workers.dev', $ = (id) => document.getElementById(id);
+  // the bot's name while it plays someone: CPU_vs_ and 9 letters of their name (the same rule as the queue and the bot)
+  const botName = (n) => 'CPU_vs_' + String(n || '').replace(/[^A-Za-z0-9_]/g, '').slice(0, 9);
   const sec = $('sec-queue'); if (!sec) return; sec.hidden = false;
   const store = { get(k, d) { try { const v = localStorage.getItem('cq.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
                   set(k, v) { try { localStorage.setItem('cq.' + k, JSON.stringify(v)); } catch (e) {} } };
@@ -3333,51 +3344,66 @@ function projectPlan(G, seq, cursor) {
   function getForm() { const g = {}; $('cq-settings').querySelectorAll('[data-key]').forEach((el) => { g[el.dataset.key] = el.type === 'checkbox' ? el.checked : el.type === 'range' || el.type === 'number' ? Number(el.value) : el.value; }); return clean(g); }
   function setForm(st) { const v = clean(st); $('cq-settings').querySelectorAll('[data-key]').forEach((el) => { const x = v[el.dataset.key]; if (el.type === 'checkbox') el.checked = !!x; else el.value = x; if (el._out) el._out.textContent = x; }); }
 
-  // ---------- presets: built-in (the defaults) and yours (this browser). Picking one fills the form; the form shows when it differs.
-  const BUILTIN = 'Ranmaru default';
-  let current = BUILTIN;
+  // ---------- presets: built-in ("Ranmaru": the defaults) and yours (this browser).
+  // The picker always says what the form holds: the preset it matches, else "Custom (not saved)". Choosing a preset fills the form.
+  // Buttons only for what makes sense right now: unsaved settings can be saved as a preset (or update the one of yours they came
+  // from); one of yours can be renamed or deleted; any preset can be made the one this page opens with.
+  const BUILTIN = 'Ranmaru', UNSAVED = '\u0000unsaved';
+  let base = BUILTIN;   // the preset the form last came from (what "Update" overwrites)
   const mine = () => store.get('presets', {});
   const presetValue = (name) => name === BUILTIN ? defaults() : clean(mine()[name]);
-  const isDirty = () => JSON.stringify(getForm()) !== JSON.stringify(presetValue(current));
+  const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  function matching() {   // the preset the form holds now: the one it came from if still equal, else any equal one
+    const f = getForm(), m = mine();
+    if ((base === BUILTIN || base in m) && eq(f, presetValue(base))) return base;
+    if (eq(f, defaults())) return BUILTIN;
+    return Object.keys(m).sort().find((n) => eq(f, clean(m[n]))) || UNSAVED;
+  }
   function drawPresets() {
-    const p = $('cq-presets'), m = mine(), names = Object.keys(m).sort((a, b) => a.localeCompare(b)), def = store.get('default', BUILTIN), d = isDirty();
-    if (current !== BUILTIN && !(current in m)) current = BUILTIN;
+    const p = $('cq-presets'), m = mine(), names = Object.keys(m).sort((a, b) => a.localeCompare(b)), def = store.get('default', BUILTIN);
+    if (base !== BUILTIN && !(base in m)) base = BUILTIN;
+    const sel0 = matching(); if (sel0 !== UNSAVED) base = sel0;   // (the form is that preset now: changes from here are changes to it)
     p.innerHTML = '<span>Preset</span>';
     const sel = document.createElement('select'); sel.setAttribute('aria-label', 'Preset');
-    const g1 = document.createElement('optgroup'); g1.label = 'Built in'; g1.append(new Option(BUILTIN + (def === BUILTIN ? ' ★' : ''), BUILTIN)); sel.append(g1);
-    if (names.length) { const g2 = document.createElement('optgroup'); g2.label = 'Yours (this browser)'; names.forEach((n) => g2.append(new Option(n + (def === n ? ' ★' : ''), n))); sel.append(g2); }
-    sel.value = current; sel.addEventListener('change', () => { if (isDirty() && !confirm('Drop your unsaved changes?')) { sel.value = current; return; } current = sel.value; setForm(presetValue(current)); drawPresets(); });
+    const tag = (n) => n + (def === n ? ' (default)' : '');
+    if (sel0 === UNSAVED) sel.append(new Option('Custom (not saved)', UNSAVED));
+    sel.append(new Option(tag(BUILTIN), BUILTIN));
+    if (names.length) { const g = document.createElement('optgroup'); g.label = 'Yours (this browser)'; names.forEach((n) => g.append(new Option(tag(n), n))); sel.append(g); }
+    sel.value = sel0;
+    sel.addEventListener('change', () => {
+      if (sel.value === UNSAVED) return;
+      if (sel0 === UNSAVED && !confirm('Your settings are not saved. Switch to "' + sel.value + '" anyway?')) { sel.value = sel0; return; }
+      base = sel.value; setForm(presetValue(base)); drawPresets();
+    });
     p.append(sel);
-    if (d) { const s = document.createElement('span'); s.className = 'cq-dirty'; s.textContent = '• changed'; p.append(s); }
     const btn = (t, f, title) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'cq-btn sm'; b.textContent = t; if (title) b.title = title; b.addEventListener('click', f); p.append(b); };
-    if (d && current !== BUILTIN) btn('Save', () => { const m2 = mine(); m2[current] = getForm(); store.set('presets', m2); say('Saved "' + current + '".', 'ok'); drawPresets(); });
-    btn(d || current === BUILTIN ? 'Save as…' : 'Duplicate…', () => {
-      let n = (prompt('Name this preset:', current === BUILTIN ? 'My preset' : current + ' copy') || '').trim().slice(0, 40); if (!n) return;
-      if (n === BUILTIN) { alert('That name is the built-in one: pick another.'); return; }
-      const m2 = mine(); if (m2[n] && !confirm('Replace your preset "' + n + '"?')) return;
-      m2[n] = getForm(); store.set('presets', m2); current = n; say('Saved "' + n + '".', 'ok'); drawPresets(); });
-    if (d) btn('Undo changes', () => { setForm(presetValue(current)); drawPresets(); });
-    if (current !== BUILTIN) {
-      btn('Rename…', () => { const n = (prompt('New name:', current) || '').trim().slice(0, 40); if (!n || n === current) return; const m2 = mine(); if (n === BUILTIN || (m2[n] && !confirm('Replace your preset "' + n + '"?'))) return; m2[n] = m2[current]; delete m2[current]; store.set('presets', m2); if (store.get('default', BUILTIN) === current) store.set('default', n); current = n; drawPresets(); });
-      btn('Delete', () => { if (!confirm('Delete your preset "' + current + '"?')) return; const m2 = mine(); delete m2[current]; store.set('presets', m2); if (store.get('default', BUILTIN) === current) store.set('default', BUILTIN); current = BUILTIN; setForm(defaults()); say('Deleted.', 'ok'); drawPresets(); });
+    if (sel0 === UNSAVED) {
+      btn('Save as preset…', () => {
+        const n = (prompt('Name this preset:', '') || '').trim().slice(0, 40); if (!n) return;
+        if (n.toLowerCase() === BUILTIN.toLowerCase()) { alert('"' + BUILTIN + '" is the built-in preset: pick another name.'); return; }
+        const m2 = mine(); if (m2[n] && !confirm('You already have "' + n + '". Replace it?')) return;
+        m2[n] = getForm(); store.set('presets', m2); base = n; say('Saved "' + n + '".', 'ok'); drawPresets(); });
+      if (base !== BUILTIN) btn('Update "' + base + '"', () => { const m2 = mine(); m2[base] = getForm(); store.set('presets', m2); say('Updated "' + base + '".', 'ok'); drawPresets(); }, 'Save these settings over your preset');
+    } else if (sel0 !== BUILTIN) {
+      btn('Rename…', () => { const n = (prompt('New name for "' + sel0 + '":', sel0) || '').trim().slice(0, 40); if (!n || n === sel0) return;
+        if (n.toLowerCase() === BUILTIN.toLowerCase()) { alert('"' + BUILTIN + '" is the built-in preset: pick another name.'); return; }
+        const m2 = mine(); if (m2[n] && !confirm('You already have "' + n + '". Replace it?')) return;
+        m2[n] = m2[sel0]; delete m2[sel0]; store.set('presets', m2); if (def === sel0) store.set('default', n); base = n; drawPresets(); });
+      btn('Delete', () => { if (!confirm('Delete your preset "' + sel0 + '"?')) return; const m2 = mine(); delete m2[sel0]; store.set('presets', m2);
+        if (def === sel0) store.set('default', BUILTIN); base = BUILTIN; say('Deleted "' + sel0 + '". The settings are still in the form.', 'ok'); drawPresets(); });
     }
-    if (def !== current) btn('★ Make default', () => { store.set('default', current); say('"' + current + '" opens first next time.', 'ok'); drawPresets(); }, 'The preset this page opens with');
-    btn('Share', async () => {
-      const url = location.origin + location.pathname + '#preset=' + encodeURIComponent(btoa(JSON.stringify(getForm())));
-      try { await navigator.clipboard.writeText(url); say('Link copied: whoever opens it gets these settings.', 'ok'); } catch (e) { prompt('Copy this link:', url); }
-    }, 'A link with these settings');
-    if (d || current !== BUILTIN) btn('Reset to default', () => { setForm(defaults()); current = BUILTIN; drawPresets(); }, 'Back to ' + BUILTIN);
+    if (sel0 !== UNSAVED && def !== sel0) btn('Make default', () => { store.set('default', sel0); say('"' + sel0 + '" is what this page opens with.', 'ok'); drawPresets(); }, 'The preset this page opens with');
   }
   let dirtyT = 0; function dirty() { clearTimeout(dirtyT); dirtyT = setTimeout(drawPresets, 120); }
-  window.__cqUse = (st) => { if (!schema) return; setForm(st || {}); current = BUILTIN; drawPresets(); say('Settings from that game are in the form: join with them, or save them as a preset.', 'ok'); $('sec-queue').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  window.__cqUse = (st) => { if (!schema) return; setForm(st || {}); drawPresets(); say('Settings from that game are in the form: join with them, or save them as a preset.', 'ok'); $('sec-queue').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
 
   // ---------- messages, the form's own fields
   function say(t, kind) { const m = $('cq-msg'); m.textContent = t || ''; m.className = 'cq-msg' + (kind ? ' ' + kind : ''); }
   const nameEl = $('cq-name'), gamesEl = $('cq-games');
-  nameEl.value = store.get('name', ''); gamesEl.value = store.get('games', 5);
+  gamesEl.value = store.get('games', 5);
   document.querySelectorAll('.cq-step button').forEach((b) => b.addEventListener('click', () => { gamesEl.value = Math.max(1, Math.min(20, (Number(gamesEl.value) || 1) + Number(b.dataset.d))); store.set('games', Number(gamesEl.value)); }));
   gamesEl.addEventListener('change', () => { gamesEl.value = Math.max(1, Math.min(20, Math.round(Number(gamesEl.value) || 1))); store.set('games', Number(gamesEl.value)); });
-  nameEl.addEventListener('input', () => { nameEl.removeAttribute('aria-invalid'); draw(); });
+  nameEl.addEventListener('change', () => { nameEl.removeAttribute('aria-invalid'); if (myName()) store.set('name', myName()); draw(); });
   const myName = () => nameEl.value.trim();
   const myEntry = () => S && S.queue.find((e) => same(e.name, myName()));
   const myTurn = () => S && S.cur && same(S.cur.name, myName());
@@ -3390,7 +3416,7 @@ function projectPlan(G, seq, cursor) {
   }
   $('cq-form').addEventListener('submit', async (e) => {
     e.preventDefault();
-    const name = myName(); if (!/^[A-Za-z0-9_]{1,16}$/.test(name)) { nameEl.setAttribute('aria-invalid', 'true'); nameEl.focus(); say('Your in-game name: letters, digits and _ (16 at most).', 'err'); return; }
+    const name = myName(); if (!/^[A-Za-z0-9_]{1,16}$/.test(name)) { nameEl.setAttribute('aria-invalid', 'true'); nameEl.focus(); say('Pick your name first.', 'err'); return; }
     const games = Math.max(1, Math.min(20, Math.round(Number(gamesEl.value) || 1)));
     const edit = !!myEntry(), btn = $('cq-join'); btn.disabled = true; say(edit ? 'Updating…' : 'Joining…');
     try {
@@ -3413,7 +3439,7 @@ function projectPlan(G, seq, cursor) {
     const now = Date.now(), skew = now - readAt, me = myName();
     // the bot
     const pill = $('cq-bot'), busy = !!(S.cur || S.queue.length);
-    const bs = S.bot === 'offline' ? (busy ? 'Coming into the lobby…' : 'Waiting for players') : S.bot === 'lobby' ? 'In the lobby' : S.bot === 'staged' ? (busy ? 'Coming into the lobby…' : 'Waiting for players') : 'Playing';
+    const bs = S.bot === 'offline' || S.bot === 'staged' ? (busy ? 'Coming into the lobby…' : 'Not in the lobby: nobody queued') : S.bot === 'lobby' ? 'In the lobby' + (S.botName ? ' as ' + S.botName : '') : 'Playing';
     pill.textContent = failed > 2 ? 'Queue unavailable' : bs; pill.className = 'cq-pill' + (S.bot === 'lobby' ? ' on' : S.bot === 'room' || S.bot === 'playing' ? ' on busy' : '');
     // now
     const nowEl = $('cq-now'), c = S.cur; nowEl.className = 'cq-now';
@@ -3421,14 +3447,14 @@ function projectPlan(G, seq, cursor) {
     else if (!c) {
       nowEl.classList.add('idle');
       nowEl.innerHTML = S.queue.length ? (S.bot === 'lobby' ? 'Getting the next player…' : '<span><b>The bot is coming into the lobby.</b> The first player\'s minute starts once it is there.</span>')
-        : '<span>Nobody is playing. Join below and <b>' + BOT + '</b> comes into the lobby for you.</span>';
+        : '<span>Nobody is playing. Join below and the bot comes into the lobby for you, as <b>CPU_vs_</b> and your name.</span>';
     } else if (c.phase === 'turn') {
       const left = Math.max(0, (c.turnLeft || 0) - skew) / 1000, inLobby = S.bot === 'lobby';
       const mm = Math.floor(left / 60), ss = String(Math.floor(left % 60)).padStart(2, '0');
       nowEl.classList.toggle('mine', same(c.name, me));
       nowEl.innerHTML = '<div class="cq-ring" style="--p:' + (inLobby ? (left / 60).toFixed(3) : 1) + '">' + (inLobby ? mm + ':' + ss : '…') + '</div><div><div class="big">' +
         (same(c.name, me) ? 'Your turn, ' + esc(c.name) + '!' : esc(c.name) + "'s turn") + '</div><div class="sub">' +
-        (inLobby ? 'Challenge <b>' + BOT + '</b> in the lobby now. ' + esc(summary(c.settings)) + ' · ' + c.games + (c.games === 1 ? ' game' : ' games')
+ (inLobby ? 'Challenge <b>' + esc(botName(c.name)) + '</b> in the lobby now. ' + esc(summary(c.settings)) + ' · ' + c.games + (c.games === 1 ? ' game' : ' games')
                  : 'The bot is coming into the lobby; the minute starts once it is there.') + '</div></div>';
     } else {
       nowEl.classList.toggle('mine', same(c.name, me));
@@ -3463,24 +3489,33 @@ function projectPlan(G, seq, cursor) {
     S = j; readAt = Date.now(); failed = 0;
     if (j.schema && (!schema || JSON.stringify(j.schema) !== JSON.stringify(schema))) {
       const keep = schema ? getForm() : null; schema = j.schema; drawSettings();
-      const def = store.get('default', BUILTIN); current = def in mine() || def === BUILTIN ? def : BUILTIN;
-      setForm(keep || presetValue(current));
-      // a shared preset in the address: into the form (Save as… keeps it)
-      const m = /(?:^|[#&])preset=([^&]+)/.exec(location.hash);
-      if (m && !keep) { try { setForm(JSON.parse(atob(decodeURIComponent(m[1])))); current = BUILTIN; say('Shared settings loaded: join with them, or Save as… to keep them.', 'ok'); } catch (e) {} }
+      const def = store.get('default', BUILTIN); base = def in mine() || def === BUILTIN ? def : BUILTIN;
+      setForm(keep || presetValue(base));
       drawPresets();
     }
-    const names = new Set([...(j.lobby || []), ...lobbyGM]); const dl = $('cq-lobby'); dl.replaceChildren(...[...names].filter((n) => n !== BOT && !/^CPU_BRAMP/.test(n)).sort().map((n) => new Option(n)));
+    drawNames(j);
     // you are in the queue: the form shows YOUR entry (its games and settings), once, until you change it
     const e = myEntry();
-    if (e && loadedFor !== e.name.toLowerCase()) { loadedFor = e.name.toLowerCase(); gamesEl.value = e.games; setForm(e.settings); current = BUILTIN; drawPresets(); }
+    if (e && loadedFor !== e.name.toLowerCase()) { loadedFor = e.name.toLowerCase(); gamesEl.value = e.games; setForm(e.settings); drawPresets(); }
     if (!e) loadedFor = null;
     draw();
   }
   let loadedFor = null;
   // who is in the lobby (for the name suggestions): the custom bot only knows while it is logged in, CPU_BRAMP_GM always does
   let lobbyGM = [];
-  async function readGM() { try { const r = await fetch('https://raw.githubusercontent.com/briankeegan/panel-game/bot-status/status/live-ranmaru.json', { cache: 'no-cache' }); const j = await r.json(); const o = j.others || {}; lobbyGM = (Array.isArray(o) ? o : o.players || []).map((p) => p[0]); } catch (e) {} }
+  // THE NAME PICKER: everyone in the lobby now (the custom bot's list while it is logged in, CPU_BRAMP_GM's always), bots left out.
+  // Your pick is kept while you are in the list (and remembered for next time); someone queued stays pickable so they can change or leave.
+  function drawNames(j) {
+    const keep = nameEl.value || store.get('name', '');
+    const names = new Set([...((j && j.lobby) || []), ...lobbyGM, ...(S ? S.queue.map((e) => e.name) : []), ...(S && S.cur ? [S.cur.name] : [])]);
+    const list = [...names].filter((n) => n && !/^CPU_/i.test(n)).sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }));
+    const now = [...nameEl.options].slice(1).map((o) => o.value).join(',');
+    if (now !== list.join(',')) {
+      nameEl.replaceChildren(new Option(list.length ? 'Pick your name…' : 'Nobody in the lobby right now', ''), ...list.map((n) => new Option(n, n)));
+    }
+    if (keep && list.some((n) => n === keep)) nameEl.value = keep;
+  }
+  async function readGM() { try { const r = await fetch('https://raw.githubusercontent.com/briankeegan/panel-game/bot-status/status/live-ranmaru.json', { cache: 'no-cache' }); const j = await r.json(); const o = j.others || {}; lobbyGM = (Array.isArray(o) ? o : o.players || []).map((p) => p[0]); drawNames(S); } catch (e) {} }
   async function read() {
     try { const r = await fetch(Q + '/api/state', { cache: 'no-store' }); if (!r.ok) throw new Error(r.status); take(await r.json()); }
     catch (e) { failed++; draw(); if (!S) { $('cq-now').className = 'cq-now idle'; $('cq-now').textContent = failed > 2 ? 'The queue is not answering right now. It will catch up on its own.' : 'Loading the queue…'; } }

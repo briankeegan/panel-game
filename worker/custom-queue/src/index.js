@@ -44,6 +44,34 @@ const NAME = /^[A-Za-z0-9_]{1,16}$/;
 // (the bot answers challenges by the same rule: bot/customMode.lua M.matches)
 const matches = (entry, name) => { const e = String(entry || '').toLowerCase(), n = String(name || '').toLowerCase(); return !!e && (n === e || (e.length >= 3 && n.includes(e))); };
 
+// THE BOT'S NAME WHILE IT PLAYS SOMEONE: CPU_vs_ and their name (16 at most, the server's limit: 9 letters of it).
+// The bot uses the same rule (bot/customMode.lua M.loginName); the page shows it so the player knows whom to challenge.
+const botName = (entry) => 'CPU_vs_' + String(entry || '').replace(/[^A-Za-z0-9_]/g, '').slice(0, 9);
+
+// NAMES NOBODY SHOULD SEE ON THE PAGE: a short list of slurs and obscenities, matched inside the name after undoing the usual
+// letter swaps (0->o, 1->i, 3->e, 4->a, 5->s, 7->t, 8->b) and dropping _. A name holding one is refused.
+const BAD = ['fuck', 'shit', 'cunt', 'bitch', 'nigg', 'faggot', 'retard', 'whore', 'slut', 'rapist', 'pussy', 'porn', 'nazi', 'hitler', 'kike',
+  'chink', 'tranny', 'twat', 'wank', 'jizz', 'killyourself', 'pedo', 'molest', 'incest', 'kkk', 'asshole', 'motherf', 'penis', 'vagina'];
+// (kept to words that are offensive wherever they appear: short ones like "cum" or "spic" sit inside ordinary names -- cucumber, spicy)
+const squash = (n) => String(n || '').toLowerCase().replace(/_/g, '').replace(/[0134578]/g, (c) => ({ 0: 'o', 1: 'i', 3: 'e', 4: 'a', 5: 's', 7: 't', 8: 'b' }[c]));
+const rude = (n) => { const a = squash(n), b = a.replace(/(.)\1+/g, '$1'); return BAD.some((w) => a.includes(w) || b.includes(w)); };
+
+// WHO IS ON THE SERVER: CPU_BRAMP_GM is always in the lobby and lists everyone else (status/live-ranmaru.json, written by
+// dashboard/live_now.sh); the custom bot lists them too while it is logged in. A name joins the queue only when someone by it is
+// on the server now. (Read at most once a minute; when it cannot be read at all, nobody is turned away on its account.)
+const LIVE = 'https://raw.githubusercontent.com/briankeegan/panel-game/bot-status/status/live-ranmaru.json';
+let online = { at: 0, names: null };
+async function onlineNames() {
+  if (Date.now() - online.at < 60_000) return online.names;
+  try {
+    const r = await fetch(LIVE + '?t=' + Math.floor(Date.now() / 60_000), { cf: { cacheTtl: 30 } });
+    const j = await r.json(), o = j && j.others, l = Array.isArray(o) ? o : (o && o.players) || [];
+    // (an old list -- the bot between runs -- says nothing about now)
+    online = { at: Date.now(), names: j && j.at && Date.now() / 1000 - j.at < 900 ? l.map((p) => String(p[0])) : null };
+  } catch (e) { online = { at: Date.now(), names: null }; }
+  return online.names;
+}
+
 const json = (o, status = 200) => new Response(JSON.stringify(o), {
   status, headers: { 'content-type': 'application/json', 'access-control-allow-origin': '*', 'cache-control': 'no-store' } });
 
@@ -124,6 +152,7 @@ export class Queue {
       bot: !this.botUp() ? 'offline' : s.bot.state,   // offline (staged or down) | starting | lobby | room | playing
       ready: Object.keys(s.insts).length > 0 && !!this.activeInst(),
       lobby: this.botUp() ? (s.bot.lobby || []) : [],
+      botName: s.bot && this.botUp() && s.bot.name ? s.bot.name : null,   // the custom bot's name right now (CPU_vs_...)
     };
   }
 
@@ -161,14 +190,20 @@ export class Queue {
     const games = Math.round(Number(b.games));
     if (!(games >= 1 && games <= MAX_GAMES)) return json({ error: '1 to ' + MAX_GAMES + ' games.' }, 400);
     const settings = settingsOf(b.settings);
+    if (rude(name)) return json({ error: 'Pick another name.' }, 400);
     if (p === '/api/join') {
       if ((s.cur && has(s.cur.name)) || s.queue.some((e) => has(e.name))) return json({ error: name + ' is already in the queue.' }, 400);
+      // only a player who is on the server now (the custom bot's lobby list, or CPU_BRAMP_GM's)
+      // (the Worker variable ONLINE_CHECK=0 turns this off: the local test, which has no real lobby)
+      const gm = this.env.ONLINE_CHECK === '0' ? null : await onlineNames(), mineL = this.env.ONLINE_CHECK === '0' ? [] : this.botUp() ? (s.bot.lobby || []) : [];
+      if (gm || mineL.length) {
+        const all = [...(gm || []), ...mineL];
+        if (!all.some((n) => matches(name, n))) return json({ error: 'Nobody called ' + name + ' is in the lobby right now. Go to the Panel Attack lobby first, then join.' }, 400);
+      }
       if (s.queue.length >= MAX_QUEUE) return json({ error: 'The queue is full (' + MAX_QUEUE + '). Try again soon.' }, 400);
       s.queue.push({ name, settings, games, joined: Date.now() });
       const lobby = this.botUp() ? (s.bot.lobby || []) : null;
-      const seen = lobby && lobby.filter((n) => matches(name, n));
-      const warn = lobby && !seen.length ? name + ' is not in the lobby right now.' : null;
-      return json({ ...this.view(), warn });
+      return json({ ...this.view(), warn: null });
     }
     if (p === '/api/edit') {
       const e = s.queue.find((x) => has(x.name));
@@ -191,13 +226,15 @@ export class Queue {
     const evs = (Array.isArray(b.events) ? b.events : []).filter((ev) => Number(ev.seq) > me.seen).sort((x, y) => x.seq - y.seq);
     if (evs.length) me.seen = Number(evs[evs.length - 1].seq);
     if (active) {
-      s.bot = { state: String(b.state || 'offline'), at: now, lobby: Array.isArray(b.lobby) ? b.lobby.slice(0, 80).map(String) : [] };
+      s.bot = { state: String(b.state || 'offline'), at: now, name: b.name ? String(b.name).slice(0, 16) : null, lobby: Array.isArray(b.lobby) ? b.lobby.slice(0, 80).map(String) : [] };
       for (const ev of evs) this.event(ev, inst);
       this.tick();
     }
     const busy = !!(s.cur || s.queue.length);
     return json({
       online: active && (busy || !!(s.idleSince && now - s.idleSince < GRACE_MS)),
+      // whom the bot is for next (its name while logged in: CPU_vs_ + this): the player playing, else the front of the queue
+      next: s.cur ? s.cur.name : (s.queue[0] ? s.queue[0].name : null),
       seen: me.seen,                         // the last event taken: the bot drops everything up to it
       retire: !active,                       // an older instance: finish what it is doing and leave
       serve: active && s.cur ? { name: s.cur.name, settings: s.cur.settings, games: s.cur.games, played: s.cur.played, phase: s.cur.phase } : null,

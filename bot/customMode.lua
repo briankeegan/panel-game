@@ -114,7 +114,7 @@ function M.tick(bot)
     if inIt then
       if inIt ~= want then print("custom: " .. want .. " is " .. inIt .. " in the game") end
       serving = want; target = math.max(1, tonumber(s.games) or 1); pw = tonumber(s.pw) or 0; bw = tonumber(s.bw) or 0
-      apply(bot, s.settings); event({ type = "accepted", name = serving })
+      apply(bot, s.settings); print(string.format("custom set: first to %d, at %d-%d", target, pw, bw)); event({ type = "accepted", name = serving })
     else print("custom: in a room with someone not at the front of the queue: leaving"); bot:leaveRoom() end
   end
   -- they left the room (or the idle limit sent the bot out) before their games were played

@@ -975,43 +975,44 @@ tr.gs-flash > td { animation: gsflash 2.4s ease-out; }
   <nav class="gs-setbar" id="gs-setbar" aria-label="Which bot" hidden><span class="gs-setname" id="gs-setname" hidden></span><span class="gs-switch" id="gs-switch"><a href="/" data-s="ranmaru">Ranmaru</a><a href="/custom/" data-s="custom">Custom bot</a></span></nav>
   <!-- THE CUSTOM BOT'S QUEUE (only on /custom/; docs/CUSTOM_BOT_PLAN.md). Everything is drawn by the script "CUSTOM QUEUE" below, from the
        queue service (worker/custom-queue); the form's options come from its settings list, so a new option needs no change here. -->
-  <details class="gs-card gs-collapse cq" id="sec-queue" hidden open>
-    <summary><h2 id="cq-h">Play the custom bot</h2><span class="cq-pill" id="cq-bot" role="status">…</span></summary>
+  <!-- THE CUSTOM BOT (only on /custom/; docs/CUSTOM_BOT_PLAN.md), three cards in the order you use them: what it is, how it plays (the
+       settings: the script "HOW IT PLAYS", from the queue service's /api/settings), and the queue (who is on now, joining, the line). -->
+  <details class="gs-card gs-collapse cq" id="sec-about" hidden open>
+    <summary><h2>About the custom bot</h2></summary>
     <div class="cq-in">
-    <details class="cq-part" data-part="how" open><summary class="cq-step-h">How it works</summary>
     <ol class="cq-how" aria-label="How it works">
       <li><span><b>Be in the lobby</b> in Panel Attack. Only players who are there can join.</span></li>
       <li><span><b>Pick your name</b>, how it plays and the set: first to 5 wins, first to 10, up to 20. Then join.</span></li>
       <li><span><b>On your turn</b>, <b>CPU_vs_</b>&#8203;your name challenges you. Accept within 1 minute.</span></li>
       <li><span><b>Play your set.</b> It ends when you or the bot reaches that many wins. Then the next player is up.</span></li>
-    </ol></details>
-    <div class="cq-around" id="cq-around" aria-label="Who is on the server now"><span class="cq-dot" aria-hidden="true"></span><span id="cq-around-t">Looking at the lobby…</span></div>
+    </ol>
+    </div>
+  </details>
+  <details class="gs-card gs-collapse cq" id="sec-howplays" hidden open>
+    <summary><h2>How it plays</h2><span class="gs-count" id="cqs-head"></span></summary>
+    <div class="cq-in"><div id="cq-settings" class="cqs"><p class="gs-note">Loading the settings…</p></div></div>
+  </details>
+  <details class="gs-card gs-collapse cq" id="sec-queue" hidden open>
+    <summary><h2 id="cq-h">Queue</h2><span class="cq-pill" id="cq-bot" role="status">…</span></summary>
+    <div class="cq-in">
     <div class="cq-now" id="cq-now" aria-live="polite"></div>
+    <div class="cq-around" id="cq-around" aria-label="Who is on the server now"><span class="cq-dot" aria-hidden="true"></span><span id="cq-around-t">Looking at the lobby…</span></div>
+    <form class="cq-form" id="cq-form" autocomplete="off" novalidate>
+      <fieldset class="cq-box"><legend>Join</legend>
+      <div class="cq-row">
+        <label class="cq-f cq-name"><span>Your name</span><select id="cq-name" name="name" required aria-describedby="cq-name-hint"><option value="">Pick your name…</option></select><small id="cq-name-hint">Everyone in the lobby right now. Not there? Join the lobby; the list updates within seconds.</small></label>
+        <label class="cq-f cq-games"><span>First to</span><span class="cq-step"><button type="button" data-d="-1" aria-label="One win fewer">−</button><input id="cq-games" type="number" inputmode="numeric" min="1" max="20" value="5" aria-label="First to how many wins"><button type="button" data-d="1" aria-label="One win more">+</button></span><small>wins. FT5 = whoever wins 5 games first.</small></label>
+      </div>
+        <p class="cq-plays">Plays: <b id="cq-plays">Ranmaru</b> · <a href="#sec-howplays" id="cq-plays-go">Change how it plays ↑</a></p>
+        <div class="cq-actions"><button type="submit" class="cq-btn cq-primary" id="cq-join">Join the queue</button><button type="button" class="cq-btn" id="cq-leave" disabled title="You are not in the queue">Leave</button></div>
+        <p class="cq-msg" id="cq-msg" role="status" aria-live="polite"></p>
+      </fieldset>
+    </form>
     <div class="cq-lists">
       <details class="cq-part" data-part="queue" open><summary class="cq-h3">Queue <span id="cq-count"></span></summary><ol class="cq-queue" id="cq-queue"></ol></details>
       <details class="cq-part" data-part="recent" open><summary class="cq-h3">Recent</summary><ul class="cq-recent" id="cq-recent"></ul></details>
     </div>
     </div>
-  </details>
-  <!-- HOW IT PLAYS: the settings a player joins with. Drawn by the script "HOW IT PLAYS" from the queue service's /api/settings: Gambit's
-       settings (copied from GameCreator), its presets, and worker/custom-queue/ui.json (the words, the dials, the sections, the pictures). -->
-  <details class="gs-card gs-collapse cq" id="sec-howplays" hidden open>
-    <summary><h2>Join the queue</h2><span class="gs-count" id="cqs-head"></span></summary>
-    <form class="cq-in cq-form" id="cq-form" autocomplete="off" novalidate>
-      <details class="cq-part" data-part="you" open><summary class="cq-step-h"><span>1</span>You</summary>
-      <div class="cq-row">
-        <label class="cq-f cq-name"><span>Your name</span><select id="cq-name" name="name" required aria-describedby="cq-name-hint"><option value="">Pick your name…</option></select><small id="cq-name-hint">Everyone in the lobby right now. Not there? Join the lobby; the list updates within seconds.</small></label>
-        <label class="cq-f cq-games"><span>First to</span><span class="cq-step"><button type="button" data-d="-1" aria-label="One win fewer">−</button><input id="cq-games" type="number" inputmode="numeric" min="1" max="20" value="5" aria-label="First to how many wins"><button type="button" data-d="1" aria-label="One win more">+</button></span><small>wins. FT5 = whoever wins 5 games first.</small></label>
-      </div></details>
-      <details class="cq-part" data-part="plays" open><summary class="cq-step-h"><span>2</span>How it plays</summary>
-      <div id="cq-settings" class="cqs"><p class="gs-note">Loading the settings…</p></div></details>
-      <!-- (the join bar stays at the bottom of the screen while this card is in view: what you join with, and the buttons) -->
-      <div class="cq-bar">
-        <div class="cq-bar-what"><span class="cq-step-n">3</span><span><b id="cq-bar-who">Pick your name</b> · <span id="cq-bar-ft">FT5</span> · <b id="cq-plays">Ranmaru</b></span></div>
-        <div class="cq-actions"><button type="submit" class="cq-btn cq-primary" id="cq-join">Join the queue</button><button type="button" class="cq-btn" id="cq-leave" disabled title="You are not in the queue">Leave</button></div>
-        <p class="cq-msg" id="cq-msg" role="status" aria-live="polite"></p>
-      </div>
-    </form>
   </details>
   <section class="gs-card pod-card" id="sec-podium"><div class="lb-head"><h2>Leaderboard</h2><div class="lb-tabs" id="lb-tabs" role="tablist"><button type="button" data-p="week" role="tab">This week</button><button type="button" data-p="last" role="tab">Last week</button><button type="button" data-p="all" role="tab">All time</button></div><div class="lb-tabs" id="lb-lv" role="tablist" aria-label="Level" hidden></div><button type="button" class="lb-more" id="lb-more" aria-expanded="false">Show top 3 &amp; details ▾</button></div><p class="gs-note" id="lb-note"></p><div class="lb-grid" id="lb"></div></section>
   <section class="gs-card pod-card" id="sec-last"><h2>Last kill</h2><p class="gs-note" id="last-lv">Level 10 v 10</p><button type="button" class="pod-kill" id="pod-last"></button></section>
@@ -3354,7 +3355,7 @@ function projectPlan(G, seq, cursor) {
     $('gs-title').textContent = S.title || (S.bot + (S.where ? ' on ' + S.where : ''));
     document.title = S.bot + ' stats';
     // (the custom bot's queue keeps its own words: its built-in preset is "Ranmaru default", as it is)
-    const sw = { contains: (n) => $('gs-setbar').contains(n) || $('sec-queue').contains(n) || $('sec-howplays').contains(n) }, ATTR = ['title', 'aria-label', 'placeholder'];
+    const sw = { contains: (n) => $('gs-setbar').contains(n) || $('sec-queue').contains(n) || $('sec-howplays').contains(n) || $('sec-about').contains(n) }, ATTR = ['title', 'aria-label', 'placeholder'];
     const fix = (root) => {
       if (root.nodeType === 3) { if (root.nodeValue.includes('Ranmaru') && !sw.contains(root)) root.nodeValue = root.nodeValue.replace(/Ranmaru/g, S.bot); return; }
       if (root.nodeType !== 1 || sw.contains(root)) return;
@@ -3562,7 +3563,7 @@ function projectPlan(G, seq, cursor) {
   // the queue's Level: key, type, range, default = Ranmaru), the presets, and ui (worker/custom-queue/ui.json: plain words, the
   // Basic controls, the dials, the Advanced sections and their pictures). A setting ui does not place shows in Expert, in its own
   // words: a new setting never needs this page changed. A player's settings travel as only what differs from Ranmaru.
-  const HP = $('sec-howplays'); if (HP) HP.hidden = false;
+  const HP = $('sec-howplays'); if (HP) HP.hidden = false; if ($('sec-about')) $('sec-about').hidden = false;
   let V = {};                 // every setting's value now
   const OPEN = new Set(store.get('open', ['basic']));   // which sections are open (kept in this browser)
   const keepOpen = () => store.set('open', [...OPEN]);
@@ -3888,6 +3889,7 @@ function projectPlan(G, seq, cursor) {
       const e = myEntry(); if (e) { setForm(e.settings); loadedFor = e.name.toLowerCase(); }
     } catch (err) { $('cq-settings').innerHTML = '<p class="gs-note">The settings did not load. They load again on their own.</p>'; schema = null; }
   }
+  $('cq-plays-go').addEventListener('click', (e) => { e.preventDefault(); HP.open = true; HP.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   window.__cqSum = (st) => schema ? summary(st) : null;
   // "Use these" in the games table: the settings go into the form, and the form comes into view, flashing, so it is plain what changed
   window.__cqUse = (st) => { if (!schema) return; const lv = V.level; setForm(st || {}); if (!(st && st.level)) { V.level = lv; drawSettings(); } say('Settings from that game are in the form: join with them, or save them as a preset.', 'ok');
@@ -3985,8 +3987,6 @@ function projectPlan(G, seq, cursor) {
       const body = (r.kind === 'done' || r.kind === 'left') && r.name ? '<a href="' + setLink(r.name, r.t) + '" title="See this set\'s games">' + esc(txt) + '</a>' : esc(txt);
       li.innerHTML = '<span aria-hidden="true">' + (ICON[r.kind] || '•') + '</span><span>' + body + '</span><time>' + ago(r.t) + '</time>'; ul.append(li); });
     drawAround();
-    // the join bar: who joins, first to what, playing how
-    $('cq-bar-who').textContent = myName() || 'Pick your name'; $('cq-bar-ft').textContent = 'FT' + (Number(gamesEl.value) || 5);
     // the form: join, or update your waiting entry
     const e = myEntry(); $('cq-join').textContent = e ? 'Update my entry' : 'Join the queue';
     { const l = myLeavable(); $('cq-leave').disabled = !l; $('cq-leave').title = l ? '' : 'You are not in the queue'; }

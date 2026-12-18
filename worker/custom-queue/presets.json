@@ -123,7 +123,7 @@
     },
     {
       "key": "chain_master",
-      "label": "Chain master",
+      "label": "Chain builder",
       "help": "Big chains all game: 10 or longer first, then 8, 6, 4, with up to 30 seconds to build each.",
       "settings": {
         "mode": "big chain",

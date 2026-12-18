@@ -1614,7 +1614,8 @@ tr.gs-flash > td { animation: gsflash 2.4s ease-out; }
         const s = out[out.length - 1], last = s && s.games[s.games.length - 1];
         const near = last && (g.at && last.at ? playedMs(last) - new Date(g.at).getTime() <= 600e3 : g.date === last.date);
         // (the custom bot's games carry their real set, cset: one queue set, whatever the gap; only games without it are guessed)
-        const same = last && (g.cset || last.cset ? g.cset === last.cset : last.opp === g.opp && last.bot === g.bot && near);
+        const same = last && (g.cset || last.cset ? g.cset === last.cset : last.opp === g.opp && last.bot === g.bot && near
+          && (last.ft || 0) === (g.ft || 0) && JSON.stringify(last.cs || null) === JSON.stringify(g.cs || null));   // (a guess never joins two first-tos or two settings)
         if (s && same) s.games.push(g); else out.push({ games: [g] });
       });
       return out; };

@@ -44,16 +44,51 @@
      "switch_min": 0,
      "switch_max": 0,
      "band_3_style": "none",
-     "opener_on": true
+     "opener_on": true,
+     "bigchain_fire_by": 600,
+     "no_two_chains": true,
+     "finish_aim_5": "combo==6",
+     "bigchain_aim_3": "none",
+     "bigchain_aim_1": "chain>=8",
+     "bigchain_aim_2": "chain>=4",
+     "finish_aim_6": "combo==4",
+     "finish_aim_4": "combo==5",
+     "finish_aim_1": "combo==8",
+     "bigchain_aim_5": "none",
+     "finish_aim_2": "combo==9",
+     "finish_aim_3": "combo==10",
+     "bigchain_aim_6": "none",
+     "band_3_from": 0,
+     "chain_under_garbage": 5,
+     "bigchain_aim_4": "none"
     }
    },
    {
     "key": "bigchain",
     "label": "Big garbage",
-    "help": "Long chains all game.",
+    "help": "Big chains all game: 8 or longer, else 6.",
     "set": {
      "mode": "big chain",
-     "opener_on": true
+     "opener_on": true,
+     "bigchain_aim_1": "chain>=8",
+     "bigchain_aim_2": "chain>=6",
+     "bigchain_aim_3": "none",
+     "bigchain_aim_4": "none",
+     "bigchain_aim_5": "none",
+     "bigchain_aim_6": "none",
+     "bigchain_fire_by": 1200,
+     "no_two_chains": true,
+     "finish_aim_5": "combo==6",
+     "switch_max": 0,
+     "finish_aim_6": "combo==4",
+     "finish_aim_4": "combo==5",
+     "finish_aim_1": "combo==8",
+     "finish_aim_2": "combo==9",
+     "band_3_style": "none",
+     "finish_aim_3": "combo==10",
+     "switch_min": 0,
+     "band_3_from": 0,
+     "chain_under_garbage": 5
     }
    },
    {
@@ -70,7 +105,18 @@
      "finish_aim_6": "none",
      "opener_on": false,
      "chain_under_garbage": 2,
-     "no_two_chains": true
+     "no_two_chains": true,
+     "bigchain_fire_by": 600,
+     "bigchain_aim_3": "none",
+     "switch_max": 0,
+     "bigchain_aim_1": "chain>=8",
+     "bigchain_aim_2": "chain>=4",
+     "bigchain_aim_5": "none",
+     "band_3_style": "none",
+     "bigchain_aim_6": "none",
+     "switch_min": 0,
+     "band_3_from": 0,
+     "bigchain_aim_4": "none"
     }
    },
    {
@@ -83,7 +129,22 @@
      "switch_max": 30,
      "band_3_style": "big chain",
      "band_3_from": 0,
-     "opener_on": true
+     "opener_on": true,
+     "bigchain_fire_by": 600,
+     "no_two_chains": true,
+     "finish_aim_5": "combo==6",
+     "bigchain_aim_3": "none",
+     "bigchain_aim_1": "chain>=8",
+     "bigchain_aim_2": "chain>=4",
+     "finish_aim_6": "combo==4",
+     "finish_aim_4": "combo==5",
+     "finish_aim_1": "combo==8",
+     "bigchain_aim_5": "none",
+     "finish_aim_2": "combo==9",
+     "finish_aim_3": "combo==10",
+     "bigchain_aim_6": "none",
+     "chain_under_garbage": 5,
+     "bigchain_aim_4": "none"
     }
    }
   ]

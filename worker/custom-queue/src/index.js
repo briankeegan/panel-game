@@ -15,17 +15,40 @@ import UI from '../ui.json';                        // the page's words and layo
 // only what differs from Ranmaru's (the defaults): a short list, and what Gambit itself wants (custom_words.js fills the rest).
 const LIST = [UI.level, ...GAMBIT.settings];
 const BYKEY = Object.fromEntries(LIST.map((o) => [o.key, o]));
-const PRESETS = GPRESETS.presets;
+let PRESETS = GPRESETS.presets.map((q) => ({ ...q, settings: settingsSafe(q.settings) }));   // (the copy built in, until GitHub's is read)
 // THE BOT'S NAME FOR AN UNCHANGED BUILT-IN PRESET: CPU_ and the preset's name (CPU_Turtle, CPU_ComboSpammer), nothing after it -- it
 // challenges only the player whose turn it is anyway. Any change (or a player's own preset): CPU_vs_<player>, as before.
 const plain = (st) => { const o = {}; for (const [k, v] of Object.entries(st || {})) { const d = BYKEY[k]; if (k !== 'level' && d && v !== d.default) o[k] = v; } return o; };
 const sameSet = (a, b) => { const x = plain(a), y = plain(b), kx = Object.keys(x); return kx.length === Object.keys(y).length && kx.every((k) => x[k] === y[k]); };
 const presetName = (st) => { const p = PRESETS.find((q) => sameSet(q.settings, st)); return p ? ('CPU_' + p.label.split(/\s+/).map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join('').replace(/[^A-Za-z0-9_]/g, '')).slice(0, 16) : null; };
 // (the page asks for the whole description only when this changes: the state it reads every 3 s carries just this)
-const VERSION = (() => { const t = JSON.stringify([LIST, PRESETS, UI]); let h = 5381; for (let i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0; return h.toString(36); })();
-const SCHEMA = { version: VERSION, settings: LIST, presets: PRESETS, ui: UI };
+let VERSION, SCHEMA, SCHEMA_BODY;
+function useSchema() {
+  const t = JSON.stringify([LIST, PRESETS, UI]); let h = 5381; for (let i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0;
+  VERSION = h.toString(36); SCHEMA = { version: VERSION, settings: LIST, presets: PRESETS, ui: UI }; SCHEMA_BODY = JSON.stringify(SCHEMA);
+}
+useSchema();
+// THE PRESETS LIVE IN GITHUB: worker/custom-queue/presets.json on bramp/multi-player is read again every minute, so a preset changed
+// there is live without a deploy (the copy built in is only the start). A preset that does not fit the settings keeps only what
+// fits; if GitHub cannot be read, the last presets read stay.
+const PRESETS_URL = 'https://raw.githubusercontent.com/briankeegan/panel-game/bramp/multi-player/worker/custom-queue/presets.json';
+let presetsAt = 0, presetsP = null;
+async function freshPresets() {
+  if (Date.now() - presetsAt < 60_000) return;
+  if (!presetsP) presetsP = (async () => {
+    try {
+      const r = await fetch(PRESETS_URL + '?t=' + Math.floor(Date.now() / 60_000), { cf: { cacheTtl: 30 } });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const j = await r.json(); if (!j || !Array.isArray(j.presets) || !j.presets.length) throw new Error('no presets');
+      const list = j.presets.filter((q) => q && typeof q.key === 'string' && typeof q.label === 'string')
+        .map((q) => ({ ...q, settings: settingsSafe(q.settings) }));
+      if (JSON.stringify(list) !== JSON.stringify(PRESETS)) { PRESETS = list; useSchema(); }
+    } catch (e) { /* keep the presets we have */ }
+    presetsAt = Date.now(); presetsP = null;
+  })();
+  await presetsP;
+}
 // (made once: the settings answer is the same until the next deploy, so it is served straight from here, cached, without the queue)
-const SCHEMA_BODY = JSON.stringify(SCHEMA);
 
 // (the times can be shortened for a test: the Worker variables TURN_MS, GRACE_MS, BOT_LOST_MS)
 let TURN_MS = 60_000;            // a player's minute to challenge
@@ -103,8 +126,10 @@ export default {
   async fetch(req, env) {
     if (req.method === 'OPTIONS') return new Response(null, { headers: {
       'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, POST', 'access-control-allow-headers': 'content-type, x-key' } });
-    if (new URL(req.url).pathname === '/api/settings' && req.method === 'GET')
-      return new Response(SCHEMA_BODY, { headers: { 'content-type': 'application/json', 'access-control-allow-origin': '*', 'cache-control': 'public, max-age=300', etag: '"' + VERSION + '"' } });
+    if (new URL(req.url).pathname === '/api/settings' && req.method === 'GET') {
+      await freshPresets();
+      return new Response(SCHEMA_BODY, { headers: { 'content-type': 'application/json', 'access-control-allow-origin': '*', 'cache-control': 'public, max-age=60', etag: '"' + VERSION + '"' } });
+    }
     try {
       const id = env.QUEUE.idFromName('custom');
       return await env.QUEUE.get(id).fetch(req);
@@ -194,7 +219,7 @@ export class Queue {
 
   async fetch(req) {
     const url = new URL(req.url), p = url.pathname;
-    try { await this.load(); this.tick(); } catch (e) { return json({ error: 'state: ' + String(e && e.stack || e).slice(0, 500) }, 500); }
+    try { await freshPresets(); await this.load(); this.tick(); } catch (e) { return json({ error: 'state: ' + String(e && e.stack || e).slice(0, 500) }, 500); }
     let out;
     try {
       if (p === '/api/state' && req.method === 'GET') out = json(this.view());

@@ -1,17 +1,4 @@
-run 50399167384, as of 2026-12-18T22:58:52Z
-opponent topped out: clock 4830 stopWatch 4642 stop 60 pre-stop 31 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
-opponent topped out: clock 4860 stopWatch 4672 stop 60 pre-stop 1 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
-garbage landed: our stopWatch 4696 clock 4884, transits in flight before this frame {4715}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 4890 stopWatch 4702 stop 31 pre-stop 0 shake 16 health 1, top rows r12=0ggggg r11=ggg000 r10=gggggg
-garbage landed: our stopWatch 4706 clock 4894, transits in flight before this frame {4715}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 4715 clock 4903, transits in flight before this frame {4715}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 4920 stopWatch 4732 stop 2 pre-stop 58 shake 0 health 1, top rows r12=0ggggg r11=ggg000 r10=gggggg
-opponent topped out: clock 4950 stopWatch 4762 stop 2 pre-stop 28 shake 0 health 1, top rows r12=0ggggg r11=ggg000 r10=gggggg
-opponent topped out: clock 4980 stopWatch 4792 stop 0 pre-stop 0 shake 0 health 1, top rows r12=0ggggg r11=ggg000 r10=gggggg
-opponent topped out: clock 5010 stopWatch 4822 stop 0 pre-stop 41 shake 0 health 1, top rows r12=0ggggg r11=ggg000 r10=gggggg
-opponent topped out: clock 5040 stopWatch 4852 stop 0 pre-stop 11 shake 0 health 1, top rows r12=0ggggg r11=ggg000 r10=gggggg
-REPLAY {"inputs":[["A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","
-engine rolled our stack back 0 times for late garbage this match
+run 50399167384, as of 2026-12-18T23:00:56Z
 match against: Serra
 match against id: 578
 match over — bot won (pace: worst 0.24 frames off schedule); waiting for a rematch
@@ -149,6 +136,19 @@ lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_J
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Dharceom1","playing"],["Jdawson","playing"],["RamenMan","playing"],["SharperDev","playing"]
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Dharceom1","playing"],["Jdawson","playing"],["RamenMan","playing"],["SharperDev","playing"]
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Dharceom1","playing"],["Jdawson","playing"],["RamenMan","playing"],["SharperDev","playing"]
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Dharceom1","character select"],["Jdawson","playing"],["RamenMan","character select"],["Shar
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Dharceom1","playing"],["Jdawson","playing"],["RamenMan","playing"],["SharperDev","playing"]
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","character select"],["Dharceom1","playing"],["Jdawson","playing"],["RamenMan","playing"],["SharperDev","
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Dharceom1","playing"],["Jdawson","playing"],["RamenMan","playing"],["SharperDev","playing"]
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Dharceom1","playing"],["Jdawson","character select"],["RamenMan","playing"],["SharperDev","
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Dharceom1","playing"],["Jdawson","lobby"],["RamenMan","playing"],["SharperDev","playing"]],
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Dharceom1","character select"],["Jdawson","lobby"],["RamenMan","character select"],["Sharpe
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Dharceom1","character select"],["Jdawson","spectating"],["RamenMan","character select"],["S
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Dharceom1","playing"],["Jdawson","spectating"],["RamenMan","playing"],["SharperDev","playin
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","character select"],["Dharceom1","playing"],["Jdawson","spectating"],["RamenMan","playing"],["SharperDev
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Dharceom1","playing"],["Jdawson","spectating"],["RamenMan","playing"],["SharperDev","playin
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Dharceom1","character select"],["Jdawson","spectating"],["RamenMan","character select"],["S
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Dharceom1","playing"],["Jdawson","spectating"],["RamenMan","playing"],["SharperDev","playin
 --- publish (the last 30 lines) ---
 [publish] publishing the games so far (20 finished)
 [publish] run 50399167384: 1 games added (GM, 13c557ec, 20 new replays)

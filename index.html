@@ -116,7 +116,7 @@ select.dash-select{font:inherit;padding:6px 8px;border-radius:8px;border:1px sol
 .gs-th { font: inherit; color: inherit; background: none; border: 0; padding: 8px 10px; cursor: pointer; width: 100%; text-align: inherit; }
 .gs-th[aria-sort]::after { content: ' ↓'; } .gs-th[aria-sort=ascending]::after { content: ' ↑'; }
 /* Latest results: a faint ↕ on the headings it is not sorted by, so they read as sortable */
-.gs-latest .gs-th:not([aria-sort])::after { content: ' ↕'; opacity: .45; } .gs-latest .gs-th.nosort::after { content: none; } .gs-latest th .gs-th { white-space: nowrap; }
+.gs-latest .gs-th:not([aria-sort])::after { content: ' ↕'; opacity: .45; } .gs-latest .gs-th.nosort::after { content: none; } .gs-latest th:has(.nosort) { text-transform: none; letter-spacing: normal; } .gs-latest th .gs-th { white-space: nowrap; }
 .gs-tbl td { padding: 7px 10px; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
 .gs-tbl tbody tr { cursor: pointer; } .gs-tbl tbody tr:hover { background: color-mix(in srgb, var(--color-fg) 5%, transparent); }
 .gs-tbl tbody tr.sel { background: color-mix(in srgb, var(--color-fg) 9%, transparent); box-shadow: inset 3px 0 0 var(--color-fg); }
@@ -884,7 +884,8 @@ html.set-custom .gs-nav a[href="#sec-opp"], html.set-custom .gs-nav a[href="#sec
 .cqs-pre.on { border-color: var(--set-accent); box-shadow: inset 0 0 0 1px var(--set-accent); background: color-mix(in srgb, var(--set-accent) 9%, var(--color-panel)); }
 .cqs .tag, .cqs-dlg .tag { align-self: flex-start; font-size: 11px; padding: 1px 8px; border-radius: 999px; background: color-mix(in srgb, #d68a2b 16%, transparent); color: color-mix(in srgb, #b26a10 80%, var(--color-fg)); }
 .cqs .tag.ok, .cqs-dlg .tag.ok { background: color-mix(in srgb, var(--set-accent) 14%, transparent); color: var(--set-accent); }
-.cqs-pbtns { display: flex; gap: 6px; flex-wrap: wrap; }
+.cqs-pbtns { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+.cqs-prow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; } .cqs-prow .cqs-chg { flex: 1 1 12em; flex-basis: auto; }
 .cqs-sum { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 10px 12px; border-radius: 10px; background: color-mix(in srgb, var(--set-accent) 9%, transparent); font-size: 14px; min-height: 64px; box-sizing: border-box; align-content: center; }
 .cqs-sum .tag { align-self: center; } .cqs-chg { flex-basis: 100%; color: var(--color-fg-muted); font-size: 13px; min-height: 1.4em; margin: 0; }
 .cqs-h3 { font-size: 12px; font-weight: 600; color: var(--color-fg-muted); margin: 10px 0 2px; }
@@ -1767,7 +1768,7 @@ tr.gs-flash > td { animation: gsflash 2.4s ease-out; }
       if (CUSTOM) { const nh = tbl.rows[0].cells.length; [...tbl.rows].forEach((r, i) => { if (r.cells.length !== nh) return;
         const c = document.createElement(i === 0 ? 'th' : 'td'); r.insertBefore(c, r.cells[1]);
         if (i === 0) { const sp = document.createElement('span'); sp.className = 'gs-th nosort'; sp.textContent = 'Settings'; sp.style.cursor = 'default'; c.style.padding = '0'; c.appendChild(sp); return; }   // (looks like the other headings; not sortable)
-        const x = r._cs; c.textContent = x ? x.txt : '—'; if (x && x.btn) useBtn(c, x.cs); }); }
+        const x = r._cs; c.className = 'cq-nr'; c.textContent = x ? x.txt : '—'; if (x && x.btn) useBtn(c, x.cs); }); }
       const wrap = document.createElement('div'); wrap.className = recentMore ? 'gs-scroll gs-latest-box' : 'gs-scroll'; wrap.appendChild(tbl); fm.appendChild(wrap);
       const total = groupPlayers ? players.length : groupSets ? sets.length : recentAll.length, unit = groupPlayers ? (total === 1 ? ' player' : ' players') : groupSets ? (total === 1 ? ' set' : ' sets') : '';
       if (total > 10) { const m = document.createElement('button'); m.type = 'button'; m.className = 'gs-more'; m.textContent = recentMore ? 'Show fewer' : 'Show all (' + total + unit + ')'; m.addEventListener('click', () => { recentMore = !recentMore; render(); }); fm.appendChild(m); }
@@ -3385,7 +3386,7 @@ function projectPlan(G, seq, cursor) {
     $('gs-title').textContent = S.title || (S.bot + (S.where ? ' on ' + S.where : ''));
     document.title = S.bot + ' stats';
     // (the custom bot's queue keeps its own words: its built-in preset is "Ranmaru default", as it is)
-    const sw = { contains: (n) => $('gs-setbar').contains(n) || $('sec-queue').contains(n) || $('sec-howplays').contains(n) || $('sec-about').contains(n) }, ATTR = ['title', 'aria-label', 'placeholder'];
+    const sw = { contains: (n) => $('gs-setbar').contains(n) || $('sec-queue').contains(n) || $('sec-howplays').contains(n) || $('sec-about').contains(n) || !!((n.nodeType === 1 ? n : n.parentElement) || { closest: () => null }).closest('.cq-nr') }, ATTR = ['title', 'aria-label', 'placeholder'];
     const fix = (root) => {
       if (root.nodeType === 3) { if (root.nodeValue.includes('Ranmaru') && !sw.contains(root)) root.nodeValue = root.nodeValue.replace(/Ranmaru/g, S.bot); return; }
       if (root.nodeType !== 1 || sw.contains(root)) return;
@@ -3644,6 +3645,8 @@ function projectPlan(G, seq, cursor) {
     if (sh === 'seconds') return (w.prefix || '') + secs(v);
     if (sh === 'moves') return (v / 10).toFixed(1) + ' moves/s · ' + v * 6 + ' APM';
     if (sh === 'percent') return v + '%';
+    // ("% of a break's time" -- some go to 300 -- shown as breaks: 250 is 2½ breaks)
+    if (sh === 'breaks') { const x = v / 100, f = { 0.25: '¼', 0.5: '½', 0.75: '¾' }, w = Math.floor(x), r = Math.round((x - w) * 4) / 4; const t = (w ? String(w) : '') + (f[r] || (r ? '.' + String(r).slice(2) : '')) || '0'; return t + (x <= 1 ? ' break' : ' breaks'); }
     const u = w.unit !== undefined ? w.unit : ((/\(([^)]*)\)\s*$/.exec(o.label || '') || [])[1] || '');
     return v + (u ? ' ' + (v === 1 && /s$/.test(u) && !/^(s|rows over the lowest)$/.test(u) ? u.slice(0, -1) : u) : '');
   }
@@ -3843,8 +3846,8 @@ function projectPlan(G, seq, cursor) {
     const dlg = presetDialog(); dlg.querySelector('.cqs-dlist').innerHTML = '<h3>Built in</h3>' + cards0.split('</button>').filter((x) => x.trim()).map((x) => x + '</button>').filter((x) => !/data-preset="m:/.test(x)).join('') + (Object.keys(mine()).length ? '<h3>Yours</h3>' + Object.keys(mine()).sort((a, b) => a.localeCompare(b)).map((n) => `<div class="cqs-own">${cards0.split('</button>').find((x) => x.includes('data-preset="m:' + esa(n) + '"'))}</button><span><button type="button" class="cq-btn sm" data-pown="ren" data-n="${esa(n)}">Rename…</button><button type="button" class="cq-btn sm" data-pown="del" data-n="${esa(n)}">Delete</button></span></div>`).join('') : '');
     const cur = m || null;
     const d0 = noLevel(getForm()), meas = Object.keys(d0).length === 0;
-    return `<button type="button" class="cqs-pick" data-openpre="1" aria-haspopup="dialog"><span class="k">Preset</span><b>${esc(cur ? cur.label : describe(getForm()))} <span class="tag${meas ? ' ok' : ''}">${meas ? 'Measured' : 'Untested'}</span></b><small>${esc(cur ? (cur.mine ? 'Yours' : cur.help || '') : 'Your own mix. Save it to keep it.')}</small><span class="chev" aria-hidden="true">▾</span></button>${sumHtml()}
-      <div class="cqs-pbtns">${b('new', 'Save as new…', unsaved, 'These settings are a preset already')}${b('save', 'Save', unsaved && ownBase, unsaved ? 'Built-in presets cannot be changed: use Save as new' : 'Nothing has changed')}${b('def', 'Make default', !!m && def !== pid(m), m ? 'This is already your default' : 'Save these settings first')}</div>`;
+    return `<button type="button" class="cqs-pick" data-openpre="1" aria-haspopup="dialog"><span class="k">Preset</span><b>${esc(cur ? cur.label : describe(getForm()))} <span class="tag${meas ? ' ok' : ''}">${meas ? 'Measured' : 'Untested'}</span></b><small>${esc(cur ? (cur.mine ? 'Yours' : cur.help || '') : 'Your own mix. Save it to keep it.')}</small><span class="chev" aria-hidden="true">▾</span></button>
+      <div class="cqs-prow">${sumHtml()}<div class="cqs-pbtns">${b('new', 'Save as new…', unsaved, 'These settings are a preset already')}${b('save', 'Save', unsaved && ownBase, unsaved ? 'Built-in presets cannot be changed: use Save as new' : 'Nothing has changed')}${b('def', 'Make default', !!m && def !== pid(m), m ? 'This is already your default' : 'Save these settings first')}</div></div>`;
   }
   function sumHtml() {   // (one line under the preset: what you changed from it, or that nothing is)
     const d = noLevel(getForm()), m = matching();
@@ -3873,7 +3876,7 @@ function projectPlan(G, seq, cursor) {
     if (skip !== 'basic') box.querySelector('.cqs-basic').innerHTML = secH('basic', 'Basic', 'Level, style, how good, defense, mistakes', basicHtml());
     else refreshDials();
     // (progressive: Advanced and Expert stay behind "More settings" until asked for)
-    box.querySelector('.cqs-adv').innerHTML = secH('more', UI().moreLabel || 'Advanced settings', 'Timing, switching, attacks, defense, thinking', advancedHtml() + expertHtml(), 'more');
+    box.querySelector('.cqs-adv').innerHTML = secH('more', UI().moreLabel || 'Advanced settings', 'Speed, switching, attacks, defense, planning', advancedHtml() + expertHtml(), 'more');
     box.querySelector('.cqs-exp').innerHTML = '';
     counts(); syncPlays();
     if (f && $(f) && f !== 'cq-name') $(f).focus({ preventScroll: true }); window.scrollTo(0, y);
@@ -3985,14 +3988,31 @@ function projectPlan(G, seq, cursor) {
   }
   // the preset this page opens with (yours, or a built-in; an old "Ranmaru" means Ranmaru)
   function openingSettings() { let d = store.get('default', 'b:ranmaru'); if (d === 'Ranmaru') d = 'b:ranmaru'; if (!d.includes(':')) d = 'm:' + d; const p = allPresets().find((x) => pid(x) === d); base = p ? pid(p) : 'b:ranmaru'; return p ? p.settings : {}; }
-  async function loadSchema() {
-    try { const r = await fetch(Q + '/api/settings', { cache: 'no-store' }); if (!r.ok) throw new Error(r.status); const j = await r.json();
+  async function loadSchema(want) {
+    let j;
+    try { const r = await fetch(Q + '/api/settings' + (want ? '?v=' + encodeURIComponent(want) : ''), { cache: want ? 'default' : 'no-cache' }); if (!r.ok) throw new Error('HTTP ' + r.status); j = await r.json(); }
+    catch (err) { return failed2('the settings did not arrive (' + err.message + ')'); }
+    try {
       // (data newer than this page -- the queue deployed first -- fills what it can: missing parts of ui.json get empty defaults)
       j.ui = Object.assign({ words: {}, play: { label: 'Play style', options: [] }, basic: [], dials: [], sections: [], styles: {}, groupTo: {} }, j.ui || {});
       const keep = schema ? getForm() : null; schema = j; schema._by = null; setForm(keep || openingSettings());
       const e = myEntry(); if (e) { setForm(e.settings); loadedFor = e.name.toLowerCase(); }
-    } catch (err) { console.error('settings:', err); $('cq-settings').innerHTML = '<p class="gs-note">The settings did not load. Trying again…</p>'; schema = null; setTimeout(() => { if (!schema && !loadingSchema) { loadingSchema = true; loadSchema().finally(() => { loadingSchema = false; }); } }, 5000); }
+    } catch (err) {
+      // (something this browser kept from before -- an old preset, old open/closed states -- does not fit: draw once more without it)
+      console.error('settings:', err);
+      if (!loadSchema.clean) { loadSchema.clean = true; ['open', 'default', 'shut'].forEach((k) => { try { localStorage.removeItem('cq.' + k); } catch (x) {} }); OPEN.clear(); OPEN.add('basic'); base = null;
+        try { schema = j; schema._by = null; setForm({}); return; } catch (err2) { err = err2; } }
+      return failed2(String(err && err.message || err));
+    }
   }
+  // (never stuck: says what went wrong, in small print, and tries again every 5 s)
+  function failed2(why) {
+    schema = null;
+    $('cq-settings').innerHTML = '<p class="gs-note">The settings did not load. Trying again… <small style="opacity:.7">(' + esc(why) + ')</small></p>';
+    setTimeout(() => { if (!schema && !loadingSchema) { loadingSchema = true; loadSchema().finally(() => { loadingSchema = false; }); } }, 5000);
+  }
+  // (the settings load as the page opens, not after the queue's first answer)
+  setTimeout(() => { if (schema || loadingSchema) return; loadingSchema = true; loadSchema().finally(() => { loadingSchema = false; }); }, 0);
   $('cq-plays-go').addEventListener('click', (e) => { e.preventDefault(); HP.open = true; HP.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   window.__cqSum = (st) => schema ? summary(st) : null;
   // "Use these" in the games table: the settings go into the form, and the form comes into view, flashing, so it is plain what changed
@@ -4102,7 +4122,7 @@ function projectPlan(G, seq, cursor) {
   function take(j) {
     S = j; readAt = Date.now(); failed = 0;
     // (the settings list: read once, and again only when the queue says it changed)
-    if (j.schemaVersion && (!schema || schema.version !== j.schemaVersion) && !loadingSchema) { loadingSchema = true; loadSchema().finally(() => { loadingSchema = false; }); }
+    if (j.schemaVersion && (!schema || schema.version !== j.schemaVersion) && !loadingSchema) { loadingSchema = true; loadSchema(j.schemaVersion).finally(() => { loadingSchema = false; }); }
     drawNames(j);
     // you are in the queue: the form shows YOUR entry (its games and settings), once, until you change it
     const e = myEntry();

@@ -1014,7 +1014,7 @@ tr.gs-flash > td { animation: gsflash 2.4s ease-out; }
     <ol class="cq-how" aria-label="How it works">
       <li><span><b>Be in the lobby</b> in Panel Attack. Only players who are there can join.</span></li>
       <li><span><b>Pick the settings</b>, your name and the set: first to 5 wins, first to 10, up to 20. Then join.</span></li>
-      <li><span><b>On your turn</b>, <b>CPU_vs_</b>&#8203;your name challenges you. Accept within 1 minute.</span></li>
+      <li><span><b>On your turn</b>, the bot challenges you: <b>CPU_vs_</b>&#8203;your name, or <b>CPU_</b>&#8203;the preset's name for a preset you didn't change (<b>CPU_Turtle</b>). Accept within 1 minute.</span></li>
       <li><span><b>Play your set.</b> It ends when you or the bot reaches that many wins. Then the next player is up.</span></li>
     </ol>
     </div>
@@ -3593,6 +3593,8 @@ function projectPlan(G, seq, cursor) {
   const Q = 'https://bramp-custom-queue.bramp-games.workers.dev', $ = (id) => document.getElementById(id);
   // the bot's name while it plays someone: CPU_vs_ and 9 letters of their name (the same rule as the queue and the bot)
   const botName = (n) => 'CPU_vs_' + String(n || '').replace(/[^A-Za-z0-9_]/g, '').slice(0, 9);
+  // the custom bot under any of its names: CPU_vs_<player>, or CPU_<preset> for an unchanged built-in preset (the queue's rule)
+  const isCustomBot = (n) => /^CPU_vs_/i.test(n) || !!(schema && (schema.presets || []).some((p) => ('CPU_' + p.label.split(/\s+/).map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join('').replace(/[^A-Za-z0-9_]/g, '')).slice(0, 16).toLowerCase() === String(n).toLowerCase()));
   const sec = $('sec-queue'); if (!sec) return; sec.hidden = false;
   // ?bots=true (or bots=1) in the address: the CPUs in the lobby can be picked as the player too -- queue one against the custom bot.
   // Not linked anywhere; the custom bot itself (CPU_vs_...) is never offered.
@@ -4100,14 +4102,14 @@ function projectPlan(G, seq, cursor) {
     else if (!c) {
       nowEl.classList.add('idle');
       nowEl.innerHTML = S.queue.length ? (S.bot === 'lobby' ? 'Getting the next player…' : '<span><b>The bot is coming into the lobby.</b> The first player\'s minute starts once it is there.</span>')
-        : '<span>Nobody is playing. Join below and the bot comes into the lobby for you, as <b>CPU_vs_</b> and your name.</span>';
+        : '<span>Nobody is playing. Join below and the bot comes into the lobby for you, as <b>CPU_vs_</b> and your name, or <b>CPU_</b> and the preset\'s name.</span>';
     } else if (c.phase === 'turn') {
       const left = Math.max(0, (c.turnLeft || 0) - skew) / 1000, inLobby = S.bot === 'lobby';
       const mm = Math.floor(left / 60), ss = String(Math.floor(left % 60)).padStart(2, '0');
       nowEl.classList.toggle('mine', same(c.name, me));
       nowEl.innerHTML = '<div class="cq-ring" style="--p:' + (inLobby ? (left / 60).toFixed(3) : 1) + '">' + (inLobby ? mm + ':' + ss : '…') + '</div><div><div class="big">' +
         (same(c.name, me) ? 'Your turn, ' + esc(c.name) + '!' : esc(c.name) + "'s turn") + '</div><div class="sub">' +
- (inLobby ? '<b>' + esc(botName(c.name)) + '</b> is challenging ' + (same(c.name, me) ? 'you. Accept it in the lobby. ' : esc(c.name) + '. ') + esc(summary(c.settings)) + ' · FT' + c.games + (c.pw || c.bw ? ', now ' + c.pw + '-' + c.bw : '')
+ (inLobby ? '<b>' + esc(c.bot || botName(c.name)) + '</b> is challenging ' + (same(c.name, me) ? 'you. Accept it in the lobby. ' : esc(c.name) + '. ') + esc(summary(c.settings)) + ' · FT' + c.games + (c.pw || c.bw ? ', now ' + c.pw + '-' + c.bw : '')
                  : 'The bot is coming into the lobby; the minute starts once it is there.') + '</div></div>';
     } else {
       nowEl.classList.toggle('mine', same(c.name, me));
@@ -4169,7 +4171,7 @@ function projectPlan(G, seq, cursor) {
     const el = $('cq-around'), t = $('cq-around-t'), a = S && S.around;
     el.classList.toggle('on', !!a);
     if (!a) { t.textContent = 'Who is in the lobby is not known right now.'; return; }
-    const pl = a.players.filter((p) => (BOTS ? !/^CPU_vs_/i.test(p[0]) : !/cpu/i.test(p[0])) && p[1] !== 'playing').map((p) => esc(p[0]));
+    const pl = a.players.filter((p) => (BOTS ? !isCustomBot(p[0]) : !/cpu/i.test(p[0])) && p[1] !== 'playing').map((p) => esc(p[0]));
     const rooms = a.rooms.map((r) => { const n = r.names.map(esc), w = r.wins || [];
       const el_ = r.start ? Date.now() / 1000 - r.start : -1, on = String(r.state || '').toLowerCase() === 'playing';
       return n[0] + (w.length === 2 ? ' ' + w[0] + '–' + w[1] + ' ' : ' vs ') + (n[1] || '') + (on && el_ >= 0 && el_ < 3600 ? ' <small>(' + (el_ < 60 ? '<1 min' : Math.floor(el_ / 60) + ' min+') + ')</small>' : ''); });
@@ -4182,7 +4184,9 @@ function projectPlan(G, seq, cursor) {
   function drawNames(j) {
     const keep = nameEl.value || store.get('name', '');
     const names = new Set([...((j && j.lobby) || []), ...(j && j.around ? j.around.players.map((p) => p[0]) : lobbyGM), ...(S ? S.queue.map((e) => e.name) : []), ...(S && S.cur ? [S.cur.name] : [])]);
-    const list = [...names].filter((n) => n && (BOTS ? !/^CPU_vs_/i.test(n) : !/^CPU_/i.test(n))).sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }));
+    // (someone in a game cannot be challenged: left out until they are back in the lobby -- unless this browser queued them)
+    const A = (j && j.around) || (S && S.around), inGame = new Set(A ? A.players.filter((p) => p[1] === 'playing').map((p) => String(p[0]).toLowerCase()) : []);
+    const list = [...names].filter((n) => n && (BOTS ? !isCustomBot(n) : !/^CPU_/i.test(n)) && (!inGame.has(n.toLowerCase()) || tokOf(n))).sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }));
     const now = [...nameEl.options].slice(1).map((o) => o.value).join(',');
     if (now !== list.join(',')) {
       nameEl.replaceChildren(new Option(list.length ? 'Pick your name…' : 'Nobody in the lobby right now', ''), ...list.map((n) => new Option(n, n)));

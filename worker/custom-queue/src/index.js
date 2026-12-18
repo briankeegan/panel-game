@@ -7,7 +7,18 @@
 // reaches N wins the set is over and the next player is up. A draw counts for nobody.
 // Nothing here proves who anyone is: a fake entry costs the queue at most a minute.
 
-import SCHEMA from '../settings.json';
+import GAMBIT from '../gambit/settings.json';     // Gambit's settings: copied from GameCreator main at each deploy (the truth)
+import GPRESETS from '../gambit/presets.json';     // and its presets
+import UI from '../ui.json';                        // the page's words and layout for them, and the queue's own additions (level, presets)
+
+// THE SETTINGS: the queue's own Level (the bot sets it; Gambit has none) and every one of Gambit's. A player's settings are kept as
+// only what differs from Ranmaru's (the defaults): a short list, and what Gambit itself wants (custom_words.js fills the rest).
+const LIST = [UI.level, ...GAMBIT.settings];
+const BYKEY = Object.fromEntries(LIST.map((o) => [o.key, o]));
+const PRESETS = [...GPRESETS.presets, ...(UI.extraPresets || [])];
+// (the page asks for the whole description only when this changes: the state it reads every 3 s carries just this)
+const VERSION = (() => { const t = JSON.stringify([LIST, PRESETS, UI]); let h = 5381; for (let i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0; return h.toString(36); })();
+const SCHEMA = { version: VERSION, settings: LIST, presets: PRESETS, ui: UI };
 
 // (the times can be shortened for a test: the Worker variables TURN_MS, GRACE_MS, BOT_LOST_MS)
 let TURN_MS = 60_000;            // a player's minute to challenge
@@ -16,29 +27,29 @@ let BOT_LOST_MS = 90_000;        // no word from the bot this long: it is gone
 const RECENT_MS = 3_600_000;     // "Recent" endings are shown for an hour
 const MAX_QUEUE = 20, MAX_GAMES = 20;
 
-// A player's settings, checked against settings.json: every option there gets a value (its default when not given, an
-// error when out of range), anything not there is dropped. Nothing below knows what an option means.
+// one value checked against its setting: the value, or an error a person can read
+function valueOf(o, v) {
+  if (o.type === 'int') {
+    v = Number(v); if (!Number.isFinite(v)) throw new Error(o.label + ': a number.');
+    v = Math.round(v); if (v < o.min || v > o.max) throw new Error(o.label + ': ' + o.min + ' to ' + o.max + '.');
+    return v;
+  }
+  if (o.type === 'bool') { if (v === true || v === false) return v; throw new Error(o.label + ': on or off.'); }
+  const c = (o.options || []).find((x) => String(x.value) === String(v)); if (!c) throw new Error(o.label + ': not one of the choices.');
+  return c.value;
+}
+// A player's settings: every key checked (an error for a bad value), unknown keys dropped, and only what differs from the default kept
 function settingsOf(given) {
   const out = {}, g = given && typeof given === 'object' ? given : {};
-  for (const o of SCHEMA.settings) {
-    let v = g[o.key];
-    if (v === undefined || v === null || v === '') { out[o.key] = o.default; continue; }
-    if (o.type === 'int') {
-      v = Number(v);
-      if (!Number.isFinite(v)) throw new Error(o.label + ': a number.');
-      v = Math.round(v);
-      if ((o.min != null && v < o.min) || (o.max != null && v > o.max)) throw new Error(o.label + ': ' + o.min + ' to ' + o.max + '.');
-    } else if (o.type === 'bool') v = v === true || v === 'true' || v === 1 || v === '1';
-    else if (o.type === 'choice') { if (!o.options.some((x) => String(x.value) === String(v))) throw new Error(o.label + ': not one of the choices.'); v = o.options.find((x) => String(x.value) === String(v)).value; }
-    out[o.key] = v;
-  }
+  for (const k of Object.keys(g)) { const o = BYKEY[k]; if (!o || g[k] === undefined || g[k] === null || g[k] === '') continue; const v = valueOf(o, g[k]); if (v !== o.default) out[k] = v; }
+  if ((out.switch_min ?? BYKEY.switch_min?.default) > (out.switch_max ?? BYKEY.switch_max?.default)) throw new Error('Mix it up: the shortest stretch is longer than the longest.');
   return out;
 }
-// (an entry made before settings.json changed: what still fits is kept, the rest takes its default, never an error)
+// (an entry made before the list changed: what still fits is kept, never an error)
 function settingsSafe(given) {
-  const g = { ...(given || {}) };
-  for (const o of SCHEMA.settings) { try { settingsOf({ [o.key]: g[o.key] }); } catch (e) { delete g[o.key]; } }
-  return settingsOf(g);
+  const out = {}, g = given && typeof given === 'object' ? given : {};
+  for (const k of Object.keys(g)) { const o = BYKEY[k]; if (!o) continue; try { const v = valueOf(o, g[k]); if (v !== o.default) out[k] = v; } catch (e) {} }
+  return out;
 }
 const NAME = /^[A-Za-z0-9_]{1,16}$/;
 // a queued name means an in-game name that is the same in any case, or (3 letters or more) holds it: "Mako" is MakoGold too
@@ -151,7 +162,7 @@ export class Queue {
   view() {   // what the page sees
     const s = this.s, now = Date.now();
     return {
-      now, schema: SCHEMA, queue: s.queue.map((e) => ({ name: e.name, settings: e.settings, games: e.games, pw: e.pw || 0, bw: e.bw || 0 })),
+      now, schemaVersion: VERSION, queue: s.queue.map((e) => ({ name: e.name, settings: settingsSafe(e.settings), games: e.games, pw: e.pw || 0, bw: e.bw || 0 })),
       cur: s.cur && { name: s.cur.name, settings: s.cur.settings, games: s.cur.games, played: s.cur.played, pw: s.cur.pw, bw: s.cur.bw,
         phase: s.cur.phase, turnLeft: s.cur.phase === 'turn' ? Math.max(0, s.cur.turnEnds - now) : null, gameStart: s.cur.gameStart || null },
       recent: s.recent.filter((r) => now - r.t < RECENT_MS),
@@ -221,6 +232,8 @@ export class Queue {
     if (p === '/api/edit') {
       const e = s.queue.find((x) => has(x.name));
       if (!e) return json({ error: name + ' is not waiting in the queue (an entry can be changed until its turn).' }, 400);
+      // (next with nobody playing: the bot is starting with these settings now -- Gambit reads them once, as its process starts)
+      if (s.queue[0] === e && !s.cur && this.botUp()) return json({ error: 'Your turn is starting: your settings are locked in.' }, 400);
       if (!mine(e)) return json({ error: 'Only the browser that joined as ' + name + ' can change its entry.' }, 403);
       if (games <= Math.max(e.pw || 0, e.bw || 0)) return json({ error: 'Your set is already at ' + (e.pw || 0) + '-' + (e.bw || 0) + ': pick a first to ' + (Math.max(e.pw || 0, e.bw || 0) + 1) + ' or more.' }, 400);
       e.settings = settings; e.games = games; return json(this.view());
@@ -260,6 +273,8 @@ export class Queue {
       online: active && (busy || !!(s.idleSince && now - s.idleSince < GRACE_MS)),
       // whom the bot is for next (its name while logged in: CPU_vs_ + this): the player playing, else the front of the queue
       next: s.cur ? s.cur.name : (s.queue[0] ? s.queue[0].name : null),
+      // (and their settings: the bot writes them before it logs in, so the process it starts for them plays them)
+      nextSettings: s.cur ? s.cur.settings : (s.queue[0] ? settingsSafe(s.queue[0].settings) : null),
       seen: me.seen,                         // the last event taken: the bot drops everything up to it
       retire: !active,                       // an older instance: finish what it is doing and leave
       serve: active && s.cur ? { name: s.cur.name, settings: s.cur.settings, games: s.cur.games, played: s.cur.played, pw: s.cur.pw, bw: s.cur.bw, phase: s.cur.phase } : null,

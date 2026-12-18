@@ -15,15 +15,20 @@ r = await post('/bot/heartbeat', { inst: '100', state: 'staged' }); ok(r[0] === 
 r = await post('/api/join', { name: 'bad name!', games: 3 }); ok(r[0] === 400, 'bad name refused: ' + r[1].error);
 r = await post('/api/join', { name: 'Mako', games: 30 }); ok(r[0] === 400, 'games>20 refused: ' + r[1].error);
 r = await post('/api/join', { name: 'Mako', games: 3, settings: { level: 12 } }); ok(r[0] === 400, 'level 12 refused: ' + r[1].error);
-r = await post('/api/join', { name: 'Mako', games: 2, settings: { junk: 1 } }); ok(r[0] === 200 && r[1].queue[0].settings.level === 10 && !('junk' in r[1].queue[0].settings), 'default level filled, unknown dropped');
+r = await post('/api/join', { name: 'Mako', games: 2, settings: { junk: 1, actions: 100 } }); const tM = r[1].tok; ok(r[0] === 200 && !('level' in r[1].queue[0].settings) && !('junk' in r[1].queue[0].settings), 'defaults not stored, unknown dropped');
+r = await post('/api/join', { name: 'Fast1', games: 2, settings: { actions: 200 } }); ok(r[0] === 400, 'speed over 150 refused: ' + r[1].error);
+r = await post('/api/join', { name: 'Fast2', games: 2, settings: { finish_aim_1: 'combo>=99' } }); ok(r[0] === 400, 'unknown attack refused: ' + r[1].error);
+r = await fetch(U + '/api/settings').then((x) => x.json()); ok(r.settings.length > 100 && r.presets.some((p) => p.key === 'overkill') && r.presets.some((p) => p.key === 'reckless') && r.ui && r.version, 'settings: Gambit list + level, presets incl. Overkill, ui');
+r = await fetch(U + '/api/state').then((x) => x.json()); ok(!r.schema && r.schemaVersion, 'state carries only the version');
 r = await post('/api/join', { name: 'mako', games: 2 }); ok(r[0] === 400, 'same name (other case) refused');
 r = await post('/api/join', { name: 'Ghost', games: 1, settings: { level: 5 } }); ok(r[0] === 200 && typeof r[1].tok === 'string' && !JSON.stringify(r[1].queue).includes(r[1].tok), 'join Ghost: a key for this browser, never shown to others'); const tG = r[1].tok;
 r = await post('/api/edit', { name: 'Ghost', games: 4, settings: { level: 7 } }); ok(r[0] === 403, 'edit without the key refused');
 r = await post('/api/remove', { name: 'Ghost' }); ok(r[0] === 403, 'nobody else can remove an entry');
 r = await post('/api/edit', { name: 'Ghost', games: 4, settings: { level: 7 }, tok: tG }); ok(r[1].queue[1].games === 4 && r[1].queue[1].settings.level === 7, 'edit while waiting');
 // bot staged: told to come online (queue non-empty); no turn while not in lobby
-r = await hb('100', 'staged'); ok(r[1].online === true && r[1].serve === null, 'staged bot told to log in');
+r = await hb('100', 'staged'); ok(r[1].online === true && r[1].serve === null, 'staged bot told to log in'); ok(r[1].next === 'Mako' && r[1].nextSettings && r[1].nextSettings.actions === 100, 'next player\'s settings sent ahead');
 s = await st(); ok(!s.cur, 'no turn while the bot is not in the lobby');
+r = await post('/api/edit', { name: 'Mako', games: 2, settings: { level: 9 }, tok: tM }); ok(r[0] === 400 && /locked/.test(r[1].error), 'next with the bot up: settings locked: ' + r[1].error);
 r = await hb('100', 'lobby'); ok(r[1].serve && r[1].serve.name === 'Mako' && r[1].serve.phase === 'turn', 'turn starts once in lobby: Mako');
 // accepted + games
 r = await hb('100', 'room', [{ type: 'accepted', name: 'Mako' }]); ok(r[1].serve.phase === 'playing', 'accepted -> playing');

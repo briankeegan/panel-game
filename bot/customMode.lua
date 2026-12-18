@@ -46,7 +46,11 @@ end
 
 -- THE BOT'S NAME WHILE IT PLAYS SOMEONE: CPU_vs_ and their name, 16 characters at most (the server's limit), so 9 letters of it.
 -- (the queue and the page use the same rule: worker/custom-queue botName). One account: it is renamed at each login.
-function M.loginName(entry) return "CPU_vs_" .. tostring(entry or ""):gsub("[^%w_]", ""):sub(1, 9) end
+-- (an unchanged built-in preset: the queue names the bot for it, CPU_<preset> -- CPU_Turtle, CPU_Overkill -- and nothing after it)
+function M.loginName(entry, named)
+  if type(named) == "string" and named:match("^CPU_[%w_]+$") and #named <= 16 then return named end
+  return "CPU_vs_" .. tostring(entry or ""):gsub("[^%w_]", ""):sub(1, 9)
+end
 
 -- the workflow's watchdog restarts a bot whose status file goes stale while idle: a staged bot says idle too
 local STATUS_FILE = os.getenv("PA_STATUS_FILE")
@@ -73,7 +77,7 @@ function M.waitOnline()
     local c = readCmd()
     if c.retire and not c.online then print("custom: a newer bot serves the queue: retiring"); return false end
     if c.online and type(c.next) == "string" and c.next ~= "" then
-      local n = M.loginName(c.next)
+      local n = M.loginName(c.next, c.nextName)
       -- THEIR SETTINGS, before anything else: Gambit reads settings.json once, when this process plays its first match, so the
       -- whole set plays exactly these (a set never runs in a process begun for someone else: M.tick ends it after each set)
       writtenT = type(c.nextSettings) == "table" and c.nextSettings or {}
@@ -183,8 +187,8 @@ function M.tick(bot)
       print("custom: the next player's settings are not this process's: a fresh process"); return "offline"
     end
     -- the next player is someone else: log in again under their name (CPU_vs_<them>); their minute waits until the bot is back
-    if type(cmd.next) == "string" and cmd.next ~= "" and M.loginName(cmd.next) ~= bot.name then
-      print("custom: next is " .. cmd.next .. ": logging in again as " .. M.loginName(cmd.next)); return "offline"
+    if type(cmd.next) == "string" and cmd.next ~= "" and M.loginName(cmd.next, cmd.nextName) ~= bot.name then
+      print("custom: next is " .. cmd.next .. ": logging in again as " .. M.loginName(cmd.next, cmd.nextName)); return "offline"
     end
   end
 end

@@ -13,6 +13,7 @@ local function tick() package.loaded["socket"].gettime = package.loaded["socket"
 local socket = require("socket"); local t0 = 1e9; socket.gettime = function() t0 = t0 + 2; return t0 end
 local function ok(c, m) print((c and "PASS " or "FAIL ") .. m) end
 ok(C.loginName("Spyda1221") == "CPU_vs_Spyda1221" and C.loginName("Azyyyyyyyyyyy") == "CPU_vs_Azyyyyyyy" and #C.loginName("abcdefghijklmn") == 16, "login name CPU_vs_ + 9 letters")
+ok(C.loginName("Spyda1221", "CPU_Turtle") == "CPU_Turtle" and C.loginName("Spyda1221", "CPU_TooLongName_xx") == "CPU_vs_Spyda1221" and C.loginName("Spyda1221", "Bad Name") == "CPU_vs_Spyda1221", "an unchanged preset names the bot CPU_<preset>")
 cmd({ online = true, retire = false, next = "mako", nextSettings = { actions = 100, level = 7 }, serve = nil })
 ok(C.waitOnline() == "CPU_vs_mako" and io.open(D .. "/settings.json"):read("*a"):find('"actions":100'), "the next player's settings written before login")
 bot.name = "CPU_vs_mako"

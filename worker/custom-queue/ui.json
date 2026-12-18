@@ -94,12 +94,12 @@
    {
     "key": "combos",
     "label": "Combos",
-    "help": "Combos only, all game: no chains.",
+    "help": "Combos only, all game: 8 or bigger, else 5, else 6. No chains.",
     "set": {
      "mode": "finish them",
-     "finish_aim_1": "combo>=4",
-     "finish_aim_2": "none",
-     "finish_aim_3": "none",
+     "finish_aim_1": "combo>=8",
+     "finish_aim_2": "combo==5",
+     "finish_aim_3": "combo==6",
      "finish_aim_4": "none",
      "finish_aim_5": "none",
      "finish_aim_6": "none",
@@ -1039,7 +1039,7 @@
   },
   "idle_no_wasted_three": {
    "label": "No wasted threes in spare time",
-   "help": "A clear of three that sets nothing up is refused."
+   "help": "A clear of three that sets nothing up is refused. The biggest reason it sits still; off fills that time with clears of three."
   },
   "idle_keeps_reserve": {
    "label": "Keeps moves for its next break",
@@ -1054,12 +1054,12 @@
    "help": "A spare-time move that would make it die sooner than sitting still is refused."
   },
   "idle_in_waits": {
-   "label": "Busy while timing a combo or a raise",
-   "help": "On: it keeps working even while it waits to raise or holds a combo for later. A move then gives up the timed combo."
+   "label": "Busy while it waits",
+   "help": "On: it keeps working while a plan waits for its next swap, while it times a combo or a raise, and while its board settles or sits under garbage. A move made during a timed combo gives it up; one made during a plan is kept only if the plan still makes as much."
   },
   "idle_after_think": {
    "label": "Busy even when out of thinking time",
-   "help": "On: with no time left to think (likely at a fast reaction), it still plays spare-time moves."
+   "help": "On: when its thinking time runs out, it still tries one of each spare-time move (an 8-combo step, the best zip, a flattening). That move can come a few frames later."
   },
   "attack_over_holding": {
    "label": "Attacks rather than sitting safe",

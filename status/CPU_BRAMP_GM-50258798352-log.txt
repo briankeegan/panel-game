@@ -1,4 +1,4 @@
-run 50258798352, as of 2026-12-18T08:58:27Z
+run 50258798352, as of 2026-12-18T09:00:30Z
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"]],"rooms":[]}
 
 === Bot 'CPU_BRAMP_GM' (gambit, L10, cursor 4/12, unranked) is idle in the lobby on panelattack.com:49569 ===
@@ -123,6 +123,21 @@ opponent topped out: clock 4500 stopWatch 4312 stop 0 pre-stop 0 shake 0 health 
 opponent topped out: clock 4530 stopWatch 4342 stop 0 pre-stop 0 shake 0 health 21, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 4560 stopWatch 4372 stop 0 pre-stop 77 shake 0 health 10, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 4590 stopWatch 4402 stop 0 pre-stop 47 shake 0 health 10, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 4620 stopWatch 4432 stop 0 pre-stop 17 shake 0 health 10, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 4650 stopWatch 4462 stop 0 pre-stop 0 shake 0 health 10, top rows r12=gggggg r11=gggggg r10=gggggg
+REPLAY {"settings":{"stacks":[{"stackType":1,"levelData":{"stop":{"chainConstant":56,"dangerConstant":88,"coefficient":2,"dangerCoefficient":2,"formula":1,"comboConstant":22},"speedIncreaseMode":1,"frameConstants":{"FACE":10,"POP":7,"HOVER":6,"GARBAGE_HOVER":4,"FLASH":28},"shockFrequency":41,"starti
+engine rolled our stack back 0 times for late garbage this match
+match against: Melty
+match against id: 12227
+match over — bot won (pace: worst 0.19 frames off schedule); waiting for a rematch
+memory after match: rss 6977988 kB, threads 9, lua 41389 kB
+game about to start: both players are ready
+set over: the room is closed, back in the lobby
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Melty","lobby"],["Union","playing"]],"rooms":[{"names":["CPU_JB_Gold","Union"],"wins":[3,0]
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","character select"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Melty","character select"],["Union","playing"]],"rooms":[{"names":["CPU_JB_Gold"
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Melty","lobby"],["Union","playing"]],"rooms":[{"names":["CPU_JB_Gold","Union"],"wins":[3,0]
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Union","playing"]],"rooms":[{"names":["CPU_JB_Gold","Union"],"wins":[3,0],"state":"playing"
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Union","character select"]],"rooms":[{"names":["CPU_JB_Gold","Union"],"wins":[3,1]
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1797583558,"at":1797583558,"others":null}
 live: {"state":"playing","opp":null,"since":1797584211,"at":1797584211,"others":{"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Melty","lobby"],["Unio
@@ -130,6 +145,13 @@ live: {"state":"lobby","opp":null,"since":1797584225,"at":1797584225,"others":{"
 live: {"state":"playing","opp":null,"since":1797584232,"at":1797584232,"others":{"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Melty","lobby"],["Unio
 [publish] 1 games finished so far; between two games of a set; the last publish 675 s ago
 [publish] publishing the games so far (1 finished)
+[publish] run 50258798352: 1 games added (GM, 69abd996, 1 new replays)
+[publish] privacy: 1 games checked, 0 shown with the opponent's name, 1 made anonymous (1 players), 1 replays dropped
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 1)
+live: {"state":"lobby","opp":null,"since":1797584309,"at":1797584309,"others":{"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Melty","lobby"],["Union"
+[publish] 2 games finished so far; the set is over; the last publish 75 s ago
+[publish] publishing the games so far (2 finished)
 [publish] run 50258798352: 1 games added (GM, 69abd996, 1 new replays)
 [publish] privacy: 1 games checked, 0 shown with the opponent's name, 1 made anonymous (1 players), 1 replays dropped
 [publish] asked for the Cloudflare Pages copy

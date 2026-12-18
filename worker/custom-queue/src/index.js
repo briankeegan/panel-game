@@ -168,7 +168,7 @@ export class Queue {
     return {
       now, schemaVersion: VERSION, queue: s.queue.map((e) => ({ name: e.name, settings: settingsSafe(e.settings), games: e.games, pw: e.pw || 0, bw: e.bw || 0 })),
       cur: s.cur && { name: s.cur.name, settings: s.cur.settings, games: s.cur.games, played: s.cur.played, pw: s.cur.pw, bw: s.cur.bw,
-        phase: s.cur.phase, turnLeft: s.cur.phase === 'turn' ? Math.max(0, s.cur.turnEnds - now) : null, gameStart: s.cur.gameStart || null },
+        phase: s.cur.phase, turnLeft: s.cur.phase === 'turn' ? Math.max(0, s.cur.turnEnds - now) : null, gameStart: s.cur.gameStart || null, stop: !!s.cur.stop },
       recent: s.recent.filter((r) => now - r.t < RECENT_MS),
       bot: !this.botUp() ? 'offline' : s.bot.state,   // offline (staged or down) | starting | lobby | room | playing
       ready: Object.keys(s.insts).length > 0 && !!this.activeInst(),
@@ -212,6 +212,17 @@ export class Queue {
       if (s.cur && has(s.cur.name) && s.cur.phase === 'turn') { if (!mine(s.cur)) return json({ error: 'Only the browser that joined as ' + name + ' can take it out of the queue.' }, 403);
         this.note('removed', name, name + ' left the queue'); s.cur = null; return json(this.view()); }
       return json({ error: name + ' is not waiting in the queue.' }, 400);
+    }
+    // STOP A BOT'S SET (the ?bots=true page): the game being played finishes, then the set is over and the bot leaves. Only for a
+    // CPU playing (a person stops by leaving the room), only by the browser that queued it.
+    if (p === '/api/stop') {
+      const c = s.cur;
+      if (!c || !has(c.name) || c.phase !== 'playing') return json({ error: name + ' is not playing a set right now.' }, 400);
+      if (!/^CPU_/i.test(c.name)) return json({ error: 'Only a bot\'s set can be stopped here.' }, 400);
+      if (!mine(c)) return json({ error: 'Only the browser that queued ' + name + ' can stop its set.' }, 403);
+      if (c.gameStart) c.stop = true;
+      else { this.note('left', c.name, c.name + ' was stopped at ' + c.pw + '-' + c.bw + ' in a first to ' + c.games); s.cur = null; }
+      return json(this.view());
     }
     if (this.limited(req.headers.get('cf-connecting-ip') || '?')) return json({ error: 'Too many tries: wait a minute.' }, 429);
     const games = Math.round(Number(b.games));
@@ -284,7 +295,7 @@ export class Queue {
       nextSettings: s.cur ? s.cur.settings : (s.queue[0] ? settingsSafe(s.queue[0].settings) : null),
       seen: me.seen,                         // the last event taken: the bot drops everything up to it
       retire: !active,                       // an older instance: finish what it is doing and leave
-      serve: active && s.cur ? { name: s.cur.name, settings: s.cur.settings, games: s.cur.games, played: s.cur.played, pw: s.cur.pw, bw: s.cur.bw, phase: s.cur.phase } : null,
+      serve: active && s.cur ? { name: s.cur.name, settings: s.cur.settings, games: s.cur.games, played: s.cur.played, pw: s.cur.pw, bw: s.cur.bw, phase: s.cur.phase, stop: !!s.cur.stop } : null,
     });
   }
 
@@ -297,7 +308,8 @@ export class Queue {
       c.gameStart = null;
       if (ev.res === 'W') c.bw++; else if (ev.res === 'L') c.pw++;
       if (ev.res === 'W' || ev.res === 'L' || ev.res === 'D') c.played++;   // (a game cut short does not count)
-      if (c.pw >= c.games || c.bw >= c.games) { this.note('done', c.name, c.name + (c.pw >= c.games ? ' won' : ' lost') + ' a first to ' + c.games + ', ' + c.pw + '-' + c.bw); s.cur = null; }
+      if (c.stop && c.pw < c.games && c.bw < c.games) { this.note('left', c.name, c.name + ' was stopped at ' + c.pw + '-' + c.bw + ' in a first to ' + c.games); s.cur = null; }
+      else if (c.pw >= c.games || c.bw >= c.games) { this.note('done', c.name, c.name + (c.pw >= c.games ? ' won' : ' lost') + ' a first to ' + c.games + ', ' + c.pw + '-' + c.bw); s.cur = null; }
     } else if (ev.type === 'left' && c.phase === 'playing') {
       this.note('left', c.name, c.name + ' stopped at ' + c.pw + '-' + c.bw + ' in a first to ' + c.games); s.cur = null;
     }

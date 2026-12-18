@@ -1,9 +1,4 @@
-run 50373331948, as of 2026-12-18T19:43:33Z
-opponent topped out: clock 10170 stopWatch 9982 stop 60 pre-stop 220 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 10200 stopWatch 10012 stop 60 pre-stop 190 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 10230 stopWatch 10042 stop 60 pre-stop 160 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 10260 stopWatch 10072 stop 60 pre-stop 130 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 10290 stopWatch 10102 stop 60 pre-stop 100 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+run 50373331948, as of 2026-12-18T19:45:37Z
 opponent topped out: clock 10320 stopWatch 10132 stop 60 pre-stop 70 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 10350 stopWatch 10162 stop 60 pre-stop 40 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 10380 stopWatch 10192 stop 60 pre-stop 10 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
@@ -149,5 +144,23 @@ match over — bot lost (pace: worst 0.45 frames off schedule); waiting for a re
 custom: {"type":"game","name":"CPU_BRAMP_GM","res":"L","seq":3}
 custom: CPU_BRAMP_GM's first to 1 is over, 1-0: leaving the room in 10 s
 memory after match: rss 4559288 kB, threads 9, lua 40589 kB
+custom: leaving the room
+set over: the room is closed, back in the lobby
+custom: the set is over: a fresh process for the next one
+custom: the queue is empty: logging out
+custom: staged (logged out) until someone is in the queue
 --- publish (the last 30 lines) ---
-
+[publish] 1 games finished so far; between two games of a set; the last publish 256 s ago
+[publish] publishing the games so far (1 finished)
+[publish] run 50373331948: 1 games added (custom, 0f7e236e, 1 new replays)
+[publish] privacy: every game is already checked
+[publish] privacy (custom): 1 games checked, 0 shown with the opponent's name, 1 made anonymous (1 players), 1 replays dropped
+[publish] To https://github.com/briankeegan/panel-game
+[publish]  ! [rejected]        79eebfa676a48364bc47a5cc1ef5b308431e7ff1 -> stats-data (stale info)
+[publish] error: failed to push some refs to 'https://github.com/briankeegan/panel-game'
+[publish] push failed (attempt 1)
+[publish] run 50373331948: 1 games added (custom, 0f7e236e, 1 new replays)
+[publish] privacy: every game is already checked
+[publish] privacy (custom): 1 games checked, 0 shown with the opponent's name, 1 made anonymous (1 players), 1 replays dropped
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 2)

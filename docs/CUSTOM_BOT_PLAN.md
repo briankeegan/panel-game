@@ -103,7 +103,7 @@ A section (or tab) of the custom bot's page where a player picks, edits and keep
 
 **The queue**
 4. Join with in-game name, games (1-20), settings. One entry per name; queue capped at 20.
-5. Your turn: 30 s to challenge. No challenge: skipped, out of the queue (rejoin at the back).
+5. Your turn: 1 minute to challenge. No challenge: skipped, out of the queue (rejoin at the back).
 6. Mid-set: leaving, or 2 min without starting the next game, ends your set; next player up.
 7. While the front player has their 30 s, everyone else's challenges are ignored.
 8. Empty queue: the bot is not in the lobby at all (see 2). The page says "queue empty: join to play".
@@ -124,6 +124,38 @@ A section (or tab) of the custom bot's page where a player picks, edits and keep
 2. The `/custom/` page: queue and replays.
 3. Presets.
 4. The real settings (with the other agent).
+
+## Scenarios and what the page shows
+
+**A queue entry, start to finish** (each state is what the page shows on that player's row)
+- **Waiting**: "#3 in line, about 12 min" (games left ahead of you x the average game length).
+- **Getting the bot ready**: the first player in an empty queue: the staged bot logs in (a few seconds). Their minute
+  starts only once it is in the lobby. If no bot is staged yet (it is still finding a 6975P-C), "the bot is starting,
+  about N min" and nobody's minute runs.
+- **Your turn**: "Challenge CPU_BRAMP_CUSTOM now: 0:47" counting down from 1:00. The tab title flashes "Your turn!" so
+  a player in another tab notices.
+- **Playing**: "Mako 3-1, game 5 of 10".
+- **Done**: final score, then the row leaves the queue; the games are in the game list with their replays.
+
+**How an entry can end early** (shown in a "Recent" list on the page for about an hour, never in the game list)
+- **No-show**: "Mako did not challenge in time" -- out of the queue; can rejoin at the back.
+- **Left early**: left the room, or 2 minutes without starting the next game: "Mako stopped after 3 of 10 (2-1)".
+  The games played stay in the game list.
+- **Removed**: anyone can remove an entry: "Mako's entry was removed by a visitor".
+- **The bot went down mid-set** (crash, runner lost): "the bot is restarting"; the player keeps the front of the queue
+  with the games they had left, and the staged bot takes over.
+
+**Other cases**
+- **Challenge before your turn**: ignored. (Nothing the bot can say back in the game; the page shows whose turn it is.)
+- **Not in the lobby when your turn comes**: you still get the full minute.
+- **Name not in the lobby when joining**: a warning ("Mako is not in the lobby right now"), not a block.
+- **The same name twice**: blocked; the existing entry can be edited until that player's turn starts.
+- **Disconnect mid-game**: a game the server aborts or cuts short does not count; come back within 2 minutes and the
+  set goes on.
+- **Last set over, queue empty**: after a 2-minute grace the bot logs out. Page: "queue empty: join to play".
+- **The Worker is down**: the page says "queue unavailable"; the bot finishes the set in progress, then logs out.
+- **Two people press Join at once**: the Worker handles one request at a time, so the order is always clear.
+- **Closing the page**: changes nothing; the queue is on the server, not in the browser.
 
 ## Open questions
 

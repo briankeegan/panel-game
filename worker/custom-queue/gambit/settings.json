@@ -152,6 +152,10 @@
     {
      "value": "build",
      "label": "Build all game"
+    },
+    {
+     "value": "survive",
+     "label": "Survive only: no attack, every move ranked for staying alive"
     }
    ],
    "default": "auto",
@@ -8017,7 +8021,7 @@
   },
   {
    "key": "under_garbage",
-   "group": "Board",
+   "group": "Defense",
    "label": "Under garbage",
    "type": "choice",
    "options": [
@@ -8031,7 +8035,343 @@
     }
    ],
    "default": "break",
-   "help": "Whether garbage on its board comes first."
+   "help": "Break it first: with garbage touching its stack, every style's search also hunts breaks, and a move that breaks garbage or keeps the next break in reach is ranked on that before the style's aim. Keep attacking: garbage on its stack changes nothing; it plays its style and the defense rules that ask for garbage on the board stay off."
+  },
+  {
+   "key": "safe_if_alive",
+   "group": "Defense",
+   "label": "Safe if alive for (frames)",
+   "type": "int",
+   "min": 60,
+   "max": 1200,
+   "step": 1,
+   "default": 240,
+   "help": "A plan counts as safe if its board is alive this far ahead; lower attacks more and gets caught by late garbage.",
+   "set": true
+  },
+  {
+   "key": "safe_after_swap",
+   "group": "Defense",
+   "label": "\u2026and after its last swap (frames)",
+   "type": "int",
+   "min": 0,
+   "max": 600,
+   "step": 1,
+   "default": 120,
+   "help": "A plan also has to stay alive this long after its last swap to count as safe.",
+   "set": true
+  },
+  {
+   "key": "losses_equal_beyond",
+   "group": "Defense",
+   "label": "Deaths alike beyond (breaks)",
+   "type": "int",
+   "min": 0,
+   "max": 10,
+   "step": 1,
+   "default": 3,
+   "help": "Deaths further off than this many break-times count as equal, so the attack decides; 1 gambles early.",
+   "set": true
+  },
+  {
+   "key": "danger_breaks",
+   "group": "Defense",
+   "label": "In danger when dying within (breaks)",
+   "type": "int",
+   "min": 0,
+   "max": 8,
+   "step": 1,
+   "default": 2,
+   "help": "In danger it saves itself for less, and drops a set-up it was sticking with.",
+   "set": true
+  },
+  {
+   "key": "endgame_grab",
+   "group": "Defense",
+   "label": "Near the end, take extra life of (frames)",
+   "type": "int",
+   "min": 0,
+   "max": 300,
+   "step": 1,
+   "default": 30,
+   "help": "With your stack topped out and its own close to dying, a plan living this much longer goes first.",
+   "set": true
+  },
+  {
+   "key": "endgame_window",
+   "group": "Defense",
+   "label": "Near the end = dying within (breaks)",
+   "type": "int",
+   "min": 0,
+   "max": 10,
+   "step": 1,
+   "default": 3,
+   "help": "How close to dying that endgame rule starts.",
+   "set": true
+  },
+  {
+   "key": "break_reserve",
+   "group": "Defense",
+   "label": "Actions kept for the next break",
+   "type": "int",
+   "min": 0,
+   "max": 76,
+   "step": 1,
+   "default": 20,
+   "help": "It keeps this many actions free for its next garbage break (twice that for a break plan, three times otherwise); 0 keeps none. Below Ranmaru's speed it keeps at most 30/76 of its actions.",
+   "set": true
+  },
+  {
+   "key": "reserve_margin",
+   "group": "Defense",
+   "label": "Reserve margin (actions)",
+   "type": "int",
+   "min": 0,
+   "max": 30,
+   "step": 1,
+   "default": 5,
+   "help": "Slack on that reserve.",
+   "set": true
+  },
+  {
+   "key": "dig_away",
+   "group": "Defense",
+   "label": "Dig no farther from garbage than (columns)",
+   "type": "int",
+   "min": 0,
+   "max": 6,
+   "step": 1,
+   "default": 4,
+   "help": "It does not dig farther than this from the garbage.",
+   "set": true
+  },
+  {
+   "key": "chain_under_garbage",
+   "group": "Defense",
+   "label": "Chain aimed for under garbage",
+   "type": "int",
+   "min": 2,
+   "max": 13,
+   "step": 1,
+   "default": 5,
+   "help": "Under garbage it aims its searches at chains of this length.",
+   "set": true
+  },
+  {
+   "key": "break_first",
+   "group": "Defense",
+   "label": "A break beats an attack",
+   "type": "bool",
+   "default": true,
+   "help": "Of two plans that survive alike, the one breaking garbage on its board goes first, even over its style's attack.",
+   "set": true
+  },
+  {
+   "key": "attack_first_margin",
+   "group": "Defense",
+   "label": "Attack even if it dies sooner by (% of a break's time)",
+   "type": "int",
+   "min": 0,
+   "max": 1000,
+   "step": 10,
+   "default": 100,
+   "help": "When no plan lives, its style's attack goes first if it dies no more than this much sooner; 0 puts survival first, 300 trades three breaks' time.",
+   "set": true
+  },
+  {
+   "key": "save_buys",
+   "group": "Defense",
+   "label": "A save must buy (% of a break's time)",
+   "type": "int",
+   "min": 0,
+   "max": 1000,
+   "step": 10,
+   "default": 100,
+   "help": "A pointless three counts as a save when the board lives this much longer with it.",
+   "set": true
+  },
+  {
+   "key": "saves_pct",
+   "group": "Defense",
+   "label": "Saves itself with a pointless three (% of the time)",
+   "type": "int",
+   "min": 0,
+   "max": 100,
+   "step": 5,
+   "default": 100,
+   "help": "When only a pointless three keeps it alive longer: 100 always takes it, 0 never does and dies instead.",
+   "set": true
+  },
+  {
+   "key": "attack_over_living",
+   "group": "Defense",
+   "label": "Attack over a plan that lives, if it still stands (frames)",
+   "type": "int",
+   "min": 0,
+   "max": 1800,
+   "step": 10,
+   "default": 0,
+   "help": "When one plan lives and its style's attack does not, the attack wins if its own board still stands this many frames (and it meets the style's aim). It does not beat holding still unless 'Attack over holding still' is on. 0: a plan that lives always wins.",
+   "set": true
+  },
+  {
+   "key": "attack_over_holding",
+   "group": "Defense",
+   "label": "Attack over holding still",
+   "type": "bool",
+   "default": false,
+   "help": "With 'Attack over a plan that lives' above 0: on, the attack also beats holding still when holding lives; off, holding still that lives always wins.",
+   "set": true
+  },
+  {
+   "key": "def_no_stall_under",
+   "group": "Defense",
+   "label": "Under garbage: no clear that only spends",
+   "type": "bool",
+   "default": true,
+   "help": "Under garbage, while holding still stands a break's time: a line that breaks none, does not live, does not dig toward a break and is not a free flatten, the mode's attack or a chain being extended is dropped. Off, it may play them.",
+   "set": true
+  },
+  {
+   "key": "def_keep_next_break",
+   "group": "Defense",
+   "label": "Garbage coming: keep the next break",
+   "type": "bool",
+   "default": true,
+   "help": "Garbage on its way and none on the board: a line that clears panels, breaks nothing and does not live, after which the block lands with no break in reach when holding still would have one, is dropped. Off, it may play them.",
+   "set": true
+  },
+  {
+   "key": "def_keep_window",
+   "group": "Defense",
+   "label": "Garbage near: keep a break's actions",
+   "type": "bool",
+   "default": true,
+   "help": "With garbage on the board or coming, while holding still stands a break's time: a line that breaks nothing and leaves fewer actions than a break's walk and its margin is dropped (break_reserve and reserve_margin set how many). Off, it may spend them.",
+   "set": true
+  },
+  {
+   "key": "def_keep_window_under",
+   "group": "Defense",
+   "label": "Under garbage: keep a break's actions",
+   "type": "bool",
+   "default": true,
+   "help": "Under garbage, when holding still is lost within a break's time: a line that breaks nothing and leaves fewer actions than a break's walk is dropped, where another line keeps them and lives as long. Off, it may spend them.",
+   "set": true
+  },
+  {
+   "key": "def_keep_panels_under",
+   "group": "Defense",
+   "label": "Under tall garbage: keep panels",
+   "type": "bool",
+   "default": true,
+   "help": "Under 6 or more rows of garbage, or tall garbage: a line that breaks none and leaves fewer panels than holding still and fewer than the panel floor is dropped, where another line keeps them and lives as long. Off, it may spend them.",
+   "set": true
+  },
+  {
+   "key": "def_keep_landing_window",
+   "group": "Defense",
+   "label": "At the next landing: keep a break's actions",
+   "type": "bool",
+   "default": true,
+   "help": "With garbage on the board or coming: a line that breaks none and leaves fewer actions than a break's walk and its margin when the next block lands is dropped, where a line that keeps them stands past that landing. Off, it may spend them.",
+   "set": true
+  },
+  {
+   "key": "def_no_tower",
+   "group": "Defense",
+   "label": "Garbage near: no towers",
+   "type": "bool",
+   "default": true,
+   "help": "With garbage on the board or coming: a line that grows a tall column the garbage lands on is dropped, where a line that does not lives or stands a break's time. Off, it may build them.",
+   "set": true
+  },
+  {
+   "key": "def_no_perch",
+   "group": "Defense",
+   "label": "Garbage near: no perches",
+   "type": "bool",
+   "default": true,
+   "help": "With garbage on the board or coming: a line that leaves a garbage block resting on one or two high columns is dropped, where a line that does not lives or stands a break's time. Off, it may leave them.",
+   "set": true
+  },
+  {
+   "key": "def_no_dear_break",
+   "group": "Defense",
+   "label": "Garbage near: no costly breaks",
+   "type": "bool",
+   "default": true,
+   "help": "With garbage on the board or coming: a break that leaves fewer actions than a break's walk is dropped, where another break converts as much and keeps them. Off, it may take the costly one.",
+   "set": true
+  },
+  {
+   "key": "def_window_before_top",
+   "group": "Defense",
+   "label": "No garbage: keep a save in hand",
+   "type": "bool",
+   "default": true,
+   "help": "With no garbage, a line after which it never again has a break's actions before its stack tops out is dropped, where another line does. Off, it may play them.",
+   "set": true
+  },
+  {
+   "key": "def_wait_for_landing",
+   "group": "Defense",
+   "label": "Blocks queued: no clear before they land",
+   "type": "bool",
+   "default": true,
+   "help": "With garbage queued and none on the board, nothing living: a clear that breaks nothing is dropped where a line that keeps more panels is offered, unless it lasts a break's time longer. Off, it may clear before they land.",
+   "set": true
+  },
+  {
+   "key": "def_smallest_clear",
+   "group": "Defense",
+   "label": "Clear the least it can",
+   "type": "bool",
+   "default": false,
+   "help": "On: a move that meets none of the style's aims and clears panels is dropped when another move clears fewer, also breaks garbage if this one does, and lives as long or is lost no sooner -- including holding still, for a move that breaks nothing. So it breaks garbage with the smallest clear that survives as well, and never clears for size. Off (Ranmaru): no preference for size.",
+   "set": true
+  },
+  {
+   "key": "survival_line",
+   "group": "Defense",
+   "label": "Offer its survival line",
+   "type": "bool",
+   "default": true,
+   "help": "When nothing it plans lives, it offers the line its survival search found, which usually wins; off leaves only its own plans.",
+   "set": true
+  },
+  {
+   "key": "saving_below",
+   "group": "Defense",
+   "label": "Save panels when topped with at most (panels)",
+   "type": "int",
+   "min": 0,
+   "max": 72,
+   "step": 2,
+   "default": 24,
+   "help": "Topped out with this few panels, it saves panels up before attacking; 0 never does.",
+   "set": true
+  },
+  {
+   "key": "saving_until",
+   "group": "Defense",
+   "label": "\u2026until it holds (panels)",
+   "type": "int",
+   "min": 0,
+   "max": 72,
+   "step": 2,
+   "default": 48,
+   "help": "It saves panels until it holds this many (and enough for its biggest combo).",
+   "set": true
+  },
+  {
+   "key": "full_board",
+   "group": "Defense",
+   "label": "Play for panels when full",
+   "type": "bool",
+   "default": true,
+   "help": "Above 33 panels, or near the top with garbage coming, panels left outranks its style's attacks; off keeps the style first.",
+   "set": true
   },
   {
    "key": "calm_needs_actions",
@@ -8091,78 +8431,6 @@
    "step": 1,
    "default": 4,
    "help": "How it reads your stack's height for the styles: the Nth tallest of your 6 columns; 1 is your tallest.",
-   "set": true
-  },
-  {
-   "key": "safe_if_alive",
-   "group": "Survival",
-   "label": "Safe if alive for (frames)",
-   "type": "int",
-   "min": 60,
-   "max": 1200,
-   "step": 1,
-   "default": 240,
-   "help": "A plan counts as safe if its board is alive this far ahead; lower attacks more and gets caught by late garbage.",
-   "set": true
-  },
-  {
-   "key": "safe_after_swap",
-   "group": "Survival",
-   "label": "\u2026and after its last swap (frames)",
-   "type": "int",
-   "min": 0,
-   "max": 600,
-   "step": 1,
-   "default": 120,
-   "help": "A plan also has to stay alive this long after its last swap to count as safe.",
-   "set": true
-  },
-  {
-   "key": "losses_equal_beyond",
-   "group": "Survival",
-   "label": "Deaths alike beyond (breaks)",
-   "type": "int",
-   "min": 0,
-   "max": 10,
-   "step": 1,
-   "default": 3,
-   "help": "Deaths further off than this many break-times count as equal, so the attack decides; 1 gambles early.",
-   "set": true
-  },
-  {
-   "key": "danger_breaks",
-   "group": "Survival",
-   "label": "In danger when dying within (breaks)",
-   "type": "int",
-   "min": 0,
-   "max": 8,
-   "step": 1,
-   "default": 2,
-   "help": "In danger it saves itself for less, and drops a set-up it was sticking with.",
-   "set": true
-  },
-  {
-   "key": "endgame_grab",
-   "group": "Survival",
-   "label": "Near the end, take extra life of (frames)",
-   "type": "int",
-   "min": 0,
-   "max": 300,
-   "step": 1,
-   "default": 30,
-   "help": "With your stack topped out and its own close to dying, a plan living this much longer goes first.",
-   "set": true
-  },
-  {
-   "key": "endgame_window",
-   "group": "Survival",
-   "label": "Near the end = dying within (breaks)",
-   "type": "int",
-   "min": 0,
-   "max": 10,
-   "step": 1,
-   "default": 3,
-   "help": "How close to dying that endgame rule starts.",
    "set": true
   },
   {
@@ -8358,54 +8626,6 @@
    "set": true
   },
   {
-   "key": "break_reserve",
-   "group": "Defense",
-   "label": "Actions kept for the next break",
-   "type": "int",
-   "min": 0,
-   "max": 76,
-   "step": 1,
-   "default": 20,
-   "help": "It keeps this many actions free for its next garbage break (twice that for a break plan, three times otherwise); 0 keeps none. Below Ranmaru's speed it keeps at most 30/76 of its actions.",
-   "set": true
-  },
-  {
-   "key": "reserve_margin",
-   "group": "Defense",
-   "label": "Reserve margin (actions)",
-   "type": "int",
-   "min": 0,
-   "max": 30,
-   "step": 1,
-   "default": 5,
-   "help": "Slack on that reserve.",
-   "set": true
-  },
-  {
-   "key": "dig_away",
-   "group": "Defense",
-   "label": "Dig no farther from garbage than (columns)",
-   "type": "int",
-   "min": 0,
-   "max": 6,
-   "step": 1,
-   "default": 4,
-   "help": "It does not dig farther than this from the garbage.",
-   "set": true
-  },
-  {
-   "key": "chain_under_garbage",
-   "group": "Defense",
-   "label": "Chain aimed for under garbage",
-   "type": "int",
-   "min": 2,
-   "max": 13,
-   "step": 1,
-   "default": 5,
-   "help": "Under garbage it aims its searches at chains of this length.",
-   "set": true
-  },
-  {
    "key": "mode_delay",
    "group": "Styles",
    "label": "Style change delay (frames)",
@@ -8547,27 +8767,6 @@
    "set": true
   },
   {
-   "key": "break_first",
-   "group": "Defense",
-   "label": "A break beats an attack",
-   "type": "bool",
-   "default": true,
-   "help": "Of two plans that survive alike, the one breaking garbage on its board goes first, even over its style's attack.",
-   "set": true
-  },
-  {
-   "key": "attack_first_margin",
-   "group": "Survival",
-   "label": "Attack even if it dies sooner by (% of a break's time)",
-   "type": "int",
-   "min": 0,
-   "max": 1000,
-   "step": 10,
-   "default": 100,
-   "help": "When no plan lives, its style's attack goes first if it dies no more than this much sooner; 0 puts survival first, 300 trades three breaks' time.",
-   "set": true
-  },
-  {
    "key": "switch_plan_margin",
    "group": "Styles",
    "label": "Change plans only for (% of a break's time) more life",
@@ -8577,30 +8776,6 @@
    "step": 10,
    "default": 50,
    "help": "Another plan replaces the one in progress only if it lives this much longer.",
-   "set": true
-  },
-  {
-   "key": "save_buys",
-   "group": "Threes",
-   "label": "A save must buy (% of a break's time)",
-   "type": "int",
-   "min": 0,
-   "max": 1000,
-   "step": 10,
-   "default": 100,
-   "help": "A pointless three counts as a save when the board lives this much longer with it.",
-   "set": true
-  },
-  {
-   "key": "saves_pct",
-   "group": "Threes",
-   "label": "Saves itself with a pointless three (% of the time)",
-   "type": "int",
-   "min": 0,
-   "max": 100,
-   "step": 5,
-   "default": 100,
-   "help": "When only a pointless three keeps it alive longer: 100 always takes it, 0 never does and dies instead.",
    "set": true
   },
   {
@@ -8805,168 +8980,6 @@
    "type": "bool",
    "default": true,
    "help": "A plan that makes, shapes, sets up or buys nothing is replaced by the next one that does and loses no sooner, else by holding still. Waiting-time moves only when 'Waiting time: moves need a reason too' is on.",
-   "set": true
-  },
-  {
-   "key": "attack_over_living",
-   "group": "Survival",
-   "label": "Attack over a plan that lives, if it still stands (frames)",
-   "type": "int",
-   "min": 0,
-   "max": 1800,
-   "step": 10,
-   "default": 0,
-   "help": "When one plan lives and its style's attack does not, the attack wins if its own board still stands this many frames (and it meets the style's aim). It does not beat holding still unless 'Attack over holding still' is on. 0: a plan that lives always wins.",
-   "set": true
-  },
-  {
-   "key": "attack_over_holding",
-   "group": "Defense",
-   "label": "Attack over holding still",
-   "type": "bool",
-   "default": false,
-   "help": "With 'Attack over a plan that lives' above 0: on, the attack also beats holding still when holding lives; off, holding still that lives always wins.",
-   "set": true
-  },
-  {
-   "key": "def_no_stall_under",
-   "group": "Defense",
-   "label": "Under garbage: no clear that only spends",
-   "type": "bool",
-   "default": true,
-   "help": "Under garbage, while holding still stands a break's time: a line that breaks none, does not live, does not dig toward a break and is not a free flatten, the mode's attack or a chain being extended is dropped. Off, it may play them.",
-   "set": true
-  },
-  {
-   "key": "def_keep_next_break",
-   "group": "Defense",
-   "label": "Garbage coming: keep the next break",
-   "type": "bool",
-   "default": true,
-   "help": "Garbage on its way and none on the board: a line that clears panels, breaks nothing and does not live, after which the block lands with no break in reach when holding still would have one, is dropped. Off, it may play them.",
-   "set": true
-  },
-  {
-   "key": "def_keep_window",
-   "group": "Defense",
-   "label": "Garbage near: keep a break's actions",
-   "type": "bool",
-   "default": true,
-   "help": "With garbage on the board or coming, while holding still stands a break's time: a line that breaks nothing and leaves fewer actions than a break's walk and its margin is dropped (break_reserve and reserve_margin set how many). Off, it may spend them.",
-   "set": true
-  },
-  {
-   "key": "def_keep_window_under",
-   "group": "Defense",
-   "label": "Under garbage: keep a break's actions",
-   "type": "bool",
-   "default": true,
-   "help": "Under garbage, when holding still is lost within a break's time: a line that breaks nothing and leaves fewer actions than a break's walk is dropped, where another line keeps them and lives as long. Off, it may spend them.",
-   "set": true
-  },
-  {
-   "key": "def_keep_panels_under",
-   "group": "Defense",
-   "label": "Under tall garbage: keep panels",
-   "type": "bool",
-   "default": true,
-   "help": "Under 6 or more rows of garbage, or tall garbage: a line that breaks none and leaves fewer panels than holding still and fewer than the panel floor is dropped, where another line keeps them and lives as long. Off, it may spend them.",
-   "set": true
-  },
-  {
-   "key": "def_keep_landing_window",
-   "group": "Defense",
-   "label": "At the next landing: keep a break's actions",
-   "type": "bool",
-   "default": true,
-   "help": "With garbage on the board or coming: a line that breaks none and leaves fewer actions than a break's walk and its margin when the next block lands is dropped, where a line that keeps them stands past that landing. Off, it may spend them.",
-   "set": true
-  },
-  {
-   "key": "def_no_tower",
-   "group": "Defense",
-   "label": "Garbage near: no towers",
-   "type": "bool",
-   "default": true,
-   "help": "With garbage on the board or coming: a line that grows a tall column the garbage lands on is dropped, where a line that does not lives or stands a break's time. Off, it may build them.",
-   "set": true
-  },
-  {
-   "key": "def_no_perch",
-   "group": "Defense",
-   "label": "Garbage near: no perches",
-   "type": "bool",
-   "default": true,
-   "help": "With garbage on the board or coming: a line that leaves a garbage block resting on one or two high columns is dropped, where a line that does not lives or stands a break's time. Off, it may leave them.",
-   "set": true
-  },
-  {
-   "key": "def_no_dear_break",
-   "group": "Defense",
-   "label": "Garbage near: no costly breaks",
-   "type": "bool",
-   "default": true,
-   "help": "With garbage on the board or coming: a break that leaves fewer actions than a break's walk is dropped, where another break converts as much and keeps them. Off, it may take the costly one.",
-   "set": true
-  },
-  {
-   "key": "def_window_before_top",
-   "group": "Defense",
-   "label": "No garbage: keep a save in hand",
-   "type": "bool",
-   "default": true,
-   "help": "With no garbage, a line after which it never again has a break's actions before its stack tops out is dropped, where another line does. Off, it may play them.",
-   "set": true
-  },
-  {
-   "key": "def_wait_for_landing",
-   "group": "Defense",
-   "label": "Blocks queued: no clear before they land",
-   "type": "bool",
-   "default": true,
-   "help": "With garbage queued and none on the board, nothing living: a clear that breaks nothing is dropped where a line that keeps more panels is offered, unless it lasts a break's time longer. Off, it may clear before they land.",
-   "set": true
-  },
-  {
-   "key": "survival_line",
-   "group": "Survival",
-   "label": "Offer its survival line",
-   "type": "bool",
-   "default": true,
-   "help": "When nothing it plans lives, it offers the line its survival search found, which usually wins; off leaves only its own plans.",
-   "set": true
-  },
-  {
-   "key": "saving_below",
-   "group": "Board",
-   "label": "Save panels when topped with at most (panels)",
-   "type": "int",
-   "min": 0,
-   "max": 72,
-   "step": 2,
-   "default": 24,
-   "help": "Topped out with this few panels, it saves panels up before attacking; 0 never does.",
-   "set": true
-  },
-  {
-   "key": "saving_until",
-   "group": "Board",
-   "label": "\u2026until it holds (panels)",
-   "type": "int",
-   "min": 0,
-   "max": 72,
-   "step": 2,
-   "default": 48,
-   "help": "It saves panels until it holds this many (and enough for its biggest combo).",
-   "set": true
-  },
-  {
-   "key": "full_board",
-   "group": "Board",
-   "label": "Play for panels when full",
-   "type": "bool",
-   "default": true,
-   "help": "Above 33 panels, or near the top with garbage coming, panels left outranks its style's attacks; off keeps the style first.",
    "set": true
   }
  ]

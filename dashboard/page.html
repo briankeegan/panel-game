@@ -3662,7 +3662,7 @@ function projectPlan(G, seq, cursor) {
   // the style picked: by its mode (Auto and Mix it up both play auto: Mix is the one that switches at random). Tuning its attacks
   // underneath keeps it picked; picking a style sets every style setting, so nothing is left over from the one before.
   const playNow = () => (UI().play.options || []).find((p) => V.mode === p.set.mode && (V.mode !== 'auto' || (Number(V.switch_max) > 0) === (Number(p.set.switch_max) > 0))) || null;
-  const stylesInUse = () => { if (V.mode !== 'auto') return [V.mode]; const u = []; for (let n = 1; n <= 4; n++) { const s = V['band_' + n + '_style']; if (s && s !== 'none' && !u.includes(s)) u.push(s); } return u; };
+  const stylesInUse = () => { if (V.mode === 'survive') return []; if (V.mode !== 'auto') return [V.mode]; const u = []; for (let n = 1; n <= 4; n++) { const s = V['band_' + n + '_style']; if (s && s !== 'none' && !u.includes(s)) u.push(s); } return u; };
 
   function basicHtml() {
     const ui = UI(), p = playNow();

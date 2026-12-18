@@ -52,15 +52,9 @@
     {
       "key": "turtle",
       "label": "Turtle",
-      "help": "Only survives: every attack plan is thrown out, garbage is broken with the smallest chains, and spare time only flattens. A flat stack, many panels kept, every save taken.",
+      "help": "Only survives: no attacks at all, garbage broken with the smallest clear that works, and spare time only flattens. A flat stack, many panels kept, every save taken.",
       "settings": {
-        "mode": "pressure",
-        "pressure_aim_1": "combo==15",
-        "pressure_aim_2": "none",
-        "pressure_aim_3": "none",
-        "pressure_aim_4": "none",
-        "pressure_aim_5": "none",
-        "pressure_aim_6": "none",
+        "mode": "survive",
         "opener_on": false,
         "attack_over_living": 0,
         "keep_panels": 46,
@@ -82,8 +76,8 @@
         "idle_eight_pct": 0,
         "idle_zip_pct": 0,
         "idle_flatten_pct": 100,
-        "pressure_fire_by": 30,
-        "eight_first": 0
+        "eight_first": 0,
+        "def_smallest_clear": true
       }
     },
     {

@@ -60,7 +60,8 @@
      "bigchain_aim_6": "none",
      "band_3_from": 0,
      "chain_under_garbage": 5,
-     "bigchain_aim_4": "none"
+     "bigchain_aim_4": "none",
+     "def_smallest_clear": false
     }
    },
    {
@@ -88,7 +89,8 @@
      "finish_aim_3": "combo==10",
      "switch_min": 0,
      "band_3_from": 0,
-     "chain_under_garbage": 5
+     "chain_under_garbage": 5,
+     "def_smallest_clear": false
     }
    },
    {
@@ -116,7 +118,37 @@
      "bigchain_aim_6": "none",
      "switch_min": 0,
      "band_3_from": 0,
-     "bigchain_aim_4": "none"
+     "bigchain_aim_4": "none",
+     "def_smallest_clear": false
+    }
+   },
+   {
+    "key": "survive",
+    "label": "Survive only",
+    "help": "No attacks: it only stays alive and breaks garbage, with the smallest clears.",
+    "set": {
+     "mode": "survive",
+     "def_smallest_clear": true,
+     "finish_aim_1": "combo==8",
+     "finish_aim_3": "combo==10",
+     "finish_aim_4": "combo==5",
+     "finish_aim_6": "combo==4",
+     "bigchain_fire_by": 600,
+     "finish_aim_5": "combo==6",
+     "no_two_chains": true,
+     "bigchain_aim_1": "chain>=8",
+     "bigchain_aim_6": "none",
+     "bigchain_aim_2": "chain>=4",
+     "band_3_from": 0,
+     "opener_on": false,
+     "bigchain_aim_4": "none",
+     "bigchain_aim_3": "none",
+     "band_3_style": "none",
+     "switch_max": 0,
+     "bigchain_aim_5": "none",
+     "finish_aim_2": "combo==9",
+     "chain_under_garbage": 5,
+     "switch_min": 0
     }
    },
    {
@@ -144,7 +176,8 @@
      "finish_aim_3": "combo==10",
      "bigchain_aim_6": "none",
      "chain_under_garbage": 5,
-     "bigchain_aim_4": "none"
+     "bigchain_aim_4": "none",
+     "def_smallest_clear": false
     }
    }
   ]
@@ -563,6 +596,7 @@
    "label": "Defense rules",
    "help": "Each one stops an attack to keep its next break possible",
    "keys": [
+    "def_smallest_clear",
     "def_no_stall_under",
     "def_keep_next_break",
     "def_keep_window",
@@ -793,7 +827,7 @@
   },
   "under_garbage": {
    "label": "When garbage lands on it",
-   "help": "Break it first: clears garbage before attacking."
+   "help": "Break it first: with garbage on its stack, breaking it (or keeping a break in reach) comes before its style. Keep attacking: garbage changes nothing, and the defense rules that need garbage stay off."
   },
   "tower": {
    "label": "A column counts as a tower at",
@@ -1108,6 +1142,10 @@
   "def_wait_for_landing": {
    "label": "Waits for garbage to land",
    "help": "Garbage queued, none on its board: drops clears that break nothing, when keeping panels is offered."
+  },
+  "def_smallest_clear": {
+   "label": "Clears the least it can",
+   "help": "Drops a clear when a smaller one (or holding still) breaks as much and lives as long. So it breaks garbage with the smallest clear, and never clears for size. Its style's attacks are not affected."
   }
  },
  "level": {

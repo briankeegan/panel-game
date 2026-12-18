@@ -132,7 +132,7 @@ export class Queue {
       // the bot went down mid-set: the player keeps the front of the queue, and the score so far (the set carries on from it)
       this.note('restart', s.cur.name, 'the bot is restarting: ' + s.cur.name + ' keeps the front of the queue at ' + s.cur.pw + '-' + s.cur.bw);
       const c = s.cur;
-      s.queue.unshift({ name: c.name, settings: c.settings, games: c.games, joined: c.joined, pw: c.pw, bw: c.bw, played: c.played });
+      s.queue.unshift({ name: c.name, settings: c.settings, games: c.games, joined: c.joined, pw: c.pw, bw: c.bw, played: c.played, tok: c.tok });
       s.cur = null;
     }
     // the next turn starts only with the bot in the lobby: a minute never runs while it is logging in
@@ -187,10 +187,15 @@ export class Queue {
     const s = this.s, b = await req.json().catch(() => ({}));
     const name = String(b.name || '').trim(), has = (n) => n.toLowerCase() === name.toLowerCase();
     if (!NAME.test(name)) return json({ error: 'A name is letters, digits and _ (16 at most).' }, 400);
+    // ONLY WHOEVER JOINED changes or leaves an entry: joining hands that browser a key (tok), and edit and leave need it. Nobody
+    // else can touch a place in the queue. (A name that never shows loses its turn after its minute anyway.)
+    const mine = (e) => e && e.tok && typeof b.tok === 'string' && b.tok === e.tok;
     if (p === '/api/remove') {
       const i = s.queue.findIndex((e) => has(e.name));
-      if (i >= 0) { s.queue.splice(i, 1); this.note('removed', name, name + ' was taken off the queue (someone pressed ✕)'); return json(this.view()); }
-      if (s.cur && has(s.cur.name) && s.cur.phase === 'turn') { this.note('removed', name, name + ' was taken off the queue (someone pressed ✕)'); s.cur = null; return json(this.view()); }
+      if (i >= 0) { if (!mine(s.queue[i])) return json({ error: 'Only the browser that joined as ' + name + ' can take it out of the queue.' }, 403);
+        s.queue.splice(i, 1); this.note('removed', name, name + ' left the queue'); return json(this.view()); }
+      if (s.cur && has(s.cur.name) && s.cur.phase === 'turn') { if (!mine(s.cur)) return json({ error: 'Only the browser that joined as ' + name + ' can take it out of the queue.' }, 403);
+        this.note('removed', name, name + ' left the queue'); s.cur = null; return json(this.view()); }
       return json({ error: name + ' is not waiting in the queue.' }, 400);
     }
     if (this.limited(req.headers.get('cf-connecting-ip') || '?')) return json({ error: 'Too many tries: wait a minute.' }, 429);
@@ -208,13 +213,15 @@ export class Queue {
         if (!all.some((n) => matches(name, n))) return json({ error: 'Nobody called ' + name + ' is in the lobby right now. Go to the Panel Attack lobby first, then join.' }, 400);
       }
       if (s.queue.length >= MAX_QUEUE) return json({ error: 'The queue is full (' + MAX_QUEUE + '). Try again soon.' }, 400);
-      s.queue.push({ name, settings, games, joined: Date.now() });
+      const tok = crypto.randomUUID();
+      s.queue.push({ name, settings, games, joined: Date.now(), tok });
       const lobby = this.botUp() ? (s.bot.lobby || []) : null;
-      return json({ ...this.view(), warn: null });
+      return json({ ...this.view(), warn: null, tok });
     }
     if (p === '/api/edit') {
       const e = s.queue.find((x) => has(x.name));
       if (!e) return json({ error: name + ' is not waiting in the queue (an entry can be changed until its turn).' }, 400);
+      if (!mine(e)) return json({ error: 'Only the browser that joined as ' + name + ' can change its entry.' }, 403);
       if (games <= Math.max(e.pw || 0, e.bw || 0)) return json({ error: 'Your set is already at ' + (e.pw || 0) + '-' + (e.bw || 0) + ': pick a first to ' + (Math.max(e.pw || 0, e.bw || 0) + 1) + ' or more.' }, 400);
       e.settings = settings; e.games = games; return json(this.view());
     }

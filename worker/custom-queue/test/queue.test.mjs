@@ -17,8 +17,10 @@ r = await post('/api/join', { name: 'Mako', games: 30 }); ok(r[0] === 400, 'game
 r = await post('/api/join', { name: 'Mako', games: 3, settings: { level: 12 } }); ok(r[0] === 400, 'level 12 refused: ' + r[1].error);
 r = await post('/api/join', { name: 'Mako', games: 2, settings: { junk: 1 } }); ok(r[0] === 200 && r[1].queue[0].settings.level === 10 && !('junk' in r[1].queue[0].settings), 'default level filled, unknown dropped');
 r = await post('/api/join', { name: 'mako', games: 2 }); ok(r[0] === 400, 'same name (other case) refused');
-r = await post('/api/join', { name: 'Ghost', games: 1, settings: { level: 5 } }); ok(r[0] === 200, 'join Ghost');
-r = await post('/api/edit', { name: 'Ghost', games: 4, settings: { level: 7 } }); ok(r[1].queue[1].games === 4 && r[1].queue[1].settings.level === 7, 'edit while waiting');
+r = await post('/api/join', { name: 'Ghost', games: 1, settings: { level: 5 } }); ok(r[0] === 200 && typeof r[1].tok === 'string' && !JSON.stringify(r[1].queue).includes(r[1].tok), 'join Ghost: a key for this browser, never shown to others'); const tG = r[1].tok;
+r = await post('/api/edit', { name: 'Ghost', games: 4, settings: { level: 7 } }); ok(r[0] === 403, 'edit without the key refused');
+r = await post('/api/remove', { name: 'Ghost' }); ok(r[0] === 403, 'nobody else can remove an entry');
+r = await post('/api/edit', { name: 'Ghost', games: 4, settings: { level: 7 }, tok: tG }); ok(r[1].queue[1].games === 4 && r[1].queue[1].settings.level === 7, 'edit while waiting');
 // bot staged: told to come online (queue non-empty); no turn while not in lobby
 r = await hb('100', 'staged'); ok(r[1].online === true && r[1].serve === null, 'staged bot told to log in');
 s = await st(); ok(!s.cur, 'no turn while the bot is not in the lobby');
@@ -45,14 +47,14 @@ await sleep(3500); r = await hb('200', 'lobby'); s = await st(); ok(!s.cur && s.
 // grace then offline
 ok(r[1].online === true, 'still online during grace'); await sleep(4300); r = await hb('200', 'lobby'); ok(r[1].online === false, 'after grace: log out');
 // bot lost mid-set
-await post('/api/join', { name: 'Kai', games: 3 }); await hb('200', 'lobby'); await hb('200', 'room', [{ type: 'accepted', name: 'Kai' }]); await hb('200', 'room', [{ type: 'game', name: 'Kai', res: 'L' }]);
+const tK = (await post('/api/join', { name: 'Kai', games: 3 }))[1].tok; await hb('200', 'lobby'); await hb('200', 'room', [{ type: 'accepted', name: 'Kai' }]); await hb('200', 'room', [{ type: 'game', name: 'Kai', res: 'L' }]);
 await sleep(5500); s = await st(); ok(!s.cur && s.queue[0] && s.queue[0].name === 'Kai' && s.queue[0].games === 3 && s.queue[0].pw === 1 && s.queue[0].bw === 0, 'bot lost: Kai keeps front at 1-0 of a first to 3');
-r = await post('/api/edit', { name: 'Kai', games: 1 }); ok(r[0] === 400, 'cannot shorten below the score: ' + r[1].error);
+r = await post('/api/edit', { name: 'Kai', games: 1, tok: tK }); ok(r[0] === 400, 'cannot shorten below the score: ' + r[1].error);
 r = await hb('200', 'lobby'); ok(r[1].serve && r[1].serve.pw === 1 && r[1].serve.bw === 0, 'resumed set serves the score 1-0');
 // left early
 await hb('200', 'lobby'); await hb('200', 'room', [{ type: 'accepted', name: 'Kai' }]); r = await hb('200', 'lobby', [{ type: 'left', name: 'Kai' }]); s = await st(); ok(!s.cur && s.recent[0].kind === 'left', 'left early: ' + s.recent[0].text);
 // remove
-await post('/api/join', { name: 'Zed', games: 1 }); await post('/api/join', { name: 'Yan', games: 1 }); r = await post('/api/remove', { name: 'Yan' }); ok(!r[1].queue.some((e) => e.name === 'Yan') && r[1].recent[0].kind === 'removed', 'remove waiting entry');
+const tZ = (await post('/api/join', { name: 'Zed', games: 1 }))[1].tok; const tY = (await post('/api/join', { name: 'Yan', games: 1 }))[1].tok; r = await post('/api/remove', { name: 'Yan', tok: tY }); ok(!r[1].queue.some((e) => e.name === 'Yan') && r[1].recent[0].kind === 'removed', 'remove waiting entry');
 // event from a non-current name ignored
 await hb('200', 'lobby'); r = await hb('200', 'room', [{ type: 'accepted', name: 'Intruder' }]); s = await st(); ok(s.cur && s.cur.name === 'Zed' && s.cur.phase === 'turn', 'challenge from someone else ignored');
 // rate limit
@@ -62,7 +64,8 @@ r = await post('/api/join', { name: 'FuCk_y0u', games: 1 }); ok(r[0] === 400, 'r
 r = await post('/api/join', { name: 'Hancock_spicy', games: 1 }); ok(r[0] === 200, 'ordinary name allowed');
 s = await st(); let n = s.queue.length + 1; for (let i = 0; n < 21; i++, n++) await post('/api/join', { name: 'Q' + i, games: 1 });
 r = await post('/api/join', { name: 'Overflow', games: 1 }); ok(r[0] === 400 && /full/.test(r[1].error), 'queue cap 20: ' + r[1].error);
-r = await post('/api/remove', { name: 'Zed' }); ok(r[0] === 200 && !r[1].cur, 'remove the player whose minute is running');
+r = await post('/api/remove', { name: 'Zed', tok: 'wrong' }); ok(r[0] === 403, 'wrong key refused');
+r = await post('/api/remove', { name: 'Zed', tok: tZ }); ok(r[0] === 200 && !r[1].cur, 'remove the player whose minute is running');
 r = await post('/api/edit', { name: 'NotThere', games: 1 }); ok(r[0] === 400, 'edit unknown refused');
 r = await fetch(U + '/nope'); ok(r.status === 404, '404 for unknown path');
 // who's around: CPU_BRAMP_GM sends the lobby straight here

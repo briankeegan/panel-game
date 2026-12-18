@@ -371,6 +371,12 @@
 @media (prefers-color-scheme: dark) { .gs { --color-ok: #3fbf7a; --color-warn: #e3a936; --color-bad: #ef6a66; --gs-shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 22px -12px rgba(0,0,0,.6); } }
 .gs-hero { padding-top: 22px; }
 .gs-setbar { padding-top: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+/* THE SWITCH between Ranmaru's page and the custom bot's (top of both): two tabs, the page you are on filled in its own colour */
+.gs-switch { display: inline-flex; padding: 3px; gap: 2px; border: 1px solid var(--color-border-line); border-radius: 999px; background: var(--color-panel); }
+.gs-switch a { padding: 7px 16px; border-radius: 999px; font-size: 13.5px; font-weight: 600; text-decoration: none; color: var(--color-fg-muted); white-space: nowrap; }
+.gs-switch a:hover { color: var(--color-fg); }
+.gs-switch a[aria-current="page"] { background: var(--set-accent, var(--color-fg)); color: var(--color-panel); }
+html.set-chaos .gs-switch, html.set-custom .gs-setname { display: none; }
 .gs-setname { font-family: var(--font-serif); font-size: 2rem; line-height: 1; letter-spacing: .02em; color: var(--set-accent, var(--color-fg)); }
 /* THE CHAOS SET'S COLOURS: the same page in a violet cast, so the two bots' pages are told apart at a glance (light and dark) */
 html.set-chaos { --color-fg: #241a35; --color-fg-muted: #6c5d83; --color-bg: #f6f2fb; --color-panel: #fefcff; --color-border-line: #ddd2ec;
@@ -686,8 +692,14 @@ html.set-chaos #sec-brain, html.set-chaos .gs-nav a[href="#sec-brain"] { display
 .gs details.gs-defs dl { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 22px 18px; }
 @media (max-width: 520px) { .gs details.gs-defs dl { margin: 0 16px 14px; grid-template-columns: minmax(0, 1fr); gap: 2px; } .gs details.gs-defs dd { margin-bottom: 8px; } }
 /* THE CUSTOM BOT'S PAGE (/custom/): its own accent, the queue first; the leaderboard, last kill and live line are Ranmaru's alone */
-html.set-custom { --set-accent: #0f8a7e; }
-@media (prefers-color-scheme: dark) { html.set-custom { --set-accent: #3cc7b6; } }
+/* THE CUSTOM SET'S COLOURS: the same page in a light teal cast, so it is told apart from Ranmaru's at a glance (light and dark) */
+html.set-custom { --color-fg: #14262a; --color-fg-muted: #557176; --color-bg: #f1f7f6; --color-panel: #fcfefe; --color-border-line: #cfe2df;
+  --cds-chart-grid: #dcebe8; --cds-chart-muted: #b9d6d1; --cds-border: #cfe2df; --cds-text-secondary: #557176; --set-accent: #0f8a7e; }
+@media (prefers-color-scheme: dark) {
+  html.set-custom { --color-fg: #e3f1ef; --color-fg-muted: #8fb0ab; --color-bg: #0f1a1a; --color-panel: #162423; --color-border-line: #26403d;
+    --cds-chart-grid: #26403d; --cds-chart-muted: #355955; --cds-surface-popover: #162423; --cds-border: #26403d; --cds-text-secondary: #8fb0ab; --set-accent: #3cc7b6; }
+}
+html.set-custom .gs-seg button[aria-pressed=true], html.set-custom .lb-tabs button[aria-selected="true"] { background: var(--set-accent); color: var(--color-panel); }
 html.set-custom .gs h1 { color: var(--set-accent); }
 html.set-custom #sec-podium, html.set-custom #sec-last, html.set-custom .gs-now { display: none; }
 /* the custom page is the games, their replays and the settings they were played with: no win rates (every set is played to the player's own settings) */
@@ -760,8 +772,6 @@ html.set-custom .gs-nav a[href="#sec-opp"], html.set-custom .gs-nav a[href="#sec
 .cq-queue .n { width: 1.6em; color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
 .cq-queue .who { flex: 1; min-width: 0; overflow-wrap: anywhere; } .cq-queue .who b { font-weight: 600; }
 .cq-queue .who small { display: block; color: var(--color-fg-muted); font-size: 12px; }
-.cq-queue .x { flex: none; width: 32px; height: 32px; border-radius: 8px; border: 1px solid transparent; background: transparent; color: var(--color-fg-muted); cursor: pointer; font-size: 16px; }
-.cq-queue .x:hover { border-color: var(--color-border-line); color: var(--color-bad); }
 .cq-empty { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); padding: 6px 0; }
 .cq-recent li { padding: 6px 0; border-bottom: 1px solid var(--color-border-line); font-size: 13px; display: flex; gap: 8px; }
 .cq-recent li span:first-child { flex: none; width: 1.2em; text-align: center; }
@@ -780,7 +790,7 @@ tr.gs-flash > td { animation: gsflash 2.4s ease-out; }
 </style>
 
 <div class="gs" id="gs">
-  <nav class="gs-setbar" id="gs-setbar" aria-label="Which bot" hidden><span class="gs-setname" id="gs-setname" hidden></span></nav>
+  <nav class="gs-setbar" id="gs-setbar" aria-label="Which bot" hidden><span class="gs-setname" id="gs-setname" hidden></span><span class="gs-switch" id="gs-switch"><a href="/" data-s="ranmaru">Ranmaru</a><a href="/custom/" data-s="custom">Custom bot</a></span></nav>
   <!-- THE CUSTOM BOT'S QUEUE (only on /custom/; docs/CUSTOM_BOT_PLAN.md). Everything is drawn by the script "CUSTOM QUEUE" below, from the
        queue service (worker/custom-queue); the form's options come from its settings list, so a new option needs no change here. -->
   <section class="gs-card cq" id="sec-queue" hidden aria-labelledby="cq-h">
@@ -3136,6 +3146,9 @@ function projectPlan(G, seq, cursor) {
   const SETS = { ranmaru: { bot: 'Ranmaru', where: 'panelattack.com' }, chaos: { bot: 'Chaos', where: 'the chaos server' }, custom: { bot: 'Custom', where: 'panelattack.com', title: 'Custom games on panelattack.com' } };
   (() => {
     const S = SETS[dash.set] || { bot: dash.set, where: '' };
+    // (the switch between Ranmaru's page and the custom bot's: shown on both, the one you are on marked)
+    document.querySelectorAll('#gs-switch a').forEach((a) => { if (a.dataset.s === dash.set) a.setAttribute('aria-current', 'page'); });
+    if (dash.set === 'ranmaru' || dash.set === 'custom') $('gs-setbar').hidden = false;
     if (dash.set === 'ranmaru') return;
     $('gs-setname').textContent = S.bot; $('gs-setname').hidden = false; $('gs-setbar').hidden = false;
     $('gs-title').textContent = S.title || (S.bot + (S.where ? ' on ' + S.where : ''));
@@ -3455,7 +3468,12 @@ function projectPlan(G, seq, cursor) {
   gamesEl.addEventListener('change', () => { gamesEl.value = Math.max(1, Math.min(20, Math.round(Number(gamesEl.value) || 1))); store.set('games', Number(gamesEl.value)); });
   nameEl.addEventListener('change', () => { nameEl.removeAttribute('aria-invalid'); if (myName()) store.set('name', myName()); draw(); });
   const myName = () => nameEl.value.trim();
-  const myEntry = () => S && S.queue.find((e) => same(e.name, myName()));
+  // YOUR ENTRY is the one this browser joined: joining gives it a key (kept here, per name), and only that key can change the entry
+  // or take it out. Nobody else can touch your place.
+  const toks = () => store.get('toks', {}), tokOf = (n) => toks()[String(n || '').toLowerCase()] || null;
+  const setTok = (n, t) => { const m = toks(); if (t) m[String(n).toLowerCase()] = t; else delete m[String(n).toLowerCase()]; store.set('toks', m); };
+  const myEntry = () => S && S.queue.find((e) => same(e.name, myName()) && tokOf(e.name));
+  const myLeavable = () => myEntry() || (S && S.cur && S.cur.phase === 'turn' && same(S.cur.name, myName()) && tokOf(S.cur.name) ? S.cur : null);
   const myTurn = () => S && S.cur && same(S.cur.name, myName());
 
   async function call(path, body) {
@@ -3470,14 +3488,16 @@ function projectPlan(G, seq, cursor) {
     const games = Math.max(1, Math.min(20, Math.round(Number(gamesEl.value) || 1)));
     const edit = !!myEntry(), btn = $('cq-join'); btn.disabled = true; say(edit ? 'Updating…' : 'Joining…');
     try {
-      const j = await call(edit ? '/api/edit' : '/api/join', { name, games, settings: getForm() });
+      const j = await call(edit ? '/api/edit' : '/api/join', { name, games, settings: getForm(), tok: tokOf(name) || undefined });
+      if (j.tok) setTok(name, j.tok);
       store.set('name', name); store.set('games', games); take(j);
       say(j.warn ? 'In the queue. ' + j.warn + ' Be there when it is your turn.' : (edit ? 'Updated.' : 'You are in the queue.'), j.warn ? '' : 'ok');
     } catch (err) { say(err.message, 'err'); } finally { btn.disabled = false; }
   });
   $('cq-leave').addEventListener('click', async () => {
     if (!confirm('Leave the queue?')) return;
-    try { take(await call('/api/remove', { name: myName() })); say('You left the queue.', 'ok'); } catch (err) { say(err.message, 'err'); }
+    const e = myLeavable(); if (!e) return;
+    try { take(await call('/api/remove', { name: e.name, tok: tokOf(e.name) })); setTok(e.name, null); say('You left the queue.', 'ok'); } catch (err) { say(err.message, 'err'); }
   });
 
   // ---------- drawing
@@ -3517,13 +3537,11 @@ function projectPlan(G, seq, cursor) {
     $('cq-count').textContent = S.queue.length ? '(' + S.queue.length + ')' : '';
     if (!S.queue.length) { const li = document.createElement('li'); li.className = 'cq-empty'; li.textContent = 'Empty.'; ol.append(li); }
     S.queue.forEach((e, i) => {
-      const li = document.createElement('li'), isMe = same(e.name, me); if (isMe) li.className = 'me';
+      const li = document.createElement('li'), isMe = !!tokOf(e.name); if (isMe) li.className = 'me';
       const wait = Math.round(ahead * AVG_GAME_S / 60);
       li.innerHTML = '<span class="n">' + (i + 1) + '</span><span class="who"><a class="who-l" href="' + setLink(e.name) + '" title="' + esc(e.name) + '\'s games"><b>' + esc(e.name) + '</b></a>' + (isMe ? ' (you)' : '') + '<small>FT' + e.games + (e.pw || e.bw ? ' at ' + e.pw + '-' + e.bw : '') + ' · ' + esc(summary(e.settings)) +
         (i === 0 && !c ? ' · next' : ' · about ' + (wait < 1 ? '1' : wait) + ' min') + '</small></span>';
-      const x = document.createElement('button'); x.type = 'button'; x.className = 'x'; x.textContent = '✕'; x.title = 'Remove ' + e.name; x.setAttribute('aria-label', 'Remove ' + e.name + ' from the queue');
-      x.addEventListener('click', async () => { if (!confirm('Remove ' + e.name + ' from the queue? Everyone sees that an entry was removed.')) return; try { take(await call('/api/remove', { name: e.name })); } catch (err) { say(err.message, 'err'); } });
-      li.append(x); ol.append(li); ahead += left(e);
+      ol.append(li); ahead += left(e);
     });
     // recent
     const ul = $('cq-recent'); ul.replaceChildren();
@@ -3536,7 +3554,7 @@ function projectPlan(G, seq, cursor) {
     drawAround();
     // the form: join, or update your waiting entry
     const e = myEntry(); $('cq-join').textContent = e ? 'Update my entry' : 'Join the queue';
-    $('cq-leave').disabled = !e; $('cq-leave').title = e ? '' : 'You are not in the queue';
+    { const l = myLeavable(); $('cq-leave').disabled = !l; $('cq-leave').title = l ? '' : 'You are not in the queue'; }
     $('cq-join').disabled = !!(c && same(c.name, me));
     if (c && same(c.name, me)) $('cq-join').textContent = c.phase === 'turn' ? 'It is your turn' : 'You are playing';
     // the tab says so when it is your turn (in case this page is in the background)

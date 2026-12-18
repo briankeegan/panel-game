@@ -3754,8 +3754,8 @@ function projectPlan(G, seq, cursor) {
       const ks = keys.filter((k) => BY()[k]), mk = more.filter((k) => BY()[k]);
       if (!body && !ks.length && !mk.length) return '';
       let b = (warn ? `<p class="cqs-warn">${esc(warn)}</p>` : '') + body;
-      if (ks.length) b += `<div class="cqs-grid">${ks.map((k) => fieldHtml(BY()[k])).join('')}</div>`;
-      if (mk.length) b += ks.length || body ? secH('m:' + key, 'Advanced', mk.length + (mk.length === 1 ? ' setting' : ' settings'), `<div class="cqs-grid">${mk.map((k) => fieldHtml(BY()[k])).join('')}</div>`, 'sub mini') : `<div class="cqs-grid">${mk.map((k) => fieldHtml(BY()[k])).join('')}</div>`;
+      // (one level only: a section, opened, shows all of its settings -- the main ones first)
+      if (ks.length || mk.length) b += `<div class="cqs-grid">${[...ks, ...mk].map((k) => fieldHtml(BY()[k])).join('')}</div>`;
       return secH(key, label, help, b);
     };
     return (ui.sections || []).filter((s) => !s.when || Object.keys(s.when).every((k) => V[k] === s.when[k])).map((s) => {
@@ -3806,7 +3806,7 @@ function projectPlan(G, seq, cursor) {
     const box = $('cq-settings'), y = window.scrollY, f = document.activeElement && document.activeElement.id;
     if (!box.querySelector('.cqs-top')) box.innerHTML = '<div class="cqs-top"></div><div class="cqs-basic"></div><div class="cqs-adv"></div><div class="cqs-exp"></div>';
     box.querySelector('.cqs-top').innerHTML = presetsHtml();
-    if (skip !== 'basic') box.querySelector('.cqs-basic').innerHTML = secH('basic', 'Basic', 'Level, style, how good, attitude, mistakes', basicHtml());
+    if (skip !== 'basic') box.querySelector('.cqs-basic').innerHTML = secH('basic', 'Basic', 'Level, style, how good, defense, mistakes', basicHtml());
     else refreshDials();
     // (progressive: Advanced and Expert stay behind "More settings" until asked for)
     box.querySelector('.cqs-adv').innerHTML = secH('more', UI().moreLabel || 'Advanced settings', 'Timing, switching, attacks, defense, thinking', advancedHtml() + expertHtml(), 'more');

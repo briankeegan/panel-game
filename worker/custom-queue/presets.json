@@ -52,7 +52,7 @@
     {
       "key": "turtle",
       "label": "Turtle",
-      "help": "Only survives: no attacks at all, garbage broken with the smallest clear that works, and spare time only flattens. A flat stack, many panels kept, every save taken.",
+      "help": "Only survives, and only moves when it has to: no attacks, no moves in spare time, never raises, rests whenever it is safe, and keeps its moves for the next break. Garbage is broken with the smallest clear that works.",
       "settings": {
         "mode": "survive",
         "opener_on": false,
@@ -65,19 +65,24 @@
         "safe_if_alive": 600,
         "losses_equal_beyond": 8,
         "danger_breaks": 4,
-        "break_reserve": 40,
-        "reserve_margin": 10,
+        "break_reserve": 30,
+        "reserve_margin": 5,
         "saving_below": 36,
         "opener_pause": 150,
         "saves_pct": 100,
         "endgame_grab": 120,
         "chain_under_garbage": 2,
-        "idle_search_pct": 0,
-        "idle_eight_pct": 0,
-        "idle_zip_pct": 0,
-        "idle_flatten_pct": 100,
         "eight_first": 0,
-        "def_smallest_clear": true
+        "def_smallest_clear": true,
+        "idle_pct": 0,
+        "raise_to": 0,
+        "opening_raise": 0,
+        "flat": 8,
+        "calm_pause": 90,
+        "calm_jitter": 30,
+        "calm_needs_actions": 0,
+        "reaction": 20,
+        "swap_gap": 8
       }
     },
     {

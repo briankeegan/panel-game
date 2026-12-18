@@ -358,11 +358,7 @@
    "prefix": "up to +",
    "help": "Varies the rest, so its timing isn't robotic."
   },
-  "calm_needs_actions": {
-   "label": "Rests only with moves to spare",
-   "unit": "moves",
-   "help": "At least this many left in its 10 seconds."
-  },
+  "calm_needs_actions": {"label": "Rests only with moves left over", "unit": "moves", "zero": "Rests whenever it is safe", "max": "Almost never rests", "help": "It rests only while this many of its moves for the last 10 seconds are still unused. Higher means it rests less. To never rest, set Rest when safe to 0, which turns this off."},
   "max_cursor_jump": {
    "label": "Farthest swap from its cursor",
    "unit": "cells"

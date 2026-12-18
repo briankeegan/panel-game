@@ -1,66 +1,4 @@
-run 50397388950, as of 2026-12-18T22:07:40Z
-custom: staged (logged out) until someone is in the queue
-custom: CPU_JB_Gold is queued: their settings {"actions":10,"break_reserve":0}; logging in as CPU_vs_CPU_JB_Go
-lobby now: {"players":[["CPU_BRAMP_GM","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Serra","playing"]],"rooms":[{"names":["CPU_JB_Master","Serra"],"wi
-
-=== Bot 'CPU_vs_CPU_JB_Go' (gambit, L10, cursor 4/12, unranked) is idle in the lobby on panelattack.com:49569 ===
-    Open your client, CHALLENGE 'CPU_vs_CPU_JB_Go' in the lobby, and play — it auto-accepts.
-    Ctrl+C to stop.
-
-custom: challenging CPU_JB_Gold
-custom settings: {"actions":10,"break_reserve":0}
-custom set: first to 5, at 0-0
-custom: {"name":"CPU_JB_Gold","type":"accepted","seq":1}
-game about to start: both players are ready
-match opponent: CPU_JB_Gold
-match start: building the match (seed nil, stage nil, opponent ?)
-match start: the match is built
-match start: the match is started
-match start: gambit: creating the link
-match start: gambit: the link is created
-match start: gambit: the link is starting the match
-match start: gambit: the link has started the match
-both ready — match starting
-custom: {"name":"CPU_JB_Gold","type":"start","seq":2}
-garbage landed: our stopWatch 458 clock 646, transits in flight before this frame {458,489}, opponent copy 4 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 489 clock 677, transits in flight before this frame {489}, opponent copy 8 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 493 clock 681, transits in flight before this frame {}, opponent copy 2 frames behind, rollbacks so far 0
-REPLAY {"settings":{"rules":{"matchWinRuleset":[{"GAME_OVER_CLOCK":"HIGHEST"}],"stackWinConditions":[],"stackSetupModifications":[],"stackOverConditions":{"HEALTH":0},"doCountdown":true,"matchEndConditions":{"STACKS_ACTIVE":1}},"metadata":{"completed":false,"stacks":[{"panelId":"pdp_ta_common","name
-engine rolled our stack back 0 times for late garbage this match
-match against: CPU_JB_Gold
-match against id: 12202
-match over — bot lost (pace: worst 0.17 frames off schedule); waiting for a rematch
-custom: {"name":"CPU_JB_Gold","seq":3,"type":"game","res":"L"}
-memory after match: rss 4475572 kB, threads 9, lua 38794 kB
-game about to start: both players are ready
-match opponent: CPU_JB_Gold
-match start: building the match (seed nil, stage nil, opponent ?)
-match start: the match is built
-match start: the match is started
-match start: gambit: creating the link
-match start: gambit: the link is created
-match start: gambit: the link is starting the match
-match start: gambit: the link has started the match
-both ready — match starting
-custom: {"name":"CPU_JB_Gold","type":"start","seq":4}
-garbage landed: our stopWatch 430 clock 618, transits in flight before this frame {430}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 616 clock 804, transits in flight before this frame {616}, opponent copy 1 frames behind, rollbacks so far 0
-REPLAY {"settings":{"rules":{"matchWinRuleset":[{"GAME_OVER_CLOCK":"HIGHEST"}],"stackWinConditions":[],"stackSetupModifications":[],"stackOverConditions":{"HEALTH":0},"doCountdown":true,"matchEndConditions":{"STACKS_ACTIVE":1}},"metadata":{"completed":false,"stacks":[{"panelId":"pdp_ta_common","name
-engine rolled our stack back 0 times for late garbage this match
-match against: CPU_JB_Gold
-match against id: 12202
-match over — bot lost (pace: worst 0.13 frames off schedule); waiting for a rematch
-custom: {"name":"CPU_JB_Gold","seq":5,"type":"game","res":"L"}
-memory after match: rss 5507724 kB, threads 9, lua 39899 kB
-game about to start: both players are ready
-match opponent: CPU_JB_Gold
-match start: building the match (seed nil, stage nil, opponent ?)
-match start: the match is built
-match start: the match is started
-match start: gambit: creating the link
-match start: gambit: the link is created
-match start: gambit: the link is starting the match
-match start: gambit: the link has started the match
+run 50397388950, as of 2026-12-18T22:09:44Z
 both ready — match starting
 custom: {"name":"CPU_JB_Gold","type":"start","seq":6}
 garbage landed: our stopWatch 574 clock 762, transits in flight before this frame {574}, opponent copy 1 frames behind, rollbacks so far 0
@@ -124,6 +62,93 @@ garbage landed: our stopWatch 847 clock 1035, transits in flight before this fra
 garbage landed: our stopWatch 854 clock 1042, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
 opponent topped out: clock 1140 stopWatch 952 stop 0 pre-stop 37 shake 65 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 1170 stopWatch 982 stop 0 pre-stop 59 shake 35 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 1710 stopWatch 1522 stop 64 pre-stop 213 shake 47 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 1740 stopWatch 1552 stop 64 pre-stop 183 shake 17 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 1770 stopWatch 1582 stop 64 pre-stop 153 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 1800 stopWatch 1612 stop 64 pre-stop 123 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 1830 stopWatch 1642 stop 64 pre-stop 93 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 1860 stopWatch 1672 stop 64 pre-stop 63 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 1860 stopWatch 1672 stop 64 pre-stop 63 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 1890 stopWatch 1702 stop 64 pre-stop 33 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 1920 stopWatch 1732 stop 64 pre-stop 3 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 1950 stopWatch 1762 stop 98 pre-stop 374 shake 45 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 1980 stopWatch 1792 stop 98 pre-stop 344 shake 15 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 2130 stopWatch 1942 stop 98 pre-stop 194 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 2130 stopWatch 1942 stop 98 pre-stop 194 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 2130 stopWatch 1942 stop 98 pre-stop 194 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 2130 stopWatch 1942 stop 98 pre-stop 194 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 2130 stopWatch 1942 stop 98 pre-stop 194 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 2130 stopWatch 1942 stop 98 pre-stop 194 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 2160 stopWatch 1972 stop 98 pre-stop 164 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 2190 stopWatch 2002 stop 98 pre-stop 134 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 2220 stopWatch 2032 stop 98 pre-stop 104 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 2250 stopWatch 2062 stop 98 pre-stop 74 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 2280 stopWatch 2092 stop 98 pre-stop 44 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 2310 stopWatch 2122 stop 98 pre-stop 14 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 3060 stopWatch 2872 stop 18 pre-stop 0 shake 0 health 1, top rows r12=gggg00 r11=gggggg r10=gggggg
+garbage landed: our stopWatch 2882 clock 3070, transits in flight before this frame {2882}, opponent copy 1 frames behind, rollbacks so far 0
+REPLAY {"settings":{"stacks":[{"levelData":{"frameConstants":{"HOVER":6,"GARBAGE_HOVER":4,"FLASH":28,"FACE":10,"POP":7},"speedIncreaseMode":1,"shockFrequency":41,"startingSpeed":32,"colors":6,"maxHealth":1,"adjacentDenialFrequency":1,"stop":{"formula":1,"comboConstant":22,"chainConstant":56,"dangerC
+engine rolled our stack back 0 times for late garbage this match
+match against: CPU_JB_Gold
+match against id: 12202
+match over — bot won (pace: worst 0.28 frames off schedule); waiting for a rematch
+custom: {"seq":11,"res":"W","type":"game","name":"CPU_JB_Gold"}
+memory after match: rss 4184324 kB, threads 9, lua 40328 kB
+game about to start: both players are ready
+match opponent: CPU_JB_Gold
+match start: building the match (seed nil, stage nil, opponent ?)
+match start: the match is built
+match start: the match is started
+match start: gambit: creating the link
+match start: gambit: the link is created
+match start: gambit: the link is starting the match
+match start: gambit: the link has started the match
+both ready — match starting
+custom: {"seq":12,"type":"start","name":"CPU_JB_Gold"}
+garbage landed: our stopWatch 468 clock 656, transits in flight before this frame {468}, opponent copy 2 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 752 clock 940, transits in flight before this frame {}, opponent copy 3 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 760 clock 948, transits in flight before this frame {}, opponent copy 0 frames behind, rollbacks so far 0
+opponent topped out: clock 1020 stopWatch 832 stop 0 pre-stop 306 shake 41 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 1050 stopWatch 862 stop 0 pre-stop 276 shake 11 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 1080 stopWatch 892 stop 0 pre-stop 246 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 1110 stopWatch 922 stop 0 pre-stop 216 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 1140 stopWatch 952 stop 0 pre-stop 186 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 1170 stopWatch 982 stop 0 pre-stop 156 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 1170 stopWatch 982 stop 0 pre-stop 156 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 1200 stopWatch 1012 stop 0 pre-stop 126 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 1230 stopWatch 1042 stop 0 pre-stop 96 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 1260 stopWatch 1072 stop 0 pre-stop 66 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 1290 stopWatch 1102 stop 0 pre-stop 36 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+REPLAY {"settings":{"stacks":[{"levelData":{"frameConstants":{"HOVER":6,"GARBAGE_HOVER":4,"FLASH":28,"FACE":10,"POP":7},"speedIncreaseMode":1,"shockFrequency":41,"startingSpeed":32,"colors":6,"maxHealth":1,"adjacentDenialFrequency":1,"stop":{"formula":1,"comboConstant":22,"chainConstant":56,"dangerC
+engine rolled our stack back 0 times for late garbage this match
+match against: CPU_JB_Gold
+match against id: 12202
+match over — bot won (pace: worst 0.27 frames off schedule); waiting for a rematch
+custom: {"seq":13,"res":"W","type":"game","name":"CPU_JB_Gold"}
+memory after match: rss 7811964 kB, threads 9, lua 42086 kB
+game about to start: both players are ready
+match opponent: CPU_JB_Gold
+match start: building the match (seed nil, stage nil, opponent ?)
+match start: the match is built
+match start: the match is started
+match start: gambit: creating the link
+match start: gambit: the link is created
+match start: gambit: the link is starting the match
+match start: gambit: the link has started the match
+both ready — match starting
+custom: {"seq":14,"type":"start","name":"CPU_JB_Gold"}
+custom: CPU_JB_Gold's set was ended from the page: leaving the room mid-game
+set over: the room is closed, back in the lobby
+the server closed the room mid-game (CPU_Reckless left) at our clock 634, the opponent's 631
+lobby now: {"players":[["CPU_BRAMP_GM","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Serra","playing"]],"rooms":[{"names":["CPU_JB_Master","Serra"],"wi
+match against: CPU_JB_Gold
+REPLAY {"settings":{"stacks":[{"levelData":{"frameConstants":{"HOVER":6,"GARBAGE_HOVER":4,"FLASH":28,"FACE":10,"POP":7},"speedIncreaseMode":1,"shockFrequency":41,"startingSpeed":32,"colors":6,"maxHealth":1,"adjacentDenialFrequency":1,"stop":{"formula":1,"comboConstant":22,"chainConstant":56,"dangerC
+match against id: 12202
+match over — bot unfinished (pace: worst 0.17 frames off schedule); waiting for a rematch
+memory after match: rss 7853424 kB, threads 9, lua 41841 kB
+custom: the set is over: a fresh process for the next one
+custom: the queue is empty: logging out
+custom: staged (logged out) until someone is in the queue
 --- publish (the last 30 lines) ---
 [publish] 1 games finished so far; between two games of a set; the last publish 135 s ago
 [publish] publishing the games so far (1 finished)
@@ -137,5 +162,19 @@ opponent topped out: clock 1170 stopWatch 982 stop 0 pre-stop 59 shake 35 health
 [publish] run 50397388950: 3 games added (custom, 76dc2a49, 4 new replays)
 [publish] privacy: every game is already checked
 [publish] privacy (custom): 3 games checked, 3 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 1)
+[publish] 5 games finished so far; between two games of a set; the last publish 75 s ago
+[publish] publishing the games so far (5 finished)
+[publish] run 50397388950: 1 games added (custom, 76dc2a49, 5 new replays)
+[publish] privacy: every game is already checked
+[publish] privacy (custom): 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 1)
+[publish] 7 games finished so far; the set is over; the last publish 60 s ago
+[publish] publishing the games so far (7 finished)
+[publish] run 50397388950: 2 games added (custom, 76dc2a49, 7 new replays)
+[publish] privacy: every game is already checked
+[publish] privacy (custom): 2 games checked, 2 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] asked for the Cloudflare Pages copy
 [publish] published (attempt 1)

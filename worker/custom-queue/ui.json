@@ -84,10 +84,7 @@
    "key": "skill",
    "label": "How good",
    "help": "How fast it moves and how far it plans.",
-   "left": {
-    "label": "Beginner",
-    "preset": "beginner"
-   },
+   "left": {"label": "Sleepy", "preset": "sleepy"},
    "mid": "Ranmaru",
    "right": {
     "label": "Overkill",

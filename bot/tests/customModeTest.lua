@@ -15,7 +15,10 @@ local function ok(c, m) print((c and "PASS " or "FAIL ") .. m) end
 ok(C.loginName("Spyda1221") == "CPU_vs_Spyda1221" and C.loginName("Azyyyyyyyyyyy") == "CPU_vs_Azyyyyyyy" and #C.loginName("abcdefghijklmn") == 16, "login name CPU_vs_ + 9 letters")
 bot.name = "CPU_vs_mako"
 cmd({ online = true, retire = false, next = "mako", serve = { name = "mako", settings = { level = 7, future = "x" }, games = 2, played = 0, phase = "turn" } })
+bot.challenged = {}; bot.challenge = function(self, id, mode, nm) self.challenged[#self.challenged + 1] = nm end
+bot.lobbyPlayers[1].publicId = 7
 tick(); ok(bot.acceptMatch("Mako") and bot.acceptMatch("MAKO") and bot.acceptMatch("MakoGold") and not bot.acceptMatch("Kai") and not bot.acceptMatch(nil), "accepts the front player: Mako, MAKO, MakoGold; not Kai")
+ok(#bot.challenged == 1 and bot.challenged[1] == "Mako", "its turn: the bot challenges Mako"); tick(); ok(#bot.challenged == 1, "not again within 15 s"); for i = 1, 8 do tick() end; ok(#bot.challenged == 2, "again after 15 s unanswered")
 ok(C.matches("Mako", "Mako_2") and not C.matches("Ma", "Mako") and C.matches("Ma", "ma") and not C.matches("", "x"), "partial match needs 3+ letters")
 -- someone else got in a room somehow
 bot.inRoom = true; bot.players = { { name = "CPU_BRAMP_CUSTOM" }, { name = "Kai" } }; tick(); ok(not bot.inRoom and bot.left == 1, "room with someone else: left")

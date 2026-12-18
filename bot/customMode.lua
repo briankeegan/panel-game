@@ -93,6 +93,8 @@ local wasInRoom, wasMatch, serving = false, false, nil
 local target, pw, bw = 0, 0, 0
 local leaveAt = nil   -- after the last game: the bot stays this long (not readying), so the player sees the result, then leaves
 local LINGER = tonumber(os.getenv("PA_CUSTOM_LINGER") or "") or 10
+local CHALLENGE_EVERY = tonumber(os.getenv("PA_CUSTOM_CHALLENGE_EVERY") or "") or 15
+local lastChallenge = -1e9
 
 -- EVERY LOOP, logged in. Returns "exit" (retired), "offline" (back to staged), or nil.
 function M.tick(bot)
@@ -107,6 +109,18 @@ function M.tick(bot)
   -- whose challenge is answered: only the player at the front (during their minute; during their set nobody can challenge anyway)
   if not bot.inRoom then bot.acceptMatch = function(name) return want ~= nil and M.matches(want, name) end end
 
+  -- THEIR TURN: the bot challenges them (they only have to accept), again every CHALLENGE_EVERY s while it is unanswered and they
+  -- are free in the lobby. They can still challenge it themselves.
+  if want and s.phase == "turn" and not bot.inRoom and not bot.match and bot.challenge and now - lastChallenge >= CHALLENGE_EVERY then
+    for _, p in pairs(bot.lobbyPlayers or {}) do
+      if type(p) == "table" and p.name ~= bot.name and p.state == "lobby" and M.matches(want, p.name) then
+        lastChallenge = now; print("custom: challenging " .. p.name)
+        local ok, ids = pcall(require, "common.data.GameModes")
+        bot:challenge(p.publicId, ok and ids and ids.IDs and ids.IDs.TWO_PLAYER_VS, p.name)
+        break
+      end
+    end
+  end
   -- their set starts: the challenge was accepted (we are in a room with them)
   if bot.inRoom and not wasInRoom then
     local inIt = nil

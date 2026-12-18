@@ -831,6 +831,14 @@ html.set-custom .gs-nav a[href="#sec-opp"], html.set-custom .gs-nav a[href="#sec
 .cq-recent li span:first-child { flex: none; width: 1.2em; text-align: center; }
 .cq-recent time { margin-left: auto; color: var(--color-fg-muted); font-size: 12px; white-space: nowrap; padding-left: 8px; }
 /* the games table on /custom/: the settings each game was played with */
+.cq-around { display: flex; gap: 8px; align-items: flex-start; min-height: 2.6em; margin: 10px 0 0; font-size: 13px; color: var(--color-fg-muted); line-height: 1.45; }
+.cq-around b { color: var(--color-fg); font-weight: 600; }
+.cq-around a, .cq-recent a, .cq-queue a.who-l { color: inherit; text-decoration: underline; text-decoration-color: var(--color-border-line); text-underline-offset: 2px; }
+.cq-around a:hover, .cq-recent a:hover, .cq-queue a.who-l:hover { text-decoration-color: currentColor; }
+.cq-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; margin-top: .45em; background: var(--color-fg-muted); }
+.cq-around.on .cq-dot { background: var(--set-accent, #0f8a7e); box-shadow: 0 0 0 3px color-mix(in srgb, var(--set-accent, #0f8a7e) 25%, transparent); }
+tr.gs-flash > td { animation: gsflash 2.4s ease-out; }
+@keyframes gsflash { 0%, 30% { background: color-mix(in srgb, var(--set-accent, #0f8a7e) 22%, transparent); } 100% { background: transparent; } }
 .cq-use { font: inherit; font-size: 12px; padding: 3px 8px; border-radius: 7px; border: 1px solid var(--color-border-line); background: transparent; color: var(--color-fg); cursor: pointer; }
 
 </style>
@@ -847,11 +855,12 @@ html.set-custom .gs-nav a[href="#sec-opp"], html.set-custom .gs-nav a[href="#sec
       <li><span><b>On your turn</b>, the bot comes into the lobby as <b>CPU_vs_</b>&#8203;your name. Challenge it within 1 minute.</span></li>
       <li><span><b>Play your set.</b> It ends when you or the bot reaches that many wins. Then the next player is up.</span></li>
     </ol>
+    <div class="cq-around" id="cq-around" aria-label="Who is on the server now"><span class="cq-dot" aria-hidden="true"></span><span id="cq-around-t">Looking at the lobby…</span></div>
     <div class="cq-now" id="cq-now" aria-live="polite"></div>
     <form class="cq-form" id="cq-form" autocomplete="off" novalidate>
       <fieldset class="cq-box"><legend>You</legend>
         <div class="cq-row">
-        <label class="cq-f cq-name"><span>Your name</span><select id="cq-name" name="name" required aria-describedby="cq-name-hint"><option value="">Pick your name…</option></select><small id="cq-name-hint">Everyone in the lobby right now. Not there? Join the lobby; the list updates every minute.</small></label>
+        <label class="cq-f cq-name"><span>Your name</span><select id="cq-name" name="name" required aria-describedby="cq-name-hint"><option value="">Pick your name…</option></select><small id="cq-name-hint">Everyone in the lobby right now. Not there? Join the lobby; the list updates within seconds.</small></label>
         <label class="cq-f cq-games"><span>First to</span><span class="cq-step"><button type="button" data-d="-1" aria-label="One win fewer">−</button><input id="cq-games" type="number" inputmode="numeric" min="1" max="20" value="5" aria-label="First to how many wins"><button type="button" data-d="1" aria-label="One win more">+</button></span><small>wins. FT5 = whoever wins 5 games first.</small></label>
         </div>
       </fieldset>
@@ -1507,7 +1516,11 @@ html.set-custom .gs-nav a[href="#sec-opp"], html.set-custom .gs-nav a[href="#sec
       // a set's rows: its own row (a click opens it), a line on the set, then its games. show(v) hides or shows the lot (a closed player).
       const setRows = (set, inPlayer, visible) => {
         const gs = set.games, newest = gs[0], oldest = gs[gs.length - 1], n = gs.length, w = gs.filter((g) => g.res === 'W').length, l = gs.filter((g) => g.res === 'L').length;
-        const key = newest.bot + '|' + newest.opp + '|' + (oldest.at || oldest.date) + '|' + oldest.idx, open = openSets.has(key);
+        const key = newest.bot + '|' + newest.opp + '|' + (oldest.at || oldest.date) + '|' + oldest.idx;
+        // (a link to this set: open it, once, and bring it into view)
+        const F = window.__focusSet, hit = F && !F.done && String(newest.opp).toLowerCase() === F.name.toLowerCase() && Math.abs(playedMs(newest) - F.t) < 15 * 60e3;
+        if (hit) { F.done = true; openSets.add(key); }
+        const open = openSets.has(key);
         const timed = gs.filter((g) => g.secs != null), avg = (a) => a.length ? a.reduce((t, g) => t + g.secs, 0) / a.length : null;
         const sent = gs.reduce((t, g) => t + (Number(g.sent) || 0), 0), land = gs.filter((g) => g.land != null), landSum = land.reduce((t, g) => t + g.land, 0);
         const rowed = gs.filter((g) => g.gr != null), rowSum = rowed.reduce((t, g) => t + g.gr, 0), bigChain = d3.max(gs, (g) => g.gch || 0), comboSum = gs.reduce((t, g) => t + (g.gk || 0), 0);
@@ -1533,6 +1546,7 @@ html.set-custom .gs-nav a[href="#sec-opp"], html.set-custom .gs-nav a[href="#sec
         const flip = () => { const o = !openSets.has(key); if (o) openSets.add(key); else openSets.delete(key); tr.classList.toggle('open', o); tr.setAttribute('aria-expanded', o ? 'true' : 'false'); show(shown); };
         tr.addEventListener('click', flip);
         tr.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+        if (hit) setTimeout(() => { const d = $('sec-form'); if (d.tagName === 'DETAILS') d.open = true; tr.scrollIntoView({ block: 'center', behavior: 'smooth' }); tr.classList.add('gs-flash'); }, 250);
         return { show };
       };
       // a player's rows: their row (record, time played, last played), a line of their stats, then their sets or games
@@ -3132,6 +3146,7 @@ function projectPlan(G, seq, cursor) {
       if (!PLAN.on) o.plan = '0';
       add('lm', LIST.mode, 'chg'); add('speed', R.speed, 1);
       add('gset', groupSets ? 1 : 0, 1); add('gply', groupPlayers ? 1 : 0, 0); add('lsort', latestSort.key + ':' + latestSort.dir, 'when:desc'); if (recentMore) o.more = '1';
+      { const F = window.__focusSet; if (F && P.opp && P.opp.toLowerCase() === F.name.toLowerCase()) o.set = String(F.t); }
       add('lb', lbPeriod, 'week'); if (lbAll) o.lball = '1'; add('lblv', lbLevel, LB_LEVEL0);
       return o;
     }
@@ -3162,6 +3177,10 @@ function projectPlan(G, seq, cursor) {
       if (p.gply !== undefined) { groupPlayers = p.gply === '1'; $('form-players').checked = groupPlayers; }
       { const m = /^(when|res|opp|lv|mode|len|garb|ver):(asc|desc)$/.exec(p.lsort || ''); latestSort = m ? { key: m[1], dir: m[2] } : { key: 'when', dir: 'desc' }; }
       recentMore = p.more === '1';
+      // (#opp=Name&set=<ms>: that player's set that ended then, opened and scrolled to -- the custom page's Recent links)
+      window.__focusSet = /^\d{12,14}$/.test(p.set || '') && (p.opp || '') ? { t: Number(p.set), name: String(p.opp), done: false } : null;
+      if (window.__focusSet && p.gset === undefined) { groupSets = true; $('form-sets').checked = true; }
+      if (!init && p.sec && document.getElementById(p.sec)) { const t = document.getElementById(p.sec); if (t.tagName === 'DETAILS') t.open = true; if (!window.__focusSet) setTimeout(() => t.scrollIntoView({ block: 'start', behavior: 'smooth' }), 100); }
       lbPeriod = one(p.lb, ['week', 'last', 'all'], 'week'); lbAll = p.lball === '1';
       lbLevel = LB_LEVELS.includes(Number(p.lblv)) ? Number(p.lblv) : LB_LEVEL0;
       const sp = num(p.speed, 1); if ([1, 0.5, 0.25, 0.125].includes(sp)) setSpeed(sp);
@@ -3564,7 +3583,7 @@ function projectPlan(G, seq, cursor) {
     S.queue.forEach((e, i) => {
       const li = document.createElement('li'), isMe = same(e.name, me); if (isMe) li.className = 'me';
       const wait = Math.round(ahead * AVG_GAME_S / 60);
-      li.innerHTML = '<span class="n">' + (i + 1) + '</span><span class="who"><b>' + esc(e.name) + '</b>' + (isMe ? ' (you)' : '') + '<small>FT' + e.games + (e.pw || e.bw ? ' at ' + e.pw + '-' + e.bw : '') + ' · ' + esc(summary(e.settings)) +
+      li.innerHTML = '<span class="n">' + (i + 1) + '</span><span class="who"><a class="who-l" href="' + setLink(e.name) + '" title="' + esc(e.name) + '\'s games"><b>' + esc(e.name) + '</b></a>' + (isMe ? ' (you)' : '') + '<small>FT' + e.games + (e.pw || e.bw ? ' at ' + e.pw + '-' + e.bw : '') + ' · ' + esc(summary(e.settings)) +
         (i === 0 && !c ? ' · next' : ' · about ' + (wait < 1 ? '1' : wait) + ' min') + '</small></span>';
       const x = document.createElement('button'); x.type = 'button'; x.className = 'x'; x.textContent = '✕'; x.title = 'Remove ' + e.name; x.setAttribute('aria-label', 'Remove ' + e.name + ' from the queue');
       x.addEventListener('click', async () => { if (!confirm('Remove ' + e.name + ' from the queue? Everyone sees that an entry was removed.')) return; try { take(await call('/api/remove', { name: e.name })); } catch (err) { say(err.message, 'err'); } });
@@ -3573,7 +3592,12 @@ function projectPlan(G, seq, cursor) {
     // recent
     const ul = $('cq-recent'); ul.replaceChildren();
     if (!S.recent.length) { const li = document.createElement('li'); li.className = 'cq-empty'; li.textContent = 'Nothing yet.'; ul.append(li); }
-    S.recent.slice(0, 8).forEach((r) => { const li = document.createElement('li'); li.innerHTML = '<span aria-hidden="true">' + (ICON[r.kind] || '•') + '</span><span>' + esc(r.text) + '</span><time>' + ago(r.t) + '</time>'; ul.append(li); });
+    S.recent.slice(0, 8).forEach((r) => { const li = document.createElement('li');
+      const txt = r.kind === 'removed' ? r.name + ' was taken off the queue (someone pressed ✕)' : r.text;
+      // (a set that was played links to its games below: that player's games, the set opened -- and the address can be shared)
+      const body = (r.kind === 'done' || r.kind === 'left') && r.name ? '<a href="' + setLink(r.name, r.t) + '" title="See this set\'s games">' + esc(txt) + '</a>' : esc(txt);
+      li.innerHTML = '<span aria-hidden="true">' + (ICON[r.kind] || '•') + '</span><span>' + body + '</span><time>' + ago(r.t) + '</time>'; ul.append(li); });
+    drawAround();
     // the form: join, or update your waiting entry
     const e = myEntry(); $('cq-join').textContent = e ? 'Update my entry' : 'Join the queue';
     $('cq-leave').disabled = !e; $('cq-leave').title = e ? '' : 'You are not in the queue';
@@ -3598,13 +3622,30 @@ function projectPlan(G, seq, cursor) {
     draw();
   }
   let loadedFor = null;
+  // DEEP LINKS: a player's games (#opp=Name), or one set of theirs opened (&set=<when it ended, ms>); the page below follows the
+  // address, so the link can be shared. The section is scrolled to (sec=sec-form).
+  const setLink = (name, t) => '#opp=' + encodeURIComponent(name) + (t ? '&set=' + Math.round(t) : '') + '&sec=sec-form';
+  document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('#sec-queue a[href^="#opp="]'); if (!a) return;
+    e.preventDefault(); const h = a.getAttribute('href'); if (location.hash === h) window.dispatchEvent(new HashChangeEvent('hashchange')); else location.hash = h; });
+  // WHO'S AROUND: CPU_BRAMP_GM (always in the lobby) tells the queue who is on the server every few seconds; read with the queue
+  // (every 3 s). Players in the lobby (CPUs left out: they show when they play), then the games on, with the set's score so far.
+  function drawAround() {
+    const el = $('cq-around'), t = $('cq-around-t'), a = S && S.around;
+    el.classList.toggle('on', !!a);
+    if (!a) { t.textContent = 'Who is in the lobby is not known right now.'; return; }
+    const pl = a.players.filter((p) => !/cpu/i.test(p[0]) && p[1] !== 'playing').map((p) => esc(p[0]));
+    const rooms = a.rooms.map((r) => { const n = r.names.map(esc), w = r.wins || [];
+      const el_ = r.start ? Date.now() / 1000 - r.start : -1, on = String(r.state || '').toLowerCase() === 'playing';
+      return n[0] + (w.length === 2 ? ' ' + w[0] + '–' + w[1] + ' ' : ' vs ') + (n[1] || '') + (on && el_ >= 0 && el_ < 3600 ? ' <small>(' + (el_ < 60 ? '<1 min' : Math.floor(el_ / 60) + ' min+') + ')</small>' : ''); });
+    t.innerHTML = '<b>In the lobby:</b> ' + (pl.length ? pl.join(', ') : 'nobody but bots') + (rooms.length ? ' · <b>Playing:</b> ' + rooms.join(' · ') : '');
+  }
   // who is in the lobby (for the name suggestions): the custom bot only knows while it is logged in, CPU_BRAMP_GM always does
   let lobbyGM = [];
   // THE NAME PICKER: everyone in the lobby now (the custom bot's list while it is logged in, CPU_BRAMP_GM's always), bots left out.
   // Your pick is kept while you are in the list (and remembered for next time); someone queued stays pickable so they can change or leave.
   function drawNames(j) {
     const keep = nameEl.value || store.get('name', '');
-    const names = new Set([...((j && j.lobby) || []), ...lobbyGM, ...(S ? S.queue.map((e) => e.name) : []), ...(S && S.cur ? [S.cur.name] : [])]);
+    const names = new Set([...((j && j.lobby) || []), ...(j && j.around ? j.around.players.map((p) => p[0]) : lobbyGM), ...(S ? S.queue.map((e) => e.name) : []), ...(S && S.cur ? [S.cur.name] : [])]);
     const list = [...names].filter((n) => n && !/^CPU_/i.test(n)).sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }));
     const now = [...nameEl.options].slice(1).map((o) => o.value).join(',');
     if (now !== list.join(',')) {

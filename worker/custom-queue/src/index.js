@@ -143,6 +143,10 @@ export class Queue {
       this.note('noshow', s.cur.name, s.cur.name + ' did not challenge in time');
       s.cur = null;
     }
+    if (s.cur && s.cur.phase === 'playing' && !this.botUp() && s.cur.stop) {
+      // (a set stopped from the page whose bot went down: over, not carried on)
+      this.note('left', s.cur.name, s.cur.name + ' was stopped at ' + s.cur.pw + '-' + s.cur.bw + ' in a first to ' + s.cur.games); s.cur = null;
+    }
     if (s.cur && s.cur.phase === 'playing' && !this.botUp()) {
       // the bot went down mid-set: the player keeps the front of the queue, and the score so far (the set carries on from it)
       this.note('restart', s.cur.name, 'the bot is restarting: ' + s.cur.name + ' keeps the front of the queue at ' + s.cur.pw + '-' + s.cur.bw);

@@ -177,3 +177,10 @@ A section (or tab) of the custom bot's page where a player picks, edits and keep
   settings"); no win rates, versions or opponent tables.
 - **UI:** nothing appears or disappears; controls are greyed out with a reason. Presets: built-in "Ranmaru" plus the
   player's own (saved in the browser).
+- **Your entry is yours:** joining hands the browser a key (`tok`, kept in localStorage `cq.toks`); Update and Leave need it.
+  Nobody can remove someone else's entry (a no-show loses the turn after its minute anyway).
+- **Live:** CPU_BRAMP_GM's run posts who is on the server to the queue (`POST /bot/lobby`, from `dashboard/live_now.sh`, on a
+  change and every 20 s). The page reads it with the queue every 3 s: the "In the lobby / Playing" line and the name list.
+- **Deep links:** a finished set in Recent links to `#opp=<name>&set=<ms>`, which filters to that player and opens that set in
+  Latest results; a queued name links to the player's games.
+- **Switch:** Ranmaru / Custom bot tabs at the top of both pages; the custom page has a teal colour cast.

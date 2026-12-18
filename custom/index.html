@@ -864,13 +864,24 @@ html.set-custom .gs-nav a[href="#sec-opp"], html.set-custom .gs-nav a[href="#sec
 .cq-part > summary + * { margin-top: 8px; }
 /* HOW IT PLAYS */
 .cqs { display: flex; flex-direction: column; gap: 10px; }
+.cqs-pick { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 12px; align-items: center; width: 100%; text-align: left; font: inherit; color: var(--color-fg); background: var(--color-panel); border: 1px solid var(--set-accent); border-radius: 12px; padding: 10px 14px; cursor: pointer; min-height: 56px; }
+.cqs-pick .k { grid-row: 1 / 3; font-size: 12px; color: var(--color-fg-muted); } .cqs-pick b { font-size: 15px; } .cqs-pick small { grid-column: 2; color: var(--color-fg-muted); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cqs-pick .chev { grid-row: 1 / 3; grid-column: 3; color: var(--color-fg-muted); }
+.cqs-dlg { border: 1px solid var(--color-border-line); border-radius: 16px; padding: 0; width: min(560px, calc(100vw - 24px)); max-height: min(80vh, 760px); background: var(--color-panel); color: var(--color-fg); box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+.cqs-dlg::backdrop { background: rgba(0,0,0,.45); }
+.cqs-dhead { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: var(--color-panel); border-bottom: 1px solid var(--color-border-line); font-size: 16px; z-index: 1; }
+.cqs-dx { width: 40px; height: 40px; border: 0; background: none; color: var(--color-fg-muted); font-size: 18px; cursor: pointer; border-radius: 8px; }
+.cqs-dlist { padding: 8px 16px 16px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 8px; }
+.cqs-dlist h3 { grid-column: 1 / -1; margin: 8px 0 0; font-size: 12px; color: var(--color-fg-muted); font-weight: 600; }
+.cqs-dlist .cqs-pre { width: auto; }
+.cqs-dlist .cqs-pre small { -webkit-line-clamp: unset; min-height: 0; }
 .cqs-presets { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 6px; scroll-snap-type: x mandatory; }
 .cqs-pre { flex: none; scroll-snap-align: start; width: 158px; text-align: left; font: inherit; border: 1px solid var(--color-border-line); background: var(--color-panel); color: var(--color-fg); border-radius: 12px; padding: 10px 12px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; }
 .cqs-pre b { font-size: 14px; } .cqs-pre b i { font-style: normal; font-weight: 500; font-size: 11px; color: var(--color-fg-muted); }
 .cqs-pre small { color: var(--color-fg-muted); font-size: 12px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; min-height: 3.9em; }
 .cqs-pre.on { border-color: var(--set-accent); box-shadow: inset 0 0 0 1px var(--set-accent); background: color-mix(in srgb, var(--set-accent) 9%, var(--color-panel)); }
-.cqs .tag { align-self: flex-start; font-size: 11px; padding: 1px 8px; border-radius: 999px; background: color-mix(in srgb, #d68a2b 16%, transparent); color: color-mix(in srgb, #b26a10 80%, var(--color-fg)); }
-.cqs .tag.ok { background: color-mix(in srgb, var(--set-accent) 14%, transparent); color: var(--set-accent); }
+.cqs .tag, .cqs-dlg .tag { align-self: flex-start; font-size: 11px; padding: 1px 8px; border-radius: 999px; background: color-mix(in srgb, #d68a2b 16%, transparent); color: color-mix(in srgb, #b26a10 80%, var(--color-fg)); }
+.cqs .tag.ok, .cqs-dlg .tag.ok { background: color-mix(in srgb, var(--set-accent) 14%, transparent); color: var(--set-accent); }
 .cqs-pbtns { display: flex; gap: 6px; flex-wrap: wrap; }
 .cqs-sum { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 10px 12px; border-radius: 10px; background: color-mix(in srgb, var(--set-accent) 9%, transparent); font-size: 14px; min-height: 64px; box-sizing: border-box; align-content: center; }
 .cqs-sum .tag { align-self: center; } .cqs-chg { flex-basis: 100%; color: var(--color-fg-muted); font-size: 12.5px; min-height: 1.4em; }
@@ -3763,16 +3774,29 @@ function projectPlan(G, seq, cursor) {
   }
   function presetsHtml() {
     const m = matching(), def = store.get('default', 'b:ranmaru');
-    const cards = allPresets().map((p) => `<button type="button" class="cqs-pre${m && pid(m) === pid(p) ? ' on' : ''}" data-preset="${esa(pid(p))}" aria-pressed="${!!(m && pid(m) === pid(p))}"><b>${esc(p.label)}${def === pid(p) ? ' <i>default</i>' : ''}</b><small>${esc(p.mine ? 'Yours' : p.help || '')}</small><span class="tag${p.key === 'ranmaru' && !p.mine ? ' ok' : ''}">${p.mine ? 'Yours' : p.key === 'ranmaru' ? 'Measured' : 'Not measured yet'}</span></button>`).join('');
+    const cards0 = allPresets().map((p) => `<button type="button" class="cqs-pre${m && pid(m) === pid(p) ? ' on' : ''}" data-preset="${esa(pid(p))}" aria-pressed="${!!(m && pid(m) === pid(p))}"><b>${esc(p.label)}${def === pid(p) ? ' <i>default</i>' : ''}</b><small>${esc(p.mine ? 'Yours' : p.help || '')}</small><span class="tag${p.key === 'ranmaru' && !p.mine ? ' ok' : ''}">${p.mine ? 'Yours' : p.key === 'ranmaru' ? 'Measured' : 'Not measured yet'}</span></button>`).join('');
     const own = m && m.mine, unsaved = !m, ownBase = base && base.startsWith('m:') && mine()[base.slice(2)] !== undefined;
     const b = (k, t, on, why) => `<button type="button" class="cq-btn sm" data-pact="${k}" ${on ? '' : 'disabled'} title="${esa(on ? '' : why)}">${t}</button>`;
-    return `<div class="cqs-presets" role="group" aria-label="Presets">${cards}</div>
+    // (the presets in a pop-up, top to bottom: no sideways scrolling to find one)
+    const dlg = presetDialog(); dlg.querySelector('.cqs-dlist').innerHTML = '<h3>Built in</h3>' + cards0.split('</button>').filter((x) => x.trim()).map((x) => x + '</button>').filter((x) => !/data-preset="m:/.test(x)).join('') + (Object.keys(mine()).length ? '<h3>Yours</h3>' + cards0.split('</button>').filter((x) => /data-preset="m:/.test(x)).map((x) => x + '</button>').join('') : '');
+    const cur = m || null;
+    return `<button type="button" class="cqs-pick" data-openpre="1" aria-haspopup="dialog"><span class="k">Preset</span><b>${esc(cur ? cur.label : 'None: ' + describe(getForm()))}</b><small>${esc(cur ? (cur.mine ? 'Yours' : cur.help || '') : 'Your own mix. Save it to keep it.')}</small><span class="chev" aria-hidden="true">▾</span></button>
       <div class="cqs-pbtns">${b('new', 'Save as new…', unsaved, 'These settings are a preset already')}${b('save', 'Save', unsaved && ownBase, unsaved ? 'Built-in presets cannot be changed: use Save as new' : 'Nothing has changed')}${b('ren', 'Rename…', own, 'Only your own presets')}${b('del', 'Delete', own, 'Only your own presets')}${b('def', 'Make default', !!m && def !== pid(m), m ? 'This is already your default' : 'Save these settings first')}</div>`;
   }
   function sumHtml() {
     const d = noLevel(getForm()), m = matching(), n = Object.keys(d).length;
     const ranm = n === 0;
     return `<div class="cqs-sum"><b>${esc(describe(getForm()))}</b><span class="tag${ranm ? ' ok' : ''}">${ranm ? 'Measured' : 'Untested'}</span><span class="cqs-chg">${m ? esc(m.help || '') : n ? 'Changed from ' + esc((m || {}).label || 'Ranmaru') + ': ' + esc(Object.keys(d).slice(0, 5).map((k) => plainLabel(BY()[k])).join(', ')) + (n > 5 ? ' and ' + (n - 5) + ' more' : '') : ''}</span></div>`;
+  }
+  function presetDialog() {
+    let d = $('cqs-dlg'); if (d) return d;
+    d = document.createElement('dialog'); d.id = 'cqs-dlg'; d.className = 'cqs-dlg'; d.setAttribute('aria-label', 'Presets');
+    d.innerHTML = '<div class="cqs-dhead"><b>Pick a preset</b><button type="button" class="cqs-dx" aria-label="Close">✕</button></div><div class="cqs-dlist"></div>';
+    document.body.appendChild(d);
+    d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('.cqs-dx')) { d.close(); return; }
+      const b = e.target.closest('[data-preset]'); if (!b) return; const p = allPresets().find((x) => pid(x) === b.dataset.preset), lv = V.level;
+      V = clean(p.settings); V.level = lv; base = pid(p); d.close(); drawSettings(); say('"' + p.label + '" is in the settings.', 'ok'); });
+    return d;
   }
   // which parts to draw again: everything but the control being dragged
   function drawSettings(skip) {
@@ -3826,7 +3850,7 @@ function projectPlan(G, seq, cursor) {
   box0.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return; const i = Number(b.dataset.i);
     if (b.dataset.reset) { V[b.dataset.reset] = BY()[b.dataset.reset].default; drawSettings(); return; }
-    if (b.dataset.preset) { const p = allPresets().find((x) => pid(x) === b.dataset.preset), lv = V.level; V = clean(p.settings); V.level = lv; base = pid(p); drawSettings(); return; }
+    if (b.dataset.openpre) { const d = presetDialog(); try { d.showModal(); } catch (x) { d.setAttribute('open', ''); } const on = d.querySelector('.cqs-pre.on'); if (on) on.scrollIntoView({ block: 'nearest' }); return; }
     if (b.dataset.pact) { presetAct(b.dataset.pact); return; }
     if (b.dataset.what) { const l = box0.querySelector('[data-whatl="' + b.dataset.what + '"]'), D = dialOf(UI().dials.find((x) => x.key === b.dataset.what));
       l.innerHTML = '<ul>' + D.keys.map((k) => `<li>${esc(plainLabel(BY()[k]))}: <b>${esc(valTxt(BY()[k], V[k]))}</b></li>`).join('') + '</ul>'; l.hidden = !l.hidden; return; }

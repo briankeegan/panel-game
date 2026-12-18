@@ -3535,7 +3535,7 @@ function projectPlan(G, seq, cursor) {
       nowEl.classList.toggle('mine', same(c.name, me));
       nowEl.innerHTML = '<div class="cq-ring" style="--p:' + (inLobby ? (left / 60).toFixed(3) : 1) + '">' + (inLobby ? mm + ':' + ss : '…') + '</div><div><div class="big">' +
         (same(c.name, me) ? 'Your turn, ' + esc(c.name) + '!' : esc(c.name) + "'s turn") + '</div><div class="sub">' +
- (inLobby ? '<b>' + esc(botName(c.name)) + '</b> is challenging you. Accept it in the lobby. ' + esc(summary(c.settings)) + ' · FT' + c.games + (c.pw || c.bw ? ', now ' + c.pw + '-' + c.bw : '')
+ (inLobby ? '<b>' + esc(botName(c.name)) + '</b> is challenging ' + (same(c.name, me) ? 'you. Accept it in the lobby. ' : esc(c.name) + '. ') + esc(summary(c.settings)) + ' · FT' + c.games + (c.pw || c.bw ? ', now ' + c.pw + '-' + c.bw : '')
                  : 'The bot is coming into the lobby; the minute starts once it is there.') + '</div></div>';
     } else {
       nowEl.classList.toggle('mine', same(c.name, me));

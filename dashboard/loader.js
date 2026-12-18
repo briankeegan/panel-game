@@ -35,11 +35,7 @@
       if (url.endsWith('.gz') && r.headers.get('content-encoding') !== 'gzip' && window.DecompressionStream) text = await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text();
       else text = await r.text();
       if (again && text === seen[id]) return;
-      let data = JSON.parse(text);
-      // the custom bot's games against other bots (a CPU queued from the ?bots=true page) show only on that page
-      if (id === 'games' && SET === 'custom' && Array.isArray(data) && !/^(true|1|yes)$/i.test(new URLSearchParams(location.search).get('bots') || ''))
-        data = data.filter((g) => !/^CPU_/i.test(String(g.opp || '')));
-      seen[id] = text; cache[id] = { status: 'ok', data };
+      seen[id] = text; cache[id] = { status: 'ok', data: JSON.parse(text) };
     } catch (e) {
       console.error(e); if (again) return;
       if (tries < RETRY.length) { cache[id] = { status: 'loading', data: [] }; setTimeout(() => load(id, false, tries + 1), RETRY[tries]); return; }

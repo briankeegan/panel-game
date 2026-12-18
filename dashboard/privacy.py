@@ -99,7 +99,7 @@ def main_set(site, rel, archive):
     for g in todo:
         name = (g.get("opp") or "").lower()
         # a bot as the opponent (any CPU_ account, ours or not: a custom set queued from the ?bots=true page): always shown, by the owner's
-        # choice. (Those games appear only on the ?bots=true view: dashboard/loader.js filters them out everywhere else.)
+        # choice, on the custom page like any other game.
         if str(g.get("opp") or "").startswith(BOT) or str(g.get("opp") or "").upper().startswith("CPU_"): g["pv"] = 1; shown += 1; continue
         if any(name in evid.get(nd, ()) for nd in near(g["date"])):
             g["pv"] = 1; shown += 1

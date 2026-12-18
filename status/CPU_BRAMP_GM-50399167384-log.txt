@@ -1,4 +1,4 @@
-run 50399167384, as of 2026-12-18T22:25:39Z
+run 50399167384, as of 2026-12-18T22:27:43Z
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Serra","playing"]],"rooms":[{"names":["CPU_JB_Master","Serra"],"wins":[8,2],"state":"playin
 
 === Bot 'CPU_BRAMP_GM' (gambit, L10, cursor 4/12, unranked) is idle in the lobby on panelattack.com:49569 ===
@@ -59,5 +59,21 @@ lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","play
 lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_Ranmaru","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["JamBox","spectating"],["Jdawson","playing"],["brampTouchScrn","
 lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_Ranmaru","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["JamBox","spectating"],["Jdawson","character select"],[
 lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_Ranmaru","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["JamBox","spectating"],["Jdawson","playing"],["brampTouchScrn","
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_Ranmaru","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["JamBox","spectating"],["Jdawson","character select"],[
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_Ranmaru","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["JamBox","spectating"],["Jdawson","playing"],["brampTouchScrn","
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_Ranmaru","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["JamBox","spectating"],["Jdawson","playing"],["Serra","lobby"],[
+game about to start: both players are ready
+match opponent: Serra
+match start: building the match (seed nil, stage nil, opponent ?)
+match start: the match is built
+match start: the match is started
+match start: gambit: creating the link
+match start: gambit: the link is created
+match start: gambit: the link is starting the match
+match start: gambit: the link has started the match
+both ready — match starting
+garbage landed: our stopWatch 281 clock 469, transits in flight before this frame {281}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 752 clock 940, transits in flight before this frame {752}, opponent copy 1 frames behind, rollbacks so far 0
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1797632114,"at":1797632114,"others":null}
+live: {"state":"playing","opp":"Serra","since":1797632842,"at":1797632842,"others":{"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_Ranmaru","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","l

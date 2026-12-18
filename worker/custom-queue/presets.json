@@ -99,13 +99,18 @@
     {
       "key": "overkill",
       "label": "Overkill",
-      "help": "Everything at its fastest: most taps, quickest reactions, no rests. Planning at its maximum.",
+      "help": "Everything at its fastest, and never idle: no reaction wait, no rests, every spare moment spent flattening, raising and setting up.",
       "settings": {
         "actions": 150,
-        "reaction": 8,
-        "swap_gap": 4,
+        "reaction": 0,
+        "swap_gap": 0,
         "calm_pause": 0,
-        "calm_jitter": 0
+        "calm_jitter": 0,
+        "calm_needs_actions": 0,
+        "garbage_wait": 0,
+        "flat": 0,
+        "raise_low": 8,
+        "idle_pct": 100
       }
     }
   ]

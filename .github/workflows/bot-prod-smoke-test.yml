@@ -1560,8 +1560,9 @@ jobs:
           code=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/scripts")
           [ "$code" = 200 ] || { echo "::error::the Cloudflare token cannot manage Workers (HTTP $code): add the permission Account > Workers Scripts > Edit to it (dashboard/CLOUDFLARE.md)"; exit 1; }
           src="$GITHUB_WORKSPACE/GameCreator/games/the-game/ai/gambit/custom"
-          if [ -f "$src/settings.json" ] && [ -f "$src/presets.json" ]; then
-            cp "$src/settings.json" "$src/presets.json" gambit/
+          # (only the settings: the presets are ours, worker/custom-queue/presets.json)
+          if [ -f "$src/settings.json" ]; then
+            cp "$src/settings.json" gambit/
             echo "Gambit's settings: $(python3 -c 'import json; print(len(json.load(open("gambit/settings.json"))["settings"]))') from GameCreator main" >> "$GITHUB_STEP_SUMMARY"
           else echo "::warning::GameCreator has no custom/settings.json: the queue keeps its own copy"; fi
           npx --yes wrangler@3 deploy 2>&1 | tee deploy.log

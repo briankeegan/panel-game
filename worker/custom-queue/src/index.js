@@ -8,14 +8,14 @@
 // Nothing here proves who anyone is: a fake entry costs the queue at most a minute.
 
 import GAMBIT from '../gambit/settings.json';     // Gambit's settings: copied from GameCreator main at each deploy (the truth)
-import GPRESETS from '../gambit/presets.json';     // and its presets
+import GPRESETS from '../presets.json';     // the presets (ours: GameCreator no longer keeps them)
 import UI from '../ui.json';                        // the page's words and layout for them, and the queue's own additions (level, presets)
 
 // THE SETTINGS: the queue's own Level (the bot sets it; Gambit has none) and every one of Gambit's. A player's settings are kept as
 // only what differs from Ranmaru's (the defaults): a short list, and what Gambit itself wants (custom_words.js fills the rest).
 const LIST = [UI.level, ...GAMBIT.settings];
 const BYKEY = Object.fromEntries(LIST.map((o) => [o.key, o]));
-const PRESETS = [...GPRESETS.presets, ...(UI.extraPresets || [])];
+const PRESETS = GPRESETS.presets;
 // (the page asks for the whole description only when this changes: the state it reads every 3 s carries just this)
 const VERSION = (() => { const t = JSON.stringify([LIST, PRESETS, UI]); let h = 5381; for (let i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0; return h.toString(36); })();
 const SCHEMA = { version: VERSION, settings: LIST, presets: PRESETS, ui: UI };

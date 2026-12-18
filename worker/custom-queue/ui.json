@@ -729,21 +729,7 @@
    "zero": "No limit"
   }
  },
- "extraPresets": [
-  {
-   "key": "overkill",
-   "label": "Overkill",
-   "help": "Everything at its fastest: most taps, quickest reactions, no rests. Planning at its maximum.",
-   "settings": {
-    "actions": 150,
-    "reaction": 8,
-    "swap_gap": 4,
-    "calm_pause": 0,
-    "calm_jitter": 0
-   }
-  }
- ],
- "level": {
+  "level": {
   "key": "level",
   "group": "Basic",
   "label": "Level",

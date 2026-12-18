@@ -256,7 +256,10 @@ export class Queue {
       const b = await req.json().catch(() => ({})), o = b && b.others;
       const pl = (o && Array.isArray(o.players) ? o.players : []).slice(0, 80).map((x) => [String(x[0]).slice(0, 24), String(x[1] || '').slice(0, 16)]);
       const rm = (o && Array.isArray(o.rooms) ? o.rooms : []).slice(0, 30).map((r) => ({ names: (r.names || []).slice(0, 4).map(String), wins: Array.isArray(r.wins) ? r.wins.map(Number) : null, state: r.state ? String(r.state) : null, start: Number(r.start) || null }));
-      around = { at: Date.now(), players: pl, rooms: rm, gm: b.state === 'playing' ? 'playing' : 'lobby' };
+      const gmState = b.state === 'playing' ? 'playing' : 'lobby';
+      // the sender is on the server too: list it (the ?bots=true page offers it as a player; plain pages hide CPUs anyway)
+      if (!pl.some((x) => x[0] === 'CPU_BRAMP_GM')) pl.push(['CPU_BRAMP_GM', gmState]);
+      around = { at: Date.now(), players: pl, rooms: rm, gm: gmState };
       return json({ ok: true });
     }
     if (p !== '/bot/heartbeat') return json({ error: 'not found' }, 404);

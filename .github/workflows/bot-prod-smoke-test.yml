@@ -494,7 +494,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           HOURS: ${{ inputs.hours }}
-          CUSTOM_CF_TOKEN: ${{ (inputs.mode == 'custom-live' || inputs.mode == 'ranmaru-deploy') && secrets.CLOUDFLARE_API_TOKEN || '' }}   # (ranmaru-deploy: CPU_BRAMP_GM tells the custom queue who is around, dashboard/live_now.sh)
+          CUSTOM_CF_TOKEN: ${{ (inputs.mode == 'custom-live' || inputs.mode == 'versus-player' && inputs.name == 'CPU_BRAMP_GM') && secrets.CLOUDFLARE_API_TOKEN || '' }}   # (CPU_BRAMP_GM's run tells the custom queue who is around, dashboard/live_now.sh)
         run: |
           set -eu
           eval "$(luarocks path --local --lua-version 5.1)"

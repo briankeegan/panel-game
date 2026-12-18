@@ -1,0 +1,62 @@
+// Scenario test for the queue: run `wrangler dev --port 8799` here with .dev.vars = BOT_KEY="testkey", TURN_MS="3000", GRACE_MS="4000",
+// BOT_LOST_MS="5000" (on a fresh .wrangler/), then `node test/queue.test.mjs`. Every line should say PASS.
+const U = process.env.QUEUE_URL || 'http://127.0.0.1:8799', K = { 'content-type': 'application/json', 'x-key': 'testkey' };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+let ipn = 0;
+const post = async (p, b, h = { 'content-type': 'application/json', 'cf-connecting-ip': '10.0.0.' + (++ipn) }) => { const r = await fetch(U + p, { method: 'POST', headers: h, body: JSON.stringify(b) }); return [r.status, await r.json()]; };
+const st = async () => (await fetch(U + '/api/state')).json();
+let seq = { A: 0, B: 0 };
+const hb = (inst, state, evs = []) => post('/bot/heartbeat', { inst, state, lobby: ['Mako', 'Kai'], events: evs.map((e) => ({ ...e, seq: ++seq[inst === '100' ? 'A' : 'B'] })) }, K);
+const ok = (c, m) => console.log((c ? 'PASS ' : 'FAIL ') + m);
+let r, s;
+// auth
+r = await post('/bot/heartbeat', { inst: '100', state: 'staged' }); ok(r[0] === 403, 'bot call without key refused');
+// validation
+r = await post('/api/join', { name: 'bad name!', games: 3 }); ok(r[0] === 400, 'bad name refused: ' + r[1].error);
+r = await post('/api/join', { name: 'Mako', games: 30 }); ok(r[0] === 400, 'games>20 refused: ' + r[1].error);
+r = await post('/api/join', { name: 'Mako', games: 3, settings: { level: 12 } }); ok(r[0] === 400, 'level 12 refused: ' + r[1].error);
+r = await post('/api/join', { name: 'Mako', games: 2, settings: { junk: 1 } }); ok(r[0] === 200 && r[1].queue[0].settings.level === 10 && !('junk' in r[1].queue[0].settings), 'default level filled, unknown dropped');
+r = await post('/api/join', { name: 'mako', games: 2 }); ok(r[0] === 400, 'same name (other case) refused');
+r = await post('/api/join', { name: 'Ghost', games: 1, settings: { level: 5 } }); ok(r[0] === 200 && !r[1].warn, 'no warn while the bot has not reported the lobby');
+r = await post('/api/edit', { name: 'Ghost', games: 4, settings: { level: 7 } }); ok(r[1].queue[1].games === 4 && r[1].queue[1].settings.level === 7, 'edit while waiting');
+// bot staged: told to come online (queue non-empty); no turn while not in lobby
+r = await hb('100', 'staged'); ok(r[1].online === true && r[1].serve === null, 'staged bot told to log in');
+s = await st(); ok(!s.cur, 'no turn while the bot is not in the lobby');
+r = await hb('100', 'lobby'); ok(r[1].serve && r[1].serve.name === 'Mako' && r[1].serve.phase === 'turn', 'turn starts once in lobby: Mako');
+// accepted + games
+r = await hb('100', 'room', [{ type: 'accepted', name: 'Mako' }]); ok(r[1].serve.phase === 'playing', 'accepted -> playing');
+r = await hb('100', 'playing', [{ type: 'start', name: 'Mako' }]);
+r = await hb('100', 'room', [{ type: 'game', name: 'Mako', res: 'W' }]); s = await st(); ok(s.cur.played === 1 && s.cur.bw === 1, 'game 1 counted (bot won)');
+// duplicate resend of same seq
+r = await post('/bot/heartbeat', { inst: '100', state: 'room', lobby: [], events: [{ seq: seq.A, type: 'game', name: 'Mako', res: 'W' }] }, K); s = await st(); ok(s.cur.played === 1, 'resent event not counted twice');
+r = await hb('100', 'room', [{ type: 'game', name: 'Mako', res: 'U' }]); s = await st(); ok(s.cur.played === 1, 'cut-short game not counted');
+// a newer instance appears mid-set: the serving one keeps it
+r = await hb('200', 'staged'); ok(r[1].retire === true && r[1].online === false, 'newer bot waits while a set is on (retire=not serving)');
+r = await hb('100', 'room', [{ type: 'game', name: 'Mako', res: 'L' }]); s = await st(); ok(!s.cur && s.recent[0].kind === 'done', 'set finished: ' + s.recent[0].text);
+// now the newer instance takes over
+r = await hb('100', 'lobby'); ok(r[1].retire === true, 'old bot told to retire after the set');
+r = await hb('200', 'staged'); ok(r[1].online === true, 'new bot told to log in');
+s = await st(); ok(!s.cur, 'Ghost turn waits until new bot is in lobby');
+r = await hb('200', 'lobby'); ok(r[1].serve && r[1].serve.name === 'Ghost' && r[1].serve.settings.level === 7, 'Ghost turn, level 7');
+// no-show
+await sleep(3500); r = await hb('200', 'lobby'); s = await st(); ok(!s.cur && s.recent[0].kind === 'noshow', 'no-show: ' + s.recent[0].text);
+// grace then offline
+ok(r[1].online === true, 'still online during grace'); await sleep(4300); r = await hb('200', 'lobby'); ok(r[1].online === false, 'after grace: log out');
+// bot lost mid-set
+await post('/api/join', { name: 'Kai', games: 3 }); await hb('200', 'lobby'); await hb('200', 'room', [{ type: 'accepted', name: 'Kai' }]); await hb('200', 'room', [{ type: 'game', name: 'Kai', res: 'L' }]);
+await sleep(5500); s = await st(); ok(!s.cur && s.queue[0] && s.queue[0].name === 'Kai' && s.queue[0].games === 2, 'bot lost: Kai keeps front with 2 games left');
+// left early
+await hb('200', 'lobby'); await hb('200', 'room', [{ type: 'accepted', name: 'Kai' }]); r = await hb('200', 'lobby', [{ type: 'left', name: 'Kai' }]); s = await st(); ok(!s.cur && s.recent[0].kind === 'left', 'left early: ' + s.recent[0].text);
+// remove
+await post('/api/join', { name: 'Zed', games: 1 }); await post('/api/join', { name: 'Yan', games: 1 }); r = await post('/api/remove', { name: 'Yan' }); ok(!r[1].queue.some((e) => e.name === 'Yan') && r[1].recent[0].kind === 'removed', 'remove waiting entry');
+// event from a non-current name ignored
+await hb('200', 'lobby'); r = await hb('200', 'room', [{ type: 'accepted', name: 'Intruder' }]); s = await st(); ok(s.cur && s.cur.name === 'Zed' && s.cur.phase === 'turn', 'challenge from someone else ignored');
+// rate limit
+let codes = []; for (let i = 0; i < 8; i++) codes.push((await post('/api/join', { name: 'R' + i, games: 1 }, { 'content-type': 'application/json', 'cf-connecting-ip': '9.9.9.9' }))[0]); ok(codes.includes(429), 'join rate limit: ' + codes.join(','));
+// queue cap
+r = await post('/api/join', { name: 'Nobody', games: 1 }); ok(r[0] === 200 && r[1].warn, 'warn when not in lobby: ' + r[1].warn);
+s = await st(); let n = s.queue.length + 1; for (let i = 0; n < 21; i++, n++) await post('/api/join', { name: 'Q' + i, games: 1 });
+r = await post('/api/join', { name: 'Overflow', games: 1 }); ok(r[0] === 400 && /full/.test(r[1].error), 'queue cap 20: ' + r[1].error);
+r = await post('/api/remove', { name: 'Zed' }); ok(r[0] === 200 && !r[1].cur, 'remove the player whose minute is running');
+r = await post('/api/edit', { name: 'NotThere', games: 1 }); ok(r[0] === 400, 'edit unknown refused');
+r = await fetch(U + '/nope'); ok(r.status === 404, '404 for unknown path');

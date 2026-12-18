@@ -1,0 +1,14 @@
+# The custom bot's queue (docs/CUSTOM_BOT_PLAN.md). Deployed by bot-prod-smoke-test.yml, mode custom-worker.
+name = "bramp-custom-queue"
+main = "src/index.js"
+compatibility_date = "2025-06-01"
+workers_dev = true
+
+[[durable_objects.bindings]]
+name = "QUEUE"
+class_name = "Queue"
+
+# SQLite-backed Durable Objects: on Workers' free plan
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Queue"]

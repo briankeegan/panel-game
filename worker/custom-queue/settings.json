@@ -1,0 +1,8 @@
+{
+  "_doc": "THE CUSTOM BOT'S OPTIONS, the one list everything reads: the page builds its form from it, the queue (src/index.js) checks every entry against it and fills in defaults, and the bot gets every setting as it is (bot/custom_link.sh writes them to a file the bot and its brain read). Adding an option = one entry here (and teaching the bot what it means). Types: int (min, max, step), choice (options: [{value, label}]), bool. 'games' is not here: how many games is part of the queue, not of how the bot plays.",
+  "version": 1,
+  "settings": [
+    { "key": "level", "label": "Level", "type": "int", "min": 1, "max": 11, "step": 1, "default": 10,
+      "help": "The level the bot plays at, the game's own level (1 to 11)." }
+  ]
+}

@@ -62,7 +62,7 @@
         "tower_limit": 5,
         "break_first": true,
         "attack_first_margin": 0,
-        "safe_if_alive": 600,
+        "safe_if_alive": 180,
         "losses_equal_beyond": 2,
         "danger_breaks": 4,
         "break_reserve": 30,

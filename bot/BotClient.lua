@@ -687,6 +687,10 @@ function BotClient:resetMatch()
 end
 
 function BotClient:leaveRoom()
+  -- (leaving mid-game -- a custom set ended from the page: the game is still logged, with its replay so far and whom it played, so
+  -- what the room knew is kept for that last log)
+  self.lastMatchStart = self.matchStart or self.lastMatchStart
+  self.lastPlayers = self.players or self.lastPlayers
   pcall(function() self.gameplay:sendRequest(ClientProtocol.leaveRoom()) end)
   self:endSet()
   self.inRoom = false

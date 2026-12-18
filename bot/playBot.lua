@@ -258,7 +258,8 @@ while true do
     for _, p in pairs(inRoom) do if p.name ~= name and p.publicId then ids[#ids + 1] = tostring(p.publicId) end end
     -- a game cut short (no winner from the engine) still leaves its replay so far: the stats keep it, and it can be watched
     if bot.outcome ~= "won" and bot.outcome ~= "lost" and bot.outcome ~= "draw" and bot.match and bot.match.stacks and bot.match.stacks[1] then
-      local ok, enc = pcall(require("common.lib.dkjson").encode, { settings = bot.matchStart and bot.matchStart.replay, mine = bot.localPlayerNumber, partial = true,
+      local ms = bot.matchStart or bot.lastMatchStart
+      local ok, enc = pcall(require("common.lib.dkjson").encode, { settings = ms and ms.replay, mine = bot.localPlayerNumber, partial = true,
         inputs = { bot.match.stacks[1].confirmedInput, bot.match.stacks[2] and bot.match.stacks[2].confirmedInput } })
       if ok then print("REPLAY " .. enc) end
     end

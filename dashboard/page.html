@@ -701,7 +701,7 @@ html.set-custom #sec-podium, html.set-custom #sec-last, html.set-custom .gs-now 
 .cq-pill.on { color: var(--color-fg); } .cq-pill.on::before { background: var(--color-ok); }
 .cq-pill.busy::before { background: var(--set-accent); }
 /* the set being played, or the minute running */
-.cq-now { border-radius: var(--cds-radius); padding: 14px 16px; background: color-mix(in srgb, var(--set-accent) 8%, var(--color-panel)); border: 1px solid color-mix(in srgb, var(--set-accent) 30%, var(--color-border-line)); display: flex; align-items: center; gap: 14px; }
+.cq-now { min-height: 76px; box-sizing: border-box; border-radius: var(--cds-radius); padding: 14px 16px; background: color-mix(in srgb, var(--set-accent) 8%, var(--color-panel)); border: 1px solid color-mix(in srgb, var(--set-accent) 30%, var(--color-border-line)); display: flex; align-items: center; gap: 14px; }
 .cq-now.idle { background: transparent; border-style: dashed; border-color: var(--color-border-line); color: var(--color-fg-muted); }
 .cq-now.mine { box-shadow: 0 0 0 2px var(--set-accent); }
 .cq-now b { color: var(--color-fg); }
@@ -710,7 +710,9 @@ html.set-custom #sec-podium, html.set-custom #sec-last, html.set-custom .gs-now 
 .cq-ring { --p: 1; flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-weight: 650; font-size: 13px; font-variant-numeric: tabular-nums; color: var(--color-fg);
   background: radial-gradient(closest-side, var(--color-panel) 78%, transparent 80% 100%), conic-gradient(var(--set-accent) calc(var(--p) * 100%), color-mix(in srgb, var(--color-fg) 10%, transparent) 0); }
 /* the form */
-.cq-form { display: flex; flex-direction: column; gap: 12px; padding-top: 4px; border-top: 1px solid var(--color-border-line); }
+.cq-form { display: flex; flex-direction: column; gap: 12px; }
+.cq-box { margin: 0; padding: 12px 14px 14px; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.cq-box legend { padding: 0 6px; margin-left: -6px; font-size: 13px; font-weight: 600; color: var(--color-fg); }
 .cq-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-start; }
 .cq-f { display: flex; flex-direction: column; gap: 5px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); min-width: 0; }
 .cq-f > span:first-child { font-weight: 500; color: var(--color-fg); }
@@ -729,8 +731,11 @@ html.set-custom #sec-podium, html.set-custom #sec-last, html.set-custom .gs-now 
 .cq-range input[type=range] { flex: 1; accent-color: var(--set-accent); min-width: 0; }
 .cq-range output { min-width: 2ch; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--color-fg); font-size: 15px; }
 .cq-presets { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.cq-presets .cq-pbtns { display: flex; gap: 6px; flex-wrap: wrap; }
+.cq-presets > label { flex: 0 1 auto; }
+.cq-presets select { width: 15em !important; }   /* (a fixed width: the picker never resizes to the name in it) */
+@media (max-width: 600px) { .cq-presets > label { flex: 1 1 100%; } .cq-presets select { width: 100% !important; flex: 1; } }
 .cq-presets select { width: auto !important; max-width: 100%; font-size: 14px !important; padding: 7px 9px !important; }
-.cq-dirty { color: var(--set-accent); font-weight: 600; }
 .cq-btn { font: inherit; font-size: 14px; padding: 9px 14px; border-radius: 10px; border: 1px solid var(--color-border-line); background: var(--color-panel); color: var(--color-fg); cursor: pointer; min-height: 40px; }
 .cq-btn:hover { background: color-mix(in srgb, var(--color-fg) 6%, var(--color-panel)); }
 .cq-btn.sm { font-size: 12.5px; padding: 5px 10px; min-height: 32px; }
@@ -739,7 +744,8 @@ html.set-custom #sec-podium, html.set-custom #sec-last, html.set-custom .gs-now 
 @media (prefers-color-scheme: dark) { .cq-primary { color: #04231f; } }
 .cq-primary:hover { background: color-mix(in srgb, var(--set-accent) 88%, #000); }
 .cq-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-.cq-msg { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.cq-msg { margin: -4px 0 0; min-height: 1.45em; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }   /* (its line is always there: a message never pushes the page down) */
+.cq-primary { min-width: 11.5em; }
 .cq-msg.err { color: var(--color-bad); } .cq-msg.ok { color: var(--color-ok); }
 /* the queue and the recent endings */
 .cq-lists { display: grid; grid-template-columns: 3fr 2fr; gap: 18px; border-top: 1px solid var(--color-border-line); padding-top: 10px; }
@@ -776,13 +782,18 @@ html.set-custom #sec-podium, html.set-custom #sec-last, html.set-custom .gs-now 
     </ol>
     <div class="cq-now" id="cq-now" aria-live="polite"></div>
     <form class="cq-form" id="cq-form" autocomplete="off" novalidate>
-      <div class="cq-row">
-        <label class="cq-f cq-name"><span>You</span><select id="cq-name" name="name" required aria-describedby="cq-name-hint"><option value="">Pick your name…</option></select><small id="cq-name-hint">Everyone in the lobby right now. Not there? Join the lobby; the list updates every minute.</small></label>
+      <fieldset class="cq-box"><legend>You</legend>
+        <div class="cq-row">
+        <label class="cq-f cq-name"><span>Your name</span><select id="cq-name" name="name" required aria-describedby="cq-name-hint"><option value="">Pick your name…</option></select><small id="cq-name-hint">Everyone in the lobby right now. Not there? Join the lobby; the list updates every minute.</small></label>
         <label class="cq-f cq-games"><span>Games</span><span class="cq-step"><button type="button" data-d="-1" aria-label="One game fewer">−</button><input id="cq-games" type="number" inputmode="numeric" min="1" max="20" value="5" aria-label="Games"><button type="button" data-d="1" aria-label="One game more">+</button></span></label>
-      </div>
-      <div class="cq-presets" id="cq-presets"></div>
-      <div class="cq-settings" id="cq-settings"></div>
-      <div class="cq-actions"><button type="submit" class="cq-btn cq-primary" id="cq-join">Join the queue</button><button type="button" class="cq-btn" id="cq-leave" hidden>Leave the queue</button><span class="cq-msg" id="cq-msg" role="status" aria-live="polite"></span></div>
+        </div>
+      </fieldset>
+      <fieldset class="cq-box"><legend>How it plays</legend>
+        <div class="cq-presets" id="cq-presets"></div>
+        <div class="cq-settings" id="cq-settings"></div>
+      </fieldset>
+      <div class="cq-actions"><button type="submit" class="cq-btn cq-primary" id="cq-join">Join the queue</button><button type="button" class="cq-btn" id="cq-leave" disabled title="You are not in the queue">Leave the queue</button></div>
+      <p class="cq-msg" id="cq-msg" role="status" aria-live="polite"></p>
     </form>
     <div class="cq-lists">
       <div><h3 class="cq-h3">Queue <span id="cq-count"></span></h3><ol class="cq-queue" id="cq-queue"></ol></div>
@@ -3359,41 +3370,51 @@ function projectPlan(G, seq, cursor) {
     if (eq(f, defaults())) return BUILTIN;
     return Object.keys(m).sort().find((n) => eq(f, clean(m[n]))) || UNSAVED;
   }
+  // (the same five buttons always, in the same place: one that does not apply right now is greyed out and says why)
   function drawPresets() {
     const p = $('cq-presets'), m = mine(), names = Object.keys(m).sort((a, b) => a.localeCompare(b)), def = store.get('default', BUILTIN);
     if (base !== BUILTIN && !(base in m)) base = BUILTIN;
     const sel0 = matching(); if (sel0 !== UNSAVED) base = sel0;   // (the form is that preset now: changes from here are changes to it)
-    p.innerHTML = '<span>Preset</span>';
-    const sel = document.createElement('select'); sel.setAttribute('aria-label', 'Preset');
-    const tag = (n) => n + (def === n ? ' (default)' : '');
-    if (sel0 === UNSAVED) sel.append(new Option('Custom (not saved)', UNSAVED));
+    const unsaved = sel0 === UNSAVED, ownBase = base !== BUILTIN, own = !unsaved && sel0 !== BUILTIN;
+    if (!p.firstChild) {
+      p.innerHTML = '<label class="cq-f" style="flex-direction:row;align-items:center;gap:8px"><span style="font-weight:500;color:var(--color-fg)">Preset</span><select aria-label="Preset"></select></label><div class="cq-pbtns"></div>';
+      p.querySelector('select').addEventListener('change', (e) => {
+        const v = e.target.value, was = matching(); if (v === UNSAVED) return;
+        if (was === UNSAVED && !confirm('Your settings are not saved. Switch to "' + v + '" anyway?')) { e.target.value = was; return; }
+        base = v; setForm(presetValue(base)); drawPresets();
+      });
+      const bx = p.querySelector('.cq-pbtns');
+      [['new', 'Save as new…'], ['save', 'Save'], ['ren', 'Rename…'], ['del', 'Delete'], ['def', 'Make default']].forEach(([k, t]) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'cq-btn sm'; b.dataset.k = k; b.textContent = t; b.addEventListener('click', () => act(k)); bx.append(b);
+      });
+    }
+    const sel = p.querySelector('select'), tag = (n) => n + (def === n ? ' (default)' : '');
+    sel.replaceChildren();
+    const u = new Option('Custom (not saved)', UNSAVED); u.disabled = !unsaved; sel.append(u);
     sel.append(new Option(tag(BUILTIN), BUILTIN));
     if (names.length) { const g = document.createElement('optgroup'); g.label = 'Yours (this browser)'; names.forEach((n) => g.append(new Option(tag(n), n))); sel.append(g); }
     sel.value = sel0;
-    sel.addEventListener('change', () => {
-      if (sel.value === UNSAVED) return;
-      if (sel0 === UNSAVED && !confirm('Your settings are not saved. Switch to "' + sel.value + '" anyway?')) { sel.value = sel0; return; }
-      base = sel.value; setForm(presetValue(base)); drawPresets();
-    });
-    p.append(sel);
-    const btn = (t, f, title) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'cq-btn sm'; b.textContent = t; if (title) b.title = title; b.addEventListener('click', f); p.append(b); };
-    if (sel0 === UNSAVED) {
-      btn('Save as preset…', () => {
-        const n = (prompt('Name this preset:', '') || '').trim().slice(0, 40); if (!n) return;
-        if (n.toLowerCase() === BUILTIN.toLowerCase()) { alert('"' + BUILTIN + '" is the built-in preset: pick another name.'); return; }
-        const m2 = mine(); if (m2[n] && !confirm('You already have "' + n + '". Replace it?')) return;
-        m2[n] = getForm(); store.set('presets', m2); base = n; say('Saved "' + n + '".', 'ok'); drawPresets(); });
-      if (base !== BUILTIN) btn('Update "' + base + '"', () => { const m2 = mine(); m2[base] = getForm(); store.set('presets', m2); say('Updated "' + base + '".', 'ok'); drawPresets(); }, 'Save these settings over your preset');
-    } else if (sel0 !== BUILTIN) {
-      btn('Rename…', () => { const n = (prompt('New name for "' + sel0 + '":', sel0) || '').trim().slice(0, 40); if (!n || n === sel0) return;
-        if (n.toLowerCase() === BUILTIN.toLowerCase()) { alert('"' + BUILTIN + '" is the built-in preset: pick another name.'); return; }
-        const m2 = mine(); if (m2[n] && !confirm('You already have "' + n + '". Replace it?')) return;
-        m2[n] = m2[sel0]; delete m2[sel0]; store.set('presets', m2); if (def === sel0) store.set('default', n); base = n; drawPresets(); });
-      btn('Delete', () => { if (!confirm('Delete your preset "' + sel0 + '"?')) return; const m2 = mine(); delete m2[sel0]; store.set('presets', m2);
-        if (def === sel0) store.set('default', BUILTIN); base = BUILTIN; say('Deleted "' + sel0 + '". The settings are still in the form.', 'ok'); drawPresets(); });
-    }
-    if (sel0 !== UNSAVED && def !== sel0) btn('Make default', () => { store.set('default', sel0); say('"' + sel0 + '" is what this page opens with.', 'ok'); drawPresets(); }, 'The preset this page opens with');
+    const set = (k, on, why) => { const b = p.querySelector('[data-k="' + k + '"]'); b.disabled = !on; b.title = on ? '' : why; };
+    set('new', unsaved, 'These settings are already saved as "' + sel0 + '"');
+    set('save', unsaved && ownBase, unsaved ? '"' + BUILTIN + '" cannot be changed: use Save as new' : 'Nothing has changed');
+    if (unsaved && ownBase) p.querySelector('[data-k="save"]').title = 'Save these settings to "' + base + '"';
+    set('ren', own, 'Only your own presets can be renamed');
+    set('del', own, 'Only your own presets can be deleted');
+    set('def', !unsaved && def !== sel0, unsaved ? 'Save these settings first' : 'This is already your default');
   }
+  function act(k) {
+    const sel0 = matching(), m2 = mine(), def = store.get('default', BUILTIN);
+    const ask = (q, v) => { const n = (prompt(q, v || '') || '').trim().slice(0, 40); if (!n) return null;
+      if (n.toLowerCase() === BUILTIN.toLowerCase()) { alert('"' + BUILTIN + '" is the built-in preset: pick another name.'); return null; }
+      if (m2[n] && n !== v && !confirm('You already have "' + n + '". Replace it?')) return null; return n; };
+    if (k === 'new') { const n = ask('Name this preset:'); if (!n) return; m2[n] = getForm(); store.set('presets', m2); base = n; say('Saved "' + n + '".', 'ok'); }
+    if (k === 'save') { m2[base] = getForm(); store.set('presets', m2); say('Saved "' + base + '".', 'ok'); }
+    if (k === 'ren') { const n = ask('New name for "' + sel0 + '":', sel0); if (!n || n === sel0) return; m2[n] = m2[sel0]; delete m2[sel0]; store.set('presets', m2); if (def === sel0) store.set('default', n); base = n; say('Renamed to "' + n + '".', 'ok'); }
+    if (k === 'del') { if (!confirm('Delete your preset "' + sel0 + '"?')) return; delete m2[sel0]; store.set('presets', m2); if (def === sel0) store.set('default', BUILTIN); base = BUILTIN; say('Deleted "' + sel0 + '". Its settings are still in the form.', 'ok'); }
+    if (k === 'def') { store.set('default', sel0); say('"' + sel0 + '" is what this page opens with now.', 'ok'); }
+    drawPresets();
+  }
+
   let dirtyT = 0; function dirty() { clearTimeout(dirtyT); dirtyT = setTimeout(drawPresets, 120); }
   window.__cqUse = (st) => { if (!schema) return; setForm(st || {}); drawPresets(); say('Settings from that game are in the form: join with them, or save them as a preset.', 'ok'); $('sec-queue').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
 
@@ -3479,7 +3500,8 @@ function projectPlan(G, seq, cursor) {
     if (!S.recent.length) { const li = document.createElement('li'); li.className = 'cq-empty'; li.textContent = 'Nothing yet.'; ul.append(li); }
     S.recent.slice(0, 8).forEach((r) => { const li = document.createElement('li'); li.innerHTML = '<span aria-hidden="true">' + (ICON[r.kind] || '•') + '</span><span>' + esc(r.text) + '</span><time>' + ago(r.t) + '</time>'; ul.append(li); });
     // the form: join, or update your waiting entry
-    const e = myEntry(); $('cq-join').textContent = e ? 'Update my entry' : 'Join the queue'; $('cq-leave').hidden = !e;
+    const e = myEntry(); $('cq-join').textContent = e ? 'Update my entry' : 'Join the queue';
+    $('cq-leave').disabled = !e; $('cq-leave').title = e ? '' : 'You are not in the queue';
     $('cq-join').disabled = !!(c && same(c.name, me));
     if (c && same(c.name, me)) $('cq-join').textContent = c.phase === 'turn' ? 'It is your turn' : 'You are playing';
     // the tab says so when it is your turn (in case this page is in the background)

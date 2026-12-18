@@ -34,7 +34,12 @@ local bot = BotClient({
 -- THE CUSTOM BOT (PA_CUSTOM_DIR, bot/customMode.lua): logged out until someone is in its queue; retired (exit 0) when a newer
 -- one serves the queue
 local Custom = require("bot.customMode")
-if Custom.on and not Custom.waitOnline() then os.exit(0) end
+if Custom.on then
+  local as = Custom.waitOnline()
+  if not as then os.exit(0) end
+  -- (one account whatever the name: its id stays in the file of the run's own name, CPU_BRAMP_CUSTOM)
+  bot.identityKey = bot.identityKey or name; bot.name = as; name = as
+end
 
 local ok, err = bot:login()
 -- THE SAME NAME, A HANDOVER: a deploy's new bot logs in under the old one's name (CPU_BRAMP_GM: one name, one account), and the

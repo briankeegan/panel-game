@@ -12,7 +12,9 @@ local bot = { name = "CPU_BRAMP_CUSTOM", lobbyPlayers = { { name = "Mako", state
 local function tick() package.loaded["socket"].gettime = package.loaded["socket"].gettime; return C.tick(bot) end
 local socket = require("socket"); local t0 = 1e9; socket.gettime = function() t0 = t0 + 2; return t0 end
 local function ok(c, m) print((c and "PASS " or "FAIL ") .. m) end
-cmd({ online = true, retire = false, serve = { name = "mako", settings = { level = 7, future = "x" }, games = 2, played = 0, phase = "turn" } })
+ok(C.loginName("Spyda1221") == "CPU_vs_Spyda1221" and C.loginName("Azyyyyyyyyyyy") == "CPU_vs_Azyyyyyyy" and #C.loginName("abcdefghijklmn") == 16, "login name CPU_vs_ + 9 letters")
+bot.name = "CPU_vs_mako"
+cmd({ online = true, retire = false, next = "mako", serve = { name = "mako", settings = { level = 7, future = "x" }, games = 2, played = 0, phase = "turn" } })
 tick(); ok(bot.acceptMatch("Mako") and bot.acceptMatch("MAKO") and bot.acceptMatch("MakoGold") and not bot.acceptMatch("Kai") and not bot.acceptMatch(nil), "accepts the front player: Mako, MAKO, MakoGold; not Kai")
 ok(C.matches("Mako", "Mako_2") and not C.matches("Ma", "Mako") and C.matches("Ma", "ma") and not C.matches("", "x"), "partial match needs 3+ letters")
 -- someone else got in a room somehow
@@ -21,7 +23,7 @@ bot.inRoom = true; bot.players = { { name = "CPU_BRAMP_CUSTOM" }, { name = "Kai"
 bot.inRoom = true; bot.players = { { name = "CPU_BRAMP_CUSTOM" }, { name = "MakoGold" } }; tick()
 ok(bot.level == 7, "level applied: " .. bot.level); ok(C.mayReady(), "may ready")
 local s = io.open(D .. "/settings.json"):read("*a"); ok(s:find("future"), "unknown setting kept in settings.json")
-cmd({ online = true, serve = { name = "Mako", settings = { level = 7 }, games = 2, played = 0, phase = "playing" } })
+cmd({ online = true, next = "mako", serve = { name = "Mako", settings = { level = 7 }, games = 2, played = 0, phase = "playing" } })
 bot.match = {}; tick(); bot.outcome = "won"; C.gameOver(bot); bot.match = nil; tick()
 ok(bot.inRoom and C.mayReady(), "after game 1 of 2: stays, may ready")
 bot.match = {}; tick(); bot.outcome = "aborted"; C.gameOver(bot); bot.match = nil; tick(); ok(bot.inRoom and C.mayReady(), "cut short game does not count")
@@ -32,9 +34,9 @@ local ev = events(); local types = {}; for _, e in ipairs(ev) do types[#types+1]
 ok(table.concat(types, ",") == "accepted,start,gameW,start,gameU,start,gameL", "events: " .. table.concat(types, ","))
 ok(ev[#ev].seq == #ev, "seq numbered 1.." .. #ev)
 -- next: Kai's turn; Kai leaves early
-cmd({ online = true, serve = { name = "Kai", settings = {}, games = 5, played = 0, phase = "turn" } }); tick(); ok(bot.acceptMatch("Kai") and not bot.acceptMatch("MakoGold"), "next player Kai")
+cmd({ online = true, next = "Kai", serve = { name = "Kai", settings = {}, games = 5, played = 0, phase = "turn" } }); ok(tick() == "offline", "next is Kai: log in again as CPU_vs_Kai"); bot.name = "CPU_vs_Kai"; tick(); ok(bot.acceptMatch("Kai") and not bot.acceptMatch("MakoGold"), "next player Kai")
 bot.inRoom = true; bot.players = { { name = "CPU_BRAMP_CUSTOM" }, { name = "Kai" } }; tick(); ok(bot.level == 7, "no level setting: level unchanged (default from bot)")
-cmd({ online = true, serve = { name = "Kai", settings = {}, games = 5, played = 0, phase = "playing" } }); tick()
+cmd({ online = true, next = "Kai", serve = { name = "Kai", settings = {}, games = 5, played = 0, phase = "playing" } }); tick()
 bot.inRoom = false; tick(); ev = events(); ok(ev[#ev].type == "left" and ev[#ev].name == "Kai", "Kai left the room: left event")
 cmd({ online = false, serve = nil }); ok(tick() == "offline", "queue empty: offline")
 cmd({ online = false, retire = true }); ok(tick() == "exit", "retired: exit")

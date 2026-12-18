@@ -103,7 +103,8 @@ local BotClient = class(function(self, opts)
 end)
 
 function BotClient:identityPath()
-  return IDENTITY_DIR .. "/" .. self.name .. "_" .. self.ip .. ".txt"
+  -- (identityKey: a bot whose name changes keeps one account -- the custom bot, CPU_vs_<player>, in CPU_BRAMP_CUSTOM's file)
+  return IDENTITY_DIR .. "/" .. (self.identityKey or self.name) .. "_" .. self.ip .. ".txt"
 end
 
 function BotClient:readIdentity()

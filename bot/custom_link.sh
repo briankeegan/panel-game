@@ -13,11 +13,9 @@ while :; do
   body=$(SEEN="$seen" INST="$inst" DIR="$dir" python3 -c '
 import json, os
 d = os.environ["DIR"]; seen = int(os.environ["SEEN"])
-try: st = open(d + "/state").read().strip()
-except Exception: st = "staged []"
-state, _, names = st.partition(" ")
-try: lobby = json.loads(names or "[]")
-except Exception: lobby = []
+try: st = json.loads(open(d + "/state").read())
+except Exception: st = {}
+state, lobby, name = st.get("state") or "staged", st.get("lobby") or [], st.get("name")
 evs = []
 try:
     for l in open(d + "/events.jsonl"):
@@ -26,7 +24,7 @@ try:
             if int(e.get("seq", 0)) > seen: evs.append(e)
         except Exception: pass
 except Exception: pass
-print(json.dumps({"inst": os.environ["INST"], "state": state or "staged", "lobby": lobby, "events": evs[:50]}))')
+print(json.dumps({"inst": os.environ["INST"], "state": state, "name": name, "lobby": lobby, "events": evs[:50]}))')
   ans=$(curl -sS -m 10 -X POST "$url/bot/heartbeat" -H 'content-type: application/json' -H "x-key: $key" --data "$body" 2>/dev/null) || ans=""
   if printf '%s' "$ans" | python3 -c 'import json,sys; d=json.load(sys.stdin); assert "online" in d' 2>/dev/null; then
     lastOk=$(date +%s)

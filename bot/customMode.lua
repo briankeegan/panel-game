@@ -41,8 +41,12 @@ end
 local function writeState(st, bot)
   local names = {}
   for _, p in pairs(bot and bot.lobbyPlayers or {}) do if type(p) == "table" and p.name and p.name ~= (bot and bot.name) then names[#names + 1] = tostring(p.name) end end
-  writeAtomic(DIR .. "/state", st .. " " .. json.encode(names) .. "\n")
+  writeAtomic(DIR .. "/state", json.encode({ state = st, name = bot and bot.name or json.null, lobby = names }) .. "\n")
 end
+
+-- THE BOT'S NAME WHILE IT PLAYS SOMEONE: CPU_vs_ and their name, 16 characters at most (the server's limit), so 9 letters of it.
+-- (the queue and the page use the same rule: worker/custom-queue botName). One account: it is renamed at each login.
+function M.loginName(entry) return "CPU_vs_" .. tostring(entry or ""):gsub("[^%w_]", ""):sub(1, 9) end
 
 -- the workflow's watchdog restarts a bot whose status file goes stale while idle: a staged bot says idle too
 local STATUS_FILE = os.getenv("PA_STATUS_FILE")
@@ -50,8 +54,8 @@ local function statusIdle()
   if STATUS_FILE and STATUS_FILE ~= "" then writeAtomic(STATUS_FILE, string.format("%.0f idle\n", socket.gettime())) end
 end
 
--- BEFORE LOGGING IN: wait, logged out, until the queue wants the bot online. Returns false when this bot is retired (a newer
--- one serves the queue now): the caller exits for good.
+-- BEFORE LOGGING IN: wait, logged out, until the queue wants the bot online for someone. Returns the name to log in under
+-- (CPU_vs_<them>), or false when this bot is retired (a newer one serves the queue now): the caller exits for good.
 function M.waitOnline()
   print("custom: staged (logged out) until someone is in the queue")
   local last = 0
@@ -60,7 +64,10 @@ function M.waitOnline()
     if socket.gettime() - last > 2 then statusIdle(); last = socket.gettime() end
     local c = readCmd()
     if c.retire and not c.online then print("custom: a newer bot serves the queue: retiring"); return false end
-    if c.online then print("custom: someone is queued: logging in"); return true end
+    if c.online and type(c.next) == "string" and c.next ~= "" then
+      local n = M.loginName(c.next)
+      print("custom: " .. c.next .. " is queued: logging in as " .. n); return n
+    end
     socket.sleep(1)
   end
 end
@@ -127,6 +134,10 @@ function M.tick(bot)
   if not bot.inRoom and not bot.match and not leaveAt then
     if cmd.retire then return "exit" end
     if not cmd.online then return "offline" end
+    -- the next player is someone else: log in again under their name (CPU_vs_<them>); their minute waits until the bot is back
+    if type(cmd.next) == "string" and cmd.next ~= "" and M.loginName(cmd.next) ~= bot.name then
+      print("custom: next is " .. cmd.next .. ": logging in again as " .. M.loginName(cmd.next)); return "offline"
+    end
   end
 end
 

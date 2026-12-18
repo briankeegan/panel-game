@@ -38,7 +38,7 @@ def main(site):
     root = os.path.join(site, "data")
     # every set: data/ (Ranmaru) and each data/<set>/ beside it (the chaos bot's)
     for data in [root] + sorted(os.path.join(root, n) for n in os.listdir(root) if os.path.isdir(os.path.join(root, n))) if os.path.isdir(root) else []:
-        main_dir(data, drop_anon=(data == root))
+        main_dir(data, drop_anon=(data == root or os.path.basename(data) == "custom"))
 
 
 def main_dir(data, drop_anon=False):

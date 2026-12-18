@@ -20,7 +20,7 @@ import gzip, json, os, re, sys, datetime, time, urllib.request, urllib.error
 
 BASE = os.environ.get("PA_REPLAYS", "https://panelattack.com/replays/").rstrip("/") + "/"
 ANON = "Name not shared"      # the opponent becomes "Name not shared 1", "Name not shared 2", ... (one number per player within a run)
-BOT = ("Ranmaru", "CPU_BRAMP_GM")   # the bot's account names start with one of these (Ranmaru_p88_CPU; CPU_BRAMP_GM from 2026-12-10)
+BOT = ("Ranmaru", "CPU_BRAMP_GM", "CPU_BRAMP_CUSTOM")   # the bot's account names start with one of these (Ranmaru_p88_CPU; CPU_BRAMP_GM from 2026-12-10)
 
 
 def get(url):
@@ -72,7 +72,7 @@ def near(d):
 # checked the same way against the chaos server's own folder -- CHAOS_REPLAYS (a repository variable: its address, the same layout as
 # panelattack.com's). While that is not set, the chaos server gives no evidence, so every opponent there stays "Name not shared":
 # never shown on a guess.
-ARCHIVES = {"": BASE, "chaos": (os.environ.get("CHAOS_REPLAYS") or "").strip().rstrip("/") + "/" if (os.environ.get("CHAOS_REPLAYS") or "").strip() else None}
+ARCHIVES = {"": BASE, "custom": BASE, "chaos": (os.environ.get("CHAOS_REPLAYS") or "").strip().rstrip("/") + "/" if (os.environ.get("CHAOS_REPLAYS") or "").strip() else None}
 
 
 def main(site):

@@ -93,6 +93,7 @@ def fld(l, k):
 
 # --- the games of this run, in order
 games, cur, opp, rep, notes, mode, pid = [], [], "?", None, [], None, None
+cs = None      # the custom bot: the settings of the set being played ("custom settings: {...}", bot/customMode.lua), kept with each game
 for line in open(log, errors="ignore"):
     if line.startswith("REPLAY "): rep = line[7:]
     nt = GL.note(line)
@@ -101,6 +102,10 @@ for line in open(log, errors="ignore"):
     if m: opp = m.group(1).strip()
     mi = re.match(r"match against id: (\S+)\s*$", line)   # the opponent's account (server publicId); one id = one player, whatever the name
     if mi: pid = mi.group(1)
+    mc = re.match(r"custom settings: (\{.*\}|\[\])\s*$", line)
+    if mc:
+        try: cs = json.loads(mc.group(1)) or {}
+        except Exception: cs = None
     mm = re.match(r"match mode: (.*)", line)
     if mm: mode = mm.group(1).strip()
     cur.append(line)
@@ -108,7 +113,7 @@ for line in open(log, errors="ignore"):
         # W won, L lost, D a draw, U cut short (the room closed or the game was aborted before it ended); A: nothing to keep
         r = "W" if "bot won" in line else "L" if "bot lost" in line else "D" if "bot draw" in line else "U" if ("bot unfinished" in line or "bot aborted" in line) else "A"
         pc = re.search(r"pace: worst ([\d.]+) frames", line)
-        games.append(dict(pace=float(pc.group(1)) if pc else None, r=r, opp=opp, mode=mode, rep=rep, top=sum(1 for l in cur if l.startswith("opponent topped out")) * 30, land=sum(1 for l in cur if l.startswith("garbage landed")), fl=notes, pid=pid))
+        games.append(dict(cs=cs, pace=float(pc.group(1)) if pc else None, r=r, opp=opp, mode=mode, rep=rep, top=sum(1 for l in cur if l.startswith("opponent topped out")) * 30, land=sum(1 for l in cur if l.startswith("garbage landed")), fl=notes, pid=pid))
         cur, rep, notes, pid = [], None, [], None
 for i_, g_ in enumerate(games): g_["raw"] = i_      # its place among all the games of the run: the decision log has one block per game, in the same order
 n_raw = len(games)
@@ -158,7 +163,7 @@ nm = re.search(r"Ranmaru_([A-Za-z0-9]+)_CPU", a.title)
 # (another bot's name -- the chaos bot's, Chaos_CPU -- is its own label: the part after the title's last " · ")
 other = a.title.rsplit(" · ", 1)[-1].split(",")[0].strip() if " · " in a.title else ""
 # (CPU_BRAMP_GM, the one name the bot has had since 2026-12-10, carries no number: its builds are told apart by the commit, sha)
-bot = "p" + m.group(1) if m else (nm.group(1) if nm else ("GM" if "CPU_BRAMP_GM" in a.title else (other or "p?")))
+bot = "p" + m.group(1) if m else (nm.group(1) if nm else ("GM" if "CPU_BRAMP_GM" in a.title else ("custom" if "CPU_BRAMP_CUSTOM" in a.title else (other or "p?"))))
 date = a.started[:10]
 
 # --- Gambit's decision log, split into games, for the decisions and plans of each loss
@@ -218,7 +223,8 @@ for gi, g in enumerate(games):
                top=min(100, round(100 * g["top"] / n)) if n else None, land=g["land"], at=times[gi], run=a.run_id)
     if g.get("pid"): row["pid"] = g["pid"]
     if cpu: row["cpu"] = cpu
-    if g.get("pace") is not None: row["pace"] = g["pace"]     # worst frames off schedule in the game (over ~1 means the runner fell behind)
+    if g.get("pace") is not None: row["pace"] = g["pace"]
+    if g.get("cs") is not None: row["cs"] = g["cs"]        # the custom bot: the settings this game was played with     # worst frames off schedule in the game (over ~1 means the runner fell behind)
     if x and n and (not a.partial or a.engine):         # (a run still going makes its replays too, on the engine the bot plays on)
         nrep += 1; rid = "r%d" % nrep
         tmp = os.path.join(a.data, rid + "_in.json"); json.dump(x, open(tmp, "w"))

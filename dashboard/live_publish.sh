@@ -27,6 +27,7 @@ title=${info%%$'\t'*}; started=${info#*$'\t'}
 now=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 # the set: the chaos bot's games go to data/chaos/ (the page's #set=chaos), every other bot's to data/ (Ranmaru's)
 sub=""; [ "${BOT_HOST:-}:${BOT_PORT:-}" != "${CHAOS_SERVER:-none}" ] || sub=/chaos
+[ "${CUSTOM:-}" != 1 ] || sub=/custom      # the custom bot's games: data/custom/ (its own page, /custom/), never in the main stats
 for attempt in 1 2 3; do
   site_open "$w/site" || { echo "no gh-pages branch"; exit 0; }
   mkdir -p "$w/site/data$sub"

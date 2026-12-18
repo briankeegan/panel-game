@@ -40,6 +40,9 @@ function settingsSafe(given) {
   return settingsOf(g);
 }
 const NAME = /^[A-Za-z0-9_]{1,16}$/;
+// a queued name means an in-game name that is the same in any case, or (3 letters or more) holds it: "Mako" is MakoGold too
+// (the bot answers challenges by the same rule: bot/customMode.lua M.matches)
+const matches = (entry, name) => { const e = String(entry || '').toLowerCase(), n = String(name || '').toLowerCase(); return !!e && (n === e || (e.length >= 3 && n.includes(e))); };
 
 const json = (o, status = 200) => new Response(JSON.stringify(o), {
   status, headers: { 'content-type': 'application/json', 'access-control-allow-origin': '*', 'cache-control': 'no-store' } });
@@ -62,7 +65,8 @@ export class Queue {
   }
 
   async load() {
-    if (!this.s) this.s = (await this.ctx.storage.get('s')) || { queue: [], cur: null, recent: [], bot: null, insts: {}, idleSince: 0 };
+    // (idleSince: when the queue last went empty; 1 = long ago, so a new, empty queue never calls the bot online for its grace)
+    if (!this.s) this.s = (await this.ctx.storage.get('s')) || { queue: [], cur: null, recent: [], bot: null, insts: {}, idleSince: 1 };
     return this.s;
   }
   async save() { await this.ctx.storage.put('s', this.s); }
@@ -162,7 +166,8 @@ export class Queue {
       if (s.queue.length >= MAX_QUEUE) return json({ error: 'The queue is full (' + MAX_QUEUE + '). Try again soon.' }, 400);
       s.queue.push({ name, settings, games, joined: Date.now() });
       const lobby = this.botUp() ? (s.bot.lobby || []) : null;
-      const warn = lobby && !lobby.some((n) => has(n)) ? name + ' is not in the lobby right now.' : null;
+      const seen = lobby && lobby.filter((n) => matches(name, n));
+      const warn = lobby && !seen.length ? name + ' is not in the lobby right now.' : null;
       return json({ ...this.view(), warn });
     }
     if (p === '/api/edit') {

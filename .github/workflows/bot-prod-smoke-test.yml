@@ -1,6 +1,6 @@
 name: Bot Prod Smoke Test (LIVE SERVER)
 # The run list shows what each run was, e.g. "live · beta · SirBonksALot".
-run-name: "${{ (startsWith(inputs.mode, 'ranmaru') || inputs.mode == 'bot-handoff') && format('{0} · {1}{2}', inputs.mode, (inputs.server != 'auto' && inputs.server || (inputs.mode == 'fight' && '104.156.250.136:49569' || 'panelattack.com:49569')), inputs.mode == 'ranmaru-stop' && inputs.advanced != '' && format(' · {0}', inputs.advanced) || '') || inputs.mode == 'versus-player' && format('live · {0} · {1}{2}', (inputs.server != 'auto' && inputs.server || (inputs.mode == 'fight' && '104.156.250.136:49569' || 'panelattack.com:49569')), inputs.name, inputs.player != '' && format(',{0}', inputs.player) || '') || inputs.mode == 'fight' && !contains(inputs.advanced, 'bot_run') && format('fight-start · {0}', (inputs.server != 'auto' && inputs.server || (inputs.mode == 'fight' && '104.156.250.136:49569' || 'panelattack.com:49569'))) || format('{0} · {1} · {2} ({3}) vs {4}', inputs.mode, (inputs.server != 'auto' && inputs.server || (inputs.mode == 'fight' && '104.156.250.136:49569' || 'panelattack.com:49569')), inputs.name, inputs.bot, inputs.opponent) }}"
+run-name: "${{ inputs.mode == 'custom-live' && format('custom · panelattack.com:49569 · {0}', inputs.name) || (startsWith(inputs.mode, 'ranmaru') || inputs.mode == 'bot-handoff') && format('{0} · {1}{2}', inputs.mode, (inputs.server != 'auto' && inputs.server || (inputs.mode == 'fight' && '104.156.250.136:49569' || 'panelattack.com:49569')), inputs.mode == 'ranmaru-stop' && inputs.advanced != '' && format(' · {0}', inputs.advanced) || '') || inputs.mode == 'versus-player' && format('live · {0} · {1}{2}', (inputs.server != 'auto' && inputs.server || (inputs.mode == 'fight' && '104.156.250.136:49569' || 'panelattack.com:49569')), inputs.name, inputs.player != '' && format(',{0}', inputs.player) || '') || inputs.mode == 'fight' && !contains(inputs.advanced, 'bot_run') && format('fight-start · {0}', (inputs.server != 'auto' && inputs.server || (inputs.mode == 'fight' && '104.156.250.136:49569' || 'panelattack.com:49569'))) || format('{0} · {1} · {2} ({3}) vs {4}', inputs.mode, (inputs.server != 'auto' && inputs.server || (inputs.mode == 'fight' && '104.156.250.136:49569' || 'panelattack.com:49569')), inputs.name, inputs.bot, inputs.opponent) }}"
 
 # Manual-only. Pick what to do in the first box (the form is numbered in the order to fill it in):
 #
@@ -35,6 +35,7 @@ on:
           - stats-rebuild
           - server-probe
           - custom-worker
+          - custom-live
       server:
         description: '2. Server. auto = panelattack.com, or the Bramp server (104.156.250.136) for a fight. Stop / deploy / fight clear it of bots first'
         required: true
@@ -116,9 +117,12 @@ env:
   # the name of the Cloudflare Pages project the stats page is also published to (a repository VARIABLE; blank = not published there). See dashboard/CLOUDFLARE.md
   CF_PAGES_PROJECT: ${{ vars.CF_PAGES_PROJECT }}
   # versus-player is `live` under another name
-  MODE: ${{ inputs.mode == 'versus-player' && 'live' || inputs.mode }}
+  MODE: ${{ (inputs.mode == 'versus-player' || inputs.mode == 'custom-live') && 'live' || inputs.mode }}
+  # custom-live: the custom bot (CPU_BRAMP_CUSTOM, docs/CUSTOM_BOT_PLAN.md): a live run titled "custom · ...", so nothing that looks for
+  # "live · " runs (deploys, stops, handovers, restarts) ever touches it, and it touches none of them. .github/scripts/custom_bot.sh
+  CUSTOM: ${{ inputs.mode == 'custom-live' && '1' || '' }}
   # the server picked, 'auto' resolved: the Bramp server for a fight, panelattack.com otherwise
-  SERVER_EFF: ${{ inputs.server != 'auto' && inputs.server || (inputs.mode == 'fight' && '104.156.250.136:49569' || 'panelattack.com:49569') }}
+  SERVER_EFF: ${{ inputs.mode == 'custom-live' && 'panelattack.com:49569' || (inputs.server != 'auto' && inputs.server || (inputs.mode == 'fight' && '104.156.250.136:49569' || 'panelattack.com:49569')) }}
   # versus-player with a player typed in: the bot challenges that player and plays only them (the NAME,PLAYER form the live step reads)
   BOT_NAME: ${{ inputs.mode == 'versus-player' && inputs.player != '' && format('{0},{1}', inputs.name, inputs.player) || inputs.name }}
   # The two servers `server` offers; the beta one runs upstream's protocol.
@@ -248,6 +252,7 @@ jobs:
         if: ${{ env.MODE == 'live' }}
         env:
           GH_TOKEN: ${{ github.token }}
+          HOURS: ${{ inputs.hours }}
           ATTEMPT: ${{ github.run_attempt }}
         run: |
           set -u
@@ -257,7 +262,7 @@ jobs:
           slow="not ${PLAY_CPU_MODELS// / or }"; for m in $PLAY_CPU_MODELS; do printf '%s\n' "$model" | grep -qiw -- "$m" && slow=""; done
           echo "::notice::runner CPU: $model (attempt $ATTEMPT)${slow:+ -- skipped: $slow}"
           # Every check, played or skipped, adds one line to status/runner-cpu.log on bot-status (kept, never overwritten).
-          if [ -z "$slow" ]; then verdict=played; elif [ "${STANDBY:-}" != 1 ]; then verdict="played (slow, not a deploy)"; else verdict=skipped; fi
+          if [ -z "$slow" ]; then verdict=played; elif [ "${STANDBY:-}" != 1 ] && [ "${CUSTOM:-}" != 1 ]; then verdict="played (slow, not a deploy)"; else verdict=skipped; fi
           line=$(printf '%s  %-9s run %s attempt %s  %s  %s' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$verdict" "$GITHUB_RUN_ID" "$ATTEMPT" "$BOT_NAME" "$model")
           for k in 1 2 3 4 5; do
             cur=$(gh api "repos/$GITHUB_REPOSITORY/contents/status/runner-cpu.log?ref=bot-status" 2>/dev/null || true)
@@ -268,6 +273,8 @@ jobs:
             sleep $((k * 2))
           done
           [ -n "$slow" ] || exit 0
+          # (the custom bot keeps to the same rule: this run stops and starts the next one, on another runner, as many times as it takes)
+          if [ "${CUSTOM:-}" = 1 ]; then . .github/scripts/custom_bot.sh; custom_next "runner $model is $slow"; exit 1; fi
           if [ "${STANDBY:-}" != 1 ]; then echo "a slow model, but not a deploy's new bot: it plays"; exit 0; fi
           echo "skipped runner: $model (attempt $ATTEMPT)" >> "$GITHUB_STEP_SUMMARY"
           # the status the deploy reads: "bot wrote: <now> skipped" (written here at once; the setup status loop would take up to a minute)
@@ -487,6 +494,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           HOURS: ${{ inputs.hours }}
+          CUSTOM_CF_TOKEN: ${{ inputs.mode == 'custom-live' && secrets.CLOUDFLARE_API_TOKEN || '' }}
         run: |
           set -eu
           eval "$(luarocks path --local --lua-version 5.1)"
@@ -631,7 +639,8 @@ jobs:
           # THE LOOP MUST NEVER DIE: the step runs under set -e and pipefail, so one command that fails here (a grep that finds nothing
           # before the first match did, at 41cedfcb) would end the loop silently -- no stop is seen, no restart started. So: +e, and every
           # lookup guarded.
-          ( set +e +o pipefail
+          # (not the custom bot's: it is never stopped or redeployed, and its successor comes from .github/scripts/custom_bot.sh)
+          [ "${CUSTOM:-}" = 1 ] || ( set +e +o pipefail
             while sleep 30; do
               # (each pass stamps the time: the status file shows it as "watch loop:", so a loop that stopped shows a stale time)
               date -u +%H:%M:%S > "$RUNNER_TEMP/watch-alive"
@@ -694,7 +703,7 @@ jobs:
             livepid=$!
           fi
           # what the bot is doing now (playing whom, or in the lobby), for the stats page's line under the green dot: dashboard/live_now.sh
-          if [ "$kind" = gambit ] && [ "${DASH_LIVE:-1}" = 1 ] && [ "${CHAOS:-}" != 1 ]; then
+          if [ "$kind" = gambit ] && [ "${DASH_LIVE:-1}" = 1 ] && [ "${CHAOS:-}" != 1 ] && [ "${CUSTOM:-}" != 1 ]; then
             GH_TOKEN="$GH_TOKEN" nice -n 19 bash "$GITHUB_WORKSPACE/dashboard/live_now.sh" "$$" >> "$RUNNER_TEMP/publish.log" 2>&1 &
           fi
           # THE BOT AND A WATCHER RUN KEEP EACH OTHER UP. A runner can be taken away (the log ends with "The runner has received a shutdown
@@ -703,6 +712,8 @@ jobs:
           # Disabled: this started a watcher that starts deploys (with rotated bot names) by itself. Bots are started only by hand now.
           # a player who does not start a game within 60 s is left alone in the room (not for a bot that challenges someone)
           idle=60; [ -z "$target" ] || idle=0
+          # the custom bot: 2 minutes without starting the next game ends the player's set; staged until someone is queued
+          if [ "${CUSTOM:-}" = 1 ]; then idle=120; . "$GITHUB_WORKSPACE/.github/scripts/custom_bot.sh"; custom_start; fi
           # The server sometimes closes the connection (the bot then exits with 75): log back in and carry on until the hours are up,
           # so a dropped connection does not end the run and leave no bot in the lobby. 0 (a stop or deploy asked it to leave) and 124 (the hours ran out) end it.
           # where the bot writes its status (the heartbeat below reads it, and the bot gets it from the environment)
@@ -753,6 +764,7 @@ jobs:
             # (the "&& ||" keeps the step's set -e from ending the script on the bot's exit code: before 2026-12-04 a dropped connection
             # (75) ended the run right here, and this log-back-in line never ran)
             if [ "$rc" -eq 75 ]; then echo "the server closed the connection: logging back in in 20 s"; sleep 20; continue; fi
+            if [ "$rc" -eq 76 ]; then echo "custom: the queue is empty: staged again"; continue; fi
             break
           done
           # THE LAST PUBLISH: the bot has left the lobby (a handover, a restart, its hours out), so nothing can be cut short any more -- stop the
@@ -763,7 +775,7 @@ jobs:
             echo "[publish] the bot has left: publishing every game it finished"
             GH_TOKEN="$GH_TOKEN" bash "$GITHUB_WORKSPACE/dashboard/live_publish.sh" 2>&1 | sed 's/^/[publish] /' || true
           fi
-          case "$rc" in 0|124|75) : ;; *) exit "$rc";; esac
+          case "$rc" in 0|124|75|76) : ;; *) exit "$rc";; esac
 
       - name: Sit in the lobby
         if: env.MODE == 'live' && !(env.MODE == 'live' && (env.SERVER_EFF == env.BETA_SERVER || env.SERVER_EFF == env.PROD_SERVER || env.SERVER_EFF == env.CHAOS_SERVER) && (env.BOT_KIND == 'wasm' || env.BOT_KIND == 'bitbot' || env.BOT_KIND == 'gambit'))
@@ -992,9 +1004,18 @@ jobs:
       # Restart a bot that ended on its own (it went down, or its hours ran out). Never when a stop or deploy asked it to leave, never
       # while another bot is in the lobby, never twice within 30 minutes, and never for a bot that lasted under 10 minutes (it would loop).
       # It starts the same name with versus-player (no deploy, no rename).
+      # the custom bot failed (not on a runner it skipped: that one already started the next): start the next custom run
+      - name: Start the next custom bot if this one failed
+        if: ${{ failure() && env.CUSTOM == '1' && steps.cpucheck.outcome != 'failure' }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HOURS: ${{ inputs.hours }}
+        run: . .github/scripts/custom_bot.sh; custom_next "the custom run failed"
+
       - name: Bring the bot back if it ended on its own
         # never on a cancel: a cancelled run starts nothing (a cancel is someone stopping it on purpose)
-        if: ${{ always() && !cancelled() && steps.cpucheck.outcome != 'failure' && env.MODE == 'live' && env.BOT_KIND == 'gambit' && env.CHAOS != '1' && !contains(inputs.advanced, 'no-restart') && !contains(inputs.advanced, 'bot_run') }}
+        if: ${{ always() && !cancelled() && steps.cpucheck.outcome != 'failure' && env.MODE == 'live' && env.BOT_KIND == 'gambit' && env.CHAOS != '1' && env.CUSTOM != '1' && !contains(inputs.advanced, 'no-restart') && !contains(inputs.advanced, 'bot_run') }}
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
@@ -1374,15 +1395,15 @@ jobs:
             # runs to process again (dashboard/redo.txt, one run id a line): taken back and ingested afresh, once (data/redone.json remembers them)
             redo_ids=""
             # THE SET of a run, from its title's server: the chaos bot's games are data/chaos/ (the page's #set=chaos), all others data/
-            ddir() { case "$1" in *" · $CHAOS_SERVER · "*) echo site/data/chaos;; *) echo site/data;; esac; }
-            mkdir -p site/data/chaos
+            ddir() { case "$1" in *" · $CHAOS_SERVER · "*) echo site/data/chaos;; "custom · "*) echo site/data/custom;; *) echo site/data;; esac; }
+            mkdir -p site/data/chaos site/data/custom
             for rid in $(grep -E '^[0-9]+$' dashboard/redo.txt 2>/dev/null); do
-              for dd in site/data site/data/chaos; do
+              for dd in site/data site/data/chaos site/data/custom; do
                 if grep -q "\"$rid\"" $dd/runs.json 2>/dev/null && ! grep -q "\"$rid\"" $dd/redone.json 2>/dev/null; then redo_ids="$redo_ids $rid"; fi
               done
             done
             # this workflow's own finished runs (not every workflow's: pushes and page builds would push the bot runs out of the first 100)
-            runs=$({ for pg in 1 2 3 4 5; do gh api "repos/$repo/actions/workflows/bot-prod-smoke-test.yml/runs?per_page=100&page=$pg" --jq '.workflow_runs[] | select(.status == "completed") | select(.display_title | test("^live · .* · ([A-Za-z0-9_]*_[a-z][0-9]+_|CPU_BRAMP_GM$)") or startswith("live · '"$CHAOS_SERVER"' · ")) | [.id, .display_title, .run_started_at, .updated_at, .created_at] | @tsv'; done
+            runs=$({ for pg in 1 2 3 4 5; do gh api "repos/$repo/actions/workflows/bot-prod-smoke-test.yml/runs?per_page=100&page=$pg" --jq '.workflow_runs[] | select(.status == "completed") | select(.display_title | test("^live · .* · ([A-Za-z0-9_]*_[a-z][0-9]+_|CPU_BRAMP_GM$)") or startswith("custom · ") or startswith("live · '"$CHAOS_SERVER"' · ")) | [.id, .display_title, .run_started_at, .updated_at, .created_at] | @tsv'; done
                    # (a run in redo.txt is read by its id: it may be older than the 500 newest runs, and GitHub's filtered lists lag)
                    for rid in $redo_ids; do gh api "repos/$repo/actions/runs/$rid" --jq '[.id, .display_title, .run_started_at, .updated_at, .created_at] | @tsv' 2>/dev/null; done; } | sort -u | sort -t$'\t' -k5 | cut -f1-4)
             todo=0
@@ -1597,7 +1618,7 @@ jobs:
             if [ -z "$sub" ]; then deploy_data || return 1; sub=$(sub_of "$DATA_PROJECT"); fi
             [ -n "$sub" ] || { echo "::error::the data project has no address: the page would show no games"; return 1; }
             rm -rf psite; git clone -q --depth 1 --branch gh-pages --sparse --filter=blob:none "$url" psite || return 1
-            git -C psite sparse-checkout set --no-cone /index.html /chaos/index.html /.nojekyll; rm -rf psite/.git psite/data
+            git -C psite sparse-checkout set --no-cone /index.html /chaos/index.html /custom/index.html /.nojekyll; rm -rf psite/.git psite/data
             printf 'https://%s/data/\n' "$sub" > psite/data-base.txt
             npx --yes wrangler@3 pages project create "$PROJECT" --production-branch main >/dev/null 2>&1 || true
             npx --yes wrangler@3 pages deploy psite --project-name "$PROJECT" --branch main --commit-dirty=true || return 1

@@ -26,6 +26,11 @@ print("\n".join(sorted({x["opp"] for x in g if x.get("pv") == 1 and x.get("opp")
   shownAt=$(date +%s)
 }
 sha=""; last=""; lastLob=""; wroteAt=0; since=$(date +%s)
+# THE CUSTOM BOT'S QUEUE hears who is around from here too, straight (POST /bot/lobby, worker/custom-queue): its page shows it live
+# and its name list follows it, every few seconds instead of this file's once a minute. Its key is derived from the Cloudflare token
+# (as .github/scripts/custom_bot.sh does); no token, no sending.
+QKEY=""; [ -n "${CUSTOM_CF_TOKEN:-}" ] && QKEY=$(printf 'custom-queue:%s' "$CUSTOM_CF_TOKEN" | sha256sum | cut -c1-48)
+QURL="${QUEUE_URL:-https://bramp-custom-queue.bramp-games.workers.dev}"; lastSent=""; sentAt=0
 put() {   # $1 the JSON body
   local b64 new cur; b64=$(printf '%s' "$1" | base64 -w0)
   new=$(gh api -X PUT "repos/$repo/contents/$path" -f message="live: $set_key" -f content="$b64" -f branch=bot-status ${sha:+-f sha="$sha"} --jq .content.sha 2>/dev/null) && { sha=$new; return 0; }
@@ -58,6 +63,11 @@ try:
           for r in rm if isinstance(r, dict) and r.get("names")][:30]
     print(json.dumps({"players": pl, "rooms": rm}, separators=(",", ":")))
 except Exception: print("null")' 2>/dev/null); lob=${lob:-null}
+  # (to the queue: on a change, and every 20 s so it knows the list is still current)
+  if [ -n "$QKEY" ] && [ "$lob" != null ] && { [ "$lob" != "$lastSent" ] || [ $((now - sentAt)) -ge 20 ]; }; then
+    printf '{"state":"%s","others":%s}' "$state" "$lob" | curl -fsS --max-time 5 -X POST -H 'content-type: application/json' -H "x-key: $QKEY" \
+      --data-binary @- "$QURL/bot/lobby" > /dev/null 2>&1 && { lastSent=$lob; sentAt=$now; }
+  fi
   key="$state $opp"
   if [ "$key" != "$last" ]; then since=$now; fi
   if [ "$key" != "$last" ] || [ $((now - wroteAt)) -ge "$REFRESH" ] || { [ "$lob" != "$lastLob" ] && [ $((now - wroteAt)) -ge "$LOBBY_EVERY" ]; }; then

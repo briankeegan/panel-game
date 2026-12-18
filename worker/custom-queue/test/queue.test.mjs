@@ -65,3 +65,7 @@ r = await post('/api/join', { name: 'Overflow', games: 1 }); ok(r[0] === 400 && 
 r = await post('/api/remove', { name: 'Zed' }); ok(r[0] === 200 && !r[1].cur, 'remove the player whose minute is running');
 r = await post('/api/edit', { name: 'NotThere', games: 1 }); ok(r[0] === 400, 'edit unknown refused');
 r = await fetch(U + '/nope'); ok(r.status === 404, '404 for unknown path');
+// who's around: CPU_BRAMP_GM sends the lobby straight here
+r = await post('/bot/lobby', { state: 'lobby', others: { players: [['Mako', 'lobby'], ['CPU_JB_Gold', 'lobby']], rooms: [{ names: ['Serra', 'Kai'], wins: [2, 1], state: 'playing', start: 1 }] } }); ok(r[0] === 403, 'lobby without key refused');
+r = await post('/bot/lobby', { state: 'lobby', others: { players: [['Mako', 'lobby']], rooms: [{ names: ['Serra', 'Kai'], wins: [2, 1], state: 'playing', start: 1 }] } }, K); ok(r[0] === 200, 'lobby taken');
+s = await st(); ok(s.around && s.around.players[0][0] === 'Mako' && s.around.rooms[0].wins[0] === 2, 'state shows who is around');

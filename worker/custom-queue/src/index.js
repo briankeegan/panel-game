@@ -62,7 +62,12 @@ const rude = (n) => { const a = squash(n), b = a.replace(/(.)\1+/g, '$1'); retur
 // on the server now. (Read at most once a minute; when it cannot be read at all, nobody is turned away on its account.)
 const LIVE = 'https://raw.githubusercontent.com/briankeegan/panel-game/bot-status/status/live-ranmaru.json';
 let online = { at: 0, names: null };
+// (newest: what CPU_BRAMP_GM sent straight here, /bot/lobby; the GitHub file is the fallback while that is not coming)
+const AROUND_MS = 90_000;
+let around = null;
+const aroundNow = () => (around && Date.now() - around.at < AROUND_MS ? around : null);
 async function onlineNames() {
+  if (aroundNow()) return around.players.map((x) => x[0]);
   if (Date.now() - online.at < 60_000) return online.names;
   try {
     const r = await fetch(LIVE + '?t=' + Math.floor(Date.now() / 60_000), { cf: { cacheTtl: 30 } });
@@ -154,6 +159,7 @@ export class Queue {
       ready: Object.keys(s.insts).length > 0 && !!this.activeInst(),
       lobby: this.botUp() ? (s.bot.lobby || []) : [],
       botName: s.bot && this.botUp() && s.bot.name ? s.bot.name : null,   // the custom bot's name right now (CPU_vs_...)
+      around: aroundNow() && { age: now - around.at, players: around.players, rooms: around.rooms, gm: around.gm },   // who is on the server (null: not known now)
     };
   }
 
@@ -183,8 +189,8 @@ export class Queue {
     if (!NAME.test(name)) return json({ error: 'A name is letters, digits and _ (16 at most).' }, 400);
     if (p === '/api/remove') {
       const i = s.queue.findIndex((e) => has(e.name));
-      if (i >= 0) { s.queue.splice(i, 1); this.note('removed', name, name + "'s entry was removed by a visitor"); return json(this.view()); }
-      if (s.cur && has(s.cur.name) && s.cur.phase === 'turn') { this.note('removed', name, name + "'s entry was removed by a visitor"); s.cur = null; return json(this.view()); }
+      if (i >= 0) { s.queue.splice(i, 1); this.note('removed', name, name + ' was taken off the queue (someone pressed ✕)'); return json(this.view()); }
+      if (s.cur && has(s.cur.name) && s.cur.phase === 'turn') { this.note('removed', name, name + ' was taken off the queue (someone pressed ✕)'); s.cur = null; return json(this.view()); }
       return json({ error: name + ' is not waiting in the queue.' }, 400);
     }
     if (this.limited(req.headers.get('cf-connecting-ip') || '?')) return json({ error: 'Too many tries: wait a minute.' }, 429);
@@ -219,6 +225,16 @@ export class Queue {
   // lobby's names, and what happened since last time (events). The answer: be online or not, retire or not, whom to serve.
   async botCall(p, req) {
     if (!this.env.BOT_KEY || req.headers.get('x-key') !== this.env.BOT_KEY) return json({ error: 'no' }, 403);
+    if (p === '/bot/lobby') {
+      // CPU_BRAMP_GM (always in the lobby) says who is on the server, every few seconds (dashboard/live_now.sh): the page's
+      // "who's around" and the name list, and the check that a joining name is on the server. Kept in memory only (it is
+      // sent again in seconds); stale after AROUND_MS.
+      const b = await req.json().catch(() => ({})), o = b && b.others;
+      const pl = (o && Array.isArray(o.players) ? o.players : []).slice(0, 80).map((x) => [String(x[0]).slice(0, 24), String(x[1] || '').slice(0, 16)]);
+      const rm = (o && Array.isArray(o.rooms) ? o.rooms : []).slice(0, 30).map((r) => ({ names: (r.names || []).slice(0, 4).map(String), wins: Array.isArray(r.wins) ? r.wins.map(Number) : null, state: r.state ? String(r.state) : null, start: Number(r.start) || null }));
+      around = { at: Date.now(), players: pl, rooms: rm, gm: b.state === 'playing' ? 'playing' : 'lobby' };
+      return json({ ok: true });
+    }
     if (p !== '/bot/heartbeat') return json({ error: 'not found' }, 404);
     const s = this.s, b = await req.json().catch(() => ({})), now = Date.now(), inst = String(b.inst || '0');
     const me = s.insts[inst] = { ...(s.insts[inst] || { seen: 0 }), at: now };

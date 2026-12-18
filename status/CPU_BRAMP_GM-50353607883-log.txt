@@ -1,6 +1,4 @@
-run 50353607883, as of 2026-12-18T18:25:12Z
-opponent topped out: clock 1500 stopWatch 1312 stop 85 pre-stop 22 shake 0 health 41, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 1530 stopWatch 1342 stop 77 pre-stop 0 shake 65 health 41, top rows r12=gggggg r11=gggggg r10=gggggg
+run 50353607883, as of 2026-12-18T18:27:16Z
 opponent topped out: clock 1560 stopWatch 1372 stop 47 pre-stop 0 shake 35 health 41, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 1590 stopWatch 1402 stop 18 pre-stop 409 shake 5 health 41, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 1620 stopWatch 1432 stop 18 pre-stop 379 shake 0 health 41, top rows r12=gggggg r11=gggggg r10=gggggg
@@ -149,12 +147,9 @@ set over: the room is closed, back in the lobby
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["paneleitor","lobby"]],"rooms":[]}
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","character select"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["paneleitor","character select"]],"rooms":[{"names":["CPU_JB_Master","paneleitor"],
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["paneleitor","playing"]],"rooms":[{"names":["CPU_JB_Master","paneleitor"],"wins":[0,0],"stat
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["itotsu1102","lobby"],["paneleitor","playing"]],"rooms":[{"names":["CPU_JB_Master","paneleit
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["paneleitor","playing"]],"rooms":[{"names":["CPU_JB_Master","paneleitor"],"wins":[0,0],"stat
 --- publish (the last 30 lines) ---
-live: {"state":"lobby","opp":null,"since":1797617960,"at":1797617960,"others":{"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","character select"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["itotsu1102","ch
-live: {"state":"playing","opp":"paneleitor","since":1797617965,"at":1797617965,"others":{"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","character select"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["itots
-[publish] 6 games finished so far; between two games of a set; the last publish 105 s ago
-[publish] publishing the games so far (6 finished)
-[publish] run 50353607883: 1 games added (GM, fc30d088, 6 new replays)
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] privacy (custom): every game is already checked
 [publish] asked for the Cloudflare Pages copy
@@ -180,3 +175,8 @@ live: {"state":"playing","opp":"paneleitor","since":1797618247,"at":1797618247,"
 live: {"state":"lobby","opp":null,"since":1797618298,"at":1797618298,"others":{"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","character select"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["itotsu1102","ch
 [publish] 9 games finished so far; the set is over; the last publish 60 s ago
 [publish] publishing the games so far (9 finished)
+[publish] run 50353607883: 1 games added (GM, fc30d088, 9 new replays)
+[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
+[publish] privacy (custom): every game is already checked
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 1)

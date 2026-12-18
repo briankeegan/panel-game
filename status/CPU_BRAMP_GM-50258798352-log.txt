@@ -1,10 +1,4 @@
-run 50258798352, as of 2026-12-18T09:58:30Z
-garbage landed: our stopWatch 3990 clock 4178, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 4200 stopWatch 4012 stop 84 pre-stop 0 shake 0 health 93, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 4230 stopWatch 4042 stop 54 pre-stop 0 shake 0 health 93, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 4260 stopWatch 4072 stop 24 pre-stop 0 shake 0 health 93, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 4290 stopWatch 4102 stop 0 pre-stop 0 shake 0 health 86, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 4320 stopWatch 4132 stop 0 pre-stop 90 shake 0 health 62, top rows r12=gggggg r11=gggggg r10=gggggg
+run 50258798352, as of 2026-12-18T10:00:34Z
 opponent topped out: clock 4350 stopWatch 4162 stop 0 pre-stop 60 shake 0 health 62, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 4380 stopWatch 4192 stop 0 pre-stop 30 shake 0 health 62, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 4410 stopWatch 4222 stop 0 pre-stop 0 shake 62 health 62, top rows r12=gggggg r11=gggggg r10=gggggg
@@ -148,6 +142,12 @@ lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_J
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Union","character select"],["mrbad","character select"]],"rooms":[{"names":["mrbad","Union"],
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Union","playing"],["mrbad","playing"]],"rooms":[{"names":["mrbad","Union"],"wins":[26,19],"st
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Union","playing"],["mrbad","playing"],["ponpon","lobby"]],"rooms":[{"names":["mrbad","Union"]
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Union","playing"],["mrbad","playing"],["ponpon","spectating"]],"rooms":[{"names":["mrbad","Un
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Union","character select"],["mrbad","character select"],["ponpon","spectating"]],"rooms":[{"n
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Union","playing"],["mrbad","playing"],["ponpon","spectating"]],"rooms":[{"names":["mrbad","Un
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Union","character select"],["mrbad","character select"],["ponpon","spectating"]],"rooms":[{"n
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Union","playing"],["mrbad","playing"],["ponpon","spectating"]],"rooms":[{"names":["mrbad","Un
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Union","character select"],["mrbad","character select"],["ponpon","spectating"]],"rooms":[{"n
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Union","playing"],["mrbad","playing"],["ponpon","spectating"]],"rooms":[{"names":["mrbad","Un
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1797583558,"at":1797583558,"others":null}

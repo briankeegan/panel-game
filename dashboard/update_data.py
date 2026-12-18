@@ -94,6 +94,7 @@ def fld(l, k):
 # --- the games of this run, in order
 games, cur, opp, rep, notes, mode, pid = [], [], "?", None, [], None, None
 ft = None      # the custom bot: the set is first to this many wins ("custom set: first to N", bot/customMode.lua)
+cset = 0       # the custom bot: which set of the run this game is in (each "custom set:" line starts one), so the page groups by real sets
 cs = None      # the custom bot: the settings of the set being played ("custom settings: {...}", bot/customMode.lua), kept with each game
 for line in open(log, errors="ignore"):
     if line.startswith("REPLAY "): rep = line[7:]
@@ -108,7 +109,7 @@ for line in open(log, errors="ignore"):
         try: cs = json.loads(mc.group(1)) or {}
         except Exception: cs = None
     mf = re.match(r"custom set: first to (\d+)", line)
-    if mf: ft = int(mf.group(1))
+    if mf: ft = int(mf.group(1)); cset += 1
     mm = re.match(r"match mode: (.*)", line)
     if mm: mode = mm.group(1).strip()
     cur.append(line)
@@ -116,7 +117,7 @@ for line in open(log, errors="ignore"):
         # W won, L lost, D a draw, U cut short (the room closed or the game was aborted before it ended); A: nothing to keep
         r = "W" if "bot won" in line else "L" if "bot lost" in line else "D" if "bot draw" in line else "U" if ("bot unfinished" in line or "bot aborted" in line) else "A"
         pc = re.search(r"pace: worst ([\d.]+) frames", line)
-        games.append(dict(cs=cs, ft=ft, pace=float(pc.group(1)) if pc else None, r=r, opp=opp, mode=mode, rep=rep, top=sum(1 for l in cur if l.startswith("opponent topped out")) * 30, land=sum(1 for l in cur if l.startswith("garbage landed")), fl=notes, pid=pid))
+        games.append(dict(cs=cs, ft=ft, cset=cset, pace=float(pc.group(1)) if pc else None, r=r, opp=opp, mode=mode, rep=rep, top=sum(1 for l in cur if l.startswith("opponent topped out")) * 30, land=sum(1 for l in cur if l.startswith("garbage landed")), fl=notes, pid=pid))
         cur, rep, notes, pid = [], None, [], None
 for i_, g_ in enumerate(games): g_["raw"] = i_      # its place among all the games of the run: the decision log has one block per game, in the same order
 n_raw = len(games)
@@ -228,6 +229,7 @@ for gi, g in enumerate(games):
     if cpu: row["cpu"] = cpu
     if g.get("pace") is not None: row["pace"] = g["pace"]
     if g.get("ft"): row["ft"] = g["ft"]                    # the custom bot: first to this many wins
+    if g.get("ft") and g.get("cset"): row["cset"] = "%s:%d" % (a.run_id, g["cset"])   # the custom bot: its set (run:number), the page's grouping
     if g.get("cs") is not None: row["cs"] = g["cs"]        # the custom bot: the settings this game was played with     # worst frames off schedule in the game (over ~1 means the runner fell behind)
     if x and n and (not a.partial or a.engine):         # (a run still going makes its replays too, on the engine the bot plays on)
         nrep += 1; rid = "r%d" % nrep

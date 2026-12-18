@@ -3594,6 +3594,9 @@ function projectPlan(G, seq, cursor) {
   // the bot's name while it plays someone: CPU_vs_ and 9 letters of their name (the same rule as the queue and the bot)
   const botName = (n) => 'CPU_vs_' + String(n || '').replace(/[^A-Za-z0-9_]/g, '').slice(0, 9);
   const sec = $('sec-queue'); if (!sec) return; sec.hidden = false;
+  // ?bots=true (or bots=1) in the address: the CPUs in the lobby can be picked as the player too -- queue one against the custom bot.
+  // Not linked anywhere; the custom bot itself (CPU_vs_...) is never offered.
+  const BOTS = /^(true|1|yes)$/i.test(new URLSearchParams(location.search).get('bots') || '');
   const store = { get(k, d) { try { const v = localStorage.getItem('cq.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
                   set(k, v) { try { localStorage.setItem('cq.' + k, JSON.stringify(v)); } catch (e) {} } };
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -4142,7 +4145,7 @@ function projectPlan(G, seq, cursor) {
     const el = $('cq-around'), t = $('cq-around-t'), a = S && S.around;
     el.classList.toggle('on', !!a);
     if (!a) { t.textContent = 'Who is in the lobby is not known right now.'; return; }
-    const pl = a.players.filter((p) => !/cpu/i.test(p[0]) && p[1] !== 'playing').map((p) => esc(p[0]));
+    const pl = a.players.filter((p) => (BOTS ? !/^CPU_vs_/i.test(p[0]) : !/cpu/i.test(p[0])) && p[1] !== 'playing').map((p) => esc(p[0]));
     const rooms = a.rooms.map((r) => { const n = r.names.map(esc), w = r.wins || [];
       const el_ = r.start ? Date.now() / 1000 - r.start : -1, on = String(r.state || '').toLowerCase() === 'playing';
       return n[0] + (w.length === 2 ? ' ' + w[0] + '–' + w[1] + ' ' : ' vs ') + (n[1] || '') + (on && el_ >= 0 && el_ < 3600 ? ' <small>(' + (el_ < 60 ? '<1 min' : Math.floor(el_ / 60) + ' min+') + ')</small>' : ''); });
@@ -4155,7 +4158,7 @@ function projectPlan(G, seq, cursor) {
   function drawNames(j) {
     const keep = nameEl.value || store.get('name', '');
     const names = new Set([...((j && j.lobby) || []), ...(j && j.around ? j.around.players.map((p) => p[0]) : lobbyGM), ...(S ? S.queue.map((e) => e.name) : []), ...(S && S.cur ? [S.cur.name] : [])]);
-    const list = [...names].filter((n) => n && !/^CPU_/i.test(n)).sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }));
+    const list = [...names].filter((n) => n && (BOTS ? !/^CPU_vs_/i.test(n) : !/^CPU_/i.test(n))).sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }));
     const now = [...nameEl.options].slice(1).map((o) => o.value).join(',');
     if (now !== list.join(',')) {
       nameEl.replaceChildren(new Option(list.length ? 'Pick your name…' : 'Nobody in the lobby right now', ''), ...list.map((n) => new Option(n, n)));

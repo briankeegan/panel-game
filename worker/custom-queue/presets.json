@@ -8,24 +8,6 @@
       "settings": {}
     },
     {
-      "key": "sleepy",
-      "label": "Sleepy",
-      "help": "The weakest it goes: 1 move a second, 2 seconds to react, plans one swap ahead, and just waits when nothing is urgent.",
-      "settings": {
-        "actions": 10,
-        "reaction": 120,
-        "swap_gap": 60,
-        "think_ahead": 20,
-        "max_cursor_jump": 1,
-        "search_depth": 1,
-        "search_width": 1,
-        "search_pool": 10,
-        "calm_pause": 120,
-        "calm_jitter": 60,
-        "idle_pct": 0
-      }
-    },
-    {
       "key": "beginner",
       "label": "Beginner",
       "help": "About 2 moves a second, slow to react, plans 2 swaps ahead, near swaps only, some pointless threes and missed saves.",
@@ -39,9 +21,13 @@
         "search_pool": 40,
         "calm_pause": 45,
         "calm_jitter": 30,
-        "pointless_pct": 30,
-        "saves_pct": 50,
-        "idle_pct": 30
+        "pointless_pct": 20,
+        "idle_pct": 30,
+        "idle_search_pct": 30,
+        "idle_eight_pct": 30,
+        "idle_zip_pct": 30,
+        "idle_flatten_pct": 30,
+        "idle_zips": 4
       }
     },
     {
@@ -54,35 +40,42 @@
         "repair": false,
         "flip_back": true,
         "needs_reason": false,
-        "idle_pct": 70
+        "idle_pct": 70,
+        "idle_search_pct": 70,
+        "idle_eight_pct": 70,
+        "idle_zip_pct": 70,
+        "idle_flatten_pct": 70,
+        "idle_zips": 7
       }
     },
     {
       "key": "turtle",
       "label": "Turtle",
-      "help": "Never goes for an attack: it only survives. Flat stack, many panels kept, garbage broken first, every save taken. (Clearing still sends a little garbage now and then.)",
+      "help": "Survives, nothing else: its only attack is a 15-combo, which almost never comes, so it never builds to attack. Flat stack, many panels kept, garbage broken first, every save taken.",
       "settings": {
         "mode": "pressure",
-        "pressure_aim_1": "none",
+        "pressure_aim_1": "combo==15",
         "pressure_aim_2": "none",
         "pressure_aim_3": "none",
         "pressure_aim_4": "none",
         "pressure_aim_5": "none",
         "pressure_aim_6": "none",
         "opener_on": false,
-        "safe_if_alive": 600,
-        "attack_first_margin": 0,
         "attack_over_living": 0,
-        "losses_equal_beyond": 8,
-        "danger_breaks": 4,
         "keep_panels": 46,
         "tower": 3,
         "tower_limit": 5,
-        "break_reserve": 40,
-        "saves_pct": 100,
         "break_first": true,
-        "endgame_grab": 120,
-        "reserve_margin": 10
+        "attack_first_margin": 0,
+        "safe_if_alive": 600,
+        "losses_equal_beyond": 8,
+        "danger_breaks": 4,
+        "break_reserve": 40,
+        "reserve_margin": 10,
+        "saving_below": 36,
+        "opener_pause": 150,
+        "saves_pct": 100,
+        "endgame_grab": 120
       }
     },
     {
@@ -117,7 +110,8 @@
         "break_reserve": 0,
         "reserve_margin": 0,
         "danger_breaks": 0,
-        "endgame_grab": 0
+        "endgame_grab": 0,
+        "opener_pause": 0
       }
     },
     {
@@ -136,7 +130,7 @@
     {
       "key": "combo_spammer",
       "label": "Combo spammer",
-      "help": "Combos all game, any of 4 or more, thrown as soon as they are made. No opening chain.",
+      "help": "Combos only: any of 4 or more, thrown as soon as they are made. No opening chain, and no chains under garbage.",
       "settings": {
         "mode": "finish them",
         "finish_aim_1": "combo>=4",
@@ -145,14 +139,16 @@
         "finish_aim_4": "none",
         "finish_aim_5": "none",
         "finish_aim_6": "none",
-        "combo_hold": 0,
-        "opener_on": false
+        "opener_on": false,
+        "chain_under_garbage": 2,
+        "no_two_chains": true,
+        "combo_hold": 0
       }
     },
     {
       "key": "overkill",
       "label": "Overkill",
-      "help": "As hard as it goes: its fastest hands, no reaction wait, no rests, swaps anywhere, the biggest planner, and never sits still.",
+      "help": "The strongest it goes: its fastest hands, no waiting, swaps anywhere, always attacking or setting up, and it still defends so it doesn't die.",
       "settings": {
         "actions": 150,
         "reaction": 0,
@@ -167,10 +163,14 @@
         "flat": 0,
         "raise_low": 8,
         "idle_pct": 100,
+        "idle_search_pct": 100,
+        "idle_eight_pct": 100,
+        "idle_zip_pct": 100,
+        "idle_flatten_pct": 100,
+        "idle_zips": 10,
         "idle_needs_reason": false,
         "idle_after_think": true,
         "idle_keeps_reach": false,
-        "idle_keeps_reserve": false,
         "idle_in_waits": true
       }
     }

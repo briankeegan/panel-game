@@ -1063,7 +1063,7 @@ jobs:
       # or the auto-redeploy of newer code). It only asks and does not wait, and the newest live bot ignores stops, so it needs no queue.
       group: ${{ contains(inputs.advanced, 'except=') && format('bot-stop-{0}', github.run_id) || format('bot-control-{0}', inputs.server != 'auto' && inputs.server || 'panelattack.com:49569') }}
       cancel-in-progress: false
-    if: ${{ (startsWith(inputs.mode, 'ranmaru') && inputs.mode != 'ranmaru-watch' && inputs.mode != 'ranmaru-site') || (inputs.mode == 'fight' && !contains(inputs.advanced, 'bot_run')) }}
+    if: ${{ (startsWith(inputs.mode, 'ranmaru') && inputs.mode != 'ranmaru-watch' && inputs.mode != 'ranmaru-site') || inputs.mode == 'stats-rebuild' || (inputs.mode == 'fight' && !contains(inputs.advanced, 'bot_run')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
     permissions:
@@ -1248,7 +1248,8 @@ jobs:
           echo "The new bot ($NEWNAME, run $id) is built and waiting. A stop run was started for the old bots on $SERVER (it spares run $id): each leaves after its game, and the new bot logs in when they are gone." >> "$GITHUB_STEP_SUMMARY"
 
       - name: Cancel the running one and pull down its info
-        if: ${{ inputs.mode != 'ranmaru-deploy' }}
+        # (stats-rebuild runs this job only for its last step: finished runs' games onto the page, no bot stopped)
+        if: ${{ inputs.mode != 'ranmaru-deploy' && inputs.mode != 'stats-rebuild' }}
         run: |
           set -u
           repo="${{ github.repository }}"
@@ -1358,7 +1359,7 @@ jobs:
       # its log is complete, so add every finished lobby bot run that is not on the page yet -- its games, the Gambit commit it played, and a
       # full-game replay of each loss. See dashboard/update_data.py. Never fails the job.
       - name: Update the Gambit stats page
-        if: ${{ always() && startsWith(inputs.mode, 'ranmaru') }}
+        if: ${{ always() && (startsWith(inputs.mode, 'ranmaru') || inputs.mode == 'stats-rebuild') }}
         continue-on-error: true
         shell: bash
         run: |

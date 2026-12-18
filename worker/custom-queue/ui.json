@@ -59,16 +59,18 @@
    {
     "key": "combos",
     "label": "Combos",
-    "help": "Combos all game, no opening chain.",
+    "help": "Combos only, all game: no chains.",
     "set": {
      "mode": "finish them",
-     "opener_on": false,
      "finish_aim_1": "combo>=4",
      "finish_aim_2": "none",
      "finish_aim_3": "none",
      "finish_aim_4": "none",
      "finish_aim_5": "none",
-     "finish_aim_6": "none"
+     "finish_aim_6": "none",
+     "opener_on": false,
+     "chain_under_garbage": 2,
+     "no_two_chains": true
     }
    },
    {
@@ -95,8 +97,8 @@
    "label": "How good",
    "help": "How fast it moves and how far it plans.",
    "left": {
-    "label": "Sleepy",
-    "preset": "sleepy"
+    "label": "Beginner",
+    "preset": "beginner"
    },
    "mid": "Ranmaru",
    "right": {
@@ -173,12 +175,12 @@
      1000
     ],
     "safe_if_alive": [
-     480,
+     600,
      240,
      60
     ],
     "losses_equal_beyond": [
-     6,
+     8,
      3,
      0
     ],
@@ -188,7 +190,7 @@
      0
     ],
     "break_reserve": [
-     30,
+     40,
      20,
      0
     ],
@@ -213,7 +215,7 @@
      0
     ],
     "endgame_grab": [
-     60,
+     120,
      30,
      0
     ],
@@ -341,9 +343,6 @@
     "idle_keeps_reach": {
      "flip": 75
     },
-    "idle_keeps_reserve": {
-     "flip": 85
-    },
     "idle_in_waits": {
      "flip": 95
     }
@@ -394,6 +393,13 @@
      "text": "",
      "off": "breaks its own chains"
     }
+   ],
+   "only": [
+    "pointless_pct",
+    "protect_own_chain",
+    "repair",
+    "flip_back",
+    "needs_reason"
    ]
   }
  ],

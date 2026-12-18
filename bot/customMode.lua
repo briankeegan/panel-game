@@ -159,6 +159,10 @@ function M.tick(bot)
   end
   wasInRoom, wasMatch = bot.inRoom, bot.match ~= nil
 
+  -- STOPPED from the page (a bot's set): no more games; between games, leave now
+  if serving and s and s.stop and bot.inRoom and not bot.match and not bot.matchStart and not leaveAt then
+    print("custom: " .. serving .. "'s set was stopped: leaving the room"); setDone = true; serving = nil; leaveAt = now
+  end
   -- the set is over (the queue moved on): leave the room once no game is running
   if bot.inRoom and serving and not leaveAt and not bot.match and not bot.matchStart and not (s and s.name and s.name:lower() == serving:lower()) then
     print("custom: " .. serving .. "'s games are played: leaving the room"); bot:leaveRoom(); serving = nil; wasInRoom = false
@@ -187,13 +191,13 @@ function M.gameOver(bot)
   local res = o == "won" and "W" or o == "lost" and "L" or o == "draw" and "D" or "U"
   event({ type = "game", name = serving, res = res })
   if res == "W" then bw = bw + 1 elseif res == "L" then pw = pw + 1 end
-  if pw >= target or bw >= target then
+  if pw >= target or bw >= target or (type(cmd.serve) == "table" and cmd.serve.stop) then
     print(string.format("custom: %s's first to %d is over, %d-%d: leaving the room in %d s", serving, target, pw, bw, LINGER)); setDone = true
     serving = nil; leaveAt = socket.gettime() + LINGER
   end
 end
 
 -- playBot readies for the next game only when this says so (never past the player's last game)
-function M.mayReady() return serving ~= nil and pw < target and bw < target end
+function M.mayReady() return serving ~= nil and pw < target and bw < target and not (type(cmd.serve) == "table" and cmd.serve.stop) end
 
 return M

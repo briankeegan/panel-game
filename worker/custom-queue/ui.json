@@ -4,27 +4,32 @@
   "finish them": {
    "label": "Finish them",
    "prefix": "finish",
-   "color": "#d6493f"
+   "color": "#d6493f",
+   "help": "Combos for the kill"
   },
   "fill": {
    "label": "Fill",
    "prefix": "fill",
-   "color": "#3f8fd6"
+   "color": "#3f8fd6",
+   "help": "Fills you up"
   },
   "big chain": {
    "label": "Big garbage",
    "prefix": "bigchain",
-   "color": "#8a5bd6"
+   "color": "#8a5bd6",
+   "help": "Long chains"
   },
   "pressure": {
    "label": "Pressure",
    "prefix": "pressure",
-   "color": "#d68a2b"
+   "color": "#d68a2b",
+   "help": "Small, quick chains"
   },
   "build": {
    "label": "Build",
    "prefix": "build",
-   "color": "#2fa36b"
+   "color": "#2fa36b",
+   "help": "Builds chains"
   }
  },
  "play": {
@@ -37,7 +42,8 @@
     "set": {
      "mode": "auto",
      "switch_min": 0,
-     "switch_max": 0
+     "switch_max": 0,
+     "band_3_style": "none"
     }
    },
    {
@@ -115,30 +121,87 @@
    ]
   },
   {
-   "key": "risk",
-   "label": "Attitude",
-   "help": "How much it risks its own life to attack.",
+   "key": "defense",
+   "label": "Defense or attack",
+   "help": "When it stops attacking to stay alive.",
    "left": {
-    "label": "Careful",
-    "preset": "turtle"
+    "label": "Defense"
    },
    "mid": "Ranmaru",
    "right": {
-    "label": "Reckless",
-    "preset": "reckless"
+    "label": "Attack"
    },
-   "skip": [
-    "band_2_style"
-   ],
+   "lo": 0,
+   "hi": 100,
+   "step": 5,
+   "at": 50,
+   "_doc": "From Gambit's author (2026-12-18): 50 is Ranmaru exactly; numbers move in a straight line to each end; a switch flips at its point. under_garbage stays out (a cliff, not a slope).",
+   "curve": {
+    "attack_over_living": [
+     0,
+     0,
+     180
+    ],
+    "attack_first_margin": [
+     0,
+     100,
+     250
+    ],
+    "safe_if_alive": [
+     360,
+     240,
+     150
+    ],
+    "losses_equal_beyond": [
+     5,
+     3,
+     1
+    ],
+    "danger_breaks": [
+     3,
+     2,
+     1
+    ],
+    "break_reserve": [
+     30,
+     20,
+     12
+    ],
+    "saving_below": [
+     36,
+     24,
+     0
+    ],
+    "opener_pause": [
+     150,
+     90,
+     30
+    ],
+    "saves_pct": [
+     100,
+     100,
+     40
+    ],
+    "survival_line": {
+     "flip": 85
+    },
+    "full_board": {
+     "flip": 75
+    },
+    "break_first": {
+     "flip": 90
+    }
+   },
    "says": [
+    {
+     "key": "attack_over_living",
+     "text": "attacks if its board still stands {v}",
+     "zero": "only attacks when it stays alive"
+    },
     {
      "key": "saves_pct",
      "text": "saves itself {v} of the time",
      "zero": "never saves itself"
-    },
-    {
-     "key": "keep_panels",
-     "text": "keeps {v} on its board"
     },
     {
      "key": "break_first",
@@ -187,8 +250,10 @@
    "keys": [
     "actions",
     "reaction",
+    "calm_pause"
+   ],
+   "more": [
     "swap_gap",
-    "calm_pause",
     "calm_jitter"
    ]
   },
@@ -200,11 +265,7 @@
     "mode": "auto"
    },
    "picture": "yourstack",
-   "keys": [
-    "fill_free_rows",
-    "switch_min",
-    "switch_max"
-   ]
+   "keys": []
   },
   {
    "key": "attacks",
@@ -219,17 +280,31 @@
    "picture": "ownstack",
    "keys": [
     "opening_raise"
-   ]
+   ],
+   "more": []
   },
   {
-   "key": "defend",
-   "label": "Garbage on its board",
-   "help": "Clear it or keep attacking",
+   "key": "defense",
+   "label": "Defense",
+   "help": "When it stops attacking to stay alive",
    "keys": [
     "under_garbage",
     "break_first",
     "saves_pct",
     "keep_panels"
+   ],
+   "more": [
+    "attack_over_living",
+    "attack_first_margin",
+    "survival_line",
+    "safe_if_alive",
+    "danger_breaks",
+    "losses_equal_beyond",
+    "saving_below",
+    "saving_until",
+    "full_board",
+    "break_reserve",
+    "opener_pause"
    ]
   },
   {
@@ -242,13 +317,21 @@
    ],
    "attacks": [
     "opener"
-   ]
+   ],
+   "more": []
+  },
+  {
+   "key": "thinking",
+   "label": "Thinking",
+   "help": "How hard it plans",
+   "warn": "Hard to predict. Can make it lag and play worse."
+  },
+  {
+   "key": "threes",
+   "label": "Pointless moves",
+   "help": "Threes, saves, swapping back"
   }
  ],
- "expert": {
-  "label": "Expert",
-  "note": "Hard to predict. Can make it lag and play worse."
- },
  "words": {
   "actions": {
    "label": "Speed",
@@ -395,7 +478,7 @@
    "unit": ""
   },
   "opener_pause": {
-   "label": "Opener gives way when dying within",
+   "label": "Drops the opener when dying within",
    "show": "seconds"
   },
   "opener_trigger_by": {
@@ -433,7 +516,8 @@
    "show": "seconds"
   },
   "under_garbage": {
-   "label": "When garbage lands on it"
+   "label": "When garbage lands on it",
+   "help": "Break it first: clears garbage before attacking."
   },
   "tower": {
    "label": "A column counts as a tower at",
@@ -482,7 +566,8 @@
   },
   "danger_breaks": {
    "label": "In danger when dying within",
-   "unit": "breaks"
+   "unit": "breaks",
+   "help": "Then it saves itself for less and drops a set-up."
   },
   "endgame_grab": {
    "label": "Near the end, takes extra life of",
@@ -552,7 +637,8 @@
   },
   "break_reserve": {
    "label": "Moves kept for the next break",
-   "unit": "moves"
+   "unit": "moves",
+   "help": "Held back to clear garbage."
   },
   "reserve_margin": {
    "label": "Reserve slack",
@@ -578,6 +664,30 @@
   "level": {
    "label": "Level",
    "help": "The level it plays, the whole set. Presets never change it."
+  },
+  "attack_over_living": {
+   "label": "Attacks if its board still stands",
+   "show": "seconds",
+   "zero": "Never: staying alive always wins",
+   "help": "Its style's attack beats a plan that lives longer, if it still stands this long."
+  },
+  "survival_line": {
+   "label": "Falls back on its survival plan",
+   "help": "When nothing it plans lives, it plays the line that lives longest."
+  },
+  "saving_below": {
+   "label": "Saves panels when it has fewer than",
+   "unit": "panels",
+   "zero": "Never",
+   "help": "Topped out: it builds panels back up before attacking."
+  },
+  "saving_until": {
+   "label": "…until it has",
+   "unit": "panels"
+  },
+  "full_board": {
+   "label": "A full board puts panels first",
+   "help": "Over 33 panels, or near the top with garbage coming."
   }
  },
  "extraPresets": [
@@ -604,5 +714,21 @@
   "step": 1,
   "default": 10,
   "help": "The game's level it plays, the whole set."
+ },
+ "moreLabel": "Advanced settings",
+ "groupTo": {
+  "Speed": "timing",
+  "Thinking": "thinking",
+  "Styles": "switch",
+  "Finish them": "atk:finish",
+  "Fill": "atk:fill",
+  "Big chain": "atk:bigchain",
+  "Pressure": "atk:pressure",
+  "Build": "atk:build",
+  "Opener": "opener",
+  "Board": "build",
+  "Survival": "defense",
+  "Defense": "defense",
+  "Threes": "threes"
  }
 }

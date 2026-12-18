@@ -810,6 +810,8 @@ html.set-custom .gs-nav a[href="#sec-opp"], html.set-custom .gs-nav a[href="#sec
 .cqs-dlist { padding: 8px 16px 16px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 8px; }
 .cqs-dlist h3 { grid-column: 1 / -1; margin: 8px 0 0; font-size: 12px; color: var(--color-fg-muted); font-weight: 600; }
 .cqs-dlist .cqs-pre { width: auto; }
+.cqs-own { display: flex; flex-direction: column; gap: 6px; } .cqs-own > span { display: flex; gap: 6px; }
+.cqs-pick b .tag { font-size: 11px; font-weight: 500; vertical-align: 2px; margin-left: 6px; }
 .cqs-dlist .cqs-pre small { -webkit-line-clamp: unset; min-height: 0; }
 .cqs-presets { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 6px; scroll-snap-type: x mandatory; }
 .cqs-pre { flex: none; scroll-snap-align: start; width: 158px; text-align: left; font: inherit; border: 1px solid var(--color-border-line); background: var(--color-panel); color: var(--color-fg); border-radius: 12px; padding: 10px 12px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; }
@@ -820,7 +822,7 @@ html.set-custom .gs-nav a[href="#sec-opp"], html.set-custom .gs-nav a[href="#sec
 .cqs .tag.ok, .cqs-dlg .tag.ok { background: color-mix(in srgb, var(--set-accent) 14%, transparent); color: var(--set-accent); }
 .cqs-pbtns { display: flex; gap: 6px; flex-wrap: wrap; }
 .cqs-sum { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 10px 12px; border-radius: 10px; background: color-mix(in srgb, var(--set-accent) 9%, transparent); font-size: 14px; min-height: 64px; box-sizing: border-box; align-content: center; }
-.cqs-sum .tag { align-self: center; } .cqs-chg { flex-basis: 100%; color: var(--color-fg-muted); font-size: 12.5px; min-height: 1.4em; }
+.cqs-sum .tag { align-self: center; } .cqs-chg { flex-basis: 100%; color: var(--color-fg-muted); font-size: 13px; min-height: 1.4em; margin: 0; }
 .cqs-h3 { font-size: 12px; font-weight: 600; color: var(--color-fg-muted); margin: 10px 0 2px; }
 .cqs-sec { border: 1px solid var(--color-border-line); border-radius: 12px; margin-top: 6px; background: var(--color-panel); }
 .cqs-sec > summary { list-style: none; display: flex; align-items: center; gap: 10px; padding: 11px 14px; cursor: pointer; min-height: 46px; box-sizing: border-box; }
@@ -831,6 +833,8 @@ html.set-custom .gs-nav a[href="#sec-opp"], html.set-custom .gs-nav a[href="#sec
 .cqs-n { font-style: normal; font-size: 12px; color: #c0731a; white-space: nowrap; }
 .cqs-body { padding: 2px 14px 14px; display: flex; flex-direction: column; gap: 14px; }
 .cqs-sec.sub { margin-top: 6px; } .cqs-sec.xp > summary span { color: #c0731a; }
+.cqs-sec.more { border-style: dashed; } .cqs-sec.more > .cqs-body { padding-top: 0; }
+.cqs-sec.mini { border: 0; background: none; margin: 0; } .cqs-sec.mini > summary { min-height: 34px; padding: 4px 0; } .cqs-sec.mini > summary b { font-size: 13px; color: var(--set-accent); } .cqs-sec.mini > .cqs-body { padding: 6px 0 0; }
 .cqs-warn { margin: 0; font-size: 12.5px; color: #c0731a; }
 .cqs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 14px 22px; }
 .cqs-f { position: relative; padding-left: 14px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
@@ -878,6 +882,21 @@ html.set-custom .gs-nav a[href="#sec-opp"], html.set-custom .gs-nav a[href="#sec
 .cqs-hd::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 3px; margin-top: -1.5px; background: var(--color-panel); box-shadow: 0 0 0 1px rgba(0,0,0,.3); }
 .cqs-hd span { position: relative; background: var(--color-panel); color: var(--color-fg); border: 1px solid var(--color-border-line); border-radius: 999px; font-size: 11px; font-weight: 700; padding: 1px 9px; white-space: nowrap; box-shadow: 0 1px 4px rgba(0,0,0,.25); }
 .cqs-hd:hover span, .cqs-hd:focus-visible span, .cqs-hd.drag span { background: var(--set-accent); color: var(--color-panel); border-color: var(--set-accent); }
+.cqs-z.free { background: repeating-linear-gradient(45deg, rgba(255,255,255,.55) 0 5px, rgba(255,255,255,.2) 5px 10px); z-index: 1; }
+.cqs-z.free b { font-size: 11px; padding: 0 6px; }
+.cqs-hd.l { justify-content: flex-start; } .cqs-hd.l span { margin-left: 6px; }
+.cqs-hd:not(.l) { justify-content: flex-end; } .cqs-hd:not(.l) span { margin-right: 6px; }
+.cqs-say { color: var(--color-fg); font-size: 14px; }
+.cqs-r2 { margin-top: 14px; display: flex; flex-direction: column; gap: 4px; }
+.cqs-r2o { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--color-fg); }
+.cqs-r2t { position: relative; height: 32px; }
+.cqs-r2t::before { content: ''; position: absolute; left: 10px; right: 10px; top: 50%; height: 4px; margin-top: -2px; border-radius: 2px; background: var(--color-border-line); }
+.cqs-r2f { position: absolute; top: 50%; height: 4px; margin-top: -2px; background: var(--set-accent); border-radius: 2px; }
+.cqs-r2t input { position: absolute; inset: 0; width: 100%; margin: 0; background: none; pointer-events: none; -webkit-appearance: none; appearance: none; min-height: 0 !important; }
+.cqs-r2t input::-webkit-slider-runnable-track { background: none; }
+.cqs-r2t input::-webkit-slider-thumb { pointer-events: auto; -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: var(--set-accent); border: 3px solid var(--color-panel); box-shadow: 0 1px 3px rgba(0,0,0,.3); cursor: pointer; }
+.cqs-r2t input::-moz-range-thumb { pointer-events: auto; width: 18px; height: 18px; border-radius: 50%; background: var(--set-accent); border: 3px solid var(--color-panel); cursor: pointer; }
+.cqs-r2x { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--color-fg-muted); }
 .cqs-read { font-size: 13.5px; color: var(--color-fg-muted); } .cqs-read p { margin: 0 0 8px; } .cqs-read ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .cqs-read li { display: flex; gap: 8px; align-items: center; padding: 8px 10px; border: 1px solid var(--color-border-line); border-radius: 9px; color: var(--color-fg); } .cqs-read li i { width: 12px; height: 12px; border-radius: 3px; flex: none; }
 /* attack cards */
@@ -892,7 +911,7 @@ html.set-custom .gs-nav a[href="#sec-opp"], html.set-custom .gs-nav a[href="#sec
 .cqs-seg button[aria-pressed=true] { background: var(--set-accent); color: var(--color-panel); }
 .cqs-sz { display: inline-flex; align-items: center; gap: 2px; } .cqs-sz.off { opacity: .35; pointer-events: none; }
 .cqs-sz button { font: inherit; width: 32px; height: 32px; border: 1px solid var(--color-border-line); background: var(--color-panel); color: var(--color-fg); border-radius: 8px; cursor: pointer; font-size: 15px; }
-.cqs-sz .cmp { font-weight: 700; margin-right: 4px; }
+.cqs-sz .cmp { width: auto !important; padding: 0 10px; margin-left: 4px; font-size: 13px !important; }
 .cqs-sz b { min-width: 2em; text-align: center; font-variant-numeric: tabular-nums; }
 .cqs-atk .mv { display: inline-flex; gap: 2px; margin-left: auto; }
 .cqs-atk .mv button { width: 34px; height: 34px; border: 1px solid var(--color-border-line); background: var(--color-panel); color: var(--color-fg); border-radius: 8px; cursor: pointer; font-size: 15px; }
@@ -956,7 +975,7 @@ tr.gs-flash > td { animation: gsflash 2.4s ease-out; }
       </fieldset>
     </form>
     <div class="cq-lists">
-      <details class="cq-part" data-part="queue" open><summary class="cq-h3">Queue <span id="cq-count"></span></summary><ol class="cq-queue" id="cq-queue"></ol></details>
+      <details class="cq-part" data-part="queue" open><summary class="cq-h3">In line <span id="cq-count"></span></summary><ol class="cq-queue" id="cq-queue"></ol></details>
       <details class="cq-part" data-part="recent" open><summary class="cq-h3">Recent</summary><ul class="cq-recent" id="cq-recent"></ul></details>
     </div>
     </div>
@@ -3593,18 +3612,24 @@ function projectPlan(G, seq, cursor) {
     const L = P(d.left), R = P(d.right), keys = new Set([...Object.keys(L || {}), ...Object.keys(R || {})]);
     (d.skip || []).forEach((k) => keys.delete(k)); if (d.only) [...keys].forEach((k) => { if (!d.only.includes(k)) keys.delete(k); });
     [...keys].forEach((k) => { if (!BY()[k] || k === 'level') keys.delete(k); });
-    return { d, L, R, keys: [...keys], lo: L ? -10 : 0, hi: R ? 10 : 0 };
+    // (a dial with a curve: Gambit's author's own table -- every setting's value at 0, at the middle and at the end, switches with a flip point)
+    if (d.curve) { const ks = Object.keys(d.curve).filter((k) => BY()[k]); return { d, curve: d.curve, keys: ks, lo: d.lo, hi: d.hi, step: d.step || 1, at: d.at }; }
+    return { d, L, R, keys: [...keys], lo: L ? -10 : 0, hi: R ? 10 : 0, step: 1 };
   }
-  function dialValues(D, pos) {   // pos: -10..10
+  function dialValues(D, pos) {   // pos: -10..10 (or the curve's own range)
+    if (D.curve) { const out = {}; for (const k of D.keys) { const o = BY()[k], c = D.curve[k];
+        if (Array.isArray(c)) { const [a, m, z] = c, t = pos < D.at ? (D.at - pos) / (D.at - D.lo) : (pos - D.at) / (D.hi - D.at), e = pos < D.at ? a : z; out[k] = fit(o, m + t * (e - m)); }
+        else out[k] = pos >= c.flip ? !o.default : o.default; }
+      return out; }
     const t = pos / 10, end = t < 0 ? D.L : D.R, w = Math.abs(t), out = {};
     for (const k of D.keys) { const o = BY()[k], dv = o.default, ev = end && end[k] !== undefined ? fit(o, end[k]) : dv;
       out[k] = o.type === 'int' ? fit(o, dv + w * (ev - dv)) : (w >= 0.5 ? ev : dv); }
     return out;
   }
   // (settings changed underneath, in Advanced: the slider sits where they come closest, each setting measured across its own range)
-  const dialNear = (D) => { let best = 0, bd = 1e9; for (let p = D.lo; p <= D.hi; p++) { const v = dialValues(D, p); let dd = 0;
+  const dialNear = (D) => { let best = D.at !== undefined ? D.at : 0, bd = 1e9; for (let p = D.lo; p <= D.hi; p += D.step) { const v = dialValues(D, p); let dd = 0;
     D.keys.forEach((k) => { const o = BY()[k]; dd += o.type === 'int' ? Math.abs(V[k] - v[k]) / ((o.max - o.min) || 1) : (V[k] === v[k] ? 0 : 1); }); if (dd < bd) { bd = dd; best = p; } } return best; };
-  const dialPos = (D) => { for (let p = D.lo; p <= D.hi; p++) { const v = dialValues(D, p); if (D.keys.every((k) => V[k] === v[k])) return p; } return null; };
+  const dialPos = (D) => { for (let p = D.lo; p <= D.hi; p += D.step) { const v = dialValues(D, p); if (D.keys.every((k) => V[k] === v[k])) return p; } return null; };
 
   // ---------- drawing
   const esa = (t) => esc(t).replace(/'/g, '&#39;');
@@ -3621,7 +3646,8 @@ function projectPlan(G, seq, cursor) {
   const secH = (key, title, sub, body, cls) => `<details class="cqs-sec${cls ? ' ' + cls : ''}" data-sec="${key}" ${OPEN.has(key) ? 'open' : ''}><summary><b>${esc(title)}</b><span>${esc(sub || '')}</span><em class="cqs-n" data-n="${key}"></em></summary><div class="cqs-body">${body}</div></details>`;
   const styleOf = (name) => (UI().styles || {})[name] || { label: name, prefix: String(name).replace(/\s/g, ''), color: '#888' };
   // the play style: one of ui.play's options when the settings are exactly its, else none (set in Expert)
-  const playNow = () => (UI().play.options || []).find((p) => Object.keys(p.set).every((k) => V[k] === p.set[k])) || null;
+  // (Mix it up is Mix it up at any timing: its two times are set on the picture)
+  const playNow = () => (UI().play.options || []).find((p) => Object.keys(p.set).every((k) => V[k] === p.set[k] || (/^switch_/.test(k) && p.set.switch_max > 0 && V.switch_max > 0))) || null;
   const stylesInUse = () => { if (V.mode !== 'auto') return [V.mode]; const u = []; for (let n = 1; n <= 4; n++) { const s = V['band_' + n + '_style']; if (s && s !== 'none' && !u.includes(s)) u.push(s); } return u; };
 
   function basicHtml() {
@@ -3632,8 +3658,8 @@ function projectPlan(G, seq, cursor) {
     const dials = (ui.dials || []).map((d) => { const D = dialOf(d), pos = dialPos(D);
       return `<div class="cqs-f wide cqs-dial" data-dial="${d.key}"><div class="cqs-lab"><span>${esc(d.label)}</span><span class="cqs-dstate">${pos === null ? 'Changed in Advanced' : ''}</span></div>
         <div class="cqs-says" data-says="${d.key}">${esc(saysOf(d))}</div>
-        <input type="range" min="${D.lo}" max="${D.hi}" step="1" value="${pos === null ? dialNear(D) : pos}" data-dial="${d.key}" aria-label="${esa(d.label)}" class="${pos === null ? 'byhand' : ''}">
-        <div class="cqs-ends"><span>${esc(d.left.label)}</span>${D.lo < 0 && D.hi > 0 && d.mid ? `<i>${esc(d.mid)}</i>` : ''}<span>${esc(d.right.label)}</span></div>
+        <input type="range" min="${D.lo}" max="${D.hi}" step="${D.step}" value="${pos === null ? dialNear(D) : pos}" data-dial="${d.key}" aria-label="${esa(d.label)}" class="${pos === null ? 'byhand' : ''}">
+        <div class="cqs-ends"><span>${esc(d.left.label)}</span>${((D.lo < 0 && D.hi > 0) || D.curve) && d.mid ? `<i>${esc(d.mid)}</i>` : ''}<span>${esc(d.right.label)}</span></div>
         <small class="cqs-h">${esc(d.help || '')} <button type="button" class="cqs-what" data-what="${d.key}">Every setting it moves</button></small><div class="cqs-whatl" data-whatl="${d.key}" hidden></div></div>`; }).join('');
     return `<div class="cqs-grid">${lv}${play}${dials}</div>`;
   }
@@ -3644,11 +3670,12 @@ function projectPlan(G, seq, cursor) {
       <div class="cqs-tl"><span>decides</span><span>swaps</span><span>next move</span></div>`;
   }
   // a board of 12 rows (12 at the top) with zones and lines you drag; lines: [{k, at (row boundary 1..13), lo, hi, tag}]
-  function boardHtml(id, zones, lines) {
+  function boardHtml(id, zones, lines, over) {
     const RH = 26, top = (b) => (13 - b) * RH;   // boundary b: the bottom edge of row b
     let ax = ''; for (let r = 12; r >= 1; r--) ax += `<div>${r}</div>`;
     return `<div class="cqs-bw"><div class="cqs-ax">${ax}</div><div class="cqs-board" id="${id}" style="height:${12 * RH}px">${zones.map((z) => `<div class="cqs-z" style="top:${top(z.to + 1)}px;height:${(z.to - z.from + 1) * RH}px;background:${z.color}"><b>${esc(z.label)}</b></div>`).join('')}
-      ${lines.map((l) => `<div class="cqs-hd" tabindex="0" role="slider" aria-label="${esa(l.tag)}" aria-valuenow="${l.val}" data-line="${id}|${l.k}" style="top:${top(l.at)}px"><span>${esc(l.tag)}</span></div>`).join('')}</div></div>`;
+      ${(over || []).map((z) => `<div class="cqs-z ${z.cls}" style="top:${top(z.to + 1)}px;height:${(z.to - z.from + 1) * RH}px"><b>${esc(z.label)}</b></div>`).join('')}
+      ${lines.map((l) => `<div class="cqs-hd${l.side === 'l' ? ' l' : ''}" tabindex="0" role="slider" aria-label="${esa(l.tag)}" aria-valuenow="${l.val}" data-line="${id}|${l.k}" style="top:${top(l.at)}px"><span>${esc(l.tag)}</span></div>`).join('')}</div></div>`;
   }
   const BOARD = {};   // how each board's lines map to settings: id -> { k: { val -> boundary, boundary -> val, lo, hi } }
   function yourStackHtml() {
@@ -3658,10 +3685,26 @@ function projectPlan(G, seq, cursor) {
     const zones = groups.map((g, i) => ({ from: g.from, to: i + 1 < groups.length ? groups[i + 1].from - 1 : 12, label: g.items.map((b) => styleOf(b.s).label).join(' or '), color: styleOf(g.items[0].s).color }));
     const lines = [], map = {};
     groups.forEach((g, i) => { if (i === 0) return; const b = g.items[0], k = 'band_' + b.n + '_from', lo = groups[i - 1].from + 1, hi = i + 1 < groups.length ? groups[i + 1].from - 1 : 12;
-      lines.push({ k, at: g.from, val: g.from, tag: styleOf(b.s).label + ' from row ' + g.from }); map[k] = { toB: (v) => v, toV: (b2) => b2, lo, hi, also: g.items.slice(1).map((x) => 'band_' + x.n + '_from') }; });
+      lines.push({ k, at: g.from, val: g.from, tag: styleOf(b.s).label + ' from row ' + g.from, side: 'r' }); map[k] = { toV: (b2) => b2, lo, hi, also: g.items.slice(1).map((x) => 'band_' + x.n + '_from') }; });
+    // Fill's aim, on the same picture: it fills your stack to this row, leaving the rows above it free (fill_free_rows)
+    const usesFill = bands.some((b) => b.s === 'fill'), free = V.fill_free_rows, fr = BY().fill_free_rows;
+    const over = [];
+    if (usesFill && fr) { if (free > 0) over.push({ from: 13 - free, to: 12, cls: 'free', label: free === 1 ? '1 row left free' : free + ' rows left free' });
+      lines.push({ k: 'fill_free_rows', at: 13 - free, val: free, tag: 'Fill fills you to row ' + (12 - free), side: 'l' }); map.fill_free_rows = { toV: (b2) => 13 - b2, lo: fr.min, hi: fr.max, inv: true }; }
     BOARD['cqs-ys'] = map;
-    const read = zones.map((z) => `<li><i style="background:${z.color}"></i>${z.from === z.to ? 'Row ' + z.from : 'Rows ' + z.from + '–' + z.to}: <b>${esc(z.label)}</b></li>`).join('');
-    return `<div class="cqs-pic">${boardHtml('cqs-ys', zones, lines)}<div class="cqs-read"><p>Your stack's height picks the style. Drag a line.</p><ul>${read}</ul>${V.switch_max > 0 ? `<p>Mix it up: it also switches at random every ${V.switch_min}–${V.switch_max} s.</p>` : ''}</div></div>`;
+    const sw = groups.length > 1 ? groups[1] : null;
+    const say = (zones.length > 1 ? zones.map((z, i) => (i === 0 ? z.label + ' until your stack reaches row ' + zones[1].from : 'then ' + z.label)).join(', ') + '.' : 'Always ' + (zones[0] ? zones[0].label : '') + '.')
+      + (usesFill ? ' Fill aims to leave you ' + (free === 1 ? '1 row' : free + ' rows') + ' free.' : '');
+    const mix = V.switch_max > 0 ? mixHtml() : '';
+    return `<div class="cqs-pic">${boardHtml('cqs-ys', zones, lines, over)}<div class="cqs-read"><p class="cqs-say">${esc(say)}</p><p>Drag the lines.</p>${mix}</div></div>`;
+  }
+  // MIX IT UP: how long each style lasts, one slider with two handles (switch_min, switch_max)
+  function mixHtml() {
+    const a = BY().switch_min, b = BY().switch_max, lo = 5, hi = Math.max(a.max, b.max), pct = (v) => ((v - lo) / (hi - lo) * 100).toFixed(1);
+    const x = V.switch_min || lo, y = V.switch_max;
+    return `<div class="cqs-r2" data-r2w="1"><div class="cqs-lab"><span>Mix it up: each style lasts</span></div><div class="cqs-r2o" id="cqs-r2o">${x}–${y} s</div>
+      <div class="cqs-r2t"><div class="cqs-r2f" id="cqs-r2f" style="left:${pct(x)}%;right:${100 - pct(y)}%"></div><input type="range" data-r2="switch_min" min="${lo}" max="${hi}" step="5" value="${x}" aria-label="Shortest"><input type="range" data-r2="switch_max" min="${lo}" max="${hi}" step="5" value="${y}" aria-label="Longest"></div>
+      <div class="cqs-r2x"><span>${lo} s</span><span>${hi} s</span></div><small class="cqs-h">Then it picks another of its styles at random.</small></div>`;
   }
   function ownStackHtml() {
     const lo = V.raise_low, to = V.raise_to, zones = [];
@@ -3670,7 +3713,7 @@ function projectPlan(G, seq, cursor) {
     if (to > 0) { lines.push({ k: 'raise_to', at: Math.min(13, to + 1), val: to, tag: 'Up to ' + to + ' rows' }); map.raise_to = { toV: (b) => b - 1, lo: Math.max(1, lo) + 1, hi: 12 }; }
     lines.push({ k: 'raise_low', at: Math.min(13, lo + 1), val: lo, tag: 'Raises when under ' + lo }); map.raise_low = { toV: (b) => b - 1, lo: 1, hi: Math.min(to || 11, BY().raise_low.max) + 1 };
     BOARD['cqs-os'] = map;
-    return `<div class="cqs-pic">${boardHtml('cqs-os', zones, lines)}<div class="cqs-read"><p>Its own stack. With no garbage coming and its stack under ${lo} rows, it raises, up to ${to || 'never'}${to ? ' rows' : ''}. Drag a line.</p></div></div>`;
+    return `<div class="cqs-pic">${boardHtml('cqs-os', zones, lines)}<div class="cqs-read"><p class="cqs-say">With no garbage coming and its stack under ${lo} rows, it raises, up to ${to || 'never'}${to ? ' rows' : ''}.</p><p>Drag the lines.</p></div></div>`;
   }
   // ----- attacks: cards in the order it tries them (drag by the grip, or the arrows)
   const AK = { combo: [4, 15], chain: [2, 13] };
@@ -3684,7 +3727,7 @@ function projectPlan(G, seq, cursor) {
       <ol class="cqs-atk">${L.map((v, i) => { const m = /^(chain|combo)(>=|==)(\d+)$/.exec(v), kind = v === 'fill' ? 'fill' : m[1];
         return `<li data-i="${i}"><button type="button" class="grip" data-grip="${pre}" data-i="${i}" aria-label="Drag to move">⋮⋮</button><span class="n">${i + 1}</span>
         <span class="cqs-seg">${['combo', 'chain', 'fill'].map((k) => `<button type="button" data-ak="${pre}" data-i="${i}" data-kind="${k}" aria-pressed="${kind === k}">${{ combo: 'Combo', chain: 'Chain', fill: 'Fill' }[k]}</button>`).join('')}</span>
-        <span class="cqs-sz${kind === 'fill' ? ' off' : ''}"><button type="button" class="cmp" data-cmp="${pre}" data-i="${i}" title="${m && m[2] === '==' ? 'Exactly' : 'At least'}">${m && m[2] === '==' ? '=' : '≥'}</button><button type="button" data-sz="${pre}" data-i="${i}" data-d="-1" aria-label="Smaller">−</button><b>${m ? m[3] : '—'}</b><button type="button" data-sz="${pre}" data-i="${i}" data-d="1" aria-label="Bigger">+</button></span>
+        <span class="cqs-sz${kind === 'fill' ? ' off' : ''}"><button type="button" data-sz="${pre}" data-i="${i}" data-d="-1" aria-label="Smaller">−</button><b>${m ? m[3] : '—'}</b><button type="button" data-sz="${pre}" data-i="${i}" data-d="1" aria-label="Bigger">+</button><button type="button" class="cmp" data-cmp="${pre}" data-i="${i}" title="Tap to switch between exactly and or more">${m && m[2] === '==' ? 'exactly' : 'or more'}</button></span>${kind === 'fill' ? '<small class="cqs-h">sized to fill you</small>' : ''}
         <span class="mv"><button type="button" data-mv="${pre}" data-i="${i}" data-d="-1" ${i === 0 ? 'disabled' : ''} aria-label="Move ${esa(aimTxt(v))} up">↑</button><button type="button" data-mv="${pre}" data-i="${i}" data-d="1" ${i === L.length - 1 ? 'disabled' : ''} aria-label="Move ${esa(aimTxt(v))} down">↓</button></span>
         <button type="button" class="rm" data-rm="${pre}" data-i="${i}" aria-label="Remove ${esa(aimTxt(v))}">✕</button></li>`; }).join('')}</ol>
       <div class="cqs-arow"><button type="button" class="cqs-add" data-add="${pre}" ${L.length >= 6 ? 'disabled' : ''}>+ Add</button><span class="cqs-said" id="said-${pre}" aria-live="polite"></span></div></div>`;
@@ -3692,47 +3735,59 @@ function projectPlan(G, seq, cursor) {
   // which settings the sections place (the rest go to Expert)
   function placed() {
     const ui = UI(), p = new Set(['level', 'mode', ...(ui.basic || [])]);
-    (ui.sections || []).forEach((s) => (s.keys || []).forEach((k) => p.add(k)));
+    (ui.sections || []).forEach((s) => [...(s.keys || []), ...(s.more || [])].forEach((k) => p.add(k)));
     for (let n = 1; n <= 4; n++) p.add('band_' + n + '_from');
     set$().forEach((o) => { if (/_aim_\d$/.test(o.key)) p.add(o.key); });
-    ['raise_low', 'raise_to'].forEach((k) => p.add(k));
+    ['raise_low', 'raise_to', 'fill_free_rows', 'switch_min', 'switch_max'].forEach((k) => p.add(k));   // (on the pictures)
     return p;
   }
+  // MORE SETTINGS: the sections (ui.json), each with its picture and its main settings; every other setting goes behind its section's
+  // "More", by the group the settings file gives it (ui.json groupTo) -- a new setting appears there with no change to this page
+  function extraKeys() {
+    const P = placed(), by = {}, to = UI().groupTo || {};
+    set$().forEach((o) => { if (P.has(o.key)) return; const sk = to[o.group] || 'thinking'; (by[sk] = by[sk] || []).push(o.key); });
+    return by;
+  }
   function advancedHtml() {
-    const ui = UI();
+    const ui = UI(), X = extraKeys(), inUse = stylesInUse().map((st) => styleOf(st).prefix);
+    const block = (key, label, help, body, keys, more, warn) => {
+      const ks = keys.filter((k) => BY()[k]), mk = more.filter((k) => BY()[k]);
+      if (!body && !ks.length && !mk.length) return '';
+      let b = (warn ? `<p class="cqs-warn">${esc(warn)}</p>` : '') + body;
+      if (ks.length) b += `<div class="cqs-grid">${ks.map((k) => fieldHtml(BY()[k])).join('')}</div>`;
+      if (mk.length) b += ks.length || body ? secH('m:' + key, 'Advanced', mk.length + (mk.length === 1 ? ' setting' : ' settings'), `<div class="cqs-grid">${mk.map((k) => fieldHtml(BY()[k])).join('')}</div>`, 'sub mini') : `<div class="cqs-grid">${mk.map((k) => fieldHtml(BY()[k])).join('')}</div>`;
+      return secH(key, label, help, b);
+    };
     return (ui.sections || []).filter((s) => !s.when || Object.keys(s.when).every((k) => V[k] === s.when[k])).map((s) => {
+      if (s.picture === 'attacks') return stylesInUse().map((st) => { const y = styleOf(st); if (!BY()[y.prefix + '_aim_1']) return '';
+        return block('atk:' + y.prefix, s.label + ': ' + y.label, y.help || '', attacksHtml(y.prefix, 'Tries these, in order', ''), [], X['atk:' + y.prefix] || []); }).join('');
       let body = '';
       if (s.picture === 'timing') body += timingHtml();
       if (s.picture === 'yourstack') body += yourStackHtml();
       if (s.picture === 'ownstack') body += ownStackHtml();
-      if (s.picture === 'attacks') body += stylesInUse().map((st) => { const y = styleOf(st); return BY()[y.prefix + '_aim_1'] ? attacksHtml(y.prefix, y.label, 'Tries these, in order.') : ''; }).join('');
-      (s.attacks || []).forEach((pre) => { body += attacksHtml(pre, 'Opener attacks', 'Tries these, in order.'); });
-      const ks = (s.keys || []).filter((k) => BY()[k]);
-      if (ks.length) body += `<div class="cqs-grid">${ks.map((k) => fieldHtml(BY()[k])).join('')}</div>`;
-      return secH(s.key, s.label, s.help, body);
+      (s.attacks || []).forEach((pre) => { body += attacksHtml(pre, 'Tries these, in order', ''); });
+      return block(s.key, s.label, s.help, body, s.keys || [], [...(s.more || []), ...(X[s.key] || [])], s.warn);
     }).join('');
   }
-  function expertHtml() {
-    const P = placed(), groups = new Map();
-    set$().forEach((o) => { if (P.has(o.key) && o.key !== 'mode') return; const g = o.group || 'Other'; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(o); });
-    const inner = [...groups].map(([g, os]) => secH('x:' + g, g, '', `<div class="cqs-grid">${os.map((o) => fieldHtml(o)).join('')}</div>`, 'sub')).join('');
-    return secH('expert', UI().expert.label, UI().expert.note, `<p class="cqs-warn">${esc(UI().expert.note)}</p>${inner}`, 'xp');
-  }
+  function expertHtml() { return ''; }
   function presetsHtml() {
     const m = matching(), def = store.get('default', 'b:ranmaru');
     const cards0 = allPresets().map((p) => `<button type="button" class="cqs-pre${m && pid(m) === pid(p) ? ' on' : ''}" data-preset="${esa(pid(p))}" aria-pressed="${!!(m && pid(m) === pid(p))}"><b>${esc(p.label)}${def === pid(p) ? ' <i>default</i>' : ''}</b><small>${esc(p.mine ? 'Yours' : p.help || '')}</small><span class="tag${p.key === 'ranmaru' && !p.mine ? ' ok' : ''}">${p.mine ? 'Yours' : p.key === 'ranmaru' ? 'Measured' : 'Not measured yet'}</span></button>`).join('');
     const own = m && m.mine, unsaved = !m, ownBase = base && base.startsWith('m:') && mine()[base.slice(2)] !== undefined;
     const b = (k, t, on, why) => `<button type="button" class="cq-btn sm" data-pact="${k}" ${on ? '' : 'disabled'} title="${esa(on ? '' : why)}">${t}</button>`;
     // (the presets in a pop-up, top to bottom: no sideways scrolling to find one)
-    const dlg = presetDialog(); dlg.querySelector('.cqs-dlist').innerHTML = '<h3>Built in</h3>' + cards0.split('</button>').filter((x) => x.trim()).map((x) => x + '</button>').filter((x) => !/data-preset="m:/.test(x)).join('') + (Object.keys(mine()).length ? '<h3>Yours</h3>' + cards0.split('</button>').filter((x) => /data-preset="m:/.test(x)).map((x) => x + '</button>').join('') : '');
+    const dlg = presetDialog(); dlg.querySelector('.cqs-dlist').innerHTML = '<h3>Built in</h3>' + cards0.split('</button>').filter((x) => x.trim()).map((x) => x + '</button>').filter((x) => !/data-preset="m:/.test(x)).join('') + (Object.keys(mine()).length ? '<h3>Yours</h3>' + Object.keys(mine()).sort((a, b) => a.localeCompare(b)).map((n) => `<div class="cqs-own">${cards0.split('</button>').find((x) => x.includes('data-preset="m:' + esa(n) + '"'))}</button><span><button type="button" class="cq-btn sm" data-pown="ren" data-n="${esa(n)}">Rename…</button><button type="button" class="cq-btn sm" data-pown="del" data-n="${esa(n)}">Delete</button></span></div>`).join('') : '');
     const cur = m || null;
-    return `<button type="button" class="cqs-pick" data-openpre="1" aria-haspopup="dialog"><span class="k">Preset</span><b>${esc(cur ? cur.label : 'None: ' + describe(getForm()))}</b><small>${esc(cur ? (cur.mine ? 'Yours' : cur.help || '') : 'Your own mix. Save it to keep it.')}</small><span class="chev" aria-hidden="true">▾</span></button>
-      <div class="cqs-pbtns">${b('new', 'Save as new…', unsaved, 'These settings are a preset already')}${b('save', 'Save', unsaved && ownBase, unsaved ? 'Built-in presets cannot be changed: use Save as new' : 'Nothing has changed')}${b('ren', 'Rename…', own, 'Only your own presets')}${b('del', 'Delete', own, 'Only your own presets')}${b('def', 'Make default', !!m && def !== pid(m), m ? 'This is already your default' : 'Save these settings first')}</div>`;
+    const d0 = noLevel(getForm()), meas = Object.keys(d0).length === 0;
+    return `<button type="button" class="cqs-pick" data-openpre="1" aria-haspopup="dialog"><span class="k">Preset</span><b>${esc(cur ? cur.label : describe(getForm()))} <span class="tag${meas ? ' ok' : ''}">${meas ? 'Measured' : 'Untested'}</span></b><small>${esc(cur ? (cur.mine ? 'Yours' : cur.help || '') : 'Your own mix. Save it to keep it.')}</small><span class="chev" aria-hidden="true">▾</span></button>${sumHtml()}
+      <div class="cqs-pbtns">${b('new', 'Save as new…', unsaved, 'These settings are a preset already')}${b('save', 'Save', unsaved && ownBase, unsaved ? 'Built-in presets cannot be changed: use Save as new' : 'Nothing has changed')}${b('def', 'Make default', !!m && def !== pid(m), m ? 'This is already your default' : 'Save these settings first')}</div>`;
   }
-  function sumHtml() {
-    const d = noLevel(getForm()), m = matching(), n = Object.keys(d).length;
-    const ranm = n === 0;
-    return `<div class="cqs-sum"><b>${esc(describe(getForm()))}</b><span class="tag${ranm ? ' ok' : ''}">${ranm ? 'Measured' : 'Untested'}</span><span class="cqs-chg">${m ? esc(m.help || '') : n ? 'Changed from ' + esc((m || {}).label || 'Ranmaru') + ': ' + esc(Object.keys(d).slice(0, 5).map((k) => plainLabel(BY()[k])).join(', ')) + (n > 5 ? ' and ' + (n - 5) + ' more' : '') : ''}</span></div>`;
+  function sumHtml() {   // (one line under the preset: what you changed from it, or that nothing is)
+    const d = noLevel(getForm()), m = matching();
+    if (m) return `<p class="cqs-chg">No changes.</p>`;
+    let base0 = null, n = 1e9; for (const p of allPresets()) { const pd = presetDiff(p), ks = new Set([...Object.keys(pd), ...Object.keys(d)]); let c = 0; ks.forEach((k) => { if (pd[k] !== d[k]) c++; }); if (c < n) { n = c; base0 = { p, ks: [...ks].filter((k) => pd[k] !== d[k]) }; } }
+    const names = base0.ks.map((k) => BY()[k] ? plainLabel(BY()[k]) : k);
+    return `<p class="cqs-chg">Changes from ${esc(base0.p.label)}: ${esc(names.slice(0, 6).join(', '))}${names.length > 6 ? ' and ' + (names.length - 6) + ' more' : ''}.</p>`;
   }
   function presetDialog() {
     let d = $('cqs-dlg'); if (d) return d;
@@ -3740,6 +3795,7 @@ function projectPlan(G, seq, cursor) {
     d.innerHTML = '<div class="cqs-dhead"><b>Pick a preset</b><button type="button" class="cqs-dx" aria-label="Close">✕</button></div><div class="cqs-dlist"></div>';
     document.body.appendChild(d);
     d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('.cqs-dx')) { d.close(); return; }
+      const o = e.target.closest('[data-pown]'); if (o) { const m0 = allPresets().find((x) => x.mine && x.label === o.dataset.n); if (m0) { base = pid(m0); const lv = V.level; V = clean(m0.settings); V.level = lv; } presetAct(o.dataset.pown); return; }
       const b = e.target.closest('[data-preset]'); if (!b) return; const p = allPresets().find((x) => pid(x) === b.dataset.preset), lv = V.level;
       V = clean(p.settings); V.level = lv; base = pid(p); d.close(); drawSettings(); say('"' + p.label + '" is in the settings.', 'ok'); });
     return d;
@@ -3749,11 +3805,12 @@ function projectPlan(G, seq, cursor) {
     if (!schema) return;
     const box = $('cq-settings'), y = window.scrollY, f = document.activeElement && document.activeElement.id;
     if (!box.querySelector('.cqs-top')) box.innerHTML = '<div class="cqs-top"></div><div class="cqs-basic"></div><div class="cqs-adv"></div><div class="cqs-exp"></div>';
-    box.querySelector('.cqs-top').innerHTML = presetsHtml() + sumHtml();
+    box.querySelector('.cqs-top').innerHTML = presetsHtml();
     if (skip !== 'basic') box.querySelector('.cqs-basic').innerHTML = secH('basic', 'Basic', 'Level, style, how good, attitude, mistakes', basicHtml());
     else refreshDials();
-    box.querySelector('.cqs-adv').innerHTML = `<h3 class="cqs-h3">Advanced</h3>` + advancedHtml();
-    box.querySelector('.cqs-exp').innerHTML = expertHtml();
+    // (progressive: Advanced and Expert stay behind "More settings" until asked for)
+    box.querySelector('.cqs-adv').innerHTML = secH('more', UI().moreLabel || 'Advanced settings', 'Timing, switching, attacks, defense, thinking', advancedHtml() + expertHtml(), 'more');
+    box.querySelector('.cqs-exp').innerHTML = '';
     counts(); syncPlays();
     if (f && $(f) && f !== 'cq-name') $(f).focus({ preventScroll: true }); window.scrollTo(0, y);
   }
@@ -3777,20 +3834,31 @@ function projectPlan(G, seq, cursor) {
     f.classList.toggle('ch', changed(k));
     const out = $('cqs-' + k + '-o'); if (out) out.innerHTML = `<span>${esc(valTxt(o, V[k]))}</span><small>${esc(rawTxt(o, V[k]))}</small>`;
     const tg = f.querySelector('.cqs-tog span'); if (tg) tg.textContent = V[k] ? 'On' : 'Off';
-    $('cq-settings').querySelector('.cqs-top').innerHTML = presetsHtml() + sumHtml(); refreshDials(); counts(); syncPlays();
+    $('cq-settings').querySelector('.cqs-top').innerHTML = presetsHtml(); refreshDials(); counts(); syncPlays();
   }
 
+  // LINKED SETTINGS (Gambit's author): moves held back for breaks shrink with a slow hand (else almost every plan but a break is cut);
+  // "saving until" stays at least 12 panels over "saving below". Applied after a change by hand or by a dial, not to a preset.
+  function linked() {
+    if (BY().break_reserve && BY().actions) { const cap = Math.max(BY().break_reserve.min, Math.round(V.actions * 30 / 76)); if (V.break_reserve > cap) V.break_reserve = cap; }
+    if (BY().saving_until && BY().saving_below && V.saving_until < V.saving_below + 12) V.saving_until = fit(BY().saving_until, V.saving_below + 12);
+  }
   // ---------- events (one listener each, on the card)
   const box0 = $('cq-settings');
   box0.addEventListener('input', (e) => {
     const t = e.target;
-    if (t.dataset.dial) { const d = UI().dials.find((x) => x.key === t.dataset.dial), D = dialOf(d); Object.assign(V, dialValues(D, Number(t.value))); t.classList.remove('byhand'); drawSettings('basic'); return; }
+    if (t.dataset.dial) { const d = UI().dials.find((x) => x.key === t.dataset.dial), D = dialOf(d); Object.assign(V, dialValues(D, Number(t.value))); linked(); t.classList.remove('byhand'); drawSettings('basic'); return; }
     if (t.dataset.k && t.type === 'range') { V[t.dataset.k] = fit(BY()[t.dataset.k], t.value); touched(t.dataset.k); }
+    if (t.dataset.r2) { const k = t.dataset.r2, other = k === 'switch_min' ? 'switch_max' : 'switch_min'; V[k] = fit(BY()[k], t.value);
+      if (V.switch_min > V.switch_max) { V[other] = V[k]; box0.querySelector('[data-r2="' + other + '"]').value = V[k]; }
+      const lo = Number(t.min), hi = Number(t.max), pct = (v) => ((v - lo) / (hi - lo) * 100).toFixed(1);
+      $('cqs-r2o').textContent = V.switch_min + '–' + V.switch_max + ' s'; $('cqs-r2f').style.left = pct(V.switch_min) + '%'; $('cqs-r2f').style.right = (100 - pct(V.switch_max)) + '%'; }
   });
   box0.addEventListener('change', (e) => {
     const t = e.target;
+    if (t.dataset.r2) { drawSettings(); return; }
     if (t.name === 'cqs-play') { const p = UI().play.options.find((x) => x.key === t.value); Object.assign(V, p.set); drawSettings(); return; }
-    if (t.dataset.k) { const o = BY()[t.dataset.k]; V[o.key] = o.type === 'bool' ? t.checked : fit(o, o.type === 'int' ? Number(t.value) : t.value); drawSettings(t.type === 'range' ? null : null); }
+    if (t.dataset.k) { const o = BY()[t.dataset.k]; V[o.key] = o.type === 'bool' ? t.checked : fit(o, o.type === 'int' ? Number(t.value) : t.value); linked(); drawSettings(); }
   });
   box0.addEventListener('toggle', (e) => { const d = e.target; if (!d.dataset || !d.dataset.sec) return; if (d.open) OPEN.add(d.dataset.sec); else OPEN.delete(d.dataset.sec); keepOpen(); }, true);
   box0.addEventListener('click', (e) => {
@@ -3834,7 +3902,7 @@ function projectPlan(G, seq, cursor) {
   box0.addEventListener('keydown', (e) => {
     const h = e.target.closest && e.target.closest('.cqs-hd'), g = e.target.closest && e.target.closest('.grip');
     const d = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[e.key]; if (!d) return;
-    if (h) { e.preventDefault(); const [id, k] = h.dataset.line.split('|'), map = BOARD[id][k], v = Math.max(map.lo, Math.min(map.hi, V[k] + d)); V[k] = v; (map.also || []).forEach((k2) => { V[k2] = v; }); drawSettings(); const n = document.querySelector(`[data-line="${id}|${k}"]`); if (n) n.focus(); return; }
+    if (h) { e.preventDefault(); const [id, k] = h.dataset.line.split('|'), map = BOARD[id][k], v = Math.max(map.lo, Math.min(map.hi, V[k] + (map.inv ? -d : d))); V[k] = v; (map.also || []).forEach((k2) => { V[k2] = v; }); drawSettings(); const n = document.querySelector(`[data-line="${id}|${k}"]`); if (n) n.focus(); return; }
     if (g) { e.preventDefault(); const pre = g.dataset.grip, i = Number(g.dataset.i), L = aims(pre), j = i - d; if (j < 0 || j >= L.length) return; [L[i], L[j]] = [L[j], L[i]]; setAims(pre, L); drawSettings(); const n = box0.querySelector(`.grip[data-grip="${pre}"][data-i="${j}"]`); if (n) n.focus(); }
   });
 

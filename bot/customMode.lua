@@ -163,6 +163,12 @@ function M.tick(bot)
   if serving and s and s.stop and bot.inRoom and not bot.match and not bot.matchStart and not leaveAt then
     print("custom: " .. serving .. "'s set was stopped: leaving the room"); setDone = true; serving = nil; leaveAt = now
   end
+  -- ENDED from the page (a bot's set, "End the game now"): the queue moved on while a game of the set is running -- leave now.
+  -- (A set that ends on its own sets serving to nil at its last game first, so this never cuts a finished set's game.)
+  if bot.inRoom and serving and bot.match and not (s and s.name and s.name:lower() == serving:lower()) then
+    print("custom: " .. serving .. "'s set was ended from the page: leaving the room mid-game"); bot:leaveRoom()
+    setDone = true; serving = nil; leaveAt = nil; wasInRoom = false
+  end
   -- the set is over (the queue moved on): leave the room once no game is running
   if bot.inRoom and serving and not leaveAt and not bot.match and not bot.matchStart and not (s and s.name and s.name:lower() == serving:lower()) then
     print("custom: " .. serving .. "'s games are played: leaving the room"); bot:leaveRoom(); serving = nil; wasInRoom = false

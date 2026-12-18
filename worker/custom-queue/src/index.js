@@ -16,6 +16,11 @@ import UI from '../ui.json';                        // the page's words and layo
 const LIST = [UI.level, ...GAMBIT.settings];
 const BYKEY = Object.fromEntries(LIST.map((o) => [o.key, o]));
 const PRESETS = GPRESETS.presets;
+// THE BOT'S NAME FOR AN UNCHANGED BUILT-IN PRESET: CPU_ and the preset's name (CPU_Turtle, CPU_ComboSpammer), nothing after it -- it
+// challenges only the player whose turn it is anyway. Any change (or a player's own preset): CPU_vs_<player>, as before.
+const plain = (st) => { const o = {}; for (const [k, v] of Object.entries(st || {})) { const d = BYKEY[k]; if (k !== 'level' && d && v !== d.default) o[k] = v; } return o; };
+const sameSet = (a, b) => { const x = plain(a), y = plain(b), kx = Object.keys(x); return kx.length === Object.keys(y).length && kx.every((k) => x[k] === y[k]); };
+const presetName = (st) => { const p = PRESETS.find((q) => sameSet(q.settings, st)); return p ? ('CPU_' + p.label.split(/\s+/).map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join('').replace(/[^A-Za-z0-9_]/g, '')).slice(0, 16) : null; };
 // (the page asks for the whole description only when this changes: the state it reads every 3 s carries just this)
 const VERSION = (() => { const t = JSON.stringify([LIST, PRESETS, UI]); let h = 5381; for (let i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0; return h.toString(36); })();
 const SCHEMA = { version: VERSION, settings: LIST, presets: PRESETS, ui: UI };
@@ -170,9 +175,9 @@ export class Queue {
   view() {   // what the page sees
     const s = this.s, now = Date.now();
     return {
-      now, schemaVersion: VERSION, queue: s.queue.map((e) => ({ name: e.name, settings: settingsSafe(e.settings), games: e.games, pw: e.pw || 0, bw: e.bw || 0 })),
+      now, schemaVersion: VERSION, queue: s.queue.map((e) => ({ name: e.name, settings: settingsSafe(e.settings), games: e.games, pw: e.pw || 0, bw: e.bw || 0, bot: presetName(e.settings) })),
       cur: s.cur && { name: s.cur.name, settings: s.cur.settings, games: s.cur.games, played: s.cur.played, pw: s.cur.pw, bw: s.cur.bw,
-        phase: s.cur.phase, turnLeft: s.cur.phase === 'turn' ? Math.max(0, s.cur.turnEnds - now) : null, gameStart: s.cur.gameStart || null, stop: !!s.cur.stop },
+        phase: s.cur.phase, bot: presetName(s.cur.settings), turnLeft: s.cur.phase === 'turn' ? Math.max(0, s.cur.turnEnds - now) : null, gameStart: s.cur.gameStart || null, stop: !!s.cur.stop },
       recent: s.recent.filter((r) => now - r.t < RECENT_MS),
       bot: !this.botUp() ? 'offline' : s.bot.state,   // offline (staged or down) | starting | lobby | room | playing
       ready: Object.keys(s.insts).length > 0 && !!this.activeInst(),
@@ -299,6 +304,8 @@ export class Queue {
       next: s.cur ? s.cur.name : (s.queue[0] ? s.queue[0].name : null),
       // (and their settings: the bot writes them before it logs in, so the process it starts for them plays them)
       nextSettings: s.cur ? s.cur.settings : (s.queue[0] ? settingsSafe(s.queue[0].settings) : null),
+      // (its lobby name for them: CPU_<preset> for an unchanged built-in preset, else null -- the bot uses CPU_vs_<them>)
+      nextName: s.cur ? presetName(s.cur.settings) : (s.queue[0] ? presetName(s.queue[0].settings) : null),
       seen: me.seen,                         // the last event taken: the bot drops everything up to it
       retire: !active,                       // an older instance: finish what it is doing and leave
       serve: active && s.cur ? { name: s.cur.name, settings: s.cur.settings, games: s.cur.games, played: s.cur.played, pw: s.cur.pw, bw: s.cur.bw, phase: s.cur.phase, stop: !!s.cur.stop } : null,

@@ -3388,6 +3388,16 @@ function projectPlan(G, seq, cursor) {
     // (a link to a collapsible section opens it: #...&sec=sec-brain lands on the section expanded)
     if (sec && document.getElementById(sec)) { const t = document.getElementById(sec); if (t.tagName === 'DETAILS') t.open = true; setTimeout(() => t.scrollIntoView({ block: 'start' }), 500); }
   }
+  // EVERY CARD THAT OPENS AND CLOSES REMEMBERS IT (in this browser, per page): closed and refreshed, it stays closed. A link to a
+  // section (#...&sec=...) still opens it.
+  {
+    const KEY = 'gs-closed:' + dash.set; let shut = []; try { shut = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {}
+    const linked = new URLSearchParams(location.hash.replace(/^#/, '')).get('sec');
+    document.querySelectorAll('details.gs-collapse[id]').forEach((d) => {
+      if (shut.includes(d.id) && d.id !== linked) d.open = false;
+      d.addEventListener('toggle', () => { const set = new Set(shut); if (d.open) set.delete(d.id); else set.add(d.id); shut = [...set]; try { localStorage.setItem(KEY, JSON.stringify(shut)); } catch (e) {} });
+    });
+  }
   document.querySelectorAll('.gs-card[id]:not(#sec-podium):not(#sec-last)').forEach((el) => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'gs-copy'; b.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M10 13a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11 5"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M14 11a5 5 0 0 0-7.07 0L4.1 13.83a5 5 0 0 0 7.07 7.07L13 19"/></svg>'; b.title = 'Copy a link to this section'; b.setAttribute('aria-label', 'Copy a link to this section');

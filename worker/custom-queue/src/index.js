@@ -48,8 +48,10 @@ export default {
   async fetch(req, env) {
     if (req.method === 'OPTIONS') return new Response(null, { headers: {
       'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, POST', 'access-control-allow-headers': 'content-type, x-key' } });
-    const id = env.QUEUE.idFromName('custom');
-    return env.QUEUE.get(id).fetch(req);
+    try {
+      const id = env.QUEUE.idFromName('custom');
+      return await env.QUEUE.get(id).fetch(req);
+    } catch (e) { return json({ error: 'queue: ' + String(e && e.stack || e).slice(0, 500) }, 500); }
   },
 };
 
@@ -128,7 +130,7 @@ export class Queue {
 
   async fetch(req) {
     const url = new URL(req.url), p = url.pathname;
-    await this.load(); this.tick();
+    try { await this.load(); this.tick(); } catch (e) { return json({ error: 'state: ' + String(e && e.stack || e).slice(0, 500) }, 500); }
     let out;
     try {
       if (p === '/api/state' && req.method === 'GET') out = json(this.view());

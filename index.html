@@ -3873,6 +3873,8 @@ function projectPlan(G, seq, cursor) {
   // which parts to draw again: everything but the control being dragged
   function drawSettings(skip) {
     if (!schema) return;
+    // the form as it is now, kept in this browser: a refresh (or a new deploy) opens with it again, not with the default preset
+    store.set('form', { s: getForm(), base });
     const box = $('cq-settings'), y = window.scrollY, f = document.activeElement && document.activeElement.id;
     if (!box.querySelector('.cqs-top')) box.innerHTML = '<div class="cqs-top"></div><div class="cqs-basic"></div><div class="cqs-adv"></div><div class="cqs-exp"></div>';
     box.querySelector('.cqs-top').innerHTML = presetsHtml();
@@ -3990,7 +3992,7 @@ function projectPlan(G, seq, cursor) {
     drawSettings();
   }
   // the preset this page opens with (yours, or a built-in; an old "Ranmaru" means Ranmaru)
-  function openingSettings() { let d = store.get('default', 'b:ranmaru'); if (d === 'Ranmaru') d = 'b:ranmaru'; if (!d.includes(':')) d = 'm:' + d; const p = allPresets().find((x) => pid(x) === d); base = p ? pid(p) : 'b:ranmaru'; return p ? p.settings : {}; }
+  function openingSettings() { const f = store.get('form', null); if (f && f.s && typeof f.s === 'object') { base = f.base || null; return f.s; } let d = store.get('default', 'b:ranmaru'); if (d === 'Ranmaru') d = 'b:ranmaru'; if (!d.includes(':')) d = 'm:' + d; const p = allPresets().find((x) => pid(x) === d); base = p ? pid(p) : 'b:ranmaru'; return p ? p.settings : {}; }
   async function loadSchema(want) {
     let j;
     try { const r = await fetch(Q + '/api/settings' + (want ? '?v=' + encodeURIComponent(want) : ''), { cache: want ? 'default' : 'no-cache' }); if (!r.ok) throw new Error('HTTP ' + r.status); j = await r.json(); }
@@ -4003,7 +4005,7 @@ function projectPlan(G, seq, cursor) {
     } catch (err) {
       // (something this browser kept from before -- an old preset, old open/closed states -- does not fit: draw once more without it)
       console.error('settings:', err);
-      if (!loadSchema.clean) { loadSchema.clean = true; ['open', 'default', 'shut'].forEach((k) => { try { localStorage.removeItem('cq.' + k); } catch (x) {} }); OPEN.clear(); OPEN.add('basic'); base = null;
+      if (!loadSchema.clean) { loadSchema.clean = true; ['open', 'default', 'shut', 'form'].forEach((k) => { try { localStorage.removeItem('cq.' + k); } catch (x) {} }); OPEN.clear(); OPEN.add('basic'); base = null;
         try { schema = j; schema._by = null; setForm({}); return; } catch (err2) { err = err2; } }
       return failed2(String(err && err.message || err));
     }

@@ -8612,7 +8612,7 @@
    "max": 100,
    "step": 5,
    "default": 0,
-   "help": "On this share of its decisions, plans with a three that sets nothing up are allowed; 0 never.",
+   "help": "On this share of its decisions, plans with a three that sets nothing up are allowed, and on this share of its presses such a three is let through instead of refused; 0 never.",
    "set": true
   },
   {
@@ -8630,13 +8630,136 @@
   {
    "key": "idle_pct",
    "group": "Board",
-   "label": "Fills waiting time with a useful move (% of decisions)",
+   "label": "Tries a move instead of holding (% of decisions)",
    "type": "int",
    "min": 0,
    "max": 100,
    "step": 5,
    "default": 100,
-   "help": "When it would wait, it builds instead (flattens, lines up a four or an eight); 0 just waits.",
+   "help": "On this share of the decisions that would hold still, it tries the waiting-time moves below in order: the search's lines, a step toward an eight, zips, flattening. The first one that passes the waiting-time rules is played; if none passes it holds. Never while raising or while a line is in progress; 0 always holds.",
+   "set": true
+  },
+  {
+   "key": "idle_search_pct",
+   "group": "Board",
+   "label": "Waiting time: tries the search's lines (% of times)",
+   "type": "int",
+   "min": 0,
+   "max": 100,
+   "step": 5,
+   "default": 100,
+   "help": "Each time it tries a waiting-time move, on this share it first tries the lines its search already kept (attacks, set-ups, digs, any kind), best first; 0 never.",
+   "set": true
+  },
+  {
+   "key": "idle_eight_pct",
+   "group": "Board",
+   "label": "Waiting time: tries a step toward an eight (% of times)",
+   "type": "int",
+   "min": 0,
+   "max": 100,
+   "step": 5,
+   "default": 100,
+   "help": "On this share it tries the next swap toward an eight-combo, when the board has one; 0 never.",
+   "set": true
+  },
+  {
+   "key": "idle_zip_pct",
+   "group": "Board",
+   "label": "Waiting time: tries zips (% of times)",
+   "type": "int",
+   "min": 0,
+   "max": 100,
+   "step": 5,
+   "default": 100,
+   "help": "On this share it tries zips: single swaps that put same colours side by side toward a four or five. None when the stack is within 3 rows of the top or the board is still popping; 0 never.",
+   "set": true
+  },
+  {
+   "key": "idle_zips",
+   "group": "Board",
+   "label": "Waiting time: zips tried at most",
+   "type": "int",
+   "min": 1,
+   "max": 10,
+   "step": 1,
+   "default": 10,
+   "help": "How many zip swaps it tries each time, best first.",
+   "set": true
+  },
+  {
+   "key": "idle_flatten_pct",
+   "group": "Board",
+   "label": "Waiting time: tries flattening (% of times)",
+   "type": "int",
+   "min": 0,
+   "max": 100,
+   "step": 5,
+   "default": 100,
+   "help": "On this share it tries one line that levels the stack; 0 never.",
+   "set": true
+  },
+  {
+   "key": "idle_needs_reason",
+   "group": "Board",
+   "label": "Waiting time: moves need a reason too",
+   "type": "bool",
+   "default": true,
+   "help": "On, a waiting-time move is held to 'Every move needs a reason' like any other and may be swapped for a hold. Off, a waiting-time move that passed the rules below is played.",
+   "set": true
+  },
+  {
+   "key": "idle_no_wasted_three",
+   "group": "Board",
+   "label": "Waiting time: never makes a wasted three",
+   "type": "bool",
+   "default": true,
+   "help": "A waiting-time move that clears a three that sets nothing up is refused. Off, it is allowed here (the press can still refuse the three unless pointless threes are let through).",
+   "set": true
+  },
+  {
+   "key": "idle_keeps_reserve",
+   "group": "Board",
+   "label": "Waiting time: keeps the break reserve",
+   "type": "bool",
+   "default": true,
+   "help": "A waiting-time move that leaves fewer actions than the break reserve is refused. Off, it may spend them.",
+   "set": true
+  },
+  {
+   "key": "idle_keeps_reach",
+   "group": "Board",
+   "label": "Waiting time: keeps to the cursor reach",
+   "type": "bool",
+   "default": true,
+   "help": "A waiting-time move with a swap further from the cursor than 'max_cursor_jump' is refused. Off, any distance.",
+   "set": true
+  },
+  {
+   "key": "idle_no_sooner_loss",
+   "group": "Board",
+   "label": "Waiting time: never loses sooner than holding",
+   "type": "bool",
+   "default": true,
+   "help": "A waiting-time move judged to lose sooner than holding still, or than the line it would have played, is refused. Off, this is not checked.",
+   "set": true
+  },
+  {
+   "key": "idle_in_waits",
+   "group": "Board",
+   "label": "Waiting time: also during timed waits",
+   "type": "bool",
+   "default": false,
+   "help": "Off, it holds while waiting to raise, or for a combo it timed for later. On, it tries waiting-time moves then too; one that is played gives up the timed combo.",
+   "set": true
+  },
+  {
+   "key": "idle_after_think",
+   "group": "Board",
+   "label": "Waiting time: also after its think time ran out",
+   "type": "bool",
+   "default": false,
+   "help": "Off, a decision whose think time ran out holds. On, it still tries waiting-time moves, judged until the game's frame stop; in the browser bot only the search's lines are tried.",
    "set": true
   },
   {
@@ -8681,7 +8804,7 @@
    "label": "Every move needs a reason",
    "type": "bool",
    "default": true,
-   "help": "A plan that makes, shapes, sets up or buys nothing is replaced by one that does, or it waits.",
+   "help": "A plan that makes, shapes, sets up or buys nothing is replaced by the next one that does and loses no sooner, else by holding still. Waiting-time moves only when 'Waiting time: moves need a reason too' is on.",
    "set": true
   },
   {
@@ -8693,7 +8816,115 @@
    "max": 1800,
    "step": 10,
    "default": 0,
-   "help": "Its style's attack beats a plan that lives when the attack's own board still stands this long; 0: a plan that lives always wins.",
+   "help": "When one plan lives and its style's attack does not, the attack wins if its own board still stands this many frames (and it meets the style's aim). It does not beat holding still unless 'Attack over holding still' is on. 0: a plan that lives always wins.",
+   "set": true
+  },
+  {
+   "key": "attack_over_holding",
+   "group": "Defense",
+   "label": "Attack over holding still",
+   "type": "bool",
+   "default": false,
+   "help": "With 'Attack over a plan that lives' above 0: on, the attack also beats holding still when holding lives; off, holding still that lives always wins.",
+   "set": true
+  },
+  {
+   "key": "def_no_stall_under",
+   "group": "Defense",
+   "label": "Under garbage: no clear that only spends",
+   "type": "bool",
+   "default": true,
+   "help": "Under garbage, while holding still stands a break's time: a line that breaks none, does not live, does not dig toward a break and is not a free flatten, the mode's attack or a chain being extended is dropped. Off, it may play them.",
+   "set": true
+  },
+  {
+   "key": "def_keep_next_break",
+   "group": "Defense",
+   "label": "Garbage coming: keep the next break",
+   "type": "bool",
+   "default": true,
+   "help": "Garbage on its way and none on the board: a line that clears panels, breaks nothing and does not live, after which the block lands with no break in reach when holding still would have one, is dropped. Off, it may play them.",
+   "set": true
+  },
+  {
+   "key": "def_keep_window",
+   "group": "Defense",
+   "label": "Garbage near: keep a break's actions",
+   "type": "bool",
+   "default": true,
+   "help": "With garbage on the board or coming, while holding still stands a break's time: a line that breaks nothing and leaves fewer actions than a break's walk and its margin is dropped (break_reserve and reserve_margin set how many). Off, it may spend them.",
+   "set": true
+  },
+  {
+   "key": "def_keep_window_under",
+   "group": "Defense",
+   "label": "Under garbage: keep a break's actions",
+   "type": "bool",
+   "default": true,
+   "help": "Under garbage, when holding still is lost within a break's time: a line that breaks nothing and leaves fewer actions than a break's walk is dropped, where another line keeps them and lives as long. Off, it may spend them.",
+   "set": true
+  },
+  {
+   "key": "def_keep_panels_under",
+   "group": "Defense",
+   "label": "Under tall garbage: keep panels",
+   "type": "bool",
+   "default": true,
+   "help": "Under 6 or more rows of garbage, or tall garbage: a line that breaks none and leaves fewer panels than holding still and fewer than the panel floor is dropped, where another line keeps them and lives as long. Off, it may spend them.",
+   "set": true
+  },
+  {
+   "key": "def_keep_landing_window",
+   "group": "Defense",
+   "label": "At the next landing: keep a break's actions",
+   "type": "bool",
+   "default": true,
+   "help": "With garbage on the board or coming: a line that breaks none and leaves fewer actions than a break's walk and its margin when the next block lands is dropped, where a line that keeps them stands past that landing. Off, it may spend them.",
+   "set": true
+  },
+  {
+   "key": "def_no_tower",
+   "group": "Defense",
+   "label": "Garbage near: no towers",
+   "type": "bool",
+   "default": true,
+   "help": "With garbage on the board or coming: a line that grows a tall column the garbage lands on is dropped, where a line that does not lives or stands a break's time. Off, it may build them.",
+   "set": true
+  },
+  {
+   "key": "def_no_perch",
+   "group": "Defense",
+   "label": "Garbage near: no perches",
+   "type": "bool",
+   "default": true,
+   "help": "With garbage on the board or coming: a line that leaves a garbage block resting on one or two high columns is dropped, where a line that does not lives or stands a break's time. Off, it may leave them.",
+   "set": true
+  },
+  {
+   "key": "def_no_dear_break",
+   "group": "Defense",
+   "label": "Garbage near: no costly breaks",
+   "type": "bool",
+   "default": true,
+   "help": "With garbage on the board or coming: a break that leaves fewer actions than a break's walk is dropped, where another break converts as much and keeps them. Off, it may take the costly one.",
+   "set": true
+  },
+  {
+   "key": "def_window_before_top",
+   "group": "Defense",
+   "label": "No garbage: keep a save in hand",
+   "type": "bool",
+   "default": true,
+   "help": "With no garbage, a line after which it never again has a break's actions before its stack tops out is dropped, where another line does. Off, it may play them.",
+   "set": true
+  },
+  {
+   "key": "def_wait_for_landing",
+   "group": "Defense",
+   "label": "Blocks queued: no clear before they land",
+   "type": "bool",
+   "default": true,
+   "help": "With garbage queued and none on the board, nothing living: a clear that breaks nothing is dropped where a line that keeps more panels is offered, unless it lasts a break's time longer. Off, it may clear before they land.",
    "set": true
   },
   {

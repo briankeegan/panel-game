@@ -43,7 +43,8 @@
      "mode": "auto",
      "switch_min": 0,
      "switch_max": 0,
-     "band_3_style": "none"
+     "band_3_style": "none",
+     "opener_on": true
     }
    },
    {
@@ -51,15 +52,23 @@
     "label": "Big garbage",
     "help": "Long chains all game.",
     "set": {
-     "mode": "big chain"
+     "mode": "big chain",
+     "opener_on": true
     }
    },
    {
     "key": "combos",
     "label": "Combos",
-    "help": "Fast combos all game.",
+    "help": "Combos all game, no opening chain.",
     "set": {
-     "mode": "finish them"
+     "mode": "finish them",
+     "opener_on": false,
+     "finish_aim_1": "combo>=4",
+     "finish_aim_2": "none",
+     "finish_aim_3": "none",
+     "finish_aim_4": "none",
+     "finish_aim_5": "none",
+     "finish_aim_6": "none"
     }
    },
    {
@@ -71,7 +80,8 @@
      "switch_min": 10,
      "switch_max": 30,
      "band_3_style": "big chain",
-     "band_3_from": 0
+     "band_3_from": 0,
+     "opener_on": true
     }
    }
   ]
@@ -84,7 +94,10 @@
    "key": "skill",
    "label": "How good",
    "help": "How fast it moves and how far it plans.",
-   "left": {"label": "Sleepy", "preset": "sleepy"},
+   "left": {
+    "label": "Sleepy",
+    "preset": "sleepy"
+   },
    "mid": "Ranmaru",
    "right": {
     "label": "Overkill",
@@ -120,7 +133,7 @@
   {
    "key": "defense",
    "label": "Defense or attack",
-   "help": "When it stops attacking to stay alive.",
+   "help": "How much it gives up attacking to stay alive. All the way right: no defense at all.",
    "left": {
     "label": "Defense"
    },
@@ -134,35 +147,55 @@
    "at": 50,
    "_doc": "From Gambit's author (2026-12-18): 50 is Ranmaru exactly; numbers move in a straight line to each end; a switch flips at its point. under_garbage stays out (a cliff, not a slope).",
    "curve": {
-    "attack_over_living": [
-     0,
-     0,
-     180
-    ],
+    "attack_over_living": {
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       50,
+       0
+      ],
+      [
+       55,
+       900
+      ],
+      [
+       100,
+       10
+      ]
+     ]
+    },
     "attack_first_margin": [
      0,
      100,
-     250
+     1000
     ],
     "safe_if_alive": [
-     360,
+     480,
      240,
-     150
+     60
     ],
     "losses_equal_beyond": [
-     5,
+     6,
      3,
-     1
+     0
     ],
     "danger_breaks": [
-     3,
+     4,
      2,
-     1
+     0
     ],
     "break_reserve": [
      30,
      20,
-     12
+     0
+    ],
+    "reserve_margin": [
+     10,
+     5,
+     0
     ],
     "saving_below": [
      36,
@@ -172,21 +205,62 @@
     "opener_pause": [
      150,
      90,
-     30
+     0
     ],
     "saves_pct": [
      100,
      100,
-     40
+     0
     ],
-    "survival_line": {
-     "flip": 85
-    },
-    "full_board": {
+    "endgame_grab": [
+     60,
+     30,
+     0
+    ],
+    "attack_over_holding": {
      "flip": 75
     },
-    "break_first": {
+    "survival_line": {
      "flip": 90
+    },
+    "full_board": {
+     "flip": 80
+    },
+    "break_first": {
+     "flip": 85
+    },
+    "def_no_stall_under": {
+     "flip": 60
+    },
+    "def_keep_next_break": {
+     "flip": 64
+    },
+    "def_keep_window": {
+     "flip": 68
+    },
+    "def_keep_window_under": {
+     "flip": 72
+    },
+    "def_keep_panels_under": {
+     "flip": 76
+    },
+    "def_keep_landing_window": {
+     "flip": 80
+    },
+    "def_no_tower": {
+     "flip": 84
+    },
+    "def_no_perch": {
+     "flip": 88
+    },
+    "def_no_dear_break": {
+     "flip": 92
+    },
+    "def_window_before_top": {
+     "flip": 96
+    },
+    "def_wait_for_landing": {
+     "flip": 100
     }
    },
    "says": [
@@ -201,9 +275,94 @@
      "zero": "never saves itself"
     },
     {
-     "key": "break_first",
-     "text": "clears garbage before attacking",
-     "off": "attacks before clearing garbage"
+     "key": "survival_line",
+     "text": "",
+     "off": "no survival plan"
+    },
+    {
+     "key": "def_keep_window",
+     "text": "keeps moves for its next break",
+     "off": "spends every move on attack"
+    }
+   ]
+  },
+  {
+   "key": "busy",
+   "label": "Spare time",
+   "help": "What it does while nothing is urgent.",
+   "left": {
+    "label": "Waits"
+   },
+   "mid": "Ranmaru",
+   "right": {
+    "label": "Always busy"
+   },
+   "lo": 0,
+   "hi": 100,
+   "step": 5,
+   "at": 50,
+   "curve": {
+    "idle_pct": [
+     0,
+     100,
+     100
+    ],
+    "idle_search_pct": [
+     0,
+     100,
+     100
+    ],
+    "idle_eight_pct": [
+     0,
+     100,
+     100
+    ],
+    "idle_zip_pct": [
+     0,
+     100,
+     100
+    ],
+    "idle_flatten_pct": [
+     0,
+     100,
+     100
+    ],
+    "idle_zips": [
+     1,
+     10,
+     10
+    ],
+    "idle_needs_reason": {
+     "flip": 60
+    },
+    "idle_after_think": {
+     "flip": 65
+    },
+    "idle_keeps_reach": {
+     "flip": 75
+    },
+    "idle_keeps_reserve": {
+     "flip": 85
+    },
+    "idle_in_waits": {
+     "flip": 95
+    }
+   },
+   "says": [
+    {
+     "key": "idle_pct",
+     "text": "builds in {v} of its waits",
+     "zero": "just waits"
+    },
+    {
+     "key": "idle_needs_reason",
+     "text": "",
+     "off": "never sits still"
+    },
+    {
+     "key": "idle_in_waits",
+     "text": "even while timing a combo",
+     "off": ""
     }
    ]
   },
@@ -255,6 +414,28 @@
    ]
   },
   {
+   "key": "spare",
+   "label": "Spare time",
+   "help": "What it does while nothing is urgent",
+   "keys": [
+    "idle_pct",
+    "idle_search_pct",
+    "idle_eight_pct",
+    "idle_zip_pct",
+    "idle_flatten_pct",
+    "idle_zips"
+   ],
+   "more": [
+    "idle_needs_reason",
+    "idle_no_wasted_three",
+    "idle_keeps_reserve",
+    "idle_keeps_reach",
+    "idle_no_sooner_loss",
+    "idle_in_waits",
+    "idle_after_think"
+   ]
+  },
+  {
    "key": "switch",
    "label": "When it switches style",
    "help": "Your stack's height decides",
@@ -285,24 +466,46 @@
    "label": "Defense",
    "help": "When it stops attacking to stay alive",
    "keys": [
-    "under_garbage",
+    "attack_over_living",
+    "attack_over_holding",
+    "survival_line",
     "break_first",
-    "saves_pct",
-    "keep_panels"
+    "under_garbage",
+    "saves_pct"
    ],
    "more": [
-    "attack_over_living",
     "attack_first_margin",
-    "survival_line",
     "safe_if_alive",
     "danger_breaks",
     "losses_equal_beyond",
+    "endgame_grab",
+    "keep_panels",
+    "break_reserve",
+    "reserve_margin",
     "saving_below",
     "saving_until",
     "full_board",
-    "break_reserve",
     "opener_pause"
    ]
+  },
+  {
+   "key": "defrules",
+   "label": "Defense rules",
+   "help": "Each one stops an attack to keep its next break possible",
+   "keys": [
+    "def_no_stall_under",
+    "def_keep_next_break",
+    "def_keep_window",
+    "def_keep_window_under",
+    "def_keep_panels_under",
+    "def_keep_landing_window",
+    "def_no_tower",
+    "def_no_perch",
+    "def_no_dear_break",
+    "def_window_before_top",
+    "def_wait_for_landing"
+   ],
+   "more": []
   },
   {
    "key": "opener",
@@ -358,7 +561,13 @@
    "prefix": "up to +",
    "help": "Varies the rest, so its timing isn't robotic."
   },
-  "calm_needs_actions": {"label": "Rests only with moves left over", "unit": "moves", "zero": "Rests whenever it is safe", "max": "Almost never rests", "help": "It rests only while this many of its moves for the last 10 seconds are still unused. Higher means it rests less. To never rest, set Rest when safe to 0, which turns this off."},
+  "calm_needs_actions": {
+   "label": "Rests only with moves left over",
+   "unit": "moves",
+   "zero": "Rests whenever it is safe",
+   "max": "Almost never rests",
+   "help": "It rests only while this many of its moves for the last 10 seconds are still unused. Higher means it rests less. To never rest, set Rest when safe to 0, which turns this off."
+  },
   "max_cursor_jump": {
    "label": "Farthest swap from its cursor",
    "unit": "cells"
@@ -543,9 +752,10 @@
    "unit": "rows"
   },
   "idle_pct": {
-   "label": "Uses waiting time to build",
+   "label": "Uses spare time",
    "show": "percent",
-   "help": "Flattens, lines up a 4 or an 8. 0%: just waits."
+   "zero": "Just waits",
+   "help": "Of the moments it would sit still, the share it spends on the moves below. It tries them in this order."
   },
   "needs_reason": {
    "label": "Every move needs a reason",
@@ -571,9 +781,10 @@
    "help": "Then it saves itself for less and drops a set-up."
   },
   "endgame_grab": {
-   "label": "Near the end, grabs extra life of",
+   "label": "Endgame: grabs a longer life",
    "show": "seconds",
-   "help": "When your stack is topped out and its own is close to dying."
+   "zero": "Off",
+   "help": "With your stack topped out and its own close to dying, a plan that lives this much longer goes first."
   },
   "endgame_window": {
    "label": "Near the end means dying within",
@@ -651,8 +862,10 @@
    "help": "Held back to clear garbage."
   },
   "reserve_margin": {
-   "label": "Extra moves on top of that",
-   "unit": "moves"
+   "label": "Extra moves kept for breaks",
+   "unit": "moves",
+   "zero": "None",
+   "help": "On top of the moves it keeps for its next break."
   },
   "dig_away": {
    "label": "Digs no farther from garbage than",
@@ -720,9 +933,114 @@
    "label": "Opener must land within",
    "show": "seconds",
    "zero": "No limit"
+  },
+  "idle_search_pct": {
+   "label": "1. Plays a plan it already found",
+   "show": "percent",
+   "zero": "Never",
+   "help": "Attacks, set-ups or digs its search kept, best first."
+  },
+  "idle_eight_pct": {
+   "label": "2. Works toward an 8-combo",
+   "show": "percent",
+   "zero": "Never",
+   "help": "The next swap toward an 8, when the board has one."
+  },
+  "idle_zip_pct": {
+   "label": "3. Zips",
+   "show": "percent",
+   "zero": "Never",
+   "help": "Single swaps that put the same colours side by side, toward a 4 or a 5."
+  },
+  "idle_zips": {
+   "label": "Zips it tries each time",
+   "unit": "swaps",
+   "help": "Best first."
+  },
+  "idle_flatten_pct": {
+   "label": "4. Flattens",
+   "show": "percent",
+   "zero": "Never",
+   "help": "One line that levels its stack."
+  },
+  "idle_needs_reason": {
+   "label": "A spare-time move still needs a reason",
+   "help": "On: it can still decide to sit still instead. Off: a spare-time move that passes the rules below is played."
+  },
+  "idle_no_wasted_three": {
+   "label": "No wasted threes in spare time",
+   "help": "A clear of three that sets nothing up is refused."
+  },
+  "idle_keeps_reserve": {
+   "label": "Keeps moves for its next break",
+   "help": "Off: spare time may use the moves it keeps back for breaking garbage."
+  },
+  "idle_keeps_reach": {
+   "label": "Stays near the cursor",
+   "help": "Off: a spare-time swap may be anywhere on the board."
+  },
+  "idle_no_sooner_loss": {
+   "label": "Never moves into a sooner loss",
+   "help": "A spare-time move that would make it die sooner than sitting still is refused."
+  },
+  "idle_in_waits": {
+   "label": "Busy while timing a combo or a raise",
+   "help": "On: it keeps working even while it waits to raise or holds a combo for later. A move then gives up the timed combo."
+  },
+  "idle_after_think": {
+   "label": "Busy even when out of thinking time",
+   "help": "On: with no time left to think (likely at a fast reaction), it still plays spare-time moves."
+  },
+  "attack_over_holding": {
+   "label": "Attacks rather than sitting safe",
+   "help": "On: when it could stay alive by doing nothing, an attack can still win (with “Attacks if its board still stands” above 0)."
+  },
+  "def_no_stall_under": {
+   "label": "Under garbage: no stalling",
+   "help": "Drops moves that break nothing, don't live and don't dig toward a break."
+  },
+  "def_keep_next_break": {
+   "label": "Garbage coming: keeps a break in reach",
+   "help": "Drops clears that leave the falling block with no break in reach."
+  },
+  "def_keep_window": {
+   "label": "Keeps moves for a break",
+   "help": "With garbage on its board or coming: drops moves that leave too few moves to break it."
+  },
+  "def_keep_window_under": {
+   "label": "Under garbage, close to losing: keeps moves for a break",
+   "help": "Drops moves that leave too few moves to break, when another move keeps them."
+  },
+  "def_keep_panels_under": {
+   "label": "Under lots of garbage: keeps panels",
+   "help": "Under 6 or more rows: drops moves that use up the panels it needs to break."
+  },
+  "def_keep_landing_window": {
+   "label": "Ready when the next block lands",
+   "help": "Drops moves that leave too few moves for a break when the next block lands."
+  },
+  "def_no_tower": {
+   "label": "No towers under garbage",
+   "help": "Drops moves that grow a tall column the garbage lands on."
+  },
+  "def_no_perch": {
+   "label": "No garbage on a perch",
+   "help": "Drops moves that leave a block resting on one or two high columns."
+  },
+  "def_no_dear_break": {
+   "label": "Picks the cheaper break",
+   "help": "Drops a break that leaves too few moves, when another breaks as much and keeps them."
+  },
+  "def_window_before_top": {
+   "label": "Keeps a break possible before it tops out",
+   "help": "With no garbage: drops moves after which it can never break in time."
+  },
+  "def_wait_for_landing": {
+   "label": "Waits for garbage to land",
+   "help": "Garbage queued, none on its board: drops clears that break nothing, when keeping panels is offered."
   }
  },
-  "level": {
+ "level": {
   "key": "level",
   "group": "Basic",
   "label": "Level",

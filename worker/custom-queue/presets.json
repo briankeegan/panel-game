@@ -10,7 +10,7 @@
     {
       "key": "sleepy",
       "label": "Sleepy",
-      "help": "The weakest it goes: 1 move a second, 2 seconds to react, plans one swap ahead, one step at a time.",
+      "help": "The weakest it goes: 1 move a second, 2 seconds to react, plans one swap ahead, and just waits when nothing is urgent.",
       "settings": {
         "actions": 10,
         "reaction": 120,
@@ -21,7 +21,8 @@
         "search_width": 1,
         "search_pool": 10,
         "calm_pause": 120,
-        "calm_jitter": 60
+        "calm_jitter": 60,
+        "idle_pct": 0
       }
     },
     {
@@ -79,25 +80,44 @@
         "tower_limit": 5,
         "break_reserve": 40,
         "saves_pct": 100,
-        "break_first": true
+        "break_first": true,
+        "endgame_grab": 120,
+        "reserve_margin": 10
       }
     },
     {
       "key": "reckless",
       "label": "Reckless",
-      "help": "Trades its life for attacks: attacks even while its own board is dying, tall stacks, few panels kept, no saves, never in danger.",
+      "help": "No defense at all: every defensive rule off, it attacks even while its own board is dying.",
       "settings": {
-        "attack_first_margin": 500,
-        "losses_equal_beyond": 0,
-        "safe_if_alive": 90,
-        "danger_breaks": 0,
         "keep_panels": 20,
         "tower_limit": 11,
         "opening_raise": 9,
+        "safe_if_alive": 60,
+        "survival_line": false,
+        "attack_over_living": 10,
+        "attack_over_holding": true,
+        "attack_first_margin": 1000,
+        "losses_equal_beyond": 0,
         "break_first": false,
+        "def_no_stall_under": false,
+        "def_keep_next_break": false,
+        "def_keep_window": false,
+        "def_keep_window_under": false,
+        "def_keep_panels_under": false,
+        "def_keep_landing_window": false,
+        "def_no_tower": false,
+        "def_no_perch": false,
+        "def_no_dear_break": false,
+        "def_window_before_top": false,
+        "def_wait_for_landing": false,
+        "saving_below": 0,
+        "full_board": false,
         "saves_pct": 0,
         "break_reserve": 0,
-        "attack_over_living": 600
+        "reserve_margin": 0,
+        "danger_breaks": 0,
+        "endgame_grab": 0
       }
     },
     {
@@ -116,7 +136,7 @@
     {
       "key": "combo_spammer",
       "label": "Combo spammer",
-      "help": "Combos all game, any of 4 or more, thrown as soon as they are made.",
+      "help": "Combos all game, any of 4 or more, thrown as soon as they are made. No opening chain.",
       "settings": {
         "mode": "finish them",
         "finish_aim_1": "combo>=4",
@@ -125,13 +145,14 @@
         "finish_aim_4": "none",
         "finish_aim_5": "none",
         "finish_aim_6": "none",
-        "combo_hold": 0
+        "combo_hold": 0,
+        "opener_on": false
       }
     },
     {
       "key": "overkill",
       "label": "Overkill",
-      "help": "As hard as it goes: its fastest hands, no reaction wait, no rests, swaps anywhere on the board, the biggest planner, and every spare moment spent flattening, raising and setting up.",
+      "help": "As hard as it goes: its fastest hands, no reaction wait, no rests, swaps anywhere, the biggest planner, and never sits still.",
       "settings": {
         "actions": 150,
         "reaction": 0,
@@ -145,7 +166,12 @@
         "far_walk_extra": 20,
         "flat": 0,
         "raise_low": 8,
-        "idle_pct": 100
+        "idle_pct": 100,
+        "idle_needs_reason": false,
+        "idle_after_think": true,
+        "idle_keeps_reach": false,
+        "idle_keeps_reserve": false,
+        "idle_in_waits": true
       }
     }
   ]

@@ -98,6 +98,8 @@ def main_set(site, rel, archive):
     nxt = max(nums, default=0) + 1; label = {}
     for g in todo:
         name = (g.get("opp") or "").lower()
+        # our own bot as the opponent (a custom set against CPU_BRAMP_GM, queued from the ?bots=true page): our account, always shown
+        if str(g.get("opp") or "").startswith(BOT): g["pv"] = 1; shown += 1; continue
         if any(name in evid.get(nd, ()) for nd in near(g["date"])):
             g["pv"] = 1; shown += 1
         else:

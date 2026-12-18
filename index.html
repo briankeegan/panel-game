@@ -4057,9 +4057,11 @@ function projectPlan(G, seq, cursor) {
     } catch (err) { say(err.message, 'err'); } finally { btn.disabled = false; }
   });
   $('cq-now').addEventListener('click', async (ev) => {
-    if (!ev.target.closest('#cq-stop') || !S || !S.cur) return;
-    const c = S.cur; if (!confirm('Stop ' + c.name + '\'s set? The game being played finishes first.')) return;
-    try { take(await call('/api/stop', { name: c.name, tok: tokOf(c.name) })); say('Stopped: the set ends after this game.', 'ok'); } catch (err) { say(err.message, 'err'); }
+    const kill = !!ev.target.closest('#cq-kill');
+    if (!(kill || ev.target.closest('#cq-stop')) || !S || !S.cur) return;
+    const c = S.cur;
+    if (!confirm(kill ? 'End ' + c.name + '\'s game now? The bot leaves mid-game and the set is over.' : 'Stop ' + c.name + '\'s set? The game being played finishes first.')) return;
+    try { take(await call('/api/stop', { name: c.name, tok: tokOf(c.name), now: kill || undefined })); say(kill ? 'Ended: the bot is leaving the game.' : 'Stopped: the set ends after this game.', 'ok'); } catch (err) { say(err.message, 'err'); }
   });
   $('cq-leave').addEventListener('click', async () => {
     if (!confirm('Leave the queue?')) return;
@@ -4101,7 +4103,8 @@ function projectPlan(G, seq, cursor) {
       const canStop = BOTS && /^CPU_/i.test(c.name) && tokOf(c.name);
       nowEl.innerHTML = '<div style="flex:1"><div class="big">' + esc(c.name) + ' ' + c.pw + ' – ' + c.bw + ' <span class="sub">bot</span></div><div class="sub">First to ' + c.games + ' · game ' + (c.played + 1) + ' · ' + esc(summary(c.settings)) +
         (c.stop ? ' · <b>Stopping after this game</b>' : '') + '</div></div>' +
-        (canStop ? '<button type="button" class="cq-btn" id="cq-stop"' + (c.stop ? ' disabled' : '') + '>' + (c.stop ? 'Stopping…' : 'Stop the set') + '</button>' : '');
+        (canStop ? '<div class="cq-actions"><button type="button" class="cq-btn" id="cq-stop"' + (c.stop ? ' disabled' : '') + '>' + (c.stop ? 'Stopping…' : 'Stop the set') + '</button>' +
+          '<button type="button" class="cq-btn" id="cq-kill">End the game now</button></div>' : '');
     }
     // the queue
     const ol = $('cq-queue'); ol.replaceChildren(); let ahead = c ? left(c) : 0;

@@ -406,6 +406,9 @@
     },
     "idle_in_waits": {
      "flip": 95
+    },
+    "idle_keeps_reserve": {
+     "flip": 90
     }
    },
    "says": [
@@ -609,7 +612,7 @@
   "reaction": {
    "label": "Reaction time",
    "show": "seconds",
-   "help": "A pause between deciding and moving, like a person's."
+   "help": "Its thinking time, and the wait before it moves. At 0 it barely thinks: most decisions run out of time."
   },
   "swap_gap": {
    "label": "Wait after a swap",

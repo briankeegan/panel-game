@@ -161,6 +161,8 @@ export class Queue {
     const all = Object.keys(this.s.insts).filter(live);
     return all.sort((a, b) => (b.length - a.length) || (b > a ? 1 : b < a ? -1 : 0))[0] || null;
   }
+  newestInst() { const now = Date.now(); return Object.keys(this.s.insts).filter((i) => now - this.s.insts[i].at < BOT_LOST_MS)
+    .sort((a, b) => (b.length - a.length) || (b > a ? 1 : b < a ? -1 : 0))[0] || null; }
   botUp() { const b = this.s.bot; return !!(b && Date.now() - b.at < BOT_LOST_MS); }
 
   // Moves everything on that time alone moves: a minute run out, the bot gone mid-set, the next turn.
@@ -332,7 +334,9 @@ export class Queue {
       // (its lobby name for them: CPU_<preset> for an unchanged built-in preset, else null -- the bot uses CPU_vs_<them>)
       nextName: s.cur ? presetName(s.cur.settings) : (s.queue[0] ? presetName(s.queue[0].settings) : null),
       seen: me.seen,                         // the last event taken: the bot drops everything up to it
-      retire: !active,                       // an older instance: finish what it is doing and leave
+      // an OLDER instance than the newest one up: finish what it is doing and leave. (Not "not the one serving": a newer run that
+      // starts mid-set waits, staged, and takes over when the set ends -- it used to be told to retire and quit.)
+      retire: inst !== this.newestInst(),
       serve: active && s.cur ? { name: s.cur.name, settings: s.cur.settings, games: s.cur.games, played: s.cur.played, pw: s.cur.pw, bw: s.cur.bw, phase: s.cur.phase, stop: !!s.cur.stop } : null,
     });
   }

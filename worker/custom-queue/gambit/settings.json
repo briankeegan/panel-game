@@ -22,7 +22,7 @@
    "max": 600,
    "step": 1,
    "default": 12,
-   "help": "Frames the bot waits after deciding before it moves (60 frames = 1 second)."
+   "help": "Frames between the board it sees and its move (60 frames = 1 second). It is also its think time: each decision must be ready by then. At 0 a decision gets about one frame to search; most run out before finding much, and it holds unless 'Waiting time: also after its think time ran out' is on. Ranmaru: 12."
   },
   {
    "key": "swap_gap",
@@ -8741,16 +8741,16 @@
    "label": "Waiting time: never loses sooner than holding",
    "type": "bool",
    "default": true,
-   "help": "A waiting-time move judged to lose sooner than holding still, or than the line it would have played, is refused. Off, this is not checked.",
+   "help": "A waiting-time move judged to lose sooner than holding still, or than the line it would have played -- or, filling a line's wait, sooner than the line alone -- is refused. Off, this is not checked.",
    "set": true
   },
   {
    "key": "idle_in_waits",
    "group": "Board",
-   "label": "Waiting time: also during timed waits",
+   "label": "Waiting time: also during waits",
    "type": "bool",
    "default": false,
-   "help": "Off, it holds while waiting to raise, or for a combo it timed for later. On, it tries waiting-time moves then too; one that is played gives up the timed combo.",
+   "help": "Off, it holds through waits. On, it tries waiting-time moves during them too: waiting to raise; a combo it timed for later (given up if a move is played); its board settling or under garbage, where zips swap only panels at rest and need room above the panels, not above the garbage; and a line in progress waiting for its next swap, where it plays one swap first (toward an eight, or a zip), kept only if the line, played with it, still makes as much (chain, combo, break) and passes the waiting-time rules (with 'never loses sooner than holding' on, lives as long). A game's log shows lineFill= when a line's wait was filled, and idleWhy= / lineWhy= why a move was turned down.",
    "set": true
   },
   {
@@ -8759,7 +8759,7 @@
    "label": "Waiting time: also after its think time ran out",
    "type": "bool",
    "default": false,
-   "help": "Off, a decision whose think time ran out holds. On, it still tries waiting-time moves, judged until the game's frame stop; in the browser bot only the search's lines are tried.",
+   "help": "Off, a decision whose think time ran out holds, and a waiting-time move whose check the deadline cuts short is dropped. On, it still tries the waiting-time moves, checking one of each built kind (a step toward an eight, the best zip, flattening) in full past the deadline, so that move can come a few frames later. At low reaction most decisions run out of time, so this is the setting that lets it fill them.",
    "set": true
   },
   {

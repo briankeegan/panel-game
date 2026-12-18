@@ -38,7 +38,7 @@ r = await hb('100', 'room', [{ type: 'game', name: 'Mako', res: 'W' }]); s = awa
 r = await post('/bot/heartbeat', { inst: '100', state: 'room', lobby: [], events: [{ seq: seq.A, type: 'game', name: 'Mako', res: 'W' }] }, K); s = await st(); ok(s.cur.played === 1, 'resent event not counted twice');
 r = await hb('100', 'room', [{ type: 'game', name: 'Mako', res: 'U' }]); s = await st(); ok(s.cur.played === 1, 'cut-short game not counted');
 // a newer instance appears mid-set: the serving one keeps it
-r = await hb('200', 'staged'); ok(r[1].retire === true && r[1].online === false, 'newer bot waits while a set is on (retire=not serving)');
+r = await hb('200', 'staged'); ok(r[1].retire === false && r[1].online === false, 'newer bot waits, staged, while a set is on (not told to retire)');
 r = await hb('100', 'room', [{ type: 'game', name: 'Mako', res: 'L' }]); s = await st(); ok(s.cur && s.cur.pw === 1 && s.cur.bw === 1, 'first to 2 at 1-1: not over');
 r = await hb('100', 'room', [{ type: 'game', name: 'Mako', res: 'D' }]); s = await st(); ok(s.cur && s.cur.played === 3, 'a draw counts for nobody');
 r = await hb('100', 'room', [{ type: 'game', name: 'Mako', res: 'L' }]); s = await st(); ok(!s.cur && s.recent[0].kind === 'done' && /won a first to 2, 2-1/.test(s.recent[0].text), 'set finished: ' + s.recent[0].text);

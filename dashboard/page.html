@@ -3868,6 +3868,10 @@ function projectPlan(G, seq, cursor) {
     if (t.name === 'cqs-play') { const p = UI().play.options.find((x) => x.key === t.value); Object.assign(V, p.set); drawSettings(); return; }
     if (t.dataset.k) { const o = BY()[t.dataset.k]; V[o.key] = o.type === 'bool' ? t.checked : fit(o, o.type === 'int' ? Number(t.value) : t.value); linked(); drawSettings(); }
   });
+  // (and after anything done in the form -- a slider dragged, a card moved, a line dragged on a board -- keep it, once it settles)
+  let keepT = 0; const keepForm = () => { clearTimeout(keepT); keepT = setTimeout(() => { if (schema) store.set('form', { s: getForm(), base }); }, 150); };
+  ['input', 'change', 'click', 'pointerup', 'keyup'].forEach((ev) => box0.addEventListener(ev, keepForm));
+  document.addEventListener('pointerup', keepForm);
   box0.addEventListener('toggle', (e) => { const d = e.target; if (!d.dataset || !d.dataset.sec) return; if (d.open) OPEN.add(d.dataset.sec); else OPEN.delete(d.dataset.sec); keepOpen(); }, true);
   box0.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return; const i = Number(b.dataset.i);

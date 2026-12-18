@@ -136,13 +136,13 @@
     },
     {
       "key": "combo_spammer",
-      "label": "Combo spammer",
-      "help": "Combos only: any of 4 or more, thrown as soon as they are made. No opening chain, and no chains under garbage.",
+      "label": "Combo master",
+      "help": "Combos only: an 8 or bigger first, else exactly 5, else exactly 6, thrown as soon as made. No opening chain, no chains under garbage.",
       "settings": {
         "mode": "finish them",
-        "finish_aim_1": "combo>=4",
-        "finish_aim_2": "none",
-        "finish_aim_3": "none",
+        "finish_aim_1": "combo>=8",
+        "finish_aim_2": "combo==5",
+        "finish_aim_3": "combo==6",
         "finish_aim_4": "none",
         "finish_aim_5": "none",
         "finish_aim_6": "none",

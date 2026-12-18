@@ -3987,9 +3987,11 @@ function projectPlan(G, seq, cursor) {
   function openingSettings() { let d = store.get('default', 'b:ranmaru'); if (d === 'Ranmaru') d = 'b:ranmaru'; if (!d.includes(':')) d = 'm:' + d; const p = allPresets().find((x) => pid(x) === d); base = p ? pid(p) : 'b:ranmaru'; return p ? p.settings : {}; }
   async function loadSchema() {
     try { const r = await fetch(Q + '/api/settings', { cache: 'no-store' }); if (!r.ok) throw new Error(r.status); const j = await r.json();
+      // (data newer than this page -- the queue deployed first -- fills what it can: missing parts of ui.json get empty defaults)
+      j.ui = Object.assign({ words: {}, play: { label: 'Play style', options: [] }, basic: [], dials: [], sections: [], styles: {}, groupTo: {} }, j.ui || {});
       const keep = schema ? getForm() : null; schema = j; schema._by = null; setForm(keep || openingSettings());
       const e = myEntry(); if (e) { setForm(e.settings); loadedFor = e.name.toLowerCase(); }
-    } catch (err) { $('cq-settings').innerHTML = '<p class="gs-note">The settings did not load. They load again on their own.</p>'; schema = null; }
+    } catch (err) { console.error('settings:', err); $('cq-settings').innerHTML = '<p class="gs-note">The settings did not load. Trying again…</p>'; schema = null; setTimeout(() => { if (!schema && !loadingSchema) { loadingSchema = true; loadSchema().finally(() => { loadingSchema = false; }); } }, 5000); }
   }
   $('cq-plays-go').addEventListener('click', (e) => { e.preventDefault(); HP.open = true; HP.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   window.__cqSum = (st) => schema ? summary(st) : null;

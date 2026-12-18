@@ -849,6 +849,10 @@ html.set-custom .gs-nav a[href="#sec-opp"], html.set-custom .gs-nav a[href="#sec
 .cq-around.on .cq-dot { background: var(--set-accent, #0f8a7e); box-shadow: 0 0 0 3px color-mix(in srgb, var(--set-accent, #0f8a7e) 25%, transparent); }
 tr.gs-flash > td { animation: gsflash 2.4s ease-out; }
 @keyframes gsflash { 0%, 30% { background: color-mix(in srgb, var(--set-accent, #0f8a7e) 22%, transparent); } 100% { background: transparent; } }
+.cq-use + span { margin-left: 8px; }
+.cq-flash { animation: cqflash 1.8s ease-out; }
+@keyframes cqflash { 0%, 35% { box-shadow: 0 0 0 3px var(--set-accent); background: color-mix(in srgb, var(--set-accent) 10%, transparent); } 100% { box-shadow: 0 0 0 0 transparent; } }
+@media (prefers-reduced-motion: reduce) { .cq-flash, tr.gs-flash > td { animation: none; } }
 .cq-use { font: inherit; font-size: 12px; padding: 3px 8px; border-radius: 7px; border: 1px solid var(--color-border-line); background: transparent; color: var(--color-fg); cursor: pointer; }
 
 </style>
@@ -1484,8 +1488,9 @@ tr.gs-flash > td { animation: gsflash 2.4s ease-out; }
       // THE CUSTOM PAGE: each game's settings (first to N, then the settings list) instead of the levels, and a button that puts them in the queue's form
       const CUSTOM = document.documentElement.classList.contains('set-custom');
       const csTxt = (g) => [g.ft ? 'FT' + g.ft : '', g.cs ? ((window.__cqSum && window.__cqSum(g.cs)) || Object.entries(g.cs).map(([k, v]) => k[0].toUpperCase() + k.slice(1) + ' ' + v).join(' · ')) : ''].filter(Boolean).join(' · ') || '—';
-      const useBtn = (cell, cs) => { if (!cs || !window.__cqUse) return; const u = document.createElement('button'); u.type = 'button'; u.className = 'cq-use'; u.textContent = 'Use settings'; u.title = 'Put these settings in the queue form';
-        u.style.marginLeft = '8px'; u.addEventListener('click', (e) => { e.stopPropagation(); window.__cqUse(cs); }); cell.appendChild(u); };
+      const useBtn = (cell, cs) => { if (!cs || !window.__cqUse) return; const u = document.createElement('button'); u.type = 'button'; u.className = 'cq-use'; u.textContent = 'Use these'; u.title = 'Put these settings in the queue form, to play with them';
+        u.addEventListener('click', (e) => { e.stopPropagation(); window.__cqUse(cs); u.textContent = 'Copied ✓'; setTimeout(() => { u.textContent = 'Use these'; }, 2000); });
+        const t = document.createElement('span'); t.textContent = cell.textContent; cell.replaceChildren(u, t); };
       // each heading sorts the rows by its column: a click sorts (biggest / newest / A first for names), a second click flips it
       const hr = tbl.createTHead().insertRow(); [['When', '', '', 'when'], ['Result', '', '', 'res'], ['Opponent', '', '', 'opp'], [CUSTOM ? 'Settings' : 'Levels', '', '', 'lv'], ['Mode', '', '', 'mode'], ['Length', 'n', '', 'len'], ['Garbage', 'n hide-s', 'How many rows high the garbage thrown at Ranmaru stacks (hover a game for chains and combos)', 'garb'], ['Version', 'hide-s', '', 'ver'], ['', 'n']].forEach(([h, c, ti, k]) => {
         const th = document.createElement('th'); th.className = c; if (ti) th.title = ti; hr.appendChild(th);
@@ -1601,6 +1606,8 @@ tr.gs-flash > td { animation: gsflash 2.4s ease-out; }
       if (groupPlayers) (recentMore ? topPlayers : topPlayers.slice(0, 10)).forEach(playerRow);
       else if (groupSets) (recentMore ? topSets : topSets.slice(0, 10)).forEach((set) => setRows(set, false, true));
       else recent.forEach((g) => gameRow(g));
+      // (the custom page: the settings column right after When, so "Use these" is near the left)
+      if (CUSTOM) { const nh = tbl.rows[0].cells.length; [...tbl.rows].forEach((r) => { if (r.cells.length === nh) r.insertBefore(r.cells[3], r.cells[1]); }); }
       const wrap = document.createElement('div'); wrap.className = recentMore ? 'gs-scroll gs-latest-box' : 'gs-scroll'; wrap.appendChild(tbl); fm.appendChild(wrap);
       const total = groupPlayers ? players.length : groupSets ? sets.length : recentAll.length, unit = groupPlayers ? (total === 1 ? ' player' : ' players') : groupSets ? (total === 1 ? ' set' : ' sets') : '';
       if (total > 10) { const m = document.createElement('button'); m.type = 'button'; m.className = 'gs-more'; m.textContent = recentMore ? 'Show fewer' : 'Show all (' + total + unit + ')'; m.addEventListener('click', () => { recentMore = !recentMore; render(); }); fm.appendChild(m); }
@@ -3522,7 +3529,9 @@ function projectPlan(G, seq, cursor) {
 
   let dirtyT = 0; function dirty() { clearTimeout(dirtyT); dirtyT = setTimeout(drawPresets, 120); }
   window.__cqSum = (st) => schema ? summary(st) : null;
-  window.__cqUse = (st) => { if (!schema) return; setForm(st || {}); drawPresets(); say('Settings from that game are in the form: join with them, or save them as a preset.', 'ok'); $('sec-queue').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  // "Use settings" in the games table: the settings go into the form, and the form comes into view, flashing, so it is plain what changed
+  window.__cqUse = (st) => { if (!schema) return; setForm(st || {}); drawPresets(); say('Settings from that game are in the form: join with them, or save them as a preset.', 'ok');
+    const box = $('cq-settings').closest('fieldset'); box.scrollIntoView({ behavior: 'smooth', block: 'center' }); box.classList.remove('cq-flash'); void box.offsetWidth; box.classList.add('cq-flash'); };
 
   // ---------- messages, the form's own fields
   function say(t, kind) { const m = $('cq-msg'); m.textContent = t || ''; m.className = 'cq-msg' + (kind ? ' ' + kind : ''); }
@@ -3575,7 +3584,7 @@ function projectPlan(G, seq, cursor) {
     const now = Date.now(), skew = now - readAt, me = myName();
     // the bot
     const pill = $('cq-bot'), busy = !!(S.cur || S.queue.length);
-    const bs = S.bot === 'offline' || S.bot === 'staged' ? (busy ? 'Coming into the lobby…' : 'Not in the lobby: nobody queued') : S.bot === 'lobby' ? 'In the lobby' + (S.botName ? ' as ' + S.botName : '') : 'Playing';
+    const bs = S.bot === 'offline' || S.bot === 'staged' ? (busy ? 'On its way to the lobby…' : 'Resting until someone joins') : S.bot === 'lobby' ? 'In the lobby' + (S.botName ? ' as ' + S.botName : '') : 'Playing' + (S.cur ? ' ' + S.cur.name : '');
     pill.textContent = failed > 2 ? 'Queue unavailable' : bs; pill.className = 'cq-pill' + (S.bot === 'lobby' ? ' on' : S.bot === 'room' || S.bot === 'playing' ? ' on busy' : '');
     // now
     const nowEl = $('cq-now'), c = S.cur; nowEl.className = 'cq-now';
@@ -3611,7 +3620,7 @@ function projectPlan(G, seq, cursor) {
     const ul = $('cq-recent'); ul.replaceChildren();
     if (!S.recent.length) { const li = document.createElement('li'); li.className = 'cq-empty'; li.textContent = 'Nothing yet.'; ul.append(li); }
     S.recent.slice(0, 8).forEach((r) => { const li = document.createElement('li');
-      const txt = r.kind === 'removed' ? r.name + ' was taken off the queue (someone pressed ✕)' : r.text;
+      const txt = r.kind === 'removed' ? r.name + ' left the queue' : r.text;
       // (a set that was played links to its games below: that player's games, the set opened -- and the address can be shared)
       const body = (r.kind === 'done' || r.kind === 'left') && r.name ? '<a href="' + setLink(r.name, r.t) + '" title="See this set\'s games">' + esc(txt) + '</a>' : esc(txt);
       li.innerHTML = '<span aria-hidden="true">' + (ICON[r.kind] || '•') + '</span><span>' + body + '</span><time>' + ago(r.t) + '</time>'; ul.append(li); });

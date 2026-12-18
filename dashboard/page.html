@@ -830,11 +830,28 @@ html.set-custom .gs-nav a[href="#sec-opp"], html.set-custom .gs-nav a[href="#sec
 .cqs-sec > summary::-webkit-details-marker { display: none; }
 .cqs-sec > summary::before { content: ''; flex: none; width: 7px; height: 7px; border-right: 2px solid var(--color-fg-muted); border-bottom: 2px solid var(--color-fg-muted); transform: rotate(-45deg); transition: transform .15s; }
 .cqs-sec[open] > summary::before { transform: rotate(45deg); }
-.cqs-sec > summary b { font-size: 14.5px; } .cqs-sec > summary span { color: var(--color-fg-muted); font-size: 12.5px; flex: 1; min-width: 0; }
+.cqs-sec > summary b { font-size: 14.5px; color: var(--color-fg); } .cqs-sec > summary .cqs-st > span { color: var(--color-fg-muted); font-size: 12.5px; min-width: 0; }
 .cqs-n { font-style: normal; font-size: 12px; color: #c0731a; white-space: nowrap; }
 .cqs-body { padding: 2px 14px 14px; display: flex; flex-direction: column; gap: 14px; }
-.cqs-sec.sub { margin-top: 6px; } .cqs-sec.xp > summary span { color: #c0731a; }
+.cqs-sec.sub { margin-top: 6px; } .cqs-sec.xp > summary .cqs-st > span { color: #c0731a; }
 .cqs-sec.more { border-style: dashed; } .cqs-sec.more > .cqs-body { padding-top: 0; }
+/* Advanced: groups, the jump row, and each section's Ranmaru's / Custom switch */
+.cqs-grp { margin: 18px 2px 2px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--color-fg-muted); font-weight: 650; }
+.cqs-jumps { display: grid; gap: 6px; margin: 4px 0 6px; padding: 10px 12px; border-radius: 10px; background: color-mix(in srgb, var(--set-accent) 6%, transparent); }
+.cqs-jg { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; } .cqs-jg > b { flex: none; width: 100%; font-size: 12px; color: var(--color-fg-muted); font-weight: 600; }
+.cqs-jg > span { display: flex; flex-wrap: wrap; gap: 6px; }
+.cqs-jumps button { font: inherit; font-size: 12.5px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--color-border-line); background: var(--color-panel); color: var(--color-fg); cursor: pointer; min-height: 30px; }
+.cqs-jumps button.on { border-color: var(--set-accent); color: var(--set-accent); font-weight: 600; }
+.cqs-jumps button.on::before { content: '●'; font-size: 8px; margin-right: 5px; vertical-align: 2px; }
+.cqs-sec > summary .cqs-st { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.cqs-sec > summary .cqs-st > span { flex: none; }
+.cqs-cust { flex: none; display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; padding: 4px 0 4px 6px; cursor: pointer; font: inherit; font-size: 12.5px; }
+.cqs-cust i { width: 30px; height: 18px; border-radius: 999px; background: color-mix(in srgb, var(--color-fg) 22%, transparent); position: relative; transition: background .15s; }
+.cqs-cust i::after { content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: left .15s; }
+.cqs-cust.on i { background: var(--set-accent); } .cqs-cust.on i::after { left: 14px; }
+.cqs-sec > summary .cqs-cust span { color: var(--color-fg-muted); width: 62px; text-align: left; } .cqs-sec > summary .cqs-cust.on span { color: var(--set-accent); font-weight: 600; }
+.cqs-sec.ranm .cqs-secb { opacity: .55; }
+.cqs-rm { margin: 0 0 8px; font-size: 12.5px; color: var(--color-fg-muted); }
 .cqs-sec.mini { border: 0; background: none; margin: 0; } .cqs-sec.mini > summary { min-height: 34px; padding: 4px 0; } .cqs-sec.mini > summary b { font-size: 13px; color: var(--set-accent); } .cqs-sec.mini > .cqs-body { padding: 6px 0 0; }
 .cqs-warn { margin: 0; font-size: 12.5px; color: #c0731a; }
 .cqs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 14px 22px; }
@@ -3548,6 +3565,7 @@ function projectPlan(G, seq, cursor) {
   const HP = $('sec-howplays'); if (HP) HP.hidden = false; if ($('sec-about')) $('sec-about').hidden = false;
   let V = {};                 // every setting's value now
   const OPEN = new Set(store.get('open', ['basic']));   // which sections are open (kept in this browser)
+  const CUSTOM = new Set(store.get('custom', []));     // Advanced sections switched to Custom (kept in this browser)
   const keepOpen = () => store.set('open', [...OPEN]);
   // (the cards' own parts -- How it works, You, How it plays, Queue, Recent -- remember being closed too)
   const SHUT = new Set(store.get('shut', []));
@@ -3655,7 +3673,7 @@ function projectPlan(G, seq, cursor) {
     return `<div class="cqs-f${ch ? ' ch' : ''}${opts && opts.wide ? ' wide' : ''}" data-f="${k}"><button type="button" class="cqs-dot" data-reset="${k}" title="Changed. Tap to put back Ranmaru's: ${esa(valTxt(o, o.default))}" aria-label="Put ${esa(plainLabel(o))} back to Ranmaru's"></button>
       <div class="cqs-lab"><label for="${id}">${esc(plainLabel(o))}</label><span class="cqs-was">${esc(was)}</span></div>${ctl}${help ? `<small class="cqs-h">${esc(help)}</small>` : ''}</div>`;
   }
-  const secH = (key, title, sub, body, cls) => `<details class="cqs-sec${cls ? ' ' + cls : ''}" data-sec="${key}" ${OPEN.has(key) ? 'open' : ''}><summary><b>${esc(title)}</b><span>${esc(sub || '')}</span><em class="cqs-n" data-n="${key}"></em></summary><div class="cqs-body">${body}</div></details>`;
+  const secH = (key, title, sub, body, cls, ctl) => `<details class="cqs-sec${cls ? ' ' + cls : ''}" data-sec="${key}" ${OPEN.has(key) ? 'open' : ''}><summary><span class="cqs-st"><b>${esc(title)}</b><span>${esc(sub || '')}</span></span><em class="cqs-n" data-n="${key}"></em>${ctl || ''}</summary><div class="cqs-body">${body}</div></details>`;
   const styleOf = (name) => (UI().styles || {})[name] || { label: name, prefix: String(name).replace(/\s/g, ''), color: '#888' };
   // the play style: one of ui.play's options when the settings are exactly its, else none (set in Expert)
   // (Mix it up is Mix it up at any timing: its two times are set on the picture)
@@ -3762,26 +3780,45 @@ function projectPlan(G, seq, cursor) {
     set$().forEach((o) => { if (P.has(o.key)) return; const sk = to[o.group] || 'thinking'; (by[sk] = by[sk] || []).push(o.key); });
     return by;
   }
+  // EACH ADVANCED SECTION IS RANMARU'S OR CUSTOM. Ranmaru's: its settings show Ranmaru's values, greyed (nothing moves on the page);
+  // Custom: they can be changed. A section with a change in it is Custom; switching it back to Ranmaru's puts its settings back.
+  const PICTURE_KEYS = { timing: ['actions', 'reaction', 'swap_gap', 'calm_pause', 'calm_jitter'], ownstack: ['raise_low', 'raise_to'],
+    yourstack: ['switch_min', 'switch_max', 'fill_free_rows', ...[1, 2, 3, 4].flatMap((n) => ['band_' + n + '_style', 'band_' + n + '_from'])] };
+  const aimKeys = (pre) => [...[1, 2, 3, 4, 5, 6].map((n) => pre + '_aim_' + n), pre + '_fire_by'];
+  const SECKEYS = {};   // section -> its settings (filled as the sections are drawn)
+  const secChanged = (key) => (SECKEYS[key] || []).filter((k) => BY()[k] && changed(k));
+  const isCustom = (key) => CUSTOM.has(key) || secChanged(key).length > 0;
   function advancedHtml() {
-    const ui = UI(), X = extraKeys(), inUse = stylesInUse().map((st) => styleOf(st).prefix);
-    const block = (key, label, help, body, keys, more, warn) => {
+    const ui = UI(), X = extraKeys(), inUse = stylesInUse().map((st) => styleOf(st).prefix), jumps = []; let grp = '', lastGrp = '';
+    const block = (key, label, help, body, keys, more, warn, extra) => {
       const ks = keys.filter((k) => BY()[k]), mk = more.filter((k) => BY()[k]);
       if (!body && !ks.length && !mk.length) return '';
+      SECKEYS[key] = [...new Set([...ks, ...mk, ...(extra || [])])].filter((k) => BY()[k]);
+      const cu = isCustom(key); jumps.push({ key, label, cu, group: grp });
       let b = (warn ? `<p class="cqs-warn">${esc(warn)}</p>` : '') + body;
       // (one level only: a section, opened, shows all of its settings -- the main ones first)
       if (ks.length || mk.length) b += `<div class="cqs-grid">${[...ks, ...mk].map((k) => fieldHtml(BY()[k])).join('')}</div>`;
-      return secH(key, label, help, b);
+      const sw = `<button type="button" class="cqs-cust${cu ? ' on' : ''}" data-custom="${esa(key)}" aria-pressed="${cu}" title="${cu ? 'Custom: tap to put this section back to Ranmaru\'s' : 'Ranmaru\'s: tap to change this section'}"><i aria-hidden="true"></i><span>${cu ? 'Custom' : 'Ranmaru\'s'}</span></button>`;
+      return secH(key, label, help, (cu ? '' : `<p class="cqs-rm">Ranmaru's settings. Switch to <b>Custom</b> to change them.</p>`) + `<div class="cqs-secb"${cu ? '' : ' inert'}>${b}</div>`, cu ? 'custom' : 'ranm', sw);
     };
-    return (ui.sections || []).filter((s) => !s.when || Object.keys(s.when).every((k) => V[k] === s.when[k])).map((s) => {
+    // (the sections in a few plain groups -- Moving, Attacking, Defending, Habits -- each a heading, not a folder: still one level)
+    const html = (ui.sections || []).filter((s) => !s.when || Object.keys(s.when).every((k) => V[k] === s.when[k])).map((s) => {
+      grp = s.group || ''; const head = grp && grp !== lastGrp ? `<h4 class="cqs-grp">${esc(grp)}</h4>` : ''; lastGrp = grp || lastGrp;
+      return head + secOf(s); }).join('');
+    function secOf(s) {
       if (s.picture === 'attacks') return stylesInUse().map((st) => { const y = styleOf(st); if (!BY()[y.prefix + '_aim_1']) return '';
-        return block('atk:' + y.prefix, s.label + ': ' + y.label, y.help || '', attacksHtml(y.prefix, 'Tries these, in order', ''), [], X['atk:' + y.prefix] || []); }).join('');
+        return block('atk:' + y.prefix, s.label + ': ' + y.label, y.help || '', attacksHtml(y.prefix, 'Tries these, in order', ''), [], X['atk:' + y.prefix] || [], null, aimKeys(y.prefix)); }).join('');
       let body = '';
       if (s.picture === 'timing') body += timingHtml();
       if (s.picture === 'yourstack') body += yourStackHtml();
       if (s.picture === 'ownstack') body += ownStackHtml();
       (s.attacks || []).forEach((pre) => { body += attacksHtml(pre, 'Tries these, in order', ''); });
-      return block(s.key, s.label, s.help, body, s.keys || [], [...(s.more || []), ...(X[s.key] || [])], s.warn);
-    }).join('');
+      return block(s.key, s.label, s.help, body, s.keys || [], [...(s.more || []), ...(X[s.key] || [])], s.warn, [...(PICTURE_KEYS[s.picture] || []), ...(s.attacks || []).flatMap(aimKeys)]);
+    }
+    // (a row of every section at the top: tap one to open it and go there; a dot marks the ones you made custom)
+    const groups = []; jumps.forEach((j) => { const g = groups.find((x) => x.name === j.group) || (groups.push({ name: j.group, js: [] }), groups[groups.length - 1]); g.js.push(j); });
+    const jump = `<nav class="cqs-jumps" aria-label="Go to a section">${groups.map((g) => `<div class="cqs-jg">${g.name ? `<b>${esc(g.name)}</b>` : ''}<span>${g.js.map((j) => `<button type="button" data-jump="${esa(j.key)}"${j.cu ? ' class="on" title="Custom"' : ''}>${esc(j.label.replace(/^Attacks: /, ''))}</button>`).join('')}</span></div>`).join('')}</nav>`;
+    return jump + html;
   }
   function expertHtml() { return ''; }
   function presetsHtml() {
@@ -3883,6 +3920,14 @@ function projectPlan(G, seq, cursor) {
   box0.addEventListener('toggle', (e) => { const d = e.target; if (!d.dataset || !d.dataset.sec) return; if (d.open) OPEN.add(d.dataset.sec); else OPEN.delete(d.dataset.sec); keepOpen(); }, true);
   box0.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return; const i = Number(b.dataset.i);
+    if (b.dataset.custom) { e.preventDefault(); const k = b.dataset.custom;   // (a button in a section's heading: no open/close)
+      if (isCustom(k)) { const ch = secChanged(k);
+        if (ch.length && !confirm('Put ' + (ch.length === 1 ? 'this setting' : 'these ' + ch.length + ' settings') + ' back to Ranmaru\'s?\n\n' + ch.map((x) => plainLabel(BY()[x])).join('\n'))) return;
+        ch.forEach((x) => { V[x] = BY()[x].default; }); CUSTOM.delete(k); }
+      else { CUSTOM.add(k); OPEN.add(k); OPEN.add('more'); keepOpen(); }
+      store.set('custom', [...CUSTOM]); drawSettings(); return; }
+    if (b.dataset.jump) { const k = b.dataset.jump; OPEN.add(k); keepOpen(); const d = box0.querySelector('details[data-sec="' + k + '"]');
+      if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); } return; }
     if (b.dataset.reset) { V[b.dataset.reset] = BY()[b.dataset.reset].default; drawSettings(); return; }
     if (b.dataset.openpre) { const d = presetDialog(); try { d.showModal(); } catch (x) { d.setAttribute('open', ''); } const on = d.querySelector('.cqs-pre.on'); if (on) on.scrollIntoView({ block: 'nearest' }); return; }
     if (b.dataset.pact) { presetAct(b.dataset.pact); return; }

@@ -514,7 +514,8 @@
    "more": [
     "swap_gap",
     "calm_jitter"
-   ]
+   ],
+   "group": "Moving"
   },
   {
    "key": "spare",
@@ -536,7 +537,15 @@
     "idle_no_sooner_loss",
     "idle_in_waits",
     "idle_after_think"
-   ]
+   ],
+   "group": "Moving"
+  },
+  {
+   "key": "thinking",
+   "label": "Planning",
+   "help": "How hard it thinks",
+   "warn": "Hard to predict. Can make it lag and play worse.",
+   "group": "Moving"
   },
   {
    "key": "switch",
@@ -546,13 +555,29 @@
     "mode": "auto"
    },
    "picture": "yourstack",
-   "keys": []
+   "keys": [],
+   "group": "Attacking"
   },
   {
    "key": "attacks",
    "label": "Attacks",
    "help": "In order",
-   "picture": "attacks"
+   "picture": "attacks",
+   "group": "Attacking"
+  },
+  {
+   "key": "opener",
+   "label": "Opening attack",
+   "help": "Its first attack each game",
+   "keys": [
+    "opener_on",
+    "opener_ends_sum"
+   ],
+   "attacks": [
+    "opener"
+   ],
+   "more": [],
+   "group": "Attacking"
   },
   {
    "key": "build",
@@ -562,7 +587,8 @@
    "keys": [
     "opening_raise"
    ],
-   "more": []
+   "more": [],
+   "group": "Attacking"
   },
   {
    "key": "defense",
@@ -589,7 +615,8 @@
     "saving_until",
     "full_board",
     "opener_pause"
-   ]
+   ],
+   "group": "Defending"
   },
   {
    "key": "defrules",
@@ -609,31 +636,14 @@
     "def_window_before_top",
     "def_wait_for_landing"
    ],
-   "more": []
-  },
-  {
-   "key": "opener",
-   "label": "Opening attack",
-   "help": "Its first attack each game",
-   "keys": [
-    "opener_on",
-    "opener_ends_sum"
-   ],
-   "attacks": [
-    "opener"
-   ],
-   "more": []
-  },
-  {
-   "key": "thinking",
-   "label": "Planning",
-   "help": "How hard it thinks",
-   "warn": "Hard to predict. Can make it lag and play worse."
+   "more": [],
+   "group": "Defending"
   },
   {
    "key": "threes",
    "label": "Habits",
-   "help": "Swapping back, wasted moves, sticking with a plan"
+   "help": "Swapping back, wasted moves, sticking with a plan",
+   "group": "Habits"
   }
  ],
  "words": {

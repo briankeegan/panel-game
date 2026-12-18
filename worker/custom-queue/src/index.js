@@ -28,22 +28,26 @@ function useSchema() {
   VERSION = h.toString(36); SCHEMA = { version: VERSION, settings: LIST, presets: PRESETS, ui: UI }; SCHEMA_BODY = JSON.stringify(SCHEMA);
 }
 useSchema();
-// THE PRESETS LIVE IN GITHUB: worker/custom-queue/presets.json on bramp/multi-player is read again every minute, so a preset changed
-// there is live without a deploy (the copy built in is only the start). A preset that does not fit the settings keeps only what
-// fits; if GitHub cannot be read, the last presets read stay.
+// THE PRESETS LIVE IN GITHUB: worker/custom-queue/presets.json on bramp/multi-player. Only the queue (the one Durable Object) reads
+// it, once a minute, and keeps the last good read in its storage, so every request gets the same presets (Cloudflare runs many
+// copies of the stateless part; some could not read GitHub and served the presets built in at deploy). A preset that does not fit
+// the settings keeps only what fits. /api/settings says where its presets came from (presetsFrom).
 const PRESETS_URL = 'https://raw.githubusercontent.com/briankeegan/panel-game/bramp/multi-player/worker/custom-queue/presets.json';
-let presetsAt = 0, presetsP = null;
-async function freshPresets() {
+let presetsAt = 0, presetsP = null, presetsFrom = 'built in at deploy', presetsLoaded = false;
+const usePresets = (list) => { if (JSON.stringify(list) !== JSON.stringify(PRESETS)) { PRESETS = list; useSchema(); } };
+async function freshPresets(storage) {
+  if (!presetsLoaded) { presetsLoaded = true; try { const k = await storage.get('presets'); if (k && Array.isArray(k.list) && k.list.length) { usePresets(k.list); presetsFrom = k.from; } } catch (e) {} }
   if (Date.now() - presetsAt < 60_000) return;
   if (!presetsP) presetsP = (async () => {
     try {
-      const r = await fetch(PRESETS_URL + '?t=' + Math.floor(Date.now() / 60_000), { cf: { cacheTtl: 30 } });
+      const r = await fetch(PRESETS_URL + '?t=' + Date.now(), { headers: { 'cache-control': 'no-cache' } });
       if (!r.ok) throw new Error('HTTP ' + r.status);
       const j = await r.json(); if (!j || !Array.isArray(j.presets) || !j.presets.length) throw new Error('no presets');
       const list = j.presets.filter((q) => q && typeof q.key === 'string' && typeof q.label === 'string')
         .map((q) => ({ ...q, settings: settingsSafe(q.settings) }));
-      if (JSON.stringify(list) !== JSON.stringify(PRESETS)) { PRESETS = list; useSchema(); }
-    } catch (e) { /* keep the presets we have */ }
+      usePresets(list); presetsFrom = 'GitHub, read ' + new Date().toISOString();
+      await storage.put('presets', { list, from: presetsFrom });
+    } catch (e) { presetsFrom = presetsFrom.replace(/ \(last read failed.*$/, '') + ' (last read failed: ' + String(e && e.message || e).slice(0, 80) + ')'; }
     presetsAt = Date.now(); presetsP = null;
   })();
   await presetsP;
@@ -126,10 +130,6 @@ export default {
   async fetch(req, env) {
     if (req.method === 'OPTIONS') return new Response(null, { headers: {
       'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, POST', 'access-control-allow-headers': 'content-type, x-key' } });
-    if (new URL(req.url).pathname === '/api/settings' && req.method === 'GET') {
-      await freshPresets();
-      return new Response(SCHEMA_BODY, { headers: { 'content-type': 'application/json', 'access-control-allow-origin': '*', 'cache-control': 'public, max-age=60', etag: '"' + VERSION + '"' } });
-    }
     try {
       const id = env.QUEUE.idFromName('custom');
       return await env.QUEUE.get(id).fetch(req);
@@ -221,11 +221,11 @@ export class Queue {
 
   async fetch(req) {
     const url = new URL(req.url), p = url.pathname;
-    try { await freshPresets(); await this.load(); this.tick(); } catch (e) { return json({ error: 'state: ' + String(e && e.stack || e).slice(0, 500) }, 500); }
+    try { await freshPresets(this.ctx.storage); await this.load(); this.tick(); } catch (e) { return json({ error: 'state: ' + String(e && e.stack || e).slice(0, 500) }, 500); }
     let out;
     try {
       if (p === '/api/state' && req.method === 'GET') out = json(this.view());
-      else if (p === '/api/settings' && req.method === 'GET') out = json(SCHEMA);
+      else if (p === '/api/settings' && req.method === 'GET') out = json({ ...SCHEMA, presetsFrom });
       else if (p.startsWith('/api/') && req.method === 'POST') out = await this.page(p, req);
       else if (p.startsWith('/bot/') && req.method === 'POST') out = await this.botCall(p, req);
       else out = json({ error: 'not found' }, 404);

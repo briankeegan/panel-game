@@ -1,10 +1,4 @@
-run 50415641793, as of 2026-12-19T00:28:28Z
-lobby now: {"players":[["Azyyy","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_Overkill","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["brampTouchScrn","spectating"],["z26_plat","p
-lobby now: {"players":[["Azyyy","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_Overkill","character select"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["brampTouchScrn","spectatin
-lobby now: {"players":[["Azyyy","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_Overkill","character select"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["brampTouchScrn","lobby"],[
-lobby now: {"players":[["Azyyy","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_Overkill","character select"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["z26_plat","playing"]],"roo
-lobby now: {"players":[["Azyyy","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_Overkill","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["z26_plat","playing"]],"rooms":[{"names":["CPU_JB
-lobby now: {"players":[["Azyyy","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["z26_plat","playing"]],"rooms":[{"names":["CPU_JB_Master","z26_plat"],"win
+run 50415641793, as of 2026-12-19T00:30:33Z
 lobby now: {"players":[["Azyyy","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","character select"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["z26_plat","character select"]],"rooms":[{"names":["CPU_JB_Master
 lobby now: {"players":[["Azyyy","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["z26_plat","playing"]],"rooms":[{"names":["CPU_JB_Master","z26_plat"],"win
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["z26_plat","playing"]],"rooms":[{"names":["CPU_JB_Master","z26_plat"],"wins":[4,2],"state":"
@@ -149,6 +143,12 @@ match against id: 12228
 match over — bot unfinished (pace: worst 0.27 frames off schedule); waiting for a rematch
 memory after match: rss 7047000 kB, threads 9, lua 41581 kB
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["z26_plat","playing"]],"rooms":[{"names":["CPU_JB_Master","z26_plat"],"wins":[7,3],"state":"
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["lobby_bot","lobby"],["z26_plat","playing"]],"rooms":[{"names":["CPU_JB_Master","z26_plat"],
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["z26_plat","playing"]],"rooms":[{"names":["CPU_JB_Master","z26_plat"],"wins":[7,3],"state":"
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","character select"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["z26_plat","character select"]],"rooms":[{"names":["CPU_JB_Master","z26_plat"],"win
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["z26_plat","playing"]],"rooms":[{"names":["CPU_JB_Master","z26_plat"],"wins":[7,4],"state":"
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","character select"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["z26_plat","character select"]],"rooms":[{"names":["CPU_JB_Master","z26_plat"],"win
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["z26_plat","playing"]],"rooms":[{"names":["CPU_JB_Master","z26_plat"],"wins":[7,5],"state":"
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1797639111,"at":1797639111,"others":null}
 live: {"state":"playing","opp":"CPU_vs_CPU_BRAMP","since":1797639306,"at":1797639306,"others":{"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","character select"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],[
@@ -171,3 +171,8 @@ live: {"state":"lobby","opp":null,"since":1797640085,"at":1797640085,"others":{"
 [publish]  ! [rejected]        33fb22a50e48308bc8bbacacbba09623e2eaba59 -> stats-data (stale info)
 [publish] error: failed to push some refs to 'https://github.com/briankeegan/panel-game'
 [publish] push failed (attempt 1)
+[publish] run 50415641793: 1 games added (GM, 7615da6d, 2 new replays)
+[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
+[publish] privacy (custom): every game is already checked
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 2)

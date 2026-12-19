@@ -632,7 +632,7 @@
   {
    "key": "threes",
    "label": "Habits",
-   "help": "Swapping back, wasted moves, sticking with a plan",
+   "help": "Human-like quirks",
    "group": "Habits"
   }
  ],
@@ -1174,5 +1174,11 @@
   "Survival": "defense",
   "Defense": "defense",
   "Threes": "threes"
+ },
+ "groups": {
+  "Moving": "How fast it moves and when it rests",
+  "Attacking": "What it goes for, and when",
+  "Defending": "How it stays alive",
+  "Habits": "Human-like quirks"
  }
 }

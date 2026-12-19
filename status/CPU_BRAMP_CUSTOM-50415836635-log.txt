@@ -1,13 +1,4 @@
-run 50415836635, as of 2026-12-19T01:25:57Z
-garbage landed: our stopWatch 17519 clock 17707, transits in flight before this frame {17519}, opponent copy 6 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 17780 clock 17968, transits in flight before this frame {}, opponent copy 6 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 18033 clock 18221, transits in flight before this frame {}, opponent copy 6 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 18199 clock 18387, transits in flight before this frame {18199}, opponent copy 6 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 18637 clock 18825, transits in flight before this frame {}, opponent copy 6 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 19326 clock 19514, transits in flight before this frame {}, opponent copy 6 frames behind, rollbacks so far 0
-opponent topped out: clock 19590 stopWatch 19402 stop 40 pre-stop 96 shake 64 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 19620 stopWatch 19432 stop 40 pre-stop 66 shake 34 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 19650 stopWatch 19462 stop 40 pre-stop 36 shake 4 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+run 50415836635, as of 2026-12-19T01:28:01Z
 opponent topped out: clock 19680 stopWatch 19492 stop 40 pre-stop 6 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=260002
 opponent topped out: clock 19710 stopWatch 19522 stop 16 pre-stop 0 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=200000
 opponent topped out: clock 19740 stopWatch 19552 stop 15 pre-stop 30 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=200000
@@ -149,6 +140,15 @@ set over: the room is closed, back in the lobby
 custom: the set is over: a fresh process for the next one
 custom: the queue is empty: logging out
 custom: staged (logged out) until someone is in the queue
+custom: LAZGamer is queued: their settings {"attack_first_margin":1000,"opener_pause":0,"level":11,"attack_over_living":10,"attack_over_holding":true,"def_no_stall_under":false,"def_keep_next_break":false,"def_keep_window":false,"def_keep_window_under":false,"saves_pct":0,"def_window_before_top":fal
+lobby now: {"players":[["CPU_BRAMP_GM","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["LAZGamer","playing"],["Skimp","playing"],["Spyda1221","playing
+lobby now: {"players":[["CPU_BRAMP_GM","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","character select"],["LAZGamer","playing"],["Skimp","playing"],["Spyda122
+
+=== Bot 'CPU_Reckless' (gambit, L10, cursor 4/12, unranked) is idle in the lobby on panelattack.com:49569 ===
+    Open your client, CHALLENGE 'CPU_Reckless' in the lobby, and play — it auto-accepts.
+    Ctrl+C to stop.
+
+lobby now: {"players":[["CPU_BRAMP_GM","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["LAZGamer","playing"],["Skimp","playing"],["Spyda1221","playi
 --- publish (the last 30 lines) ---
 [publish] asked for the Cloudflare Pages copy
 [publish] published (attempt 1)

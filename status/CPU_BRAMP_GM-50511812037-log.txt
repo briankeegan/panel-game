@@ -1,6 +1,4 @@
-run 50511812037, as of 2026-12-19T18:25:37Z
-garbage landed: our stopWatch 10808 clock 10996, transits in flight before this frame {10852}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 10812 clock 11000, transits in flight before this frame {10852}, opponent copy 1 frames behind, rollbacks so far 0
+run 50511812037, as of 2026-12-19T18:27:41Z
 opponent topped out: clock 11010 stopWatch 10822 stop 51 pre-stop 0 shake 36 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 11040 stopWatch 10852 stop 21 pre-stop 0 shake 6 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 garbage landed: our stopWatch 10852 clock 11040, transits in flight before this frame {10852}, opponent copy 1 frames behind, rollbacks so far 0
@@ -148,6 +146,8 @@ game about to start: both players are ready
 set over: the room is closed, back in the lobby
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["CptnRedstoneFt10","playing"]],"rooms":[{"names":["CPU_JB_Master","CptnRedstoneFt10"],"wins"
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","character select"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["CptnRedstoneFt10","character select"]],"rooms":[{"names":["CPU_JB_Master","CptnRed
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["CptnRedstoneFt10","playing"]],"rooms":[{"names":["CPU_JB_Master","CptnRedstoneFt10"],"wins"
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["CptnRedstoneFt10","playing"],["Yyza","lobby"]],"rooms":[{"names":["CPU_JB_Master","CptnReds
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["CptnRedstoneFt10","playing"]],"rooms":[{"names":["CPU_JB_Master","CptnRedstoneFt10"],"wins"
 --- publish (the last 30 lines) ---
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped

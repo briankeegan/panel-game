@@ -1,4 +1,4 @@
-run 50415836635, as of 2026-12-19T00:15:25Z
+run 50415836635, as of 2026-12-19T00:17:30Z
 custom: staged (logged out) until someone is in the queue
 custom: CPU_BRAMP_GM is queued: their settings {"calm_jitter":30,"opener_on":false,"keep_panels":46,"mode":"survive","raise_to":0,"safe_if_alive":60,"losses_equal_beyond":0,"danger_breaks":0,"endgame_grab":0,"break_reserve":0,"reserve_margin":0,"chain_under_garbage":2,"break_first":false,"attack_fir
 lobby now: {"players":[["CPU_BRAMP_GM","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["ZaUa","lobby"],["z26_plat","playing"]],"rooms":[{"names":["CPU_JB_
@@ -26,5 +26,42 @@ both ready — match starting
 custom: {"type":"start","seq":2,"name":"CPU_BRAMP_GM"}
 garbage landed: our stopWatch 307 clock 495, transits in flight before this frame {307}, opponent copy 6 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 808 clock 996, transits in flight before this frame {808}, opponent copy 6 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1193 clock 1381, transits in flight before this frame {1193}, opponent copy 6 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1995 clock 2183, transits in flight before this frame {1995}, opponent copy 6 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 2663 clock 2851, transits in flight before this frame {}, opponent copy 6 frames behind, rollbacks so far 0
+opponent topped out: clock 3000 stopWatch 2812 stop 23 pre-stop 0 shake 4 health 1, top rows r12=ggggg0 r11=gggg00 r10=gggggg
+opponent topped out: clock 3030 stopWatch 2842 stop 60 pre-stop 65 shake 0 health 1, top rows r12=ggggg0 r11=gggg00 r10=gggggg
+opponent topped out: clock 3060 stopWatch 2872 stop 60 pre-stop 35 shake 0 health 1, top rows r12=ggggg0 r11=gggg00 r10=gggggg
+opponent topped out: clock 3090 stopWatch 2902 stop 60 pre-stop 5 shake 0 health 1, top rows r12=ggggg0 r11=gggg00 r10=gggggg
+opponent topped out: clock 3120 stopWatch 2932 stop 50 pre-stop 44 shake 0 health 1, top rows r12=ggggg0 r11=gggg00 r10=gggggg
+opponent topped out: clock 3150 stopWatch 2962 stop 50 pre-stop 14 shake 0 health 1, top rows r12=ggggg0 r11=gggg00 r10=gggggg
+opponent topped out: clock 3180 stopWatch 2992 stop 90 pre-stop 53 shake 0 health 1, top rows r12=ggggg0 r11=gggg00 r10=gggggg
+garbage landed: our stopWatch 3117 clock 3305, transits in flight before this frame {}, opponent copy 6 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 3121 clock 3309, transits in flight before this frame {}, opponent copy 6 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 3339 clock 3527, transits in flight before this frame {}, opponent copy 6 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 3344 clock 3532, transits in flight before this frame {}, opponent copy 6 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 3770 clock 3958, transits in flight before this frame {}, opponent copy 6 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 3774 clock 3962, transits in flight before this frame {}, opponent copy 6 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 3943 clock 4131, transits in flight before this frame {}, opponent copy 6 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 4414 clock 4602, transits in flight before this frame {}, opponent copy 6 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 4607 clock 4795, transits in flight before this frame {}, opponent copy 6 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 4890 clock 5078, transits in flight before this frame {4914}, opponent copy 6 frames behind, rollbacks so far 0
+custom: CPU_BRAMP_GM's set was ended from the page: leaving the room mid-game
+set over: the room is closed, back in the lobby
+the server closed the room mid-game (CPU_vs_CPU_BRAMP left) at our clock 5092, the opponent's 5086
+match against: CPU_BRAMP_GM
+REPLAY {"settings":{"metadata":{"stacks":[{"wins":0,"stackIndex":1,"publicId":12194,"level":10,"panelId":"panelhd_basic_mizunoketsuban","characterId":"pa_characters_dragon","name":"CPU_BRAMP_GM"},{"wins":0,"stackIndex":2,"publicId":12228,"level":10,"panelId":"panelhd_basic_mizunoketsuban","character
+match against id: 12194
+match over — bot unfinished (pace: worst 0.23 frames off schedule); waiting for a rematch
+memory after match: rss 3747116 kB, threads 9, lua 40798 kB
+custom: the set is over: a fresh process for the next one
+custom: the queue is empty: logging out
+custom: staged (logged out) until someone is in the queue
 --- publish (the last 30 lines) ---
-
+[publish] 1 games finished so far; the set is over; the last publish 331 s ago
+[publish] publishing the games so far (1 finished)
+[publish] run 50415836635: 1 games added (custom, 7615da6d, 1 new replays)
+[publish] privacy: every game is already checked
+[publish] privacy (custom): 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 1)

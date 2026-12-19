@@ -1,4 +1,4 @@
-run 50415836635, as of 2026-12-19T01:19:44Z
+run 50415836635, as of 2026-12-19T01:21:49Z
 garbage landed: our stopWatch 17519 clock 17707, transits in flight before this frame {17519}, opponent copy 6 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 17780 clock 17968, transits in flight before this frame {}, opponent copy 6 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 18033 clock 18221, transits in flight before this frame {}, opponent copy 6 frames behind, rollbacks so far 0
@@ -150,8 +150,6 @@ custom: the set is over: a fresh process for the next one
 custom: the queue is empty: logging out
 custom: staged (logged out) until someone is in the queue
 --- publish (the last 30 lines) ---
-[publish] privacy: every game is already checked
-[publish] privacy (custom): 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] asked for the Cloudflare Pages copy
 [publish] published (attempt 1)
 [publish] 3 games finished so far; the set is over; the last publish 420 s ago
@@ -180,3 +178,5 @@ custom: staged (logged out) until someone is in the queue
 [publish] run 50415836635: 1 games added (custom, 7615da6d, 5 new replays)
 [publish] privacy: every game is already checked
 [publish] privacy (custom): 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 2)

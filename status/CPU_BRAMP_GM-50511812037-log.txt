@@ -1,6 +1,4 @@
-run 50511812037, as of 2026-12-19T19:48:27Z
-opponent topped out: clock 10170 stopWatch 9982 stop 62 pre-stop 41 shake 49 health 1, top rows r12=gggggg r11=000245 r10=gggggg
-opponent topped out: clock 10200 stopWatch 10012 stop 62 pre-stop 11 shake 19 health 1, top rows r12=gggggg r11=000245 r10=gggggg
+run 50511812037, as of 2026-12-19T19:50:31Z
 opponent topped out: clock 10230 stopWatch 10042 stop 94 pre-stop 49 shake 0 health 1, top rows r12=gggggg r11=000245 r10=gggggg
 opponent topped out: clock 10260 stopWatch 10072 stop 94 pre-stop 39 shake 0 health 1, top rows r12=gggggg r11=000245 r10=gggggg
 opponent topped out: clock 10290 stopWatch 10102 stop 98 pre-stop 72 shake 63 health 1, top rows r12=gggggg r11=gggggg r10=000245
@@ -148,6 +146,8 @@ lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","character selec
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Deagle","playing"]],"rooms":[{"names":["CPU_JB_Master","Deagle"],"wins":[3,0],"state":"play
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","character select"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Deagle","character select"]],"rooms":[{"names":["CPU_JB_Master","Deagle"],"wins":[
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Deagle","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["lobby_bot","lobby"]],"rooms":[]}
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"]],"rooms":[]}
 --- publish (the last 30 lines) ---
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped

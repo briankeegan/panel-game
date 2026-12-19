@@ -900,6 +900,12 @@ html.set-custom .gs-nav a[href="#sec-opp"], html.set-custom .gs-nav a[href="#sec
 .cqs-sec.sub { margin-top: 6px; } .cqs-sec.xp > summary .cqs-st > span { color: #c0731a; }
 .cqs-sec.more { border-style: dashed; } .cqs-sec.more > .cqs-body { padding-top: 0; }
 /* Advanced: groups, the jump row, and each section's Ranmaru's / Custom switch */
+.cqs-advtop { display: flex; justify-content: flex-end; margin: 0 0 4px; }
+.cqs-sec.grp > summary b { font-size: 15.5px; } .cqs-sec.grp { background: color-mix(in srgb, var(--set-accent) 4%, var(--color-panel)); }
+.cqs-sec.grp > .cqs-body { padding: 0 10px 10px; }
+.cqs-gn { font-style: normal; font-size: 12px; color: var(--set-accent); font-weight: 600; white-space: nowrap; }
+.cqs-sec.leaf[open] > summary { position: sticky; top: 0; z-index: 3; background: var(--color-panel); border-radius: 12px 12px 0 0; box-shadow: 0 1px 0 var(--color-border-line); }
+.cqs-secnav { display: flex; justify-content: space-between; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--color-border-line); }
 .cqs-grp { margin: 18px 2px 2px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--color-fg-muted); font-weight: 650; }
 .cqs-jumps { display: grid; gap: 6px; margin: 4px 0 6px; padding: 10px 12px; border-radius: 10px; background: color-mix(in srgb, var(--set-accent) 6%, transparent); }
 .cqs-jg { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; } .cqs-jg > b { flex: none; width: 100%; font-size: 12px; color: var(--color-fg-muted); font-weight: 600; }
@@ -3861,22 +3867,19 @@ function projectPlan(G, seq, cursor) {
   const secChanged = (key) => (SECKEYS[key] || []).filter((k) => BY()[k] && changed(k));
   const isCustom = (key) => CUSTOM.has(key) || secChanged(key).length > 0;
   function advancedHtml() {
-    const ui = UI(), X = extraKeys(), inUse = stylesInUse().map((st) => styleOf(st).prefix), jumps = []; let grp = '', lastGrp = '';
+    const ui = UI(), X = extraKeys(), inUse = stylesInUse().map((st) => styleOf(st).prefix), jumps = []; let grp = '';
     const block = (key, label, help, body, keys, more, warn, extra) => {
       const ks = keys.filter((k) => BY()[k]), mk = more.filter((k) => BY()[k]);
       if (!body && !ks.length && !mk.length) return '';
       SECKEYS[key] = [...new Set([...ks, ...mk, ...(extra || [])])].filter((k) => BY()[k]);
-      const cu = isCustom(key); jumps.push({ key, label, cu, group: grp });
+      const cu = isCustom(key);
       let b = (warn ? `<p class="cqs-warn">${esc(warn)}</p>` : '') + body;
-      // (one level only: a section, opened, shows all of its settings -- the main ones first)
       if (ks.length || mk.length) b += `<div class="cqs-grid">${[...ks, ...mk].map((k) => fieldHtml(BY()[k])).join('')}</div>`;
       const sw = `<button type="button" class="cqs-cust${cu ? ' on' : ''}" data-custom="${esa(key)}" aria-pressed="${cu}" title="${cu ? 'Turn off to put this section back to Ranmaru\'s' : 'Turn on to change this section'}"><i aria-hidden="true"></i><span>Customize</span></button>`;
-      return secH(key, label, help, (cu ? '' : `<p class="cqs-rm">Using Ranmaru's settings. Turn on <b>Customize</b> to change them.</p>`) + `<div class="cqs-secb"${cu ? '' : ' inert'}>${b}</div>`, cu ? 'custom' : 'ranm', sw);
+      jumps.push({ key, label, cu, group: grp, html: secH(key, label, help, (cu ? '' : `<p class="cqs-rm">Using Ranmaru's settings. Turn on <b>Customize</b> to change them.</p>`) + `<div class="cqs-secb"${cu ? '' : ' inert'}>${b}</div>@@NAV:${key}@@`, 'leaf ' + (cu ? 'custom' : 'ranm'), sw) });
+      return '';
     };
-    // (the sections in a few plain groups -- Moving, Attacking, Defending, Habits -- each a heading, not a folder: still one level)
-    const html = (ui.sections || []).filter((s) => !s.when || Object.keys(s.when).every((k) => V[k] === s.when[k])).map((s) => {
-      grp = s.group || ''; const head = grp && grp !== lastGrp ? `<h4 class="cqs-grp">${esc(grp)}</h4>` : ''; lastGrp = grp || lastGrp;
-      return head + secOf(s); }).join('');
+    (ui.sections || []).filter((s) => !s.when || Object.keys(s.when).every((k) => V[k] === s.when[k])).forEach((s) => { grp = s.group || 'More'; secOf(s); });
     function secOf(s) {
       if (s.picture === 'attacks') return stylesInUse().map((st) => { const y = styleOf(st); if (!BY()[y.prefix + '_aim_1']) return '';
         return block('atk:' + y.prefix, s.label + ': ' + y.label, y.help || '', attacksHtml(y.prefix, 'Tries these, in order', ''), [], X['atk:' + y.prefix] || [], null, aimKeys(y.prefix)); }).join('');
@@ -3887,10 +3890,16 @@ function projectPlan(G, seq, cursor) {
       (s.attacks || []).forEach((pre) => { body += attacksHtml(pre, 'Tries these, in order', ''); });
       return block(s.key, s.label, s.help, body, s.keys || [], [...(s.more || []), ...(X[s.key] || [])], s.warn, [...(PICTURE_KEYS[s.picture] || []), ...(s.attacks || []).flatMap(aimKeys)]);
     }
-    // (a row of every section at the top: tap one to open it and go there; a dot marks the ones you made custom)
+    // TWO LEVELS: Advanced holds a few groups (Moving, Attacking, Defending, Habits), each a folder of its sections. Every one starts
+    // closed; opening a section closes the other one open in its group. Each section ends with Close and Next, and Advanced starts
+    // with Close all, so a long section never strands you.
+    jumps.forEach((j, i) => { const nx = jumps[i + 1];
+      j.html = j.html.replace('@@NAV:' + j.key + '@@', `<div class="cqs-secnav"><button type="button" class="cq-btn sm" data-close="${esa(j.key)}">Close</button>${nx ? `<button type="button" class="cq-btn sm" data-next="${esa(nx.key)}" data-from="${esa(j.key)}">Next: ${esc(nx.label.replace(/^Attacks: /, ''))} →</button>` : ''}</div>`); });
     const groups = []; jumps.forEach((j) => { const g = groups.find((x) => x.name === j.group) || (groups.push({ name: j.group, js: [] }), groups[groups.length - 1]); g.js.push(j); });
-    const jump = `<nav class="cqs-jumps" aria-label="Go to a section">${groups.map((g) => `<div class="cqs-jg">${g.name ? `<b>${esc(g.name)}</b>` : ''}<span>${g.js.map((j) => `<button type="button" data-jump="${esa(j.key)}"${j.cu ? ' class="on" title="Custom"' : ''}>${esc(j.label.replace(/^Attacks: /, ''))}</button>`).join('')}</span></div>`).join('')}</nav>`;
-    return jump + html;
+    const html = groups.map((g) => { const n = g.js.filter((j) => j.cu).length;
+      const sub = g.js.length === 1 ? ((ui.sections || []).find((x) => x.key === g.js[0].key) || {}).help || '' : g.js.map((j) => j.label.replace(/^Attacks: /, '')).join(', ');
+      return secH('grp:' + g.name, g.name, sub, g.js.map((j) => j.html).join(''), 'grp' + (n ? ' has-custom' : ''), n ? `<em class="cqs-gn">${n} customized</em>` : ''); }).join('');
+    return `<div class="cqs-advtop"><button type="button" class="cq-btn sm" data-closeall="1">Close all</button></div>` + html;
   }
   function expertHtml() { return ''; }
   function presetsHtml() {
@@ -3934,7 +3943,7 @@ function projectPlan(G, seq, cursor) {
     if (skip !== 'basic') box.querySelector('.cqs-basic').innerHTML = secH('basic', 'Basic', 'Level, style, how good, defense, spare time, mistakes', basicHtml());
     else refreshDials();
     // (progressive: Advanced and Expert stay behind "More settings" until asked for)
-    box.querySelector('.cqs-adv').innerHTML = secH('more', UI().moreLabel || 'Advanced settings', 'Speed, spare time, switching, attacks, defense, planning', advancedHtml() + expertHtml(), 'more');
+    box.querySelector('.cqs-adv').innerHTML = secH('more', UI().moreLabel || 'Advanced settings', 'Moving, attacking, defending, habits', advancedHtml() + expertHtml(), 'more');
     box.querySelector('.cqs-exp').innerHTML = '';
     counts(); syncPlays();
     if (f && $(f) && f !== 'cq-name') $(f).focus({ preventScroll: true }); window.scrollTo(0, y);
@@ -3997,6 +4006,9 @@ function projectPlan(G, seq, cursor) {
   let keepT = 0; const keepForm = () => { clearTimeout(keepT); keepT = setTimeout(() => { if (schema) store.set('form', { s: getForm(), base }); }, 150); };
   ['input', 'change', 'click', 'pointerup', 'keyup'].forEach((ev) => box0.addEventListener(ev, keepForm));
   document.addEventListener('pointerup', keepForm);
+  // (one section open at a time in a group: opening one closes its open neighbour)
+  box0.addEventListener('toggle', (e) => { const d = e.target; if (d.open && d.classList && d.classList.contains('leaf')) {
+    const g = d.parentElement; [...g.children].forEach((x) => { if (x !== d && x.tagName === 'DETAILS' && x.open) { x.open = false; OPEN.delete(x.dataset.sec); } }); } }, true);
   box0.addEventListener('toggle', (e) => { const d = e.target; if (!d.dataset || !d.dataset.sec) return; if (d.open) OPEN.add(d.dataset.sec); else OPEN.delete(d.dataset.sec); keepOpen(); }, true);
   box0.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return; const i = Number(b.dataset.i);
@@ -4004,8 +4016,14 @@ function projectPlan(G, seq, cursor) {
       if (isCustom(k)) { const ch = secChanged(k);
         if (ch.length && !confirm('Put ' + (ch.length === 1 ? 'this setting' : 'these ' + ch.length + ' settings') + ' back to Ranmaru\'s?\n\n' + ch.map((x) => plainLabel(BY()[x])).join('\n'))) return;
         ch.forEach((x) => { V[x] = BY()[x].default; }); CUSTOM.delete(k); }
-      else { CUSTOM.add(k); OPEN.add(k); OPEN.add('more'); keepOpen(); }
+      else { CUSTOM.add(k); OPEN.add(k); OPEN.add('more'); const d = box0.querySelector('details[data-sec="' + k + '"]'), g = d && d.parentElement.closest('details[data-sec^="grp:"]'); if (g) OPEN.add(g.dataset.sec); keepOpen(); }
       store.set('custom', [...CUSTOM]); drawSettings(); return; }
+    if (b.dataset.close || b.dataset.closeall) { const ds = b.dataset.closeall ? [...box0.querySelectorAll('details[data-sec="more"] details[data-sec]')] : [box0.querySelector('details[data-sec="' + b.dataset.close + '"]')];
+      ds.forEach((d) => { if (!d) return; d.open = false; OPEN.delete(d.dataset.sec); }); keepOpen();
+      const d0 = ds[0]; if (d0 && !b.dataset.closeall) { const top = d0.getBoundingClientRect().top; if (top < 0) d0.scrollIntoView({ block: 'start' }); } return; }
+    if (b.dataset.next) { const cur = box0.querySelector('details[data-sec="' + b.dataset.from + '"]'), nx = box0.querySelector('details[data-sec="' + b.dataset.next + '"]');
+      if (cur) { cur.open = false; OPEN.delete(cur.dataset.sec); }
+      if (nx) { const g = nx.parentElement.closest('details[data-sec^="grp:"]'); if (g) { g.open = true; OPEN.add(g.dataset.sec); } nx.open = true; OPEN.add(nx.dataset.sec); keepOpen(); nx.scrollIntoView({ block: 'start' }); } return; }
     if (b.dataset.jump) { const k = b.dataset.jump; OPEN.add(k); keepOpen(); const d = box0.querySelector('details[data-sec="' + k + '"]');
       if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); } return; }
     if (b.dataset.reset) { V[b.dataset.reset] = BY()[b.dataset.reset].default; drawSettings(); return; }

@@ -1510,6 +1510,9 @@ tr.gs-flash > td { animation: gsflash 2.4s ease-out; }
     // in the order they started, and the day (UTC) -- GM 1 · Dec 10, GM 2 · Dec 11, ... (the commit itself is not in the public data)
     { let k = 0; vers.slice().sort((x, y) => String(x.start || '').localeCompare(String(y.start || ''))).forEach((v) => {
       if (v.label === 'GM') { k += 1; v.label = 'GM ' + k + (v.start ? ' · ' + d3.utcFormat('%b %-d')(new Date(v.start)) : ''); } }); }
+    // (the custom bot's builds are Gambit's: "custom" told nothing -- each is Gambit N and its day, as GM's are)
+    { let k = 0; vers.slice().sort((x, y) => String(x.start || '').localeCompare(String(y.start || ''))).forEach((v) => {
+      if (v.label === 'custom') { k += 1; v.label = 'Gambit ' + k + (v.start ? ' · ' + d3.utcFormat('%b %-d')(new Date(v.start)) : ''); } }); }
     const vBy = new Map(vers.map((v) => [v.sha, v]));
     const vLabel = (sha) => (vBy.get(sha) || {}).label || sha; VLBL = vLabel; VSTART = (sha) => (vBy.get(sha) || {}).start || '';
     const pickedV = vBy.get(ver);
@@ -1980,7 +1983,7 @@ tr.gs-flash > td { animation: gsflash 2.4s ease-out; }
           b.setAttribute('aria-label', 'Watch the loss to ' + r.opp);
           b.addEventListener('click', (e) => { e.stopPropagation(); openReplay(r, true); });
           td.appendChild(b); } },
-      { key: 'idx', label: 'When', val: (r) => r.idx, cell: plain((r) => d3.utcFormat('%b %-d')(new Date(r.date)) + ' · ' + r.bot) },
+      { key: 'idx', label: 'When', val: (r) => r.idx, cell: plain((r) => d3.utcFormat('%b %-d')(new Date(r.date)) + ' · ' + (dash.set === 'custom' ? ((r.cs && window.__cqSum && window.__cqSum(r.cs)) || 'Custom bot') : r.bot)) },
       { key: 'ver', label: 'Version', cls: 'hide-s', val: (r) => vLabel(r.sha), cell: plain((r) => vLabel(r.sha)) },
       { key: 'opp', label: 'Opponent', val: (r) => r.opp.toLowerCase(), cell: plain((r) => r.opp) },
       { key: 'secs', label: 'Length', num: true, val: (r) => r.secs, cell: plain((r) => dur(r.secs)) },
@@ -2048,7 +2051,7 @@ tr.gs-flash > td { animation: gsflash 2.4s ease-out; }
       const pill = document.createElement('span'); pill.className = 'gw-res ' + resClass(row.res); pill.textContent = resText(row.res);
       const who = document.createElement('b'); who.textContent = 'vs ' + row.opp;
       const bits = [row.secs != null ? dur(row.secs) + ' long' : '', playedAt(row) || d3.utcFormat('%b %-d')(new Date(row.date)),
-        [row.gch ? 'chain ×' + row.gch : '', row.gr != null ? Math.round(row.gr) + ' rows of garbage' : ''].filter(Boolean).join(', '), 'version ' + row.bot].filter(Boolean);
+        [row.gch ? 'chain ×' + row.gch : '', row.gr != null ? Math.round(row.gr) + ' rows of garbage' : ''].filter(Boolean).join(', '), (dash.set === 'custom' ? ((row.cs && window.__cqSum && window.__cqSum(row.cs)) || 'Custom bot') : 'version ' + row.bot)].filter(Boolean);
       const rest = document.createElement('span'); rest.className = 'gw-subinfo'; rest.textContent = bits.join(' · ');
       sub.append(pill, ' ', who, ' ', rest); }
     syncPick();
@@ -2155,7 +2158,9 @@ tr.gs-flash > td { animation: gsflash 2.4s ease-out; }
       WHY_KEY = ''; buildStops();
       g$('scrub').max = R.D.frames.length - 1;
       const lv = R.D.lv || [], mi = R.D.mine - 1, lvTxt = (k) => (lv[k] ? ' · level ' + lv[k] : '');
-      g$('n1').textContent = 'Ranmaru (' + R.D.bot + ')' + lvTxt(mi);
+      // (the custom bot: named by its settings -- Turtle, Overkill + 2 changes -- not "custom (custom)")
+      const csName = R.row && R.row.cs && window.__cqSum ? window.__cqSum(R.row.cs) : '';
+      g$('n1').textContent = (dash.set === 'custom' ? (csName || 'Custom bot') : 'Ranmaru (' + R.D.bot + ')') + lvTxt(mi);
       g$('n2').textContent = R.D.opp + lvTxt(1 - mi);
     }
     syncPart();

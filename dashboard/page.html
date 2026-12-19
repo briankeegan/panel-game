@@ -780,7 +780,7 @@ html.set-custom .gs-nav a[href="#sec-opp"], html.set-custom .gs-nav a[href="#sec
 .cq-in { display: flex; flex-direction: column; gap: 12px; padding-bottom: 18px; }
 #sec-queue > summary .cq-pill { margin-left: auto; }
 .cq-plays { margin: 0; font-size: 14px; color: var(--color-fg-muted); } .cq-plays b { color: var(--color-fg); }
-.cq-plays a { color: var(--set-accent); font-weight: 600; }
+.cq-plays a { color: var(--set-accent); font-weight: 600; } .cq-plays b.cq-off { color: #c0731a; }
 /* the join card: numbered steps, and a bar that stays at the bottom of the screen */
 .cq-step-h { display: flex; align-items: center; gap: 8px; margin: 4px 0 0; font-size: 15px; font-weight: 650; }
 .cq-step-h span, .cq-step-n { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: var(--set-accent); border: 1.5px solid var(--set-accent); }
@@ -987,7 +987,7 @@ tr.gs-flash > td { animation: gsflash 2.4s ease-out; }
         <label class="cq-f cq-name"><span>Your name</span><select id="cq-name" name="name" required aria-describedby="cq-name-hint"><option value="">Pick your name…</option></select><small id="cq-name-hint">Everyone in the lobby right now. Not there? Join the lobby; the list updates within seconds.</small></label>
         <label class="cq-f cq-games"><span>First to</span><span class="cq-step"><button type="button" data-d="-1" aria-label="One win fewer">−</button><input id="cq-games" type="number" inputmode="numeric" min="1" max="20" value="5" aria-label="First to how many wins"><button type="button" data-d="1" aria-label="One win more">+</button></span><small>wins. FT5 = whoever wins 5 games first.</small></label>
       </div>
-        <p class="cq-plays">Settings: <b id="cq-plays">Ranmaru</b> · <a href="#sec-howplays" id="cq-plays-go">Change ↑</a></p>
+        <p class="cq-plays">Settings: <b id="cq-plays">Ranmaru</b> · <a href="#sec-howplays" id="cq-plays-go">Change ↑</a><br><span id="cq-joinas"></span></p>
         <div class="cq-actions"><button type="submit" class="cq-btn cq-primary" id="cq-join">Join the queue</button><button type="button" class="cq-btn" id="cq-leave" disabled title="You are not in the queue">Leave</button></div>
         <p class="cq-msg" id="cq-msg" role="status" aria-live="polite"></p>
       </fieldset>
@@ -3888,7 +3888,15 @@ function projectPlan(G, seq, cursor) {
     document.querySelectorAll('#cq-settings [data-n]').forEach((em) => { const d = em.closest('details'); const n = new Set([...d.querySelectorAll('.cqs-f.ch, .cqs-atkw.ch')].map((x) => x.dataset.f || x.dataset.pre)).size; em.textContent = n ? n + ' changed' : ''; });
     $('cqs-head').textContent = describe(getForm());
   }
-  function syncPlays() { const el = $('cq-plays'); if (el) el.textContent = describe(getForm()); }
+  // (what Join sends, plainly: the preset unchanged -- and then the bot's lobby name for it, CPU_<preset>, the queue's own rule --
+  // or the preset with its changes, marked, so a stray change cannot pass unseen)
+  function syncPlays() {
+    const el = $('cq-plays'); if (!el) return; el.textContent = describe(getForm());
+    const m = matching(), exact = !!(m && !m.mine), ja = $('cq-joinas');
+    el.classList.toggle('cq-off', !exact);
+    if (ja) ja.innerHTML = exact ? 'Joins as <b>' + esc(('CPU_' + m.label.split(/\s+/).map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join('').replace(/[^A-Za-z0-9_]/g, '')).slice(0, 16)) + '</b>: ' + esc(m.label) + ', unchanged.'
+      : 'Not a preset as it is: joins as <b>' + esc(botName(myName() || 'you')) + '</b>.';
+  }
   // after a value changes by hand: the cheap parts only (the full redraw comes when the slider is let go)
   function touched(k) {
     const o = BY()[k], f = document.querySelector('#cq-settings [data-f="' + k + '"]'); if (!f) return;
@@ -4033,7 +4041,7 @@ function projectPlan(G, seq, cursor) {
   gamesEl.value = store.get('games', 5);
   document.querySelectorAll('.cq-step button').forEach((b) => b.addEventListener('click', () => { gamesEl.value = Math.max(1, Math.min(20, (Number(gamesEl.value) || 1) + Number(b.dataset.d))); store.set('games', Number(gamesEl.value)); }));
   gamesEl.addEventListener('change', () => { gamesEl.value = Math.max(1, Math.min(20, Math.round(Number(gamesEl.value) || 1))); store.set('games', Number(gamesEl.value)); });
-  nameEl.addEventListener('change', () => { nameEl.removeAttribute('aria-invalid'); if (myName()) store.set('name', myName()); draw(); });
+  nameEl.addEventListener('change', () => { nameEl.removeAttribute('aria-invalid'); if (myName()) store.set('name', myName()); draw(); syncPlays(); });
   const myName = () => nameEl.value.trim();
   // YOUR ENTRY is the one this browser joined: joining gives it a key (kept here, per name), and only that key can change the entry
   // or take it out. Nobody else can touch your place.

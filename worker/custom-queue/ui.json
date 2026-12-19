@@ -600,6 +600,7 @@
     "survival_line",
     "break_first",
     "under_garbage",
+    "def_smallest_clear",
     "saves_pct"
    ],
    "more": [
@@ -623,7 +624,6 @@
    "label": "Defense rules",
    "help": "Each one stops an attack to keep its next break possible",
    "keys": [
-    "def_smallest_clear",
     "def_no_stall_under",
     "def_keep_next_break",
     "def_keep_window",

@@ -1,4 +1,40 @@
-run 50495576114, as of 2026-12-19T15:37:26Z
+run 50495576114, as of 2026-12-19T15:39:30Z
 custom: staged (logged out) until someone is in the queue
+custom: CPU_JB_Master is queued: their settings {"actions":50}; logging in as CPU_vs_CPU_JB_Ma
+lobby now: {"players":[["CPU_BRAMP_GM","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Corellan","lobby"],["wynnie","playing"]],"rooms":[{"names":["CPU_J
+
+=== Bot 'CPU_vs_CPU_JB_Ma' (gambit, L10, cursor 4/12, unranked) is idle in the lobby on panelattack.com:49569 ===
+    Open your client, CHALLENGE 'CPU_vs_CPU_JB_Ma' in the lobby, and play — it auto-accepts.
+    Ctrl+C to stop.
+
+lobby now: {"players":[["CPU_BRAMP_GM","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","character select"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Corellan","lobby"],["wynnie","character select"]],"rooms"
+lobby now: {"players":[["CPU_BRAMP_GM","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Corellan","lobby"],["wynnie","lobby"]],"rooms":[]}
+custom: challenging CPU_JB_Master
+lobby now: {"players":[["CPU_BRAMP_GM","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Corellan","lobby"]],"rooms":[]}
+custom settings: {"actions":50}
+custom set: first to 1, at 0-0
+custom: {"name":"CPU_JB_Master","type":"accepted","seq":1}
+game about to start: both players are ready
+match opponent: CPU_JB_Master
+match start: building the match (seed nil, stage nil, opponent ?)
+match start: the match is built
+match start: the match is started
+match start: gambit: creating the link
+match start: gambit: the link is created
+match start: gambit: the link is starting the match
+match start: gambit: the link has started the match
+both ready — match starting
+custom: {"name":"CPU_JB_Master","type":"start","seq":2}
+garbage landed: our stopWatch 405 clock 593, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 625 clock 813, transits in flight before this frame {625}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 879 clock 1067, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1167 clock 1355, transits in flight before this frame {1167}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1398 clock 1586, transits in flight before this frame {}, opponent copy 0 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1684 clock 1872, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1831 clock 2019, transits in flight before this frame {1831}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 2269 clock 2457, transits in flight before this frame {2269}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 2872 clock 3060, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 3256 clock 3444, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 3261 clock 3449, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
 --- publish (the last 30 lines) ---
 

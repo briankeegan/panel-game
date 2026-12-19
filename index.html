@@ -866,6 +866,8 @@ html.set-custom .gs-nav a[href="#sec-opp"], html.set-custom .gs-nav a[href="#sec
 .cqs { display: flex; flex-direction: column; gap: 10px; }
 .cqs-pick { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 12px; align-items: center; width: 100%; text-align: left; font: inherit; color: var(--color-fg); background: var(--color-panel); border: 1px solid var(--set-accent); border-radius: 12px; padding: 10px 14px; cursor: pointer; min-height: 56px; }
 .cqs-pick .k { grid-row: 1 / 3; font-size: 12px; color: var(--color-fg-muted); } .cqs-pick b { font-size: 15px; } .cqs-pick small { grid-column: 2; color: var(--color-fg-muted); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cqs-info { border: 0; background: none; color: var(--color-fg-muted); font: inherit; font-size: 14px; padding: 0 4px; cursor: pointer; vertical-align: 0; }
+.cqs-whatl p { margin: 4px 0; font-size: 12.5px; color: var(--color-fg-muted); }
 .cqs-pick .chev { grid-row: 1 / 3; grid-column: 3; color: var(--color-fg-muted); }
 .cqs-dlg { border: 1px solid var(--color-border-line); border-radius: 16px; padding: 0; width: min(560px, calc(100vw - 24px)); max-height: min(80vh, 760px); background: var(--color-panel); color: var(--color-fg); box-shadow: 0 20px 60px rgba(0,0,0,.35); }
 .cqs-dlg::backdrop { background: rgba(0,0,0,.45); }
@@ -948,7 +950,7 @@ html.set-custom .gs-nav a[href="#sec-opp"], html.set-custom .gs-nav a[href="#sec
 .cqs-rc input { position: absolute; left: 12px; top: 13px; margin: 0; accent-color: var(--set-accent); width: 16px; height: 16px; }
 .cqs-rc b { display: block; font-size: 14px; color: var(--color-fg); } .cqs-rc small { display: block; color: var(--color-fg-muted); font-size: 12.5px; line-height: 1.35; margin-top: 2px; }
 .cqs-rc.on { border-color: var(--set-accent); box-shadow: inset 0 0 0 1px var(--set-accent); background: color-mix(in srgb, var(--set-accent) 9%, var(--color-panel)); }
-.cqs-says { font-size: 14px; color: var(--color-fg); min-height: 2.8em; line-height: 1.4; }
+.cqs-says { font-size: 14px; color: var(--color-fg); min-height: 1.4em; line-height: 1.4; }
 .cqs-dstate { margin-left: auto; font-weight: 400; font-size: 12px; color: var(--color-fg-muted); }
 .cqs-ends { display: flex; justify-content: space-between; font-size: 12px; color: var(--color-fg-muted); } .cqs-ends i { font-style: normal; }
 .cqs-what { font: inherit; font-size: 12px; border: 0; background: none; color: var(--set-accent); cursor: pointer; padding: 0; text-decoration: underline; }
@@ -3749,7 +3751,7 @@ function projectPlan(G, seq, cursor) {
     else if (o.type === 'bool') ctl = `<label class="cqs-tog"><input type="checkbox" id="${id}" data-k="${k}" ${v ? 'checked' : ''}><span>${v ? 'On' : 'Off'}</span></label>`;
     else ctl = `<select id="${id}" data-k="${k}">${(o.options || []).map((x) => `<option value="${esa(x.value)}" ${x.value === v ? 'selected' : ''}>${esc(x.label)}</option>`).join('')}</select>`;
     return `<div class="cqs-f${ch ? ' ch' : ''}${opts && opts.wide ? ' wide' : ''}" data-f="${k}"><button type="button" class="cqs-dot" data-reset="${k}" title="Changed. Tap to put back Ranmaru's: ${esa(valTxt(o, o.default))}" aria-label="Put ${esa(plainLabel(o))} back to Ranmaru's"></button>
-      <div class="cqs-lab"><label for="${id}">${esc(plainLabel(o))}</label><span class="cqs-was">${esc(was)}</span></div>${ctl}${help ? `<small class="cqs-h">${esc(help)}</small>` : ''}</div>`;
+      <div class="cqs-lab"><label for="${id}">${esc(plainLabel(o))}</label><span class="cqs-was">${esc(was)}</span></div>${ctl}${help && !(opts && opts.nohelp) ? `<small class="cqs-h">${esc(help)}</small>` : ''}</div>`;
   }
   const secH = (key, title, sub, body, cls, ctl) => `<details class="cqs-sec${cls ? ' ' + cls : ''}" data-sec="${key}" ${OPEN.has(key) ? 'open' : ''}><summary><span class="cqs-st"><b>${esc(title)}</b><span>${esc(sub || '')}</span></span><em class="cqs-n" data-n="${key}"></em>${ctl || ''}</summary><div class="cqs-body">${body}</div></details>`;
   const styleOf = (name) => (UI().styles || {})[name] || { label: name, prefix: String(name).replace(/\s/g, ''), color: '#888' };
@@ -3762,15 +3764,15 @@ function projectPlan(G, seq, cursor) {
 
   function basicHtml() {
     const ui = UI(), p = playNow();
-    const lv = (ui.basic || []).map((k) => BY()[k] ? fieldHtml(BY()[k]) : '').join('');
-    const play = `<div class="cqs-f wide" data-f="play"><div class="cqs-lab"><span>${esc(ui.play.label)}</span>${p ? '' : `<span class="cqs-was">Set in Advanced: ${esc(valTxt(BY().mode, V.mode))}</span>`}</div>
-      <div class="cqs-rad" role="radiogroup" aria-label="${esa(ui.play.label)}">${ui.play.options.map((o) => `<label class="cqs-rc${p === o ? ' on' : ''}"><input type="radio" name="cqs-play" value="${esa(o.key)}" ${p === o ? 'checked' : ''}><b>${esc(o.label)}</b><small>${esc(o.help)}</small></label>`).join('')}</div></div>`;
+    const lv = (ui.basic || []).map((k) => BY()[k] ? fieldHtml(BY()[k], { nohelp: true }) : '').join('');
+    // (the play style: one line that opens the list, like the presets -- not five cards)
+    const play = `<div class="cqs-f wide" data-f="play"><button type="button" class="cqs-pick" data-openplay="1" aria-haspopup="dialog"><span class="k">${esc(ui.play.label)}</span><b>${esc(p ? p.label : 'Set in Advanced: ' + valTxt(BY().mode, V.mode))}</b><small>${esc(p ? p.help : '')}</small><span class="chev" aria-hidden="true">▾</span></button></div>`;
     const dials = (ui.dials || []).map((d) => { const D = dialOf(d), pos = dialPos(D);
-      return `<div class="cqs-f wide cqs-dial" data-dial="${d.key}"><div class="cqs-lab"><span>${esc(d.label)}</span><span class="cqs-dstate">${pos === null ? 'Changed in Advanced' : ''}</span></div>
+      return `<div class="cqs-f wide cqs-dial" data-dial="${d.key}"><div class="cqs-lab"><span>${esc(d.label)} <button type="button" class="cqs-info" data-what="${d.key}" aria-label="About ${esa(d.label)}" title="What it is, and every setting it moves">ⓘ</button></span><span class="cqs-dstate">${pos === null ? 'Changed in Advanced' : ''}</span></div>
         <div class="cqs-says" data-says="${d.key}">${esc(saysOf(d))}</div>
         <input type="range" min="${D.lo}" max="${D.hi}" step="${D.step}" value="${pos === null ? dialNear(D) : pos}" data-dial="${d.key}" aria-label="${esa(d.label)}" class="${pos === null ? 'byhand' : ''}">
         <div class="cqs-ends"><span>${esc(d.left.label)}</span>${((D.lo < 0 && D.hi > 0) || D.curve) && d.mid ? `<i>${esc(d.mid)}</i>` : ''}<span>${esc(d.right.label)}</span></div>
-        <small class="cqs-h">${esc(d.help || '')} <button type="button" class="cqs-what" data-what="${d.key}">Every setting it moves</button></small><div class="cqs-whatl" data-whatl="${d.key}" hidden></div></div>`; }).join('');
+        <div class="cqs-whatl" data-whatl="${d.key}" hidden></div></div>`; }).join('');
     return `<div class="cqs-grid">${lv}${play}${dials}</div>`;
   }
   // ----- pictures
@@ -3921,6 +3923,16 @@ function projectPlan(G, seq, cursor) {
     const names = base0.ks.map((k) => BY()[k] ? plainLabel(BY()[k]) : k);
     return `<p class="cqs-chg">Changes from ${esc(base0.p.label)}: ${esc(names.slice(0, 6).join(', '))}${names.length > 6 ? ' and ' + (names.length - 6) + ' more' : ''}.</p>`;
   }
+  function playDialog() {
+    let d = $('cqs-pdlg'); if (d) return d;
+    d = document.createElement('dialog'); d.id = 'cqs-pdlg'; d.className = 'cqs-dlg'; d.setAttribute('aria-label', 'Play style');
+    d.innerHTML = '<div class="cqs-dhead"><b>Pick a play style</b><button type="button" class="cqs-dx" aria-label="Close">✕</button></div><div class="cqs-dlist"></div>';
+    document.body.appendChild(d);
+    d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('.cqs-dx')) { d.close(); return; }
+      const b = e.target.closest('[data-play]'); if (!b) return; const o = UI().play.options.find((x) => x.key === b.dataset.play); if (!o) return;
+      Object.assign(V, o.set); d.close(); drawSettings(); say('"' + o.label + '" is the play style.', 'ok'); });
+    return d;
+  }
   function presetDialog() {
     let d = $('cqs-dlg'); if (d) return d;
     d = document.createElement('dialog'); d.id = 'cqs-dlg'; d.className = 'cqs-dlg'; d.setAttribute('aria-label', 'Presets');
@@ -4027,10 +4039,14 @@ function projectPlan(G, seq, cursor) {
     if (b.dataset.jump) { const k = b.dataset.jump; OPEN.add(k); keepOpen(); const d = box0.querySelector('details[data-sec="' + k + '"]');
       if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); } return; }
     if (b.dataset.reset) { V[b.dataset.reset] = BY()[b.dataset.reset].default; drawSettings(); return; }
+    if (b.dataset.openplay) { const d = playDialog(), p = playNow();
+      d.querySelector('.cqs-dlist').innerHTML = UI().play.options.map((o) => `<button type="button" class="cqs-pre${p === o ? ' on' : ''}" data-play="${esa(o.key)}" aria-pressed="${p === o}"><b>${esc(o.label)}</b><small>${esc(o.help)}</small></button>`).join('');
+      try { d.showModal(); } catch (x) { d.setAttribute('open', ''); } return; }
     if (b.dataset.openpre) { const d = presetDialog(); try { d.showModal(); } catch (x) { d.setAttribute('open', ''); } const on = d.querySelector('.cqs-pre.on'); if (on) on.scrollIntoView({ block: 'nearest' }); return; }
     if (b.dataset.pact) { presetAct(b.dataset.pact); return; }
     if (b.dataset.what) { const l = box0.querySelector('[data-whatl="' + b.dataset.what + '"]'), D = dialOf(UI().dials.find((x) => x.key === b.dataset.what));
-      l.innerHTML = '<ul>' + D.keys.map((k) => `<li>${esc(plainLabel(BY()[k]))}: <b>${esc(valTxt(BY()[k], V[k]))}</b></li>`).join('') + '</ul>'; l.hidden = !l.hidden; return; }
+      const dd = UI().dials.find((x) => x.key === b.dataset.what);
+      l.innerHTML = (dd.help ? '<p>' + esc(dd.help) + '</p>' : '') + '<p>Every setting it moves:</p><ul>' + D.keys.map((k) => `<li>${esc(plainLabel(BY()[k]))}: <b>${esc(valTxt(BY()[k], V[k]))}</b></li>`).join('') + '</ul>'; l.hidden = !l.hidden; return; }
     if (b.dataset.ak) { const L = aims(b.dataset.ak), m = /^(chain|combo)(>=|==)(\d+)$/.exec(L[i]) || [], kind = b.dataset.kind, cmp = m[2] || '>=';
       L[i] = kind === 'fill' ? 'fill' : kind + cmp + Math.max(AK[kind][0], Math.min(AK[kind][1], Number(m[3]) || (kind === 'chain' ? 3 : 4))); setAims(b.dataset.ak, L); drawSettings(); return; }
     if (b.dataset.cmp) { const L = aims(b.dataset.cmp); L[i] = L[i].includes('>=') ? L[i].replace('>=', '==') : L[i].replace('==', '>='); setAims(b.dataset.cmp, L); drawSettings(); return; }

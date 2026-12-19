@@ -838,11 +838,15 @@ html.set-custom .gs-nav a[href="#sec-opp"], html.set-custom .gs-nav a[href="#sec
 .cqs-sec.sub { margin-top: 6px; } .cqs-sec.xp > summary .cqs-st > span { color: #c0731a; }
 .cqs-sec.more { border-style: dashed; } .cqs-sec.more > .cqs-body { padding-top: 0; }
 /* Advanced: groups, the jump row, and each section's Ranmaru's / Custom switch */
-.cqs-advtop { display: flex; justify-content: flex-end; margin: 0 0 4px; }
+.cqs-tabs { display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: color-mix(in srgb, var(--color-fg) 7%, transparent); margin: 2px 0 6px; position: sticky; top: 0; z-index: 4; }
+.cqs-tabs button { flex: 1; min-width: 0; font: inherit; font-size: 13px; font-weight: 600; padding: 8px 4px; border: 0; border-radius: 9px; background: none; color: var(--color-fg-muted); cursor: pointer; position: relative; }
+.cqs-tabs button.on { background: var(--color-panel); color: var(--color-fg); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+.cqs-tabs button i { position: absolute; top: 5px; right: 6px; width: 6px; height: 6px; border-radius: 50%; background: var(--set-accent); }
+.cqs-tabhelp { margin: 2px 2px 6px; font-size: 12.5px; color: var(--color-fg-muted); }
 .cqs-sec.grp > summary b { font-size: 15.5px; } .cqs-sec.grp { background: color-mix(in srgb, var(--set-accent) 4%, var(--color-panel)); }
 .cqs-sec.grp > .cqs-body { padding: 0 10px 10px; }
 .cqs-gn { font-style: normal; font-size: 12px; color: var(--set-accent); font-weight: 600; white-space: nowrap; }
-.cqs-sec.leaf[open] > summary { position: sticky; top: 0; z-index: 3; background: var(--color-panel); border-radius: 12px 12px 0 0; box-shadow: 0 1px 0 var(--color-border-line); }
+.cqs-sec.leaf[open] > summary { position: sticky; top: 46px; z-index: 3; background: var(--color-panel); border-radius: 12px 12px 0 0; box-shadow: 0 1px 0 var(--color-border-line); }
 .cqs-secnav { display: flex; justify-content: space-between; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--color-border-line); }
 .cqs-grp { margin: 18px 2px 2px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--color-fg-muted); font-weight: 650; }
 .cqs-jumps { display: grid; gap: 6px; margin: 4px 0 6px; padding: 10px 12px; border-radius: 10px; background: color-mix(in srgb, var(--set-accent) 6%, transparent); }
@@ -3832,14 +3836,15 @@ function projectPlan(G, seq, cursor) {
     // closed; opening a section closes the other one open in its group. Each section ends with Close and Next, and Advanced starts
     // with Close all, so a long section never strands you.
     jumps.forEach((j, i) => { const nx = jumps[i + 1];
-      j.html = j.html.replace('@@NAV:' + j.key + '@@', `<div class="cqs-secnav"><button type="button" class="cq-btn sm" data-close="${esa(j.key)}">Close</button>${nx ? `<button type="button" class="cq-btn sm" data-next="${esa(nx.key)}" data-from="${esa(j.key)}">Next: ${esc(nx.label.replace(/^Attacks: /, ''))} →</button>` : ''}</div>`); });
+      j.html = j.html.replace('@@NAV:' + j.key + '@@', `<div class="cqs-secnav"><button type="button" class="cq-btn sm" data-close="${esa(j.key)}">Close</button>${nx ? `<button type="button" class="cq-btn sm" data-next="${esa(nx.key)}" data-ngrp="${esa(nx.group)}" data-from="${esa(j.key)}">Next: ${esc(nx.label.replace(/^Attacks: /, ''))} →</button>` : ''}</div>`); });
     const groups = []; jumps.forEach((j) => { const g = groups.find((x) => x.name === j.group) || (groups.push({ name: j.group, js: [] }), groups[groups.length - 1]); g.js.push(j); });
-    // (a group says what it is for, not what it holds; a group of one section is that section, not a folder around it)
-    const html = groups.map((g) => { const n = g.js.filter((j) => j.cu).length;
-      if (g.js.length === 1) return g.js[0].html;
-      const sub = (ui.groups || {})[g.name] || '';
-      return secH('grp:' + g.name, g.name, sub, g.js.map((j) => j.html).join(''), 'grp' + (n ? ' has-custom' : ''), n ? `<em class="cqs-gn">${n} customized</em>` : ''); }).join('');
-    return `<div class="cqs-advtop"><button type="button" class="cq-btn sm" data-closeall="1">Close all</button></div>` + html;
+    // TABS, NOT FOLDERS: the groups are tabs (Moving, Attacking, Defending, Habits) always in view; under them only that tab's sections,
+    // each opening on its own -- one level of opening and closing (accordions inside accordions are what made it hard to use).
+    let tab = store.get('advtab', groups[0] && groups[0].name); if (!groups.some((g) => g.name === tab)) tab = groups[0] && groups[0].name;
+    const tabs = `<div class="cqs-tabs" role="tablist" aria-label="Advanced settings">${groups.map((g) => { const n = g.js.filter((j) => j.cu).length;
+      return `<button type="button" role="tab" aria-selected="${g.name === tab}" class="${g.name === tab ? 'on' : ''}" data-tab="${esa(g.name)}" title="${esa((ui.groups || {})[g.name] || '')}">${esc(g.name)}${n ? '<i aria-label="customized"></i>' : ''}</button>`; }).join('')}</div>`;
+    const G = groups.find((g) => g.name === tab);
+    return tabs + (G ? `<p class="cqs-tabhelp">${esc((ui.groups || {})[G.name] || '')}</p>` + G.js.map((j) => j.html).join('') : '');
   }
   function expertHtml() { return ''; }
   function presetsHtml() {
@@ -3893,7 +3898,7 @@ function projectPlan(G, seq, cursor) {
     if (skip !== 'basic') box.querySelector('.cqs-basic').innerHTML = secH('basic', 'Basic', 'Level, style, how good, defense, spare time, mistakes', basicHtml());
     else refreshDials();
     // (progressive: Advanced and Expert stay behind "More settings" until asked for)
-    box.querySelector('.cqs-adv').innerHTML = secH('more', UI().moreLabel || 'Advanced settings', 'Moving, attacking, defending, habits', advancedHtml() + expertHtml(), 'more');
+    box.querySelector('.cqs-adv').innerHTML = secH('more', UI().moreLabel || 'Advanced settings', 'Every setting, in four tabs', advancedHtml() + expertHtml(), 'more');
     box.querySelector('.cqs-exp').innerHTML = '';
     counts(); syncPlays();
     if (f && $(f) && f !== 'cq-name') $(f).focus({ preventScroll: true }); window.scrollTo(0, y);
@@ -3966,11 +3971,14 @@ function projectPlan(G, seq, cursor) {
       if (isCustom(k)) { const ch = secChanged(k);
         if (ch.length && !confirm('Put ' + (ch.length === 1 ? 'this setting' : 'these ' + ch.length + ' settings') + ' back to Ranmaru\'s?\n\n' + ch.map((x) => plainLabel(BY()[x])).join('\n'))) return;
         ch.forEach((x) => { V[x] = BY()[x].default; }); CUSTOM.delete(k); }
-      else { CUSTOM.add(k); OPEN.add(k); OPEN.add('more'); const d = box0.querySelector('details[data-sec="' + k + '"]'), g = d && d.parentElement.closest('details[data-sec^="grp:"]'); if (g) OPEN.add(g.dataset.sec); keepOpen(); }
+      else { CUSTOM.add(k); OPEN.add(k); OPEN.add('more'); keepOpen(); }
       store.set('custom', [...CUSTOM]); drawSettings(); return; }
     if (b.dataset.close || b.dataset.closeall) { const ds = b.dataset.closeall ? [...box0.querySelectorAll('details[data-sec="more"] details[data-sec]')] : [box0.querySelector('details[data-sec="' + b.dataset.close + '"]')];
       ds.forEach((d) => { if (!d) return; d.open = false; OPEN.delete(d.dataset.sec); }); keepOpen();
       const d0 = ds[0]; if (d0 && !b.dataset.closeall) { const top = d0.getBoundingClientRect().top; if (top < 0) d0.scrollIntoView({ block: 'start' }); } return; }
+    if (b.dataset.tab) { store.set('advtab', b.dataset.tab); drawSettings(); const t = box0.querySelector('.cqs-tabs'); if (t && t.getBoundingClientRect().top < 0) t.scrollIntoView({ block: 'start' }); return; }
+    if (b.dataset.next && b.dataset.ngrp && b.dataset.ngrp !== store.get('advtab', '')) { OPEN.delete(b.dataset.from); OPEN.add(b.dataset.next); keepOpen(); store.set('advtab', b.dataset.ngrp); drawSettings();
+      const nx = box0.querySelector('details[data-sec="' + b.dataset.next + '"]'); if (nx) nx.scrollIntoView({ block: 'start' }); return; }
     if (b.dataset.next) { const cur = box0.querySelector('details[data-sec="' + b.dataset.from + '"]'), nx = box0.querySelector('details[data-sec="' + b.dataset.next + '"]');
       if (cur) { cur.open = false; OPEN.delete(cur.dataset.sec); }
       if (nx) { const g = nx.parentElement.closest('details[data-sec^="grp:"]'); if (g) { g.open = true; OPEN.add(g.dataset.sec); } nx.open = true; OPEN.add(nx.dataset.sec); keepOpen(); nx.scrollIntoView({ block: 'start' }); } return; }

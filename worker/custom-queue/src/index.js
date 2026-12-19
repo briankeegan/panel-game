@@ -69,6 +69,7 @@ function valueOf(o, v) {
     return v;
   }
   if (o.type === 'bool') { if (v === true || v === false) return v; throw new Error(o.label + ': on or off.'); }
+  if (typeof v === 'boolean' && (o.options || []).some((x) => typeof x.value === 'number')) v = v ? 1 : 0;   // (an on/off that became a choice: 1/0)
   const c = (o.options || []).find((x) => String(x.value) === String(v)); if (!c) throw new Error(o.label + ': not one of the choices.');
   return c.value;
 }

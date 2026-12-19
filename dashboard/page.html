@@ -3584,7 +3584,10 @@ function projectPlan(G, seq, cursor) {
   function fit(o, v) {
     if (o.type === 'int') { v = Math.round(Number(v)); if (!Number.isFinite(v)) return o.default; const st = o.step || 1; v = Math.round((v - o.min) / st) * st + o.min; return Math.max(o.min, Math.min(o.max, v)); }
     if (o.type === 'bool') return v === true || v === false ? v : o.default;
-    return (o.options || []).some((x) => x.value === v) ? v : o.default;
+    // (a choice: matched as text or number -- a dropdown gives text, Gambit's values can be numbers; an old on/off for a setting
+    // that became a choice is 1/0)
+    if (typeof v === 'boolean' && (o.options || []).some((x) => typeof x.value === 'number')) v = v ? 1 : 0;
+    const c = (o.options || []).find((x) => String(x.value) === String(v)); return c ? c.value : o.default;
   }
   function clean(given) { const out = defaults(), g = given || {}; for (const k of Object.keys(g)) { const o = BY()[k]; if (o) out[k] = fit(o, g[k]); } return out; }
   const diffOf = (all) => { const d = {}; for (const o of set$()) if (all[o.key] !== undefined && all[o.key] !== o.default) d[o.key] = all[o.key]; return d; };

@@ -8325,11 +8325,25 @@
   {
    "key": "def_smallest_clear",
    "group": "Defense",
-   "label": "Clear the least it can",
-   "type": "bool",
-   "default": false,
-   "help": "On: a move that meets none of the style's aims and clears panels is dropped when another move clears fewer, also breaks garbage if this one does, and lives as long or is lost no sooner -- including holding still, for a move that breaks nothing. So it breaks garbage with the smallest clear that survives as well, and never clears for size. Off (Ranmaru): no preference for size.",
-   "set": true
+   "label": "Clear size",
+   "type": "choice",
+   "options": [
+    {
+     "value": 0,
+     "label": "Any: survival decides (Ranmaru)"
+    },
+    {
+     "value": 1,
+     "label": "Smallest that survives alike"
+    },
+    {
+     "value": 2,
+     "label": "Break and survive, smallest first"
+    }
+   ],
+   "default": 0,
+   "set": true,
+   "help": "Any: the move that lives longest wins, whatever it clears. Smallest that survives alike: a move that meets none of the style's aims and clears panels is dropped when another clears fewer, breaks garbage if it does, and lives as long or is lost no sooner (holding still counts, for a move that breaks nothing). Break and survive, smallest first: with no garbage on its board and holding still alive at 'safe_if_alive', it holds; under garbage, of every move not dead on its own swaps, a big one (a combo of four or more, a chain, a set-up or a zip) is dropped where a smaller one exists, and only the breaks clearing the fewest panels are kept -- even where a bigger one would live longer -- with clears that break nothing dropped while a break exists; with no garbage, of the moves alive at 'safe_if_alive' the one clearing fewest is kept. Chains the garbage makes by falling are not chosen, so they still happen. The log's least= and small= count the moves dropped."
   },
   {
    "key": "survival_line",

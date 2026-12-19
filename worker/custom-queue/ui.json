@@ -61,7 +61,7 @@
      "band_3_from": 0,
      "chain_under_garbage": 5,
      "bigchain_aim_4": "none",
-     "def_smallest_clear": false
+     "def_smallest_clear": 0
     }
    },
    {
@@ -90,7 +90,7 @@
      "switch_min": 0,
      "band_3_from": 0,
      "chain_under_garbage": 5,
-     "def_smallest_clear": false
+     "def_smallest_clear": 0
     }
    },
    {
@@ -119,16 +119,16 @@
      "switch_min": 0,
      "band_3_from": 0,
      "bigchain_aim_4": "none",
-     "def_smallest_clear": false
+     "def_smallest_clear": 0
     }
    },
    {
     "key": "survive",
     "label": "Survive only",
-    "help": "Never goes for attacks: breaks garbage and stays alive.",
+    "help": "Never goes for attacks: breaks garbage with the smallest clear and stays alive.",
     "set": {
      "mode": "survive",
-     "def_smallest_clear": true,
+     "def_smallest_clear": 2,
      "finish_aim_1": "combo==8",
      "finish_aim_3": "combo==10",
      "finish_aim_4": "combo==5",
@@ -177,7 +177,7 @@
      "bigchain_aim_6": "none",
      "chain_under_garbage": 5,
      "bigchain_aim_4": "none",
-     "def_smallest_clear": false
+     "def_smallest_clear": 0
     }
    }
   ]
@@ -1154,8 +1154,8 @@
    "help": "Garbage queued, none on its board: drops clears that break nothing, when keeping panels is offered."
   },
   "def_smallest_clear": {
-   "label": "Clears the least it can",
-   "help": "Picks the smaller clear when it keeps it alive just as long. A bigger clear that keeps it alive longer still wins."
+   "label": "Clear size",
+   "help": "Any: whatever keeps it alive longest. Smallest alike: the smaller clear when it keeps it alive just as long. Smallest first: holds still while it can, and breaks garbage with the smallest clear, even if a bigger one would keep it alive longer."
   }
  },
  "level": {

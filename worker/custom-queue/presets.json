@@ -52,7 +52,7 @@
     {
       "key": "turtle",
       "label": "Turtle",
-      "help": "Never goes for attacks. Moves only when it has to: breaks garbage, stays alive, and rests the rest of the time. It can still break with a big clear when that keeps it alive longer.",
+      "help": "Never goes for attacks. Moves only when it has to: breaks garbage with the smallest clear, stays alive, and rests the rest of the time.",
       "settings": {
         "mode": "survive",
         "opener_on": false,
@@ -69,7 +69,7 @@
         "endgame_grab": 0,
         "chain_under_garbage": 2,
         "eight_first": 0,
-        "def_smallest_clear": true,
+        "def_smallest_clear": 2,
         "idle_pct": 0,
         "raise_to": 0,
         "opening_raise": 0,
@@ -146,7 +146,7 @@
         "chain_under_garbage": 2,
         "no_two_chains": true,
         "combo_hold": 0,
-        "def_smallest_clear": true
+        "def_smallest_clear": 1
       }
     },
     {

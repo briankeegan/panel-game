@@ -3971,7 +3971,8 @@ function projectPlan(G, seq, cursor) {
   function saysOf(d) {
     return (d.says || []).map((x) => { const o = BY()[x.key]; if (!o) return ''; const v = V[x.key];
       if (o.type === 'bool') return v ? x.text : (x.off || '');
-      if (v === 0 && x.zero) return x.zero;
+      if (v === 0 && x.zero !== undefined) return x.zero;
+      if (v === o.max && x.max) return x.max;
       return x.text.replace('{v}', valTxt(o, v)); }).filter(Boolean).join(' · ').replace(/^./, (c) => c.toUpperCase());
   }
   function refreshDials() { (UI().dials || []).forEach((d) => { const el = document.querySelector('[data-dial="' + d.key + '"].cqs-dial'); if (!el) return; const pos = dialPos(dialOf(d)); el.querySelector('.cqs-dstate').textContent = pos === null ? 'Changed in Advanced' : ''; const sy = el.querySelector('.cqs-says'); if (sy) sy.textContent = saysOf(d); const inp = el.querySelector('input'); inp.classList.toggle('byhand', pos === null); if (pos === null && document.activeElement !== inp) inp.value = dialNear(dialOf(d)); else if (pos !== null && document.activeElement !== inp) inp.value = pos; }); }

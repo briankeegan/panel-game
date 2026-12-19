@@ -35,7 +35,11 @@
       if (url.endsWith('.gz') && r.headers.get('content-encoding') !== 'gzip' && window.DecompressionStream) text = await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text();
       else text = await r.text();
       if (again && text === seen[id]) return;
-      seen[id] = text; cache[id] = { status: 'ok', data: JSON.parse(text) };
+      let data = JSON.parse(text);
+      // games against bots (any CPU_ name: the custom bot, other players' CPUs) belong on the custom page only -- never in Ranmaru's
+      // stats, records or awards
+      if (id === 'games' && SET !== 'custom' && Array.isArray(data)) data = data.filter((g) => !/^CPU_/i.test(String(g.opp || '')));
+      seen[id] = text; cache[id] = { status: 'ok', data };
     } catch (e) {
       console.error(e); if (again) return;
       if (tries < RETRY.length) { cache[id] = { status: 'loading', data: [] }; setTimeout(() => load(id, false, tries + 1), RETRY[tries]); return; }

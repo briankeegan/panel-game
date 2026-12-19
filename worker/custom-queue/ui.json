@@ -38,7 +38,7 @@
    {
     "key": "auto",
     "label": "Auto",
-    "help": "Fills you up, then combos for the kill.",
+    "help": "Fills your stack with chains, then finishes you with big combos.",
     "set": {
      "mode": "auto",
      "switch_min": 0,
@@ -96,7 +96,7 @@
    {
     "key": "combos",
     "label": "Combos",
-    "help": "Combos only, all game: 8 or bigger, else 5, else 6. No chains.",
+    "help": "Combos all game: 8 or more, else 5, else 6. Never aims for chains.",
     "set": {
      "mode": "finish them",
      "finish_aim_1": "combo>=8",
@@ -125,7 +125,7 @@
    {
     "key": "survive",
     "label": "Survive only",
-    "help": "No attacks: it only stays alive and breaks garbage, with the smallest clears.",
+    "help": "Never goes for attacks: breaks garbage and stays alive.",
     "set": {
      "mode": "survive",
      "def_smallest_clear": true,
@@ -154,7 +154,7 @@
    {
     "key": "mix",
     "label": "Mix it up",
-    "help": "Changes style at random.",
+    "help": "Switches between styles at random.",
     "set": {
      "mode": "auto",
      "switch_min": 10,
@@ -363,12 +363,12 @@
     {
      "key": "attack_over_living",
      "text": "attacks if its board still stands {v}",
-     "zero": "only attacks when it stays alive"
+     "zero": "attacks only when it stays alive"
     },
     {
      "key": "saves_pct",
-     "text": "saves itself {v} of the time",
-     "zero": "never saves itself"
+     "text": "takes {v} of its last-chance saves",
+     "zero": "takes no last-chance saves"
     },
     {
      "key": "survival_line",
@@ -447,7 +447,7 @@
    "says": [
     {
      "key": "idle_pct",
-     "text": "builds in {v} of its waits",
+     "text": "uses {v} of its waiting time",
      "zero": "just waits"
     },
     {
@@ -477,7 +477,7 @@
    "says": [
     {
      "key": "pointless_pct",
-     "text": "{v} of its moves can be wasted",
+     "text": "may waste a move {v} of the time",
      "zero": "never wastes a move"
     },
     {
@@ -561,7 +561,7 @@
   {
    "key": "attacks",
    "label": "Attacks",
-   "help": "In order",
+   "help": "Its choices, first to last",
    "picture": "attacks",
    "group": "Attacking"
   },
@@ -699,7 +699,7 @@
   "think_ahead": {
    "label": "Time to think",
    "show": "seconds",
-   "help": "Per move. Its whole thinking budget."
+   "help": "How far ahead each move is planned. Its thinking time is its reaction time."
   },
   "search_depth": {
    "label": "Looks ahead",
@@ -745,7 +745,7 @@
   "switch_plan_margin": {
    "label": "Changes plans only for this much more life",
    "show": "breaks",
-   "help": "A break: the time it takes to clear garbage."
+   "help": "It drops its current plan only for one that keeps it alive this much longer."
   },
   "abandon_pct": {
    "label": "Drops its plan for a better one",
@@ -873,12 +873,12 @@
   },
   "needs_reason": {
    "label": "Every move needs a reason",
-   "help": "A move that builds, shapes or sets up nothing is skipped."
+   "help": "A move that builds, shapes or sets up nothing is skipped, and it waits instead."
   },
   "safe_if_alive": {
-   "label": "Safe if alive for",
+   "label": "Checks it stays alive for",
    "show": "seconds",
-   "help": "Lower attacks more, and gets caught by late garbage."
+   "help": "How far ahead it checks a move keeps it alive. Lower: waits longer and plays bolder. Higher: plays safer and clears earlier."
   },
   "safe_after_swap": {
    "label": "…and after its last swap",
@@ -887,7 +887,7 @@
   "losses_equal_beyond": {
    "label": "Deaths further off than this count the same",
    "unit": "breaks",
-   "help": "1 gambles early."
+   "help": "Lower: it stops chasing a slightly longer life."
   },
   "danger_breaks": {
    "label": "In danger when dying within",
@@ -908,7 +908,7 @@
    "label": "Attacks even if it dies sooner by",
    "show": "breaks",
    "zero": "Never: survival first",
-   "help": "A break: the time it takes to clear garbage."
+   "help": "When nothing keeps it alive, it attacks anyway if that loses no more than this much sooner."
   },
   "setup_deadline": {
    "label": "A set-up must pay off within",
@@ -946,7 +946,7 @@
   "save_buys": {
    "label": "A save must buy at least",
    "show": "breaks",
-   "help": "A break: the time it takes to clear garbage."
+   "help": "A wasted move counts as a save only if it keeps it alive this much longer."
   },
   "saves_pct": {
    "label": "Saves itself",
@@ -1155,7 +1155,7 @@
   },
   "def_smallest_clear": {
    "label": "Clears the least it can",
-   "help": "Drops a clear when a smaller one (or holding still) breaks as much and lives as long. So it breaks garbage with the smallest clear, and never clears for size. Its style's attacks are not affected."
+   "help": "Picks the smaller clear when it keeps it alive just as long. A bigger clear that keeps it alive longer still wins."
   }
  },
  "level": {

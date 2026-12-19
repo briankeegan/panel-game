@@ -4,13 +4,13 @@
     {
       "key": "ranmaru",
       "label": "Ranmaru",
-      "help": "Exactly how CPU_BRAMP_GM plays.",
+      "help": "Plays exactly like CPU_BRAMP_GM.",
       "settings": {}
     },
     {
       "key": "beginner",
       "label": "Beginner",
-      "help": "About 2 moves a second, slow to react, plans 2 swaps ahead, near swaps only, some pointless threes and missed saves.",
+      "help": "About 2 moves a second, slow to react, plans only 2 swaps ahead, and sometimes wastes a move.",
       "settings": {
         "actions": 20,
         "reaction": 45,
@@ -34,7 +34,7 @@
     {
       "key": "sloppy",
       "label": "Sloppy",
-      "help": "Plays like an untidy human: pointless threes, swaps straight back, breaks its own chains, moves for no reason.",
+      "help": "Plays like a messy person: wastes moves, swaps straight back, and breaks its own chains.",
       "settings": {
         "pointless_pct": 50,
         "protect_own_chain": false,
@@ -52,7 +52,7 @@
     {
       "key": "turtle",
       "label": "Turtle",
-      "help": "Only survives, and only moves when it has to: no attacks, no moves in spare time, never raises, rests whenever it is safe, and keeps its moves for the next break. Garbage is broken with the smallest clear that works.",
+      "help": "Never goes for attacks. Moves only when it has to: breaks garbage, stays alive, and rests the rest of the time. It can still break with a big clear when that keeps it alive longer.",
       "settings": {
         "mode": "survive",
         "opener_on": false,
@@ -84,7 +84,7 @@
     {
       "key": "reckless",
       "label": "Reckless",
-      "help": "No defense at all: every defensive rule off, it attacks even while its own board is dying.",
+      "help": "No defense at all: keeps attacking even when it is about to lose.",
       "settings": {
         "keep_panels": 20,
         "tower_limit": 11,
@@ -120,7 +120,7 @@
     {
       "key": "chain_master",
       "label": "Chain builder",
-      "help": "Big chains all game: 10 or longer first, then 8, 6, 4, with up to 30 seconds to build each.",
+      "help": "Goes for big chains all game: 10 or longer, else 8, else 6, else 4. Takes up to 30 seconds to build one.",
       "settings": {
         "mode": "big chain",
         "bigchain_aim_1": "chain>=10",
@@ -133,7 +133,7 @@
     {
       "key": "combo_spammer",
       "label": "Combo spammer",
-      "help": "Combos only: an 8 or bigger first, else exactly 5, else exactly 6, thrown as soon as made. Every other clear (breaking garbage) as small as it can be, so no chains.",
+      "help": "Goes for combos only: 8 or more, else exactly 5, else exactly 6, and throws them right away. Breaks garbage with the smallest clear it can.",
       "settings": {
         "mode": "finish them",
         "finish_aim_1": "combo>=8",
@@ -152,7 +152,7 @@
     {
       "key": "overkill",
       "label": "Overkill",
-      "help": "The strongest it goes: its fastest hands, no waiting, swaps anywhere, always attacking or setting up, and it still defends so it doesn't die.",
+      "help": "The strongest it gets: fastest hands, swaps anywhere, never sits still, always attacking or setting up, and still defends.",
       "settings": {
         "actions": 150,
         "reaction": 8,

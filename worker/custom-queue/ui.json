@@ -366,19 +366,9 @@
      "zero": "attacks only when it stays alive"
     },
     {
-     "key": "saves_pct",
-     "text": "takes {v} of its last-chance saves",
-     "zero": "takes no last-chance saves"
-    },
-    {
      "key": "survival_line",
      "text": "",
-     "off": "no survival plan"
-    },
-    {
-     "key": "def_keep_window",
-     "text": "keeps moves for its next break",
-     "off": "spends every move on attack"
+     "off": "no defense"
     }
    ]
   },

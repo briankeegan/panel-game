@@ -1,31 +1,4 @@
-run 50415836635, as of 2026-12-19T01:09:21Z
-garbage landed: our stopWatch 9493 clock 9681, transits in flight before this frame {}, opponent copy 5 frames behind, rollbacks so far 0
-opponent topped out: clock 9780 stopWatch 9592 stop 60 pre-stop 225 shake 55 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-garbage landed: our stopWatch 9625 clock 9813, transits in flight before this frame {}, opponent copy 5 frames behind, rollbacks so far 0
-opponent topped out: clock 9810 stopWatch 9622 stop 60 pre-stop 195 shake 25 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-garbage landed: our stopWatch 9647 clock 9835, transits in flight before this frame {}, opponent copy 5 frames behind, rollbacks so far 0
-opponent topped out: clock 9840 stopWatch 9652 stop 92 pre-stop 165 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 9870 stopWatch 9682 stop 92 pre-stop 135 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 9900 stopWatch 9712 stop 94 pre-stop 105 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 9930 stopWatch 9742 stop 94 pre-stop 75 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 9960 stopWatch 9772 stop 94 pre-stop 45 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 9990 stopWatch 9802 stop 94 pre-stop 15 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-garbage landed: our stopWatch 10113 clock 10301, transits in flight before this frame {}, opponent copy 5 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 10401 clock 10589, transits in flight before this frame {}, opponent copy 5 frames behind, rollbacks so far 0
-opponent topped out: clock 10770 stopWatch 10582 stop 60 pre-stop 75 shake 22 health 1, top rows r12=gggggg r11=gggggg r10=240000
-opponent topped out: clock 10800 stopWatch 10612 stop 60 pre-stop 45 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=240000
-opponent topped out: clock 10830 stopWatch 10642 stop 60 pre-stop 142 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=240000
-opponent topped out: clock 10860 stopWatch 10672 stop 60 pre-stop 112 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=240000
-opponent topped out: clock 10890 stopWatch 10702 stop 60 pre-stop 82 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=200000
-opponent topped out: clock 10920 stopWatch 10732 stop 60 pre-stop 52 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=200000
-opponent topped out: clock 10950 stopWatch 10762 stop 60 pre-stop 22 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=200000
-opponent topped out: clock 10980 stopWatch 10792 stop 52 pre-stop 0 shake 0 health 1, top rows r12=300000 r11=400000 r10=203400
-opponent topped out: clock 11010 stopWatch 10822 stop 92 pre-stop 32 shake 0 health 1, top rows r12=300000 r11=400000 r10=203400
-opponent topped out: clock 11040 stopWatch 10852 stop 92 pre-stop 2 shake 0 health 1, top rows r12=300000 r11=400000 r10=203400
-opponent topped out: clock 11070 stopWatch 10882 stop 94 pre-stop 38 shake 0 health 1, top rows r12=300000 r11=400000 r10=200000
-opponent topped out: clock 11100 stopWatch 10912 stop 94 pre-stop 8 shake 0 health 1, top rows r12=300000 r11=400000 r10=200000
-opponent topped out: clock 11130 stopWatch 10942 stop 72 pre-stop 0 shake 0 health 1, top rows r12=300000 r11=400000 r10=200000
-opponent topped out: clock 11160 stopWatch 10972 stop 42 pre-stop 0 shake 0 health 1, top rows r12=300000 r11=400000 r10=200000
+run 50415836635, as of 2026-12-19T01:11:25Z
 opponent topped out: clock 11190 stopWatch 11002 stop 12 pre-stop 0 shake 0 health 1, top rows r12=300000 r11=400000 r10=020000
 opponent topped out: clock 11220 stopWatch 11032 stop 0 pre-stop 0 shake 25 health 1, top rows r12=gggggg r11=300000 r10=420000
 opponent topped out: clock 11250 stopWatch 11062 stop 0 pre-stop 37 shake 0 health 1, top rows r12=gggggg r11=300000 r10=400000
@@ -149,6 +122,33 @@ match over — bot lost (pace: worst 0.27 frames off schedule); waiting for a re
 custom: {"type":"game","name":"CPU_BRAMP_GM","seq":10,"res":"L"}
 custom: CPU_BRAMP_GM's first to 1 is over, 1-0: leaving the room in 10 s
 memory after match: rss 4812172 kB, threads 9, lua 42566 kB
+custom: leaving the room
+set over: the room is closed, back in the lobby
+custom: the set is over: a fresh process for the next one
+custom: the queue is empty: logging out
+custom: staged (logged out) until someone is in the queue
+custom: CPU_BRAMP_GM is queued: their settings {"endgame_grab":0,"break_reserve":30,"chain_under_garbage":2,"attack_first_margin":0,"def_smallest_clear":2,"calm_needs_actions":0,"opening_raise":0,"eight_first":0,"swap_gap":20,"pointless_pct":100,"calm_pause":30,"mode":"survive","calm_jitter":10,"idl
+lobby now: {"players":[["CPU_BRAMP_GM","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["LAZGamer","playing"],["SharperDev","playing"],["Skimp","playin
+
+=== Bot 'CPU_Turtle' (gambit, L10, cursor 4/12, unranked) is idle in the lobby on panelattack.com:49569 ===
+    Open your client, CHALLENGE 'CPU_Turtle' in the lobby, and play — it auto-accepts.
+    Ctrl+C to stop.
+
+custom: challenging CPU_BRAMP_GM
+custom settings: {"endgame_grab":0,"break_reserve":30,"chain_under_garbage":2,"attack_first_margin":0,"def_smallest_clear":2,"calm_needs_actions":0,"opening_raise":0,"eight_first":0,"swap_gap":20,"pointless_pct":100,"calm_pause":30,"mode":"survive","calm_jitter":10,"idle_zip_pct":0,"idle_no_wasted_t
+custom set: first to 1, at 0-0
+custom: {"name":"CPU_BRAMP_GM","type":"accepted","seq":11}
+game about to start: both players are ready
+match opponent: CPU_BRAMP_GM
+match start: building the match (seed nil, stage nil, opponent ?)
+match start: the match is built
+match start: the match is started
+match start: gambit: creating the link
+match start: gambit: the link is created
+match start: gambit: the link is starting the match
+match start: gambit: the link has started the match
+both ready — match starting
+custom: {"name":"CPU_BRAMP_GM","type":"start","seq":12}
 --- publish (the last 30 lines) ---
 [publish] 1 games finished so far; the set is over; the last publish 331 s ago
 [publish] publishing the games so far (1 finished)
@@ -167,6 +167,13 @@ memory after match: rss 4812172 kB, threads 9, lua 42566 kB
 [publish] 3 games finished so far; the set is over; the last publish 420 s ago
 [publish] publishing the games so far (3 finished)
 [publish] run 50415836635: 1 games added (custom, 7615da6d, 3 new replays)
+[publish] privacy: every game is already checked
+[publish] privacy (custom): 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 1)
+[publish] 4 games finished so far; between two games of a set; the last publish 2462 s ago
+[publish] publishing the games so far (4 finished)
+[publish] run 50415836635: 1 games added (custom, 7615da6d, 4 new replays)
 [publish] privacy: every game is already checked
 [publish] privacy (custom): 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] asked for the Cloudflare Pages copy

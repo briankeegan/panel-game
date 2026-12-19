@@ -361,9 +361,13 @@
    },
    "says": [
     {
+     "key": "safe_if_alive",
+     "text": "checks {v} ahead that it stays alive"
+    },
+    {
      "key": "attack_over_living",
-     "text": "attacks if its board still stands {v}",
-     "zero": "attacks only when it stays alive"
+     "text": "attacks unless it would lose within {v}",
+     "zero": ""
     },
     {
      "key": "survival_line",
@@ -438,7 +442,8 @@
     {
      "key": "idle_pct",
      "text": "uses {v} of its waiting time",
-     "zero": "just waits"
+     "zero": "just waits",
+     "max": "uses all its waiting time"
     },
     {
      "key": "idle_needs_reason",
@@ -447,8 +452,18 @@
     },
     {
      "key": "idle_in_waits",
-     "text": "even while timing a combo",
+     "text": "busy while it waits",
      "off": ""
+    },
+    {
+     "key": "idle_after_think",
+     "text": "busy when out of thinking time",
+     "off": ""
+    },
+    {
+     "key": "idle_keeps_reserve",
+     "text": "",
+     "off": "spends its break reserve too"
     }
    ]
   },

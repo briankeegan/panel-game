@@ -1,14 +1,4 @@
-run 50631375995, as of 2026-12-20T17:09:49Z
-opponent topped out: clock 3750 stopWatch 3562 stop 60 pre-stop 109 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=ggg000
-garbage landed: our stopWatch 3573 clock 3761, transits in flight before this frame {3584}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 3578 clock 3766, transits in flight before this frame {3584}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 3582 clock 3770, transits in flight before this frame {3584}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 3780 stopWatch 3592 stop 60 pre-stop 79 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=ggg000
-opponent topped out: clock 3810 stopWatch 3622 stop 60 pre-stop 49 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=ggg000
-opponent topped out: clock 3840 stopWatch 3652 stop 60 pre-stop 19 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=ggg000
-garbage landed: our stopWatch 3664 clock 3852, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 4110 stopWatch 3922 stop 13 pre-stop 0 shake 0 health 1, top rows r12=0gggg0 r11=gggggg r10=gggggg
-REPLAY {"mine":1,"settings":{"engineVersion":"049","rules":{"stackWinConditions":[],"stackSetupModifications":[],"doCountdown":true,"stackOverConditions":{"HEALTH":0},"matchEndConditions":{"STACKS_ACTIVE":1},"matchWinRuleset":[{"GAME_OVER_CLOCK":"HIGHEST"}]},"replayVersion":3,"metadata":{"gameModeNa
+run 50631375995, as of 2026-12-20T17:11:53Z
 engine rolled our stack back 0 times for late garbage this match
 match against: Bowser
 match against id: 9025
@@ -148,6 +138,16 @@ lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_J
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["TinyZ","playing"],["harrisonof","character select"],["purpletissuebox","character select"]],"rooms":[{"names":["CPU_J
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["TinyZ","playing"],["harrisonof","playing"],["purpletissuebox","playing"]],"rooms":[{"names":["CPU_JB_Silver","TinyZ"]
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","character select"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["TinyZ","character select"],["harrisonof","playing"],["purpletissuebox","playing"]],"rooms":[{"names":["CPU_J
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["TinyZ","playing"],["harrisonof","playing"],["purpletissuebox","playing"]],"rooms":[{"names":["CPU_JB_Silver","TinyZ"]
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["TinyZ","playing"],["harrisonof","character select"],["purpletissuebox","character select"]],"rooms":[{"names":["CPU_J
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["TinyZ","playing"],["harrisonof","playing"],["purpletissuebox","playing"]],"rooms":[{"names":["CPU_JB_Silver","TinyZ"]
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["TinyZ","playing"],["harrisonof","character select"],["purpletissuebox","character select"]],"rooms":[{"names":["CPU_J
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","character select"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["TinyZ","character select"],["harrisonof","character select"],["purpletissuebox","character select"]],"rooms"
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["TinyZ","playing"],["harrisonof","character select"],["purpletissuebox","character select"]],"rooms":[{"names":["CPU_J
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["TinyZ","playing"],["harrisonof","playing"],["purpletissuebox","playing"]],"rooms":[{"names":["CPU_JB_Silver","TinyZ"]
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","character select"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["TinyZ","character select"],["harrisonof","playing"],["purpletissuebox","playing"]],"rooms":[{"names":["CPU_J
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["TinyZ","playing"],["harrisonof","playing"],["purpletissuebox","playing"]],"rooms":[{"names":["CPU_JB_Silver","TinyZ"]
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["TinyZ","playing"],["harrisonof","playing"],["lobby_bot","lobby"],["purpletissuebox","playing"]],"rooms":[{"names":["C
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["TinyZ","playing"],["harrisonof","playing"],["purpletissuebox","playing"]],"rooms":[{"names":["CPU_JB_Silver","TinyZ"]
 --- publish (the last 30 lines) ---
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped

@@ -1,9 +1,4 @@
-run 50631375995, as of 2026-12-20T16:16:01Z
-match start: the match is started
-match start: gambit: creating the link
-match start: gambit: the link is created
-match start: gambit: the link is starting the match
-match start: gambit: the link has started the match
+run 50631375995, as of 2026-12-20T16:18:05Z
 both ready — match starting
 garbage landed: our stopWatch 309 clock 497, transits in flight before this frame {309}, opponent copy 1 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 316 clock 504, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
@@ -149,14 +144,12 @@ game about to start: both players are ready
 set over: the room is closed, back in the lobby
 lobby now: {"players":[["Bowser","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","character select"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["Dark_NinjaX","character select"]],"rooms":[{"names":["CPU_UP_Bronze","Dark_NinjaX"],"wins
 lobby now: {"players":[["Bowser","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["Dark_NinjaX","playing"]],"rooms":[{"names":["CPU_UP_Bronze","Dark_NinjaX"],"wins":[2,2],"state":"p
+lobby now: {"players":[["Bowser","spectating"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["Dark_NinjaX","playing"]],"rooms":[{"names":["CPU_UP_Bronze","Dark_NinjaX"],"wins":[2,2],"stat
+lobby now: {"players":[["Bowser","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["Dark_NinjaX","playing"]],"rooms":[{"names":["CPU_UP_Bronze","Dark_NinjaX"],"wins":[2,2],"state":"p
+lobby now: {"players":[["Bowser","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","character select"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["Dark_NinjaX","character select"]],"rooms":[{"names":["CPU_UP_Bronze","Dark_NinjaX"],"wins
+lobby now: {"players":[["Bowser","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["Dark_NinjaX","playing"]],"rooms":[{"names":["CPU_UP_Bronze","Dark_NinjaX"],"wins":[3,2],"state":"p
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["Dark_NinjaX","playing"]],"rooms":[{"names":["CPU_UP_Bronze","Dark_NinjaX"],"wins":[3,2],"state":"playing","start":179
 --- publish (the last 30 lines) ---
-[publish] asked for the Cloudflare Pages copy
-[publish] published (attempt 1)
-live: {"state":"lobby","opp":null,"since":1797783034,"at":1797783034,"others":{"players":[["Bowser","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"]],"rooms":[]}}
-live: {"state":"playing","opp":"Bowser","since":1797783038,"at":1797783038,"others":{"players":[["Bowser","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"]],"rooms":[]}}
-[publish] 17 games finished so far; between two games of a set; the last publish 60 s ago
-[publish] publishing the games so far (17 finished)
-[publish] run 50631375995: 1 games added (GM, 095f1a77, 17 new replays)
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] privacy (custom): every game is already checked
 [publish] asked for the Cloudflare Pages copy
@@ -180,3 +173,10 @@ live: {"state":"playing","opp":"Bowser","since":1797783313,"at":1797783313,"othe
 [publish] asked for the Cloudflare Pages copy
 [publish] published (attempt 1)
 live: {"state":"lobby","opp":null,"since":1797783358,"at":1797783358,"others":{"players":[["Bowser","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"]],"rooms":[]}}
+[publish] 20 games finished so far; the set is over; the last publish 60 s ago
+[publish] publishing the games so far (20 finished)
+[publish] run 50631375995: 1 games added (GM, 095f1a77, 20 new replays)
+[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
+[publish] privacy (custom): every game is already checked
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 1)

@@ -1,9 +1,4 @@
-run 50683952366, as of 2026-12-20T22:50:56Z
-REPLAY {"mine":1,"settings":{"engineVersion":"049","panelSource":{"shockEnabled":true,"seed":6737411,"sourceType":3},"replayVersion":3,"garbageFlows":[{"recipients":[2],"source":1},{"recipients":[1],"source":2}],"stacks":[{"stackType":1,"stackBehaviours":{"allowManualRaise":true,"swapStallingMode":1
-engine rolled our stack back 0 times for late garbage this match
-match against: Serra
-match against id: 578
-match over — bot won (pace: worst 0.31 frames off schedule); waiting for a rematch
+run 50683952366, as of 2026-12-20T22:53:01Z
 memory after match: rss 7924636 kB, threads 9, lua 42569 kB
 game about to start: both players are ready
 match opponent: Serra
@@ -149,6 +144,11 @@ lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU
 lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Serra","character select"]],"rooms":[{"names":["CPU_JB_Gold","Serra"],"wins":[5,4]
 lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Serra","playing"]],"rooms":[{"names":["CPU_JB_Gold","Serra"],"wins":[5,4],"state":"playing"
 lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Serra","character select"]],"rooms":[{"names":["CPU_JB_Gold","Serra"],"wins":[6,4]
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Serra","playing"]],"rooms":[{"names":["CPU_JB_Gold","Serra"],"wins":[6,4],"state":"playing"
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Serra","playing"],["lobby_bot","lobby"]],"rooms":[{"names":["CPU_JB_Gold","Serra"],"wins":[
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Serra","playing"]],"rooms":[{"names":["CPU_JB_Gold","Serra"],"wins":[6,4],"state":"playing"
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Serra","character select"]],"rooms":[{"names":["CPU_JB_Gold","Serra"],"wins":[6,5]
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Serra","playing"]],"rooms":[{"names":["CPU_JB_Gold","Serra"],"wins":[6,5],"state":"playing"
 --- publish (the last 30 lines) ---
 [publish] publishing the games so far (11 finished)
 [publish] run 50683952366: 1 games added (GM, 095f1a77, 11 new replays)

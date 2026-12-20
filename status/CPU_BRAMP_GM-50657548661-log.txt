@@ -1,6 +1,4 @@
-run 50657548661, as of 2026-12-20T20:58:22Z
-opponent topped out: clock 31590 stopWatch 31402 stop 90 pre-stop 22 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=000040
-opponent topped out: clock 31710 stopWatch 31522 stop 51 pre-stop 0 shake 35 health 1, top rows r12=000ggg r11=gggggg r10=gggggg
+run 50657548661, as of 2026-12-20T21:00:26Z
 opponent topped out: clock 31740 stopWatch 31552 stop 60 pre-stop 209 shake 5 health 1, top rows r12=000ggg r11=gggggg r10=gggggg
 garbage landed: our stopWatch 31582 clock 31770, transits in flight before this frame {31582}, opponent copy 3 frames behind, rollbacks so far 0
 opponent topped out: clock 31770 stopWatch 31582 stop 60 pre-stop 179 shake 0 health 1, top rows r12=000ggg r11=gggggg r10=gggggg
@@ -149,6 +147,8 @@ lobby now: {"players":[["Bowser","character select"],["CPU_JB_Gold","lobby"],["C
 lobby now: {"players":[["Bowser","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Spritz","playing"]],"rooms":[{"names":["Spritz","Bowser"],"wins":[3,6],"state":"playing","start":1
 lobby now: {"players":[["Bowser","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Spritz","character select"]],"rooms":[{"names":["Spritz","Bowser"],"wins":[4,6],"state":"
 lobby now: {"players":[["Bowser","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Spritz","playing"]],"rooms":[{"names":["Spritz","Bowser"],"wins":[4,6],"state":"playing","start":1
+lobby now: {"players":[["Bowser","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Spritz","character select"]],"rooms":[{"names":["Spritz","Bowser"],"wins":[5,6],"state":"
+lobby now: {"players":[["Bowser","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Spritz","playing"]],"rooms":[{"names":["Spritz","Bowser"],"wins":[5,6],"state":"playing","start":1
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1797788608,"at":1797788608,"others":null}
 live: {"state":"playing","opp":null,"since":1797796402,"at":1797796402,"others":{"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_Overkill","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"]],"rooms":[]}}

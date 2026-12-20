@@ -1,10 +1,4 @@
-run 50657548661, as of 2026-12-20T21:16:59Z
-opponent topped out: clock 32940 stopWatch 32752 stop 0 pre-stop 44 shake 7 health 1, top rows r12=gggggg r11=ggg000 r10=gggggg
-opponent topped out: clock 32970 stopWatch 32782 stop 0 pre-stop 14 shake 0 health 1, top rows r12=gggggg r11=ggg000 r10=gggggg
-opponent topped out: clock 33030 stopWatch 32842 stop 0 pre-stop 0 shake 0 health 1, top rows r12=gggggg r11=ggg000 r10=gggggg
-REPLAY {"settings":{"rules":{"matchWinRuleset":[{"GAME_OVER_CLOCK":"HIGHEST"}],"stackSetupModifications":[],"doCountdown":true,"stackOverConditions":{"HEALTH":0},"matchEndConditions":{"STACKS_ACTIVE":1},"stackWinConditions":[]},"replayVersion":3,"garbageFlows":[{"source":1,"recipients":[2]},{"source
-engine rolled our stack back 0 times for late garbage this match
-match against: CPU_Overkill
+run 50657548661, as of 2026-12-20T21:19:03Z
 match against id: 12228
 match over — bot won (pace: worst 0.22 frames off schedule); waiting for a rematch
 memory after match: rss 6198160 kB, threads 9, lua 42160 kB
@@ -149,6 +143,12 @@ lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_J
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","playing"],["CPU_UP_Silver","lobby"],["ThunderMaster","playing"],["Umbreon_Fan_1111","playing"],["borek91","playing"]],"rooms":[{"names":["CPU_UP_Newcomer",
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","character select"],["CPU_UP_Silver","lobby"],["ThunderMaster","playing"],["Umbreon_Fan_1111","character select"],["borek91","playing"]],"rooms":[{"names":[
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["ThunderMaster","playing"],["Umbreon_Fan_1111","lobby"],["borek91","playing"]],"rooms":[{"names":["borek91","ThunderMast
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Copper","character select"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["ThunderMaster","playing"],["Umbreon_Fan_1111","character select"],["borek91","playing"]],"rooms":[{"names":[
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["ThunderMaster","playing"],["Umbreon_Fan_1111","playing"],["borek91","playing"]],"rooms":[{"names":["CPU_UP_Copper","U
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["ThunderMaster","playing"],["Umbreon_Fan_1111","playing"],["Yyza","lobby"],["borek91","playing"]],"rooms":[{"names":["
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["ThunderMaster","playing"],["Umbreon_Fan_1111","playing"],["borek91","playing"]],"rooms":[{"names":["CPU_UP_Copper","U
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["ThunderMaster","character select"],["Umbreon_Fan_1111","playing"],["borek91","character select"]],"rooms":[{"names":[
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["ThunderMaster","playing"],["Umbreon_Fan_1111","playing"],["borek91","playing"]],"rooms":[{"names":["CPU_UP_Copper","U
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1797788608,"at":1797788608,"others":null}
 live: {"state":"playing","opp":null,"since":1797796402,"at":1797796402,"others":{"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_Overkill","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"]],"rooms":[]}}

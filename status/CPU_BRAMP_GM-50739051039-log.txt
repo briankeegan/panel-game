@@ -1,8 +1,4 @@
-run 50739051039, as of 2026-12-21T07:24:28Z
-garbage landed: our stopWatch 28756 clock 28944, transits in flight before this frame {28788}, opponent copy -5 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 28783 clock 28971, transits in flight before this frame {28788}, opponent copy -5 frames behind, rollbacks so far 0
-opponent topped out: clock 28980 stopWatch 28792 stop 60 pre-stop 27 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 29010 stopWatch 28822 stop 57 pre-stop 0 shake 60 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+run 50739051039, as of 2026-12-21T07:26:32Z
 opponent topped out: clock 29040 stopWatch 28852 stop 27 pre-stop 0 shake 30 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 29070 stopWatch 28882 stop 0 pre-stop 0 shake 68 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 29100 stopWatch 28912 stop 0 pre-stop 36 shake 38 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
@@ -149,6 +145,10 @@ lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU
 lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Legshot","character select"],["Tai","spectating"]],"rooms":[{"names":["CPU_JB_Gold
 lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Legshot","playing"],["Tai","spectating"]],"rooms":[{"names":["CPU_JB_Gold","Legshot"],"wins
 lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Legshot","playing"],["Tai","lobby"]],"rooms":[{"names":["CPU_JB_Gold","Legshot"],"wins":[4,
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Legshot","character select"],["Tai","lobby"]],"rooms":[{"names":["CPU_JB_Gold","Le
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Legshot","lobby"],["Tai","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Tai","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"]],"rooms":[]}
 --- publish (the last 30 lines) ---
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] privacy (custom): every game is already checked

@@ -637,58 +637,55 @@ html.set-chaos .gs-now { display: none; }
 #gw-s1.gw-st { min-height: 112px; }
 #gw-s2.gw-st { min-height: 72px; }
 .gw-plainr { min-height: 62px; }
-/* HOW RANMARU DECIDES (#sec-brain): a two-question tree, the decision loop, the move ladder; terms explained on hover/tap */
-html.set-chaos #sec-brain, html.set-chaos .gs-nav a[href="#sec-brain"] { display: none; }
-#sec-brain h3 { font-size: var(--cds-font-size-body); font-weight: 600; margin: 18px 22px 8px; }
-#sec-brain h3:first-of-type { margin-top: 6px; }
-.dt { display: flex; flex-direction: column; gap: 4px; }
-.dt-row { display: grid; grid-template-columns: minmax(0, 1fr) 3.2rem minmax(0, 1.3fr); gap: 12px; align-items: center; }
-.dt-q { padding: 10px 14px; border: 1px dashed var(--color-border-line); border-radius: 10px; font-weight: 500; }
-.dt-q.dt-else { border-style: solid; border-color: transparent; color: var(--color-fg-muted); font-weight: 400; }
-.dt-a { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); white-space: nowrap; text-align: center; }
-.dt-down { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); padding-left: 18px; }
-.dt-m { padding: 10px 14px; border-radius: 10px; background: var(--color-bg); border: 1px solid var(--color-border-line); border-left: 4px solid var(--dt-c, var(--color-fg)); }
-.dt-m b { display: block; letter-spacing: .04em; font-size: .82rem; }
-.dt-m span { display: block; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
-.dt-lim { margin: 6px 22px 8px; padding-left: 1.1em; display: flex; flex-direction: column; gap: 3px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
-.dt-lim b { color: var(--color-fg); font-weight: 600; }
-@media (max-width: 520px) { .dt-lim, #sec-brain h3 { margin-inline: 16px; } }
-.dt-ul { margin: 4px 0 0; padding-left: 1.1em; display: flex; flex-direction: column; gap: 2px; }
-.dt-m .dt-ex .dt-ul:first-child { margin-top: 0; }
-.dt-m .dt-ex { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--color-border-line); }
-.dt-open { --dt-c: #3b82f6; } .dt-fill { --dt-c: #e3a936; } .dt-fin { --dt-c: #ef6a66; }
-.dt-over { margin-top: 10px; padding: 10px 14px; border-radius: 10px; background: color-mix(in srgb, var(--color-bad) 9%, transparent); border: 1px solid color-mix(in srgb, var(--color-bad) 35%, transparent); font-size: var(--cds-font-size-caption); }
-.dt-arc { margin-top: 8px; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
-.dl-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); gap: 8px; counter-reset: dl; }
-.dl-steps li { counter-increment: dl; padding: 10px 12px; border: 1px solid var(--color-border-line); border-radius: 10px; background: var(--color-bg); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
-.dl-steps li::before { content: counter(dl); display: inline-grid; place-items: center; width: 1.4em; height: 1.4em; border-radius: 50%; background: var(--color-fg); color: var(--color-bg); font-size: .75rem; margin-right: 6px; }
-.dl-steps li b { color: var(--color-fg); }
-.dt-t { text-decoration: underline dotted; text-underline-offset: 3px; cursor: help; color: inherit; font: inherit; background: none; border: 0; padding: 0; }
-.dt-t:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 1px; border-radius: 2px; }
-.mt { display: flex; flex-direction: column; gap: 4px; }
-.mt-step { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 12px; align-items: center; }
-.mt-q { padding: 10px 14px; border: 1px dashed var(--color-border-line); border-radius: 10px; font-weight: 500; }
-.mt-n { display: inline-grid; place-items: center; width: 1.5em; height: 1.5em; border-radius: 50%; background: var(--color-fg); color: var(--color-bg); font-size: .75rem; margin-right: 8px; }
-.mt-side { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
-.mt-side b { color: var(--color-fg); }
-.mt-arrow { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); padding-left: 18px; }
-.mt-safe { color: var(--color-ok) !important; } .mt-risk { color: var(--color-bad) !important; }
-.mt-fork { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 4px; }
-.mt-branch { padding: 12px 14px; border-radius: 10px; background: var(--color-bg); border: 1px solid var(--color-border-line); border-top: 4px solid var(--mt-c); }
-.mt-b-risk { --mt-c: var(--color-bad); } .mt-b-safe { --mt-c: var(--color-ok); }
-.mt-h { font-weight: 600; margin-bottom: 6px; }
-.mt-branch ol { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 5px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
-.mt-branch ol b { color: var(--color-fg); }
-.mt-mode { background: color-mix(in srgb, #e3a936 16%, transparent); border-radius: 6px; padding: 2px 6px; margin-left: -6px; }
-.mt-foot { margin-top: 8px !important; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-style: italic; }
-@media (max-width: 640px) { .mt-step, .mt-fork { grid-template-columns: minmax(0, 1fr); gap: 4px 12px; } .mt-side { padding-left: 18px; } }
-#dt-tip { position: fixed; z-index: 80; max-width: min(300px, calc(100vw - 32px)); padding: 9px 12px; border-radius: 8px; background: var(--color-fg); color: var(--color-bg); font-size: .82rem; line-height: 1.4; pointer-events: none; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
-#dt-tip[hidden] { display: none; }
-@media (max-width: 640px) {
-  .dt-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-  .dt-a { text-align: left; padding-left: 18px; }
-  .dt-else + .dt-a { display: none; } .dt-q.dt-else::after { content: " ↓"; }
-}
+/* WHEN PEOPLE ARE ONLINE (#sec-online): a week of hours, one hue light->dark by average people online; the worker counts them */
+html.set-chaos #sec-online, html.set-chaos .gs-nav a[href="#sec-online"] { display: none; }
+#sec-online { --on-h: #2f6fdb; --on-0: color-mix(in srgb, var(--on-h) 10%, var(--color-panel)); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #sec-online { --on-h: #7aa7ff; --on-0: color-mix(in srgb, var(--on-h) 14%, var(--color-panel)); } }
+:root[data-theme="dark"] #sec-online { --on-h: #7aa7ff; --on-0: color-mix(in srgb, var(--on-h) 14%, var(--color-panel)); }
+.on-grid { display: grid; grid-template-columns: 2.4em repeat(24, minmax(0, 1fr)); gap: 2px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.on-grid .on-dl { align-self: center; }
+.on-grid .on-hl { grid-row: 8; text-align: left; white-space: nowrap; overflow: visible; font-size: .72rem; padding-top: 2px; }
+.on-c { aspect-ratio: 1 / 1; min-height: 10px; max-height: 40px; width: 100%; border-radius: 3px; border: 0; padding: 0; cursor: pointer; background: var(--on-0); }
+.on-c[data-k="1"] { background: color-mix(in srgb, var(--on-h) 32%, var(--color-panel)); }
+.on-c[data-k="2"] { background: color-mix(in srgb, var(--on-h) 55%, var(--color-panel)); }
+.on-c[data-k="3"] { background: color-mix(in srgb, var(--on-h) 78%, var(--color-panel)); }
+.on-c[data-k="4"] { background: var(--on-h); }
+.on-c.on-x, .on-key i.on-none { background: transparent; outline: 1px dashed var(--color-border-line); outline-offset: -1px; cursor: default; }
+.on-c[aria-selected="true"] { outline: 2px solid var(--color-fg); outline-offset: 1px; }
+.on-c:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 1px; }
+.on-key { display: flex; align-items: center; gap: 4px; margin: 8px 0 4px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); flex-wrap: wrap; }
+.on-key i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; }
+.on-key i.on-none { margin-left: 12px; }
+.on-detail { margin: 6px 0; padding: 10px 14px; border: 1px solid var(--color-border-line); border-radius: 10px; min-height: 3.2em; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.on-detail b { color: var(--color-fg); }
+.on-detail .on-names { display: block; margin-top: 4px; max-height: 4.4em; overflow-y: auto; color: var(--color-fg); }
+.on-kpis { display: grid; gap: var(--cds-gap-md); margin: 4px 0 12px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 760px) { .on-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .on-kpis .gs-kpi { padding: 10px 12px; } .on-kpis .gs-kv { font-size: 1.35rem; } }
+#on-who .gs-scroll { max-height: 420px; overflow-y: auto; }
+.on-names-now { margin: 0 0 10px; font-size: var(--cds-font-size-caption); }
+.on-tools { flex-wrap: wrap; gap: 8px; }
+.on-q { margin-bottom: 4px; }
+.on-stage { margin: 0; min-height: 220px; }
+.on-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.on-svg .on-ax { font-size: 11px; fill: var(--color-fg-muted); }
+.on-svg .on-gl { stroke: var(--cds-chart-grid, var(--color-border-line)); stroke-width: 1; }
+.on-svg .on-base { stroke: var(--color-fg-muted); stroke-width: 1; }
+.on-svg .on-bar { fill: var(--on-h); opacity: .85; }
+.on-svg .on-bar.on-sel { opacity: 1; stroke: var(--color-fg); stroke-width: 1.5; }
+.on-svg .on-hit { fill: transparent; cursor: pointer; outline: none; }
+.on-svg .on-hit:focus-visible { stroke: var(--color-fg); stroke-width: 2; }
+.on-svg .on-line { fill: none; stroke: var(--on-h); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.on-svg .on-peak { fill: none; stroke: var(--on-h); stroke-width: 1; opacity: .35; }
+.on-svg .on-cross { stroke: var(--color-fg-muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.on-svg .on-dot { fill: var(--on-h); stroke: var(--color-panel); stroke-width: 2; }
+.on-mut { color: var(--color-fg-muted); }
+.on-key i[data-k="0"] { background: var(--on-0); }
+.on-key i[data-k="1"] { background: color-mix(in srgb, var(--on-h) 32%, var(--color-panel)); }
+.on-key i[data-k="2"] { background: color-mix(in srgb, var(--on-h) 55%, var(--color-panel)); }
+.on-key i[data-k="3"] { background: color-mix(in srgb, var(--on-h) 78%, var(--color-panel)); }
+.on-key i[data-k="4"] { background: var(--on-h); }
+#sec-online h3 { font-size: var(--cds-font-size-body); font-weight: 600; margin: 16px 0 8px; }
+@media (max-width: 520px) { .on-grid { gap: 1px; grid-template-columns: 2.2em repeat(24, minmax(0, 1fr)); } .on-c { border-radius: 2px; aspect-ratio: auto; height: 21px; } }
 .gs details.gs-defs dl { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 22px 18px; }
 @media (max-width: 520px) { .gs details.gs-defs dl { margin: 0 16px 14px; grid-template-columns: minmax(0, 1fr); gap: 2px; } .gs details.gs-defs dd { margin-bottom: 8px; } }
 /* THE CUSTOM BOT'S PAGE (/custom/): its own accent, the queue first; the leaderboard, last kill and live line are Ranmaru's alone */
@@ -1046,7 +1043,7 @@ tr.gs-flash > td { animation: gsflash 2.4s ease-out; }
     <div class="gs-kpi"><div class="gs-kl">Longest game</div><div class="gs-kv" id="k-lg" data-source="games">—</div><div class="gs-kn" id="k-lg-n"></div></div>
   </section>
 
-  <nav class="gs-nav" aria-label="Sections"><a href="#sec-form">Recent</a><a href="#sec-watch">Watch a game</a><a href="#sec-garbage">Garbage sent</a><a href="#sec-opp">Opponents</a><a href="#sec-table">Versions</a><a href="#sec-len">Game length</a><a href="#sec-brain">How it decides</a><button type="button" class="gs-link" id="copy-link" title="Copy a link that opens this exact view">Copy link to this view</button></nav>
+  <nav class="gs-nav" aria-label="Sections"><a href="#sec-form">Recent</a><a href="#sec-watch">Watch a game</a><a href="#sec-garbage">Garbage sent</a><a href="#sec-opp">Opponents</a><a href="#sec-table">Versions</a><a href="#sec-len">Game length</a><a href="#sec-online">When people are on</a><button type="button" class="gs-link" id="copy-link" title="Copy a link that opens this exact view">Copy link to this view</button></nav>
 
 
   
@@ -1162,113 +1159,240 @@ tr.gs-flash > td { animation: gsflash 2.4s ease-out; }
     <div class="gs-scroll tall" data-source="games versions"><table class="gs-tbl" id="t-loss"></table></div>
   </section>
 
-  <details class="gs-card gs-collapse" id="sec-brain">
-    <summary><h2>How Ranmaru decides</h2></summary>
-    <p class="gs-note">Ranmaru is a bot. Its limits:</p>
-    <ul class="dt-lim">
-      <li><b>Sees only what's on screen:</b> both boards and garbage already sent. Not hidden rows, not attacks still to come.</li>
-      <li><b>76 inputs per 10 seconds.</b> Every cursor step and every swap costs one.</li>
-      <li><b>Not instant:</b> 12 frames to react, 12 between swaps, 4 frames per cursor step.</li>
-      <li><b>Looks about 4 seconds ahead.</b> Later garbage is seen late.</li>
-      <li><b>Chains up to 13</b>, never longer.</li>
-    </ul>
-    <p class="gs-note"><b>Survival comes first. The mode only picks between equally safe moves.</b> Tap or hover underlined words.</p>
-
-    <h3>1 · The game plan</h3>
-    <div class="dt">
-      <div class="dt-row">
-      <div class="dt-q">Has it thrown its opening 8 links yet?</div>
-      <div class="dt-a">no →</div>
-      <div class="dt-m dt-open"><b>OPENER</b><span><button type="button" class="dt-t" data-tip="Matches that set off more matches as panels fall. An n-chain sends n − 1 rows of garbage.">Chains</button> adding up to 8 links: an 8, a 5 + 3, or 4 + 4. 2-chains don't count.</span><span class="dt-ex"><ul class="dt-ul"><li>Aims for 8, then 6–7, then 4–5.</li><li>Ends at 8 links, 3 chains, or when the opponent tops out.</li><li>Pauses if its own board is in danger.</li><li>Before the first garbage, it <button type="button" class="dt-t" data-tip="Swaps that clear nothing but even out the columns.">flattens</button> and raises the stack to at most 6 rows.</li></ul></span></div>
-      </div>
-      <div class="dt-down">yes ↓</div>
-      <div class="dt-row">
-      <div class="dt-q">Is the opponent at 11+ rows?</div>
-      <div class="dt-a">yes →</div>
-      <div class="dt-m dt-fin"><b>FINISH THEM</b><span>They're one row from dead. A <button type="button" class="dt-t" data-tip="4 or more panels cleared in one match. Its garbage drops at once.">combo</button> lands at once and tops them out.</span><span class="dt-ex"><ul class="dt-ul"><li>Order: 8, 9, 10 or more, then 5, then 6, then 4 or 7.</li><li>No long chains.</li></ul></span></div>
-      </div>
-      <div class="dt-down">no ↓</div>
-      <div class="dt-row">
-      <div class="dt-q dt-else">Otherwise (under 11 rows)</div>
-      <div class="dt-a">→</div>
-      <div class="dt-m dt-fill"><b>FILL</b><span>A <button type="button" class="dt-t" data-tip="Matches that set off more matches as panels fall. An n-chain sends n − 1 rows of garbage.">chain</button> that fills their <button type="button" class="dt-t" data-tip="Empty rows above their stack, minus the rows it will rise before the garbage lands.">free rows</button> and leaves them 1.</span><span class="dt-ex">Example: they have 8 free rows.<ul class="dt-ul"><li>Leave them 1 → fill 7 rows.</li><li>An 8-chain sends 7 rows → build an 8-chain.</li><li>Their stack rises while it builds → often a 7 or 6.</li><li>Can't build it? One shorter, down to 3.</li></ul></span></div>
-      </div>
+  <section class="gs-card" id="sec-online">
+    <h2>When people are online</h2>
+    <p class="gs-note" id="on-note">People on panelattack.com, in your time. CPUs and bots are not counted.</p>
+    <div class="on-kpis" aria-label="People online">
+      <div class="gs-kpi"><div class="gs-kl">Right now</div><div class="gs-kv" id="on-k-now">—</div><div class="gs-kn" id="on-k-now-n">&nbsp;</div></div>
+      <div class="gs-kpi"><div class="gs-kl">Busiest hour</div><div class="gs-kv" id="on-k-best">—</div><div class="gs-kn" id="on-k-best-n">&nbsp;</div></div>
+      <div class="gs-kpi"><div class="gs-kl">Most at once</div><div class="gs-kv" id="on-k-most">—</div><div class="gs-kn" id="on-k-most-n">&nbsp;</div></div>
+      <div class="gs-kpi"><div class="gs-kl">On average</div><div class="gs-kv" id="on-k-avg">—</div><div class="gs-kn" id="on-k-avg-n">&nbsp;</div></div>
     </div>
-    <p class="dt-arc">A typical game: <b>Opener → Fill → Finish them</b>. A new mode must hold 1 second before it switches.</p>
-    <div class="dt-over"><b>Garbage on its own board?</b> Every mode looks for a <button type="button" class="dt-t" data-tip="Clear panels touching garbage to turn its bottom row back into panels. Any match of 3 counts.">break</button> first.</div>
-
-    <h3>2 · Each decision (several a second)</h3>
-    <ol class="dl-steps">
-      <li><b>Read</b> both boards and the <button type="button" class="dt-t" data-tip="Garbage the opponent has already sent, shown before it lands.">telegraph</button>.</li>
-      <li><b>List</b> dozens of moves: break, attack, extend, set up, <button type="button" class="dt-t" data-tip="Move a panel one swap from its match without clearing it, so one swap fires it later.">zip</button>, <button type="button" class="dt-t" data-tip="Swaps that clear nothing but even out the columns.">flatten</button>, survive, wait.</li>
-      <li><b>Play each one out</b> on the game's own engine, up to its <button type="button" class="dt-t" data-tip="About 4 seconds ahead, with the garbage already sent landing on time.">horizon</button>.</li>
-      <li><b>Pick</b> one with the tree below.</li>
-      <li><b>Press</b> its keys within the <button type="button" class="dt-t" data-tip="76 actions per 10 seconds. Every cursor step and every swap costs one.">input budget</button>.</li>
-    </ol>
-
-    <h3>3 · How it picks a move</h3>
-    <div class="mt">
-      <div class="mt-step"><div class="mt-q"><span class="mt-n">A</span>Can it be pressed in time?</div><div class="mt-side">No → <b>dropped</b>. Too few inputs left, undoes the last swap, attacks too late, or leaves under 40 panels without a break.</div></div>
-      <div class="mt-arrow">yes ↓</div>
-      <div class="mt-step"><div class="mt-q"><span class="mt-n">B</span>Still alive at the <button type="button" class="dt-t" data-tip="About 4 seconds ahead, with the garbage already sent landing on time.">horizon</button>?</div><div class="mt-side">Splits moves into <b class="mt-safe">safe</b> and <b class="mt-risk">dying</b>. Any safe move beats every dying one, whatever the mode wants.</div></div>
-      <div class="mt-arrow">↓</div>
-      <div class="mt-fork">
-        <div class="mt-branch mt-b-risk">
-          <div class="mt-h">No safe move: buy time</div>
-          <ol>
-            <li><b>Dies latest wins.</b> Within <button type="button" class="dt-t" data-tip="The time it takes to break one row of garbage.">a break's time</button> counts as a tie.</li>
-            <li>Never waits into a loss.</li>
-            <li>Ties: <b>breaking garbage now</b> wins.</li>
-            <li>Then: no <button type="button" class="dt-t" data-tip="A tower is a column far taller than the rest. A perch is garbage resting on tall columns over a gap. Neither can be broken easily.">towers or perches</button>, no holes under garbage.</li>
-            <li>Then: inputs and a break left for the next garbage.</li>
-          </ol>
-          <p class="mt-foot">The mode barely counts here.</p>
-        </div>
-        <div class="mt-branch mt-b-safe">
-          <div class="mt-h">Several safe moves: first rule that splits them wins</div>
-          <ol>
-            <li><b>Keep the <button type="button" class="dt-t" data-tip="The swaps it was already pressing. Dropping them wastes the inputs spent.">move in progress</button></b>, unless another breaks more garbage.</li>
-            <li>No <button type="button" class="dt-t" data-tip="Like a long chain in Finish them, or a combo in Fill.">attacks the mode didn't ask for</button>.</li>
-            <li>A chain falling: <b>extend it</b>, up to what the mode wants. Finish them cuts it to 2.</li>
-            <li>Garbage on the board: <b>break it</b>.</li>
-            <li>Leave a break ready for the next garbage.</li>
-            <li>Fewer inputs. Stay near the cursor.</li>
-            <li class="mt-mode"><b>The mode's aim</b>, in its order.</li>
-            <li>Set up: a break, the mode's aim, a <button type="button" class="dt-t" data-tip="Move a panel one swap from its match without clearing it, so one swap fires it later.">zip</button>, then <button type="button" class="dt-t" data-tip="Swaps that clear nothing but even out the columns.">flatten</button>. Must beat waiting.</li>
-          </ol>
-        </div>
-      </div>
+    <p class="on-names-now" id="on-now-names" hidden></p>
+    <div class="gs-tools on-tools">
+      <div class="gs-seg sm" role="tablist" aria-label="View" id="on-view"><button type="button" role="tab" data-v="hour" aria-pressed="true" aria-selected="true">By hour</button><button type="button" role="tab" data-v="week" aria-pressed="false" aria-selected="false">Week</button><button type="button" role="tab" data-v="time" aria-pressed="false" aria-selected="false">Over time</button></div>
+      <div class="gs-seg sm" role="group" aria-label="Days counted" id="on-range"><button type="button" data-d="7" aria-pressed="false">7 days</button><button type="button" data-d="28" aria-pressed="true">4 weeks</button><button type="button" data-d="0" aria-pressed="false">All</button></div>
     </div>
-  </details>
-  <div id="dt-tip" role="tooltip" hidden></div>
+    <p class="gs-note on-q" id="on-q">Average people on at each hour of the day.</p>
+    <div class="on-stage">
+      <div class="on-v" id="on-v-hour" data-source="online"></div>
+      <div class="on-v" id="on-v-week" hidden><div class="on-grid" id="on-grid" role="grid" aria-label="Average people online by day and hour"></div>
+        <div class="on-key" aria-hidden="true"><span>Fewer</span><i data-k="0"></i><i data-k="1"></i><i data-k="2"></i><i data-k="3"></i><i data-k="4"></i><span>More</span><i class="on-none"></i><span>No data</span></div></div>
+      <div class="on-v" id="on-v-time" hidden></div>
+    </div>
+    <div class="on-detail" id="on-detail" aria-live="polite">Hover or tap the chart to see an hour.</div>
+    <div id="on-who" hidden><h3>Who's on, and when</h3><div class="gs-scroll" data-source="online"><table class="gs-tbl" id="t-who"></table></div></div>
+  </section>
   <script>
+  // WHEN PEOPLE ARE ONLINE: the queue worker's counts (/api/online): one sample a minute, in half-hour UTC slots, shown in this
+  // browser's time zone. Three views of the same numbers (by hour of day, by day and hour, over time) and one detail line.
+  // ?bots=true adds names (never CPUs or bots); the plain page shows counts only.
   (function () {
-    var tip = document.getElementById('dt-tip'), cur = null;
-    var shownAt = 0;
-    function show(el) {
-      if (cur !== el) shownAt = Date.now();
-      cur = el; tip.textContent = el.getAttribute('data-tip'); tip.hidden = false;
-      var r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
-      var x = Math.max(16, Math.min(window.innerWidth - w - 16, r.left + r.width / 2 - w / 2));
-      var y = r.top - h - 8; if (y < 8) y = r.bottom + 8;
-      tip.style.left = x + 'px'; tip.style.top = y + 'px';
+    var Q = 'https://bramp-custom-queue.bramp-games.workers.dev', $ = function (id) { return document.getElementById(id); };
+    if (!$('sec-online') || document.documentElement.classList.contains('set-chaos')) return;
+    var BOTS = /^(true|1|yes)$/i.test(new URLSearchParams(location.search).get('bots') || '');
+    var NOT_PERSON = /^cpu_|_cpu$|(^|[_\- ])bot$|^bot[_\- ]/i;
+    var SVG = 'http://www.w3.org/2000/svg';
+    var esc = function (t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+    var data = null, days = 28, view = 'hour', sel = null, agg = null;
+    var store = function (k, v) { try { v === undefined ? (v = localStorage.getItem('on.' + k)) : localStorage.setItem('on.' + k, v); } catch (e) { v = null; } return v; };
+    var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    $('on-note').textContent = 'People on panelattack.com, in your time' + (tz ? ' (' + tz.replace(/_/g, ' ') + ')' : '') + '. CPUs and bots are not counted.';
+    var ORDER = [1, 2, 3, 4, 5, 6, 0];   // Monday first
+    var dayName = function (wd, long) { return new Date(2024, 0, 7 + wd).toLocaleDateString(undefined, { weekday: long ? 'long' : 'short' }); };
+    var hourName = function (h) { return new Date(2024, 0, 1, h).toLocaleTimeString(undefined, { hour: 'numeric' }); };
+    var span = function (h) { return hourName(h) + '–' + hourName((h + 1) % 24); };
+    var one = function (x) { return x < 10 ? String(Math.round(x * 10) / 10) : String(Math.round(x)); };
+    var fmtMin = function (m) { return m < 60 ? m + ' min' : (m < 600 ? Math.round(m / 6) / 10 : Math.round(m / 60)) + ' h'; };
+    var dateName = function (t, withTime) { var d = new Date(t); return d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }) + (withTime ? ' ' + d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) : ''); };
+    var add = function (e, c, nm) { e.n += c[0]; e.sum += c[1]; e.most = Math.max(e.most, c[2]); e.play += c[3]; if (nm) for (var w in nm) e.names[w] = (e.names[w] || 0) + nm[w]; };
+    var blank = function () { return { n: 0, sum: 0, most: 0, play: 0, names: {} }; };
+    // everything the views need, for the range picked: per local hour of day (all / weekdays / weekends), per weekday+hour,
+    // and per local hour along the timeline
+    function aggregate() {
+      var now = Date.now(), from = days ? now - days * 864e5 : 0, A = { hour: [], wk: [], we: [], cell: {}, line: [], first: Infinity, peak: null, all: blank() };
+      for (var h = 0; h < 24; h++) { A.hour.push(blank()); A.wk.push(blank()); A.we.push(blank()); }
+      var line = {};
+      Object.keys(data.days).forEach(function (k) {
+        var arr = data.days[k], nm = data.names && data.names[k], base = Date.parse(k + 'T00:00:00Z');
+        for (var i = 0; i < 48; i++) {
+          var c = arr[i]; if (!c || !c[0]) continue;
+          var t = base + i * 18e5; if (t < from || t > now) continue;
+          var m = nm && nm[i], d = new Date(t), wd = d.getDay(), hr = d.getHours();
+          A.first = Math.min(A.first, t);
+          add(A.hour[hr], c, m); add(wd === 0 || wd === 6 ? A.we[hr] : A.wk[hr], c, m); add(A.all, c, m);
+          add(A.cell[wd + ':' + hr] || (A.cell[wd + ':' + hr] = blank()), c, m);
+          var lt = new Date(d.getFullYear(), d.getMonth(), d.getDate(), hr).getTime();
+          add(line[lt] || (line[lt] = blank()), c, m);
+          if (!A.peak || c[2] > A.peak.n) A.peak = { n: c[2], t: t };
+        }
+      });
+      var dy = {};
+      Object.keys(line).forEach(function (t) { var d = new Date(+t); var k = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(), e = line[t], x = dy[k] || (dy[k] = blank()); x.n += e.n; x.sum += e.sum; x.most = Math.max(x.most, e.most); x.play += e.play; for (var w in e.names) x.names[w] = (x.names[w] || 0) + e.names[w]; });
+      A.daily = Object.keys(dy).map(Number).sort(function (a, b) { return a - b; }).map(function (t) { var e = dy[t]; e.t = t; return e; });
+      A.line = Object.keys(line).map(Number).sort(function (a, b) { return a - b; }).map(function (t) { var e = line[t]; e.t = t; return e; });
+      return A;
     }
-    function hide() { cur = null; tip.hidden = true; }
-    // (the section is closed by default: the nav link, or a link to #sec-brain, opens it)
-    function openBrain() { if (location.hash === '#sec-brain') document.getElementById('sec-brain').open = true; }
-    document.querySelectorAll('a[href="#sec-brain"]').forEach(function (a) { a.addEventListener('click', function () { document.getElementById('sec-brain').open = true; }); });
-    window.addEventListener('hashchange', openBrain); openBrain();
-    var touched = 0;
-    document.querySelectorAll('#sec-brain .dt-t').forEach(function (el) {
-      el.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') show(el); });
-      el.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hide(); });
-      el.addEventListener('pointerdown', function () { touched = Date.now(); });
-      el.addEventListener('focus', function () { if (Date.now() - touched > 600) show(el); });
-      el.addEventListener('blur', hide);
-      el.addEventListener('click', function (e) { e.stopPropagation(); cur === el && Date.now() - shownAt > 400 ? hide() : show(el); });
+    var avg = function (e) { return e && e.n ? e.sum / e.n : null; };
+    function tiles() {
+      var A = agg, best = null;
+      A.hour.forEach(function (e, h) { if (e.n >= 20 && (!best || avg(e) > best.v)) best = { h: h, v: avg(e) }; });
+      $('on-k-best').textContent = best ? span(best.h) : '—';
+      $('on-k-best-n').textContent = best ? one(best.v) + ' on average' : 'Not enough data yet';
+      $('on-k-most').textContent = A.peak ? String(A.peak.n) : '—';
+      $('on-k-most-n').textContent = A.peak ? dateName(A.peak.t, true) : '\u00a0';
+      $('on-k-avg').textContent = A.all.n ? one(avg(A.all)) : '—';
+      $('on-k-avg-n').textContent = A.all.n ? one(A.all.play / A.all.n) + ' playing · since ' + new Date(A.first).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '\u00a0';
+    }
+    // ---- the views ----
+    function svgEl(tag, at) { var e = document.createElementNS(SVG, tag); for (var k in at) e.setAttribute(k, at[k]); return e; }
+    function frame(box, H) {
+      var W = Math.max(280, box.clientWidth || 600), pl = 30, pr = 8, pt = 8, pb = 22;
+      var svg = svgEl('svg', { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, class: 'on-svg', role: 'img' });
+      box.innerHTML = ''; box.appendChild(svg);
+      return { svg: svg, W: W, H: H, x0: pl, x1: W - pr, y0: pt, y1: H - pb };
+    }
+    function yAxis(f, max) {
+      var step = max <= 4 ? 1 : max <= 10 ? 2 : max <= 25 ? 5 : 10, top = Math.max(step, Math.ceil(max / step) * step);
+      for (var v = 0; v <= top; v += step) {
+        var y = f.y1 - (v / top) * (f.y1 - f.y0);
+        f.svg.appendChild(svgEl('line', { x1: f.x0, x2: f.x1, y1: y, y2: y, class: v ? 'on-gl' : 'on-base' }));
+        var t = svgEl('text', { x: f.x0 - 6, y: y + 4, class: 'on-ax', 'text-anchor': 'end' }); t.textContent = v; f.svg.appendChild(t);
+      }
+      return top;
+    }
+    function drawHour() {
+      var box = $('on-v-hour'), f = frame(box, 220), A = agg, max = 0;
+      A.hour.forEach(function (e) { if (e.n) max = Math.max(max, avg(e)); });
+      var top = yAxis(f, max || 1), bw = (f.x1 - f.x0) / 24;
+      A.hour.forEach(function (e, h) {
+        var x = f.x0 + h * bw;
+        if (e.n) { var v = avg(e), hgt = Math.max(1, (v / top) * (f.y1 - f.y0)), w = Math.max(2, bw - 3), r = Math.min(4, w / 2);
+          var y = f.y1 - hgt;
+          f.svg.appendChild(svgEl('path', { d: 'M' + (x + 1.5) + ',' + f.y1 + 'V' + (y + r) + 'q0,-' + r + ' ' + r + ',-' + r + 'h' + (w - 2 * r) + 'q' + r + ',0 ' + r + ',' + r + 'V' + f.y1 + 'Z', class: 'on-bar' + (sel === 'h:' + h ? ' on-sel' : '') })); }
+        if (h % (f.W < 600 ? 6 : 3) === 0) { var t = svgEl('text', { x: x + 1, y: f.H - 6, class: 'on-ax' }); t.textContent = hourName(h); f.svg.appendChild(t); }
+        var hit = svgEl('rect', { x: x, y: f.y0, width: bw, height: f.y1 - f.y0, class: 'on-hit', 'data-s': 'h:' + h, tabindex: e.n ? 0 : -1, 'aria-label': span(h) + ': ' + (e.n ? one(avg(e)) + ' on average' : 'no data') });
+        f.svg.appendChild(hit);
+      });
+      f.svg.setAttribute('aria-label', 'Average people online at each hour of the day');
+    }
+    function drawWeek() {
+      var A = agg, max = 0, h = '';
+      for (var k in A.cell) max = Math.max(max, avg(A.cell[k]));
+      var step = function (v) { return max <= 0 ? 0 : Math.min(4, Math.floor((v / max) * 4.999)); };
+      ORDER.forEach(function (wd, row) {
+        h += '<span class="on-dl" style="grid-row:' + (row + 1) + '">' + esc(dayName(wd)) + '</span>';
+        for (var hr = 0; hr < 24; hr++) {
+          var e = A.cell[wd + ':' + hr], st = 'grid-row:' + (row + 1) + ';grid-column:' + (hr + 2);
+          if (!e) { h += '<span class="on-c on-x" style="' + st + '"></span>'; continue; }
+          h += '<button type="button" class="on-c" role="gridcell" style="' + st + '" data-k="' + step(avg(e)) + '" data-s="c:' + wd + ':' + hr + '" aria-selected="' + (sel === 'c:' + wd + ':' + hr) + '" aria-label="' + esc(dayName(wd, true) + ' ' + span(hr) + ': ' + one(avg(e)) + ' on average') + '"></button>';
+        }
+      });
+      var lstep = $('sec-online').clientWidth < 600 ? 6 : 3;
+      for (var hr2 = 0; hr2 < 24; hr2 += lstep) h += '<span class="on-hl" style="grid-column:' + (hr2 + 2) + ' / span ' + lstep + '">' + esc(hourName(hr2)) + '</span>';
+      $('on-grid').innerHTML = h;
+    }
+    function drawTime() {
+      var box = $('on-v-time'), f = frame(box, 220), L = agg.line, daily = days === 0 || days > 7;
+      if (daily) L = agg.daily;
+      if (!L.length) { box.innerHTML = '<p class="gs-note">Nothing counted in this range yet.</p>'; return; }
+      var t0 = L[0].t, t1 = Math.max(L[L.length - 1].t, t0 + 36e5), max = 0;
+      L.forEach(function (e) { max = Math.max(max, e.most); });
+      var top = yAxis(f, max || 1), X = function (t) { return f.x0 + (t - t0) / (t1 - t0) * (f.x1 - f.x0); }, Y = function (v) { return f.y1 - v / top * (f.y1 - f.y0); };
+      // day lines and labels (every day for a week, fewer for longer)
+      var nd = Math.round((t1 - t0) / 864e5), every = nd <= 8 ? 1 : nd <= 16 ? 2 : nd <= 35 ? 7 : 14;
+      var d = new Date(t0); d.setHours(0, 0, 0, 0); var i = 0;
+      for (; d.getTime() <= t1; d.setDate(d.getDate() + 1), i++) {
+        var x = X(d.getTime()); if (x < f.x0) continue;
+        f.svg.appendChild(svgEl('line', { x1: x, x2: x, y1: f.y0, y2: f.y1, class: 'on-gl' }));
+        if (i % every === 0) { var tx = svgEl('text', { x: x + 3, y: f.H - 6, class: 'on-ax' }); tx.textContent = d.toLocaleDateString(undefined, every === 1 ? { weekday: 'short' } : { month: 'short', day: 'numeric' }); f.svg.appendChild(tx); }
+      }
+      // most at once (a light band up to it) and the average (the line); a gap where nothing was counted
+      var gapMs = daily ? 864e5 * 1.5 : 36e5 * 1.5;
+      var seg = function (fn) { var p = '', prev = null; L.forEach(function (e) { p += (prev && e.t - prev > gapMs ? 'M' : (p ? 'L' : 'M')) + X(e.t).toFixed(1) + ',' + Y(fn(e)).toFixed(1); prev = e.t; }); return p; };
+      f.svg.appendChild(svgEl('path', { d: seg(function (e) { return e.most; }), class: 'on-peak' }));
+      f.svg.appendChild(svgEl('path', { d: seg(avg), class: 'on-line' }));
+      var cross = svgEl('line', { y1: f.y0, y2: f.y1, class: 'on-cross', visibility: 'hidden' }), dot = svgEl('circle', { r: 4, class: 'on-dot', visibility: 'hidden' });
+      f.svg.appendChild(cross); f.svg.appendChild(dot);
+      var hit = svgEl('rect', { x: f.x0, y: f.y0, width: f.x1 - f.x0, height: f.y1 - f.y0, class: 'on-hit', tabindex: 0, 'aria-label': 'People online over time; use the arrow keys' });
+      f.svg.appendChild(hit);
+      var pick = function (e) { if (!e) return; sel = 't:' + e.t; cross.setAttribute('x1', X(e.t)); cross.setAttribute('x2', X(e.t)); cross.setAttribute('visibility', 'visible');
+        dot.setAttribute('cx', X(e.t)); dot.setAttribute('cy', Y(avg(e))); dot.setAttribute('visibility', 'visible'); detail(); };
+      var near = function (cx) { var t = t0 + (cx - f.x0) / (f.x1 - f.x0) * (t1 - t0), b = L[0]; L.forEach(function (e) { if (Math.abs(e.t - t) < Math.abs(b.t - t)) b = e; }); return b; };
+      var at = function (ev) { var r = f.svg.getBoundingClientRect(); return near((ev.clientX - r.left) * (f.W / r.width)); };
+      hit.addEventListener('pointermove', function (ev) { pick(at(ev)); });
+      hit.addEventListener('pointerdown', function (ev) { pick(at(ev)); });
+      hit.addEventListener('keydown', function (ev) { var k = sel && sel.indexOf('t:') === 0 ? L.findIndex(function (e) { return 't:' + e.t === sel; }) : L.length - 1;
+        if (ev.key === 'ArrowLeft') { pick(L[Math.max(0, k - 1)]); ev.preventDefault(); } if (ev.key === 'ArrowRight') { pick(L[Math.min(L.length - 1, k + 1)]); ev.preventDefault(); } });
+      f.svg.setAttribute('aria-label', 'People online over time: the line is the average each hour, the faint line the most at once');
+      if (sel && sel.indexOf('t:') === 0) pick(L.find(function (e) { return 't:' + e.t === sel; }));
+    }
+    // ---- the detail line: what is picked, in words (names with ?bots=true) ----
+    function namesOf(e) {
+      if (!BOTS) return '';
+      var ns = Object.keys(e.names).sort(function (a, b) { return e.names[b] - e.names[a] || a.localeCompare(b); });
+      return '<span class="on-names">' + (ns.length ? ns.map(function (n) { return esc(n) + ' <span class="on-mut">' + fmtMin(e.names[n]) + '</span>'; }).join(', ') : 'Nobody') + '</span>';
+    }
+    function detail() {
+      var el = $('on-detail'), A = agg, p = sel ? sel.split(':') : [], e, head, more = '';
+      if (p[0] === 'h' && A.hour[+p[1]].n) {
+        e = A.hour[+p[1]]; var wk = A.wk[+p[1]], we = A.we[+p[1]];
+        head = span(+p[1]); more = (wk.n ? ' Weekdays ' + one(avg(wk)) : '') + (we.n ? (wk.n ? ',' : '') + ' weekends ' + one(avg(we)) : '') + '.';
+      } else if (p[0] === 'c' && A.cell[p[1] + ':' + p[2]]) { e = A.cell[p[1] + ':' + p[2]]; head = dayName(+p[1], true) + ', ' + span(+p[2]); }
+      else if (p[0] === 't') { var dl = days === 0 || days > 7; e = (dl ? A.daily : A.line).find(function (x) { return x.t === +p[1]; }); head = e && (dl ? dateName(e.t) + ' (the whole day)' : dateName(e.t) + ', ' + span(new Date(e.t).getHours())); }
+      if (!e) { el.innerHTML = 'Hover or tap the chart to see an hour.'; return; }
+      el.innerHTML = '<b>' + esc(head) + '</b>: ' + one(avg(e)) + ' on average, up to ' + e.most + ' at once, ' + one(e.play / e.n) + ' playing.' + more + namesOf(e);
+    }
+    function renderWho() {   // ?bots=true: everyone seen in the range, time on, and the hours they are usually on
+      var who = {}, A = agg;
+      for (var k in A.cell) for (var n in A.cell[k].names) { var w = who[n] || (who[n] = { m: 0, by: {}, last: 0 }); w.m += A.cell[k].names[n]; w.by[k] = (w.by[k] || 0) + A.cell[k].names[n]; }
+      A.line.forEach(function (e) { for (var n in e.names) if (who[n]) who[n].last = Math.max(who[n].last, e.t); });
+      var rows = Object.keys(who).sort(function (a, b) { return who[b].m - who[a].m || a.localeCompare(b); }).map(function (n) {
+        var w = who[n], top = Object.keys(w.by).sort(function (a, b) { return w.by[b] - w.by[a]; }).slice(0, 3).map(function (k) { var q = k.split(':'); return dayName(+q[0]) + ' ' + hourName(+q[1]); });
+        return '<tr><td>' + esc(n) + '</td><td class="num">' + fmtMin(w.m) + '</td><td>' + esc(top.join(', ')) + '</td><td>' + (w.last ? esc(dateName(w.last)) : '') + '</td></tr>';
+      }).join('');
+      $('t-who').innerHTML = '<thead><tr><th>Player</th><th class="num">Time on</th><th>Usually on</th><th>Last seen</th></tr></thead><tbody>' + (rows || '<tr><td colspan="4">Nobody yet</td></tr>') + '</tbody>';
+      $('on-who').hidden = false;
+    }
+    var Qs = { hour: 'Average people on at each hour of the day.', week: 'Average people on, by day of the week and hour.', time: 'People on over time: the line is the average, the faint line the most at once (each hour for 7 days, each day for longer).' };
+    function draw() {
+      ['hour', 'week', 'time'].forEach(function (v) { $('on-v-' + v).hidden = v !== view; });
+      $('on-q').textContent = Qs[view];
+      if (view === 'hour') drawHour(); else if (view === 'week') drawWeek(); else drawTime();
+      detail();
+    }
+    function render() { if (!data) return; agg = aggregate(); tiles(); draw(); if (BOTS) renderWho(); }
+    // picking: hover (mouse), tap, or keyboard focus on a bar or a cell
+    ['on-v-hour', 'on-grid'].forEach(function (id) {
+      var box = $(id), take = function (ev) { var b = ev.target.closest('[data-s]'); if (!b || b.dataset.s === sel) return; sel = b.dataset.s;
+        box.querySelectorAll('.on-sel').forEach(function (x) { x.classList.remove('on-sel'); }); box.querySelectorAll('[aria-selected="true"]').forEach(function (x) { x.setAttribute('aria-selected', 'false'); });
+        if (b.tagName.toLowerCase() === 'rect') { var bar = b.previousElementSibling; while (bar && bar.tagName.toLowerCase() !== 'path') bar = bar.previousElementSibling; if (bar) bar.classList.add('on-sel'); } else b.setAttribute('aria-selected', 'true');
+        detail(); };
+      box.addEventListener('pointerover', function (ev) { if (ev.pointerType === 'mouse') take(ev); });
+      box.addEventListener('click', take); box.addEventListener('focusin', take);
     });
-    document.addEventListener('click', hide);
-    window.addEventListener('scroll', hide, { passive: true });
+    $('on-view').addEventListener('click', function (ev) { var b = ev.target.closest('button[data-v]'); if (!b) return; view = b.dataset.v; store('view', view); sel = null;
+      this.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); x.setAttribute('aria-selected', String(x === b)); }); if (data) draw(); });
+    $('on-range').addEventListener('click', function (ev) { var b = ev.target.closest('button[data-d]'); if (!b) return; days = +b.dataset.d; store('days', String(days)); sel = null;
+      this.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); render(); });
+    (function () { var v = store('view'), d = store('days');
+      if (v && Qs[v]) { view = v; $('on-view').querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.v === v)); x.setAttribute('aria-selected', String(x.dataset.v === v)); }); }
+      if (d && /^(0|7|28)$/.test(d)) { days = +d; $('on-range').querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.d === d)); }); } })();
+    var lastW = 0; window.addEventListener('resize', function () { var w = $('sec-online').clientWidth; if (data && w !== lastW) { lastW = w; draw(); } });
+    function now() {
+      fetch(Q + '/api/state').then(function (r) { return r.json(); }).then(function (s) {
+        var a = s && s.around;
+        if (!a) { $('on-k-now').textContent = '—'; $('on-k-now-n').textContent = 'Not known right now'; return; }
+        var ppl = (a.players || []).filter(function (p) { return !NOT_PERSON.test(p[0]); }), pl = ppl.filter(function (p) { return p[1] === 'playing'; }).length;
+        $('on-k-now').textContent = String(ppl.length); $('on-k-now-n').textContent = pl + ' playing';
+        if (BOTS) { var el = $('on-now-names'); el.hidden = !ppl.length; el.innerHTML = 'On now: ' + ppl.map(function (p) { return esc(p[0]) + (p[1] === 'playing' ? ' <span class="on-mut">(playing)</span>' : ''); }).join(', '); }
+      }).catch(function () {});
+    }
+    function load() {
+      fetch(Q + '/api/online' + (BOTS ? '?names=1' : '')).then(function (r) { return r.json(); }).then(function (j) { if (j && j.days) { data = j; render(); } })
+        .catch(function () { $('on-detail').textContent = 'Could not load the counts right now.'; });
+    }
+    load(); now(); setInterval(now, 60000); setInterval(load, 300000);
   })();
   </script>
 
@@ -3380,7 +3504,7 @@ function projectPlan(G, seq, cursor) {
   URLSTATE.apply(location.hash, true);
   {
     const sec = new URLSearchParams(location.hash.replace(/^#/, '')).get('sec');
-    // (a link to a collapsible section opens it: #...&sec=sec-brain lands on the section expanded)
+    // (a link to a collapsible section opens it: #...&sec=sec-defs lands on the section expanded)
     if (sec && document.getElementById(sec)) { const t = document.getElementById(sec); if (t.tagName === 'DETAILS') t.open = true; setTimeout(() => t.scrollIntoView({ block: 'start' }), 500); }
   }
   // EVERY CARD THAT OPENS AND CLOSES REMEMBERS IT (in this browser, per page): closed and refreshed, it stays closed. A link to a

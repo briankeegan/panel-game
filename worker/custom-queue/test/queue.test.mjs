@@ -77,3 +77,15 @@ r = await fetch(U + '/nope'); ok(r.status === 404, '404 for unknown path');
 r = await post('/bot/lobby', { state: 'lobby', others: { players: [['Mako', 'lobby'], ['CPU_JB_Gold', 'lobby']], rooms: [{ names: ['Serra', 'Kai'], wins: [2, 1], state: 'playing', start: 1 }] } }); ok(r[0] === 403, 'lobby without key refused');
 r = await post('/bot/lobby', { state: 'lobby', others: { players: [['Mako', 'lobby']], rooms: [{ names: ['Serra', 'Kai'], wins: [2, 1], state: 'playing', start: 1 }] } }, K); ok(r[0] === 200, 'lobby taken');
 s = await st(); ok(s.around && s.around.players[0][0] === 'Mako' && s.around.rooms[0].wins[0] === 2, 'state shows who is around');
+// when people are online (.dev.vars ONLINE_STEP_MS="1": every call is a sample): people only (no CPUs, no bots), names only with ?names=1
+{ const day = () => new Date().toISOString().slice(0, 10), slot = () => { const d = new Date(); return d.getUTCHours() * 2 + (d.getUTCMinutes() >= 30 ? 1 : 0); };
+  const before = ((await fetch(U + '/api/online').then((x) => x.json())).days[day()] || [])[slot()] || [0, 0, 0, 0];
+  await sleep(5);
+  r = await post('/bot/lobby', { state: 'playing', opp: 'Zed', others: { players: [['Mako', 'lobby'], ['Kai', 'playing'], ['CPU_JB_Gold', 'lobby'], ['lobby_bot', 'lobby'], ['Ranmaru_p3_CPU', 'lobby']], rooms: [] } }, K);
+  r = await fetch(U + '/api/online').then((x) => x.json());
+  const c = r.days[day()][slot()];
+  ok(c[0] - before[0] === 1 && c[1] - before[1] === 3 && c[2] >= 3 && c[3] - before[3] === 2, 'online: one sample, 3 people (GM\'s opponent Zed added), 2 playing, CPUs and bots left out: ' + JSON.stringify([before, c]));
+  ok(!JSON.stringify(r).includes('Mako') && !r.names, 'online: no names on the plain page');
+  r = await fetch(U + '/api/online?names=1').then((x) => x.json());
+  const n = r.names[day()][slot()];
+  ok(n && n.Mako >= 1 && n.Zed >= 1 && !n.CPU_JB_Gold && !n.lobby_bot && !n.Ranmaru_p3_CPU, 'online ?names=1: people by name, never CPUs or bots: ' + JSON.stringify(n)); }

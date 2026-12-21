@@ -154,30 +154,10 @@
     {
       "key": "overkill",
       "label": "Overkill",
-      "help": "The strongest it gets: fastest hands, swaps anywhere, never sits still, always attacking or setting up, and still defends.",
+      "help": "Ranmaru's own play with twice the hands: 150 key presses per 10 seconds instead of 76, and a shorter gap between swaps. Everything else is Ranmaru's, so it defends just as well.",
       "settings": {
         "actions": 150,
-        "reaction": 8,
-        "swap_gap": 0,
-        "calm_pause": 0,
-        "calm_jitter": 0,
-        "calm_needs_actions": 0,
-        "garbage_wait": 0,
-        "max_cursor_jump": 16,
-        "walk_cost": 2,
-        "far_walk_extra": 20,
-        "raise_low": 8,
-        "idle_pct": 100,
-        "idle_search_pct": 100,
-        "idle_eight_pct": 100,
-        "idle_zip_pct": 100,
-        "idle_flatten_pct": 100,
-        "idle_zips": 10,
-        "idle_needs_reason": false,
-        "idle_after_think": true,
-        "idle_keeps_reach": false,
-        "idle_in_waits": true,
-        "idle_keeps_reserve": false
+        "swap_gap": 6
       }
     }
   ]

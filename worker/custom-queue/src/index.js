@@ -124,6 +124,12 @@ async function onlineNames() {
   return online.names;
 }
 
+// WHEN PEOPLE ARE ONLINE: once a minute, from what CPU_BRAMP_GM sends (/bot/lobby), how many people (no CPUs, no bots) are on the
+// server and how many of them are playing, kept per UTC day in half-hour slots: [samples, sum of people, most people, sum playing].
+// Counts only, never names. online-seed.json holds the same from the bot-status history before this ran; it fills slots once.
+const ONLINE_SEED = 'https://raw.githubusercontent.com/briankeegan/panel-game/bramp/multi-player/worker/custom-queue/online-seed.json';
+const NOT_PERSON = /^cpu_|_cpu$|(^|[_\- ])bot$|^bot[_\- ]/i;
+
 const json = (o, status = 200) => new Response(JSON.stringify(o), {
   status, headers: { 'content-type': 'application/json', 'access-control-allow-origin': '*', 'cache-control': 'no-store' } });
 
@@ -215,6 +221,52 @@ export class Queue {
     };
   }
 
+  async sampleOnline(pl, b) {
+    const now = Date.now(), m = Math.floor(now / (Number(this.env.ONLINE_STEP_MS) || 60_000));
+    if (this.lastMin === m) return;
+    this.lastMin = m;
+    const people = pl.filter((x) => !NOT_PERSON.test(x[0]));
+    let n = people.length, playing = people.filter((x) => x[1] === 'playing').length;
+    const opp = b && b.state === 'playing' && b.opp ? String(b.opp) : null;   // (GM's opponent, if the list missed them)
+    if (opp && !NOT_PERSON.test(opp) && !people.some((x) => x[0] === opp)) { n++; playing++; }
+    const d = new Date(now), key = 'on:' + d.toISOString().slice(0, 10), slot = d.getUTCHours() * 2 + (d.getUTCMinutes() >= 30 ? 1 : 0);
+    const day = (await this.ctx.storage.get(key)) || Array(48).fill(null);
+    const c = day[slot] || [0, 0, 0, 0];
+    c[0]++; c[1] += n; c[2] = Math.max(c[2], n); c[3] += playing; day[slot] = c;
+    // (the names, for the ?bots=true page: per slot, minutes seen; people only)
+    const nk = 'nm:' + key.slice(3), nd = (await this.ctx.storage.get(nk)) || Array(48).fill(null), nm = nd[slot] || {};
+    for (const x of people) nm[x[0]] = (nm[x[0]] || 0) + 1;
+    if (opp && !NOT_PERSON.test(opp) && !people.some((x) => x[0] === opp)) nm[opp.slice(0, 24)] = (nm[opp.slice(0, 24)] || 0) + 1;
+    nd[slot] = nm;
+    await this.ctx.storage.put({ [key]: day, [nk]: nd }); this.onCache = null;
+  }
+  async onlineView(withNames) {
+    if (this.onCache && Date.now() - this.onCache.at < 60_000) return withNames ? this.onCache.v : this.onCache.plain;
+    const st = this.ctx.storage;
+    if (!(await st.get('onSeeded'))) {
+      try {
+        const r = await fetch(ONLINE_SEED + '?t=' + Date.now());
+        if (r.ok) {
+          const j = await r.json();
+          for (const [k, arr] of Object.entries((j && j.days) || {})) {
+            if (!/^\d{4}-\d\d-\d\d$/.test(k) || !Array.isArray(arr)) continue;
+            const cur = await st.get('on:' + k);
+            await st.put('on:' + k, Array.from({ length: 48 }, (_, i) => (cur && cur[i]) || arr[i] || null));
+            const na = j.names && j.names[k];
+            if (Array.isArray(na)) { const cn = await st.get('nm:' + k); await st.put('nm:' + k, Array.from({ length: 48 }, (_, i) => (cn && cn[i]) || na[i] || null)); }
+          }
+          await st.put('onSeeded', 1);
+        }
+      } catch (e) {}
+    }
+    const days = {}, names = {};
+    for (const [k, v] of await st.list({ prefix: 'on:' })) days[k.slice(3)] = v;
+    for (const [k, v] of await st.list({ prefix: 'nm:' })) names[k.slice(3)] = v;
+    const plain = { slotMinutes: 30, fields: ['samples', 'sum', 'most', 'sumPlaying'], days }, v = { ...plain, names };
+    this.onCache = { at: Date.now(), v, plain };
+    return withNames ? v : plain;
+  }
+
   limited(ip) {   // joins and edits: 6 a minute from one address
     const now = Date.now(), l = (this.rl.get(ip) || []).filter((t) => now - t < 60_000);
     l.push(now); this.rl.set(ip, l); return l.length > 6;
@@ -226,6 +278,7 @@ export class Queue {
     let out;
     try {
       if (p === '/api/state' && req.method === 'GET') out = json(this.view());
+      else if (p === '/api/online' && req.method === 'GET') out = json(await this.onlineView(url.searchParams.get('names') === '1'));
       else if (p === '/api/settings' && req.method === 'GET') out = json({ ...SCHEMA, presetsFrom });
       else if (p.startsWith('/api/') && req.method === 'POST') out = await this.page(p, req);
       else if (p.startsWith('/bot/') && req.method === 'POST') out = await this.botCall(p, req);
@@ -310,6 +363,7 @@ export class Queue {
       // the sender is on the server too: list it (the ?bots=true page offers it as a player; plain pages hide CPUs anyway)
       if (!pl.some((x) => x[0] === 'CPU_BRAMP_GM')) pl.push(['CPU_BRAMP_GM', gmState]);
       around = { at: Date.now(), players: pl, rooms: rm, gm: gmState };
+      await this.sampleOnline(pl, b);
       return json({ ok: true });
     }
     if (p !== '/bot/heartbeat') return json({ error: 'not found' }, 404);

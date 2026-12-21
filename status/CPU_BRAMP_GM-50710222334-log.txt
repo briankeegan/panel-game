@@ -1,6 +1,4 @@
-run 50710222334, as of 2026-12-21T04:28:59Z
-lobby now: {"players":[["Bowser","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["NinSegaBros","playing"],["javi","spectating"],["rexasaurusr
-lobby now: {"players":[["Bowser","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","character select"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["NinSegaBros","playing"],["javi","spectating"],["re
+run 50710222334, as of 2026-12-21T04:31:04Z
 lobby now: {"players":[["Bowser","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","character select"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","character select"],["NinSegaBros","character select"],["javi",
 lobby now: {"players":[["Bowser","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","character select"],["NinSegaBros","character select"],["javi","spectati
 lobby now: {"players":[["Bowser","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","character select"],["NinSegaBros","character select"],["javi","spectating"],["re
@@ -149,6 +147,8 @@ memory after match: rss 5525568 kB, threads 9, lua 40983 kB
 game about to start: both players are ready
 set over: the room is closed, back in the lobby
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["rexasaurusrexxx","character select"],["sigmund_sph_lv10","playing"]],"rooms":[{"names":["CP
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","character select"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["rexasaurusrexxx","character select"],["sigmund_sph_lv10","character select"]],"roo
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["rexasaurusrexxx","character select"],["sigmund_sph_lv10","playing"]],"rooms":[{"names":["CP
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1797818166,"at":1797818166,"others":{"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"]],"rooms":[]}}
 live: {"state":"playing","opp":"twessbaby","since":1797827266,"at":1797827266,"others":{"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["rexasaurusrexxx
@@ -162,3 +162,10 @@ live: {"state":"playing","opp":"twessbaby","since":1797827284,"at":1797827284,"o
 [publish] asked for the Cloudflare Pages copy
 [publish] published (attempt 1)
 live: {"state":"lobby","opp":null,"since":1797827329,"at":1797827329,"others":{"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["rexasaurusrexxx","charac
+[publish] 2 games finished so far; the set is over; the last publish 60 s ago
+[publish] publishing the games so far (2 finished)
+[publish] run 50710222334: 1 games added (GM, 095f1a77, 2 new replays)
+[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
+[publish] privacy (custom): every game is already checked
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 1)

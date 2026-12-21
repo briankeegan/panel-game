@@ -1,10 +1,4 @@
-run 50818648979, as of 2026-12-21T17:03:26Z
-opponent topped out: clock 31500 stopWatch 31312 stop 60 pre-stop 61 shake 0 health 1, top rows r12=0ggggg r11=ggggg0 r10=gggggg
-opponent topped out: clock 31560 stopWatch 31372 stop 60 pre-stop 1 shake 0 health 1, top rows r12=0ggggg r11=ggggg0 r10=gggggg
-opponent topped out: clock 31770 stopWatch 31582 stop 44 pre-stop 0 shake 36 health 1, top rows r12=gggggg r11=054560 r10=316435
-opponent topped out: clock 31800 stopWatch 31612 stop 60 pre-stop 48 shake 6 health 1, top rows r12=gggggg r11=054560 r10=316435
-opponent topped out: clock 31830 stopWatch 31642 stop 60 pre-stop 18 shake 0 health 1, top rows r12=gggggg r11=054560 r10=316435
-opponent topped out: clock 31860 stopWatch 31672 stop 90 pre-stop 57 shake 0 health 1, top rows r12=gggggg r11=054560 r10=316435
+run 50818648979, as of 2026-12-21T17:05:31Z
 opponent topped out: clock 31890 stopWatch 31702 stop 90 pre-stop 27 shake 0 health 1, top rows r12=gggggg r11=054560 r10=316435
 garbage landed: our stopWatch 31705 clock 31893, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 31708 clock 31896, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
@@ -149,6 +143,12 @@ lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_J
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["bramp","playing"],["uhh","playing"]],"rooms":[{"names":["uhh","bramp"],"wins":[4,4],"state":"
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["bramp","playing"],["lobby_bot","lobby"],["uhh","playing"]],"rooms":[{"names":["uhh","bramp"],
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["bramp","playing"],["uhh","playing"]],"rooms":[{"names":["uhh","bramp"],"wins":[4,4],"state":"
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["bramp","character select"],["uhh","character select"]],"rooms":[{"names":["uhh","bramp"],"win
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["bramp","playing"],["uhh","playing"]],"rooms":[{"names":["uhh","bramp"],"wins":[5,4],"state":"
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["bramp","character select"],["uhh","character select"]],"rooms":[{"names":["uhh","bramp"],"win
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["bramp","playing"],["uhh","playing"]],"rooms":[{"names":["uhh","bramp"],"wins":[5,5],"state":"
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["bramp","character select"],["uhh","character select"]],"rooms":[{"names":["uhh","bramp"],"win
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["bramp","playing"],["uhh","playing"]],"rooms":[{"names":["uhh","bramp"],"wins":[6,5],"state":"
 --- publish (the last 30 lines) ---
 [publish] publishing the games so far (1 finished)
 [publish] run 50818648979: 1 games added (GM, 095f1a77, 1 new replays)

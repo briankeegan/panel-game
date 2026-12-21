@@ -1,15 +1,4 @@
-run 50913623383, as of 2026-12-21T23:42:46Z
-garbage landed: our stopWatch 5730 clock 5918, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 5940 stopWatch 5752 stop 9 pre-stop 42 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 5970 stopWatch 5782 stop 9 pre-stop 12 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-REPLAY {"mine":1,"settings":{"engineVersion":"049","rules":{"matchEndConditions":{"STACKS_ACTIVE":1},"matchWinRuleset":[{"GAME_OVER_CLOCK":"HIGHEST"}],"stackOverConditions":{"HEALTH":0},"stackWinConditions":[],"stackSetupModifications":[],"doCountdown":true},"replayVersion":3,"garbageFlows":[{"sourc
-engine rolled our stack back 0 times for late garbage this match
-match against: LAZGamer
-match against id: 8290
-match over — bot won (pace: worst 0.28 frames off schedule); waiting for a rematch
-memory after match: rss 7004928 kB, threads 9, lua 43123 kB
-game about to start: both players are ready
-match opponent: LAZGamer
+run 50913623383, as of 2026-12-21T23:44:50Z
 match start: building the match (seed nil, stage nil, opponent ?)
 match start: the match is built
 match start: the match is started
@@ -149,6 +138,17 @@ lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","playing"],["C
 lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","playing"],["CPU_JB_Silver","character select"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","playing"],["Yyza","playing"],["uhh","character select"]],"rooms":[{"
 lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","playing"],["Yyza","playing"],["uhh","playing"]],"rooms":[{"names":["CPU_JB_Go
 lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","character select"],["Yyza","playing"],["uhh","playing"]],"rooms":[{"
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","playing"],["Yyza","playing"],["uhh","playing"]],"rooms":[{"names":["CPU_JB_Go
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","playing"],["CPU_JB_Silver","character select"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","playing"],["Yyza","playing"],["uhh","character select"]],"rooms":[{"
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","playing"],["Yyza","playing"],["uhh","playing"]],"rooms":[{"names":["CPU_JB_Go
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","character select"],["Yyza","playing"],["uhh","playing"]],"rooms":[{"
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","playing"],["Yyza","playing"],["uhh","playing"]],"rooms":[{"names":["CPU_JB_Go
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","playing"],["Yyza","playing"],["lobby_bot","lobby"],["uhh","playing"]],"rooms"
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","playing"],["Yyza","playing"],["uhh","playing"]],"rooms":[{"names":["CPU_JB_Go
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","playing"],["CPU_JB_Silver","character select"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","playing"],["Yyza","playing"],["uhh","character select"]],"rooms":[{"
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","playing"],["Yyza","playing"],["uhh","playing"]],"rooms":[{"names":["CPU_JB_Go
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","character select"],["Yyza","playing"],["uhh","playing"]],"rooms":[{"
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","playing"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","playing"],["Yyza","playing"],["uhh","playing"]],"rooms":[{"names":["CPU_JB_Go
 --- publish (the last 30 lines) ---
 [publish] run 50913623383: 1 games added (GM, 095f1a77, 11 new replays)
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped

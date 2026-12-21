@@ -1,18 +1,4 @@
-run 50683952366, as of 2026-12-21T00:32:43Z
-opponent topped out: clock 6960 stopWatch 6772 stop 90 pre-stop 40 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=000003
-opponent topped out: clock 6990 stopWatch 6802 stop 92 pre-stop 47 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=000000
-opponent topped out: clock 7020 stopWatch 6832 stop 92 pre-stop 17 shake 62 health 1, top rows r12=gggggg r11=gggggg r10=000200
-garbage landed: our stopWatch 6882 clock 7070, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 6889 clock 7077, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 7191 clock 7379, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 7530 stopWatch 7342 stop 18 pre-stop 0 shake 14 health 1, top rows r12=00gggg r11=gggggg r10=gggggg
-opponent topped out: clock 7560 stopWatch 7372 stop 0 pre-stop 0 shake 19 health 1, top rows r12=ggggg0 r11=00gggg r10=gggggg
-opponent topped out: clock 7590 stopWatch 7402 stop 60 pre-stop 242 shake 0 health 1, top rows r12=ggggg0 r11=00gggg r10=gggggg
-opponent topped out: clock 7620 stopWatch 7432 stop 60 pre-stop 212 shake 0 health 1, top rows r12=ggggg0 r11=00gggg r10=gggggg
-opponent topped out: clock 7650 stopWatch 7462 stop 60 pre-stop 182 shake 0 health 1, top rows r12=ggggg0 r11=00gggg r10=gggggg
-opponent topped out: clock 7680 stopWatch 7492 stop 60 pre-stop 152 shake 0 health 1, top rows r12=ggggg0 r11=00gggg r10=gggggg
-opponent topped out: clock 7710 stopWatch 7522 stop 60 pre-stop 122 shake 0 health 1, top rows r12=ggggg0 r11=00gggg r10=gggggg
-opponent topped out: clock 7740 stopWatch 7552 stop 60 pre-stop 92 shake 0 health 1, top rows r12=ggggg0 r11=00gggg r10=gggggg
+run 50683952366, as of 2026-12-21T00:34:48Z
 garbage landed: our stopWatch 7579 clock 7767, transits in flight before this frame {7629}, opponent copy 1 frames behind, rollbacks so far 0
 opponent topped out: clock 7770 stopWatch 7582 stop 60 pre-stop 62 shake 0 health 1, top rows r12=ggggg0 r11=00gggg r10=gggggg
 opponent topped out: clock 7800 stopWatch 7612 stop 60 pre-stop 32 shake 0 health 1, top rows r12=ggggg0 r11=00gggg r10=gggggg
@@ -149,6 +135,20 @@ lobby now: {"players":[["Bowser","character select"],["CPU_JB_Gold","lobby"],["C
 lobby now: {"players":[["Bowser","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","spectating"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["SharperDev","playing"],["brampTouchScrn","spectating"],[
 lobby now: {"players":[["Bowser","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","spectating"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["SharperDev","playing"],["Union","lobby"],["brampTouchScr
 lobby now: {"players":[["Bowser","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","spectating"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["SharperDev","playing"],["Union","lobby"],["brampTouchScrn","spect
+lobby now: {"players":[["Bowser","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","spectating"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["SharperDev","playing"],["Union","spectating"],["brampTouchScrn","
+lobby now: {"players":[["Bowser","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","spectating"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["SharperDev","playing"],["Union","spectating"],["brampTouchScrn","
+lobby now: {"players":[["Bowser","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["SharperDev","playing"],["Union","spectating"],["brampTouchScrn","spectating"],["itsme","characte
+lobby now: {"players":[["Bowser","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["SharperDev","playing"],["Union","spectating"],["brampTouchScrn","spectating"],["itsme","playing"
+lobby now: {"players":[["Bowser","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["SharperDev","playing"],["Union","spectating"],["brampTouchScrn","spectating"],["itsme",
+lobby now: {"players":[["Bowser","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","character select"],["SharperDev","character select"],["Union","spectating"],["brampTouchScrn","spec
+lobby now: {"players":[["Bowser","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["SharperDev","playing"],["Union","spectating"],["brampTouchScrn","spectating"],["itsme",
+lobby now: {"players":[["Bowser","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["SharperDev","playing"],["Union","spectating"],["brampTouchScrn","spectating"],["itsme","playing"
+lobby now: {"players":[["Bowser","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["SharperDev","playing"],["Union","spectating"],["brampTouchScrn","spect
+lobby now: {"players":[["Bowser","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","character select"],["SharperDev","character select"],["Union","spectating"],["bram
+lobby now: {"players":[["Bowser","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["SharperDev","playing"],["Union","spectating"],["brampTouchScrn","spect
+lobby now: {"players":[["Bowser","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["SharperDev","playing"],["Union","spectating"],["brampTouchScr
+lobby now: {"players":[["Bowser","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["SharperDev","playing"],["Union","spectating"],["brampTouchScrn","spect
+lobby now: {"players":[["Bowser","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","character select"],["SharperDev","character select"],["Union","spectating"],["bram
 --- publish (the last 30 lines) ---
 [publish] privacy (custom): every game is already checked
 [publish] asked for the Cloudflare Pages copy

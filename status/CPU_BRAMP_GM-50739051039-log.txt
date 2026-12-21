@@ -1,10 +1,4 @@
-run 50739051039, as of 2026-12-21T07:22:23Z
-opponent topped out: clock 28890 stopWatch 28702 stop 90 pre-stop 2 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-garbage landed: our stopWatch 28707 clock 28895, transits in flight before this frame {28741}, opponent copy -5 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 28712 clock 28900, transits in flight before this frame {28741}, opponent copy -5 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 28716 clock 28904, transits in flight before this frame {28741}, opponent copy -5 frames behind, rollbacks so far 0
-opponent topped out: clock 28920 stopWatch 28732 stop 62 pre-stop 0 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 28950 stopWatch 28762 stop 60 pre-stop 57 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+run 50739051039, as of 2026-12-21T07:24:28Z
 garbage landed: our stopWatch 28756 clock 28944, transits in flight before this frame {28788}, opponent copy -5 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 28783 clock 28971, transits in flight before this frame {28788}, opponent copy -5 frames behind, rollbacks so far 0
 opponent topped out: clock 28980 stopWatch 28792 stop 60 pre-stop 27 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
@@ -149,12 +143,13 @@ match against id: 7012
 match over — bot won (pace: worst 0.27 frames off schedule); waiting for a rematch
 memory after match: rss 6124752 kB, threads 9, lua 47804 kB
 game about to start: both players are ready
+set over: the room is closed, back in the lobby
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Legshot","playing"],["Tai","lobby"]],"rooms":[{"names":["CPU_JB_Gold","Legshot"],"wins":[3,
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Legshot","playing"],["Tai","spectating"]],"rooms":[{"names":["CPU_JB_Gold","Legshot"],"wins
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Legshot","character select"],["Tai","spectating"]],"rooms":[{"names":["CPU_JB_Gold
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Legshot","playing"],["Tai","spectating"]],"rooms":[{"names":["CPU_JB_Gold","Legshot"],"wins
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Legshot","playing"],["Tai","lobby"]],"rooms":[{"names":["CPU_JB_Gold","Legshot"],"wins":[4,
 --- publish (the last 30 lines) ---
-live: {"state":"lobby","opp":null,"since":1797836983,"at":1797836983,"others":{"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Tai","lobby"]],"rooms":[]}
-live: {"state":"playing","opp":"Tai","since":1797836987,"at":1797836987,"others":{"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Tai","lobby"]],"rooms":
-[publish] 1 games finished so far; between two games of a set; the last publish 3978 s ago
-[publish] publishing the games so far (1 finished)
-[publish] run 50739051039: 1 games added (GM, 095f1a77, 1 new replays)
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] privacy (custom): every game is already checked
 [publish] asked for the Cloudflare Pages copy
@@ -180,3 +175,8 @@ live: {"state":"playing","opp":"Tai","since":1797837181,"at":1797837181,"others"
 live: {"state":"lobby","opp":null,"since":1797837740,"at":1797837740,"others":{"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Tai","lobby"]],"rooms":[]}
 [publish] 4 games finished so far; between two games of a set; the last publish 541 s ago
 [publish] publishing the games so far (4 finished)
+[publish] run 50739051039: 1 games added (GM, 095f1a77, 4 new replays)
+[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
+[publish] privacy (custom): every game is already checked
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 1)

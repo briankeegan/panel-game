@@ -1,9 +1,4 @@
-run 51149031317, as of 2026-12-22T22:28:09Z
-garbage landed: our stopWatch 4925 clock 5113, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 5265 clock 5453, transits in flight before this frame {5265}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 5700 stopWatch 5512 stop 32 pre-stop 106 shake 65 health 1, top rows r12=gggggg r11=gggggg r10=0ggggg
-garbage landed: our stopWatch 5547 clock 5735, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 5552 clock 5740, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+run 51149031317, as of 2026-12-22T22:30:14Z
 garbage landed: our stopWatch 5556 clock 5744, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
 opponent topped out: clock 5760 stopWatch 5572 stop 32 pre-stop 46 shake 5 health 1, top rows r12=gggggg r11=gggggg r10=0ggggg
 opponent topped out: clock 5790 stopWatch 5602 stop 32 pre-stop 16 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=0ggggg
@@ -149,6 +144,11 @@ lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","lobb
 lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","playing"],["Serra","lobby"]],"rooms":[{"names":["CPU_JB_Gold","Jdawson"],"wins":[
 lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","character select"],["Serra","lobby"]],"rooms":[{"names":["CPU_JB_Gold","
 lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","playing"],["Serra","lobby"]],"rooms":[{"names":["CPU_JB_Gold","Jdawson"],"wins":[
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","character select"],["Serra","lobby"]],"rooms":[{"names":["CPU_JB_Gold","
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","playing"],["Serra","lobby"]],"rooms":[{"names":["CPU_JB_Gold","Jdawson"],"wins":[
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","character select"],["Serra","lobby"]],"rooms":[{"names":["CPU_JB_Gold","
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","playing"],["Serra","lobby"]],"rooms":[{"names":["CPU_JB_Gold","Jdawson"],"wins":[
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","character select"],["Serra","lobby"]],"rooms":[{"names":["CPU_JB_Gold","
 --- publish (the last 30 lines) ---
 [publish] privacy (custom): every game is already checked
 live: {"state":"playing","opp":"Serra","since":1797970544,"at":1797970544,"others":{"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Serra","lobby"],["U

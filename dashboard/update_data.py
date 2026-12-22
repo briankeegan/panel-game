@@ -95,7 +95,7 @@ def fld(l, k):
 games, cur, opp, rep, notes, mode, pid = [], [], "?", None, [], None, None
 ft = None      # the custom bot: the set is first to this many wins ("custom set: first to N", bot/customMode.lua)
 cset = 0       # the custom bot: which set of the run this game is in (each "custom set:" line starts one), so the page groups by real sets
-room = 1; roomGames = 0   # EVERY BOT'S SETS: a set is one room -- the games played in it until "set over:" (BotClient.endSet) closes it
+room = 1; roomGames = 0; roomOpp = None   # EVERY BOT'S SETS: a set is one room -- the games played in it until "set over:" (BotClient.endSet) closes it
 cs = None      # the custom bot: the settings of the set being played ("custom settings: {...}", bot/customMode.lua), kept with each game
 for line in open(log, errors="ignore"):
     if line.startswith("REPLAY "): rep = line[7:]
@@ -119,6 +119,10 @@ for line in open(log, errors="ignore"):
         # W won, L lost, D a draw, U cut short (the room closed or the game was aborted before it ended); A: nothing to keep
         r = "W" if "bot won" in line else "L" if "bot lost" in line else "D" if "bot draw" in line else "U" if ("bot unfinished" in line or "bot aborted" in line) else "A"
         pc = re.search(r"pace: worst ([\d.]+) frames", line)
+        # (one room, one opponent: a player who left mid-game closed no set, so a new opponent starts a new set)
+        okey = pid or (opp or "").lower()
+        if roomGames and okey != roomOpp: room += 1; roomGames = 0
+        roomOpp = okey
         roomGames += 1
         games.append(dict(cs=cs, ft=ft, cset=cset, room=room, pace=float(pc.group(1)) if pc else None, r=r, opp=opp, mode=mode, rep=rep, top=sum(1 for l in cur if l.startswith("opponent topped out")) * 30, land=sum(1 for l in cur if l.startswith("garbage landed")), fl=notes, pid=pid))
         cur, rep, notes, pid = [], None, [], None

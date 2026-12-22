@@ -85,3 +85,5 @@
 # 50845759413 (custom) and 50867468994 (GM): a 2-hour game whose replay was cut at 200000 frames matched no decision block, so its garbage sent read 0 (fixed in update_data.py)
 50845759413
 50867468994
+# 51094412483 (GM): BunfriendNinja left mid-game and Serra's games then shared its set number (fixed: a new opponent starts a new set)
+51094412483

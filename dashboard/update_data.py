@@ -251,8 +251,11 @@ for gi, g in enumerate(games):
                 # the FIRST block in order that ends there (not the closest: two games of nearly the same length would swap blocks, and
                 # every game after them would be out of step)
                 fr_end = fr["frames"][-1][0]; best = None
+                # (a replay cut short -- replayFrames.lua stops at 200000 frames, ~55 min -- ends before the game did: its block is
+                # found by the game's own length, its inputs, else a 2-hour game matched nothing and its garbage sent read 0)
+                game_end = n if (n and fr_end < n - 150) else fr_end
                 for k_ in range(jptr, min(len(gg), jptr + 4)):
-                    df_ = gg[k_][-1][0] - fr_end
+                    df_ = gg[k_][-1][0] - game_end
                     if -150 <= df_ <= 60: best = (k_, abs(df_)); break
                 dg = gg[best[0]] if best else []
                 if best: jptr = best[0] + 1
@@ -288,7 +291,10 @@ for gi, g in enumerate(games):
             try: row.update(GB.from_frames(fr, x["mine"]))
             except Exception as e_: print("garbage stats failed for", rid, e_)
             # garbage sent: the blocks each decision throws. No garbage and a 2-minute game is a time attack; garbage sent is a versus game
-            sent = sum(int(d_[9]) for d_ in dec if len(d_) > 9 and str(d_[9]).lstrip("-").isdigit())
+            # (over the WHOLE game's decisions: a replay cut short keeps only its first 200000 frames of them)
+            def _thrown(l_):
+                v_ = fld(l_, "thrown"); return int(v_) if str(v_).lstrip("-").isdigit() else 0
+            sent = sum(_thrown(l) for _c, _m, l in dg) if dg else sum(int(d_[9]) for d_ in dec if len(d_) > 9 and str(d_[9]).lstrip("-").isdigit())
             row["sent"] = sent
             # THE MODE, from the game's own settings when it has them: in time attack no garbage passes between the boards (no garbage
             # flows), in versus each side's garbage goes to the other. Only without them is it guessed (a 2-minute game that sent nothing).

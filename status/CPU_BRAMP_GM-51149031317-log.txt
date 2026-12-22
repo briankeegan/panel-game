@@ -1,22 +1,4 @@
-run 51149031317, as of 2026-12-22T20:41:56Z
-memory after match: rss 8598232 kB, threads 9, lua 36468 kB
-game about to start: both players are ready
-match opponent: Serra
-match start: building the match (seed nil, stage nil, opponent ?)
-match start: the match is built
-match start: the match is started
-match start: gambit: creating the link
-match start: gambit: the link is created
-match start: gambit: the link is starting the match
-match start: gambit: the link has started the match
-both ready — match starting
-garbage landed: our stopWatch 637 clock 825, transits in flight before this frame {637}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 1525 clock 1713, transits in flight before this frame {1552}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 1530 clock 1718, transits in flight before this frame {1552}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 1538 clock 1726, transits in flight before this frame {1552}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 1800 stopWatch 1612 stop 60 pre-stop 4 shake 56 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 1830 stopWatch 1642 stop 92 pre-stop 41 shake 26 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 1860 stopWatch 1672 stop 92 pre-stop 11 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+run 51149031317, as of 2026-12-22T20:44:02Z
 opponent topped out: clock 1890 stopWatch 1702 stop 94 pre-stop 48 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 1980 stopWatch 1792 stop 52 pre-stop 0 shake 12 health 1, top rows r12=ggggg0 r11=gggggg r10=gggggg
 opponent topped out: clock 2190 stopWatch 2002 stop 16 pre-stop 130 shake 0 health 1, top rows r12=gggggg r11=ggggg0 r10=gggggg
@@ -149,6 +131,24 @@ lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","lobb
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","lobby"],["Serra","lobby"]],"rooms":[]}
 lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","character select"],["Serra","lobby"]],"rooms":[{"names":["CPU_JB_Gold","
 lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","playing"],["Serra","lobby"]],"rooms":[{"names":["CPU_JB_Gold","Jdawson"],"wins":[
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["Jdawson","playing"],["Serra","lobby"]],"rooms":[{"names":["CPU_JB_Gold","Jdawson"],"wins":[0,0],"state":"playing","st
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","playing"],["Serra","lobby"]],"rooms":[{"names":["CPU_JB_Gold","Jdawson"],"wins":[
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","playing"],["Serra","lobby"],["Union","lobby"]],"rooms":[{"names":["CPU_JB_Gold","
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","character select"],["Jdawson","playing"],["Serra","lobby"],["Union","character select"]],"rooms":[{"n
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Jdawson","playing"],["Serra","lobby"],["Union","playing"]],"rooms":[{"names":["CPU_JB_Gol
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Jdawson","character select"],["Serra","lobby"],["Union","playing"]],"rooms":[{"n
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Jdawson","playing"],["Serra","lobby"],["Union","playing"]],"rooms":[{"names":["CPU_JB_Gol
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","character select"],["Jdawson","playing"],["Serra","lobby"],["Union","character select"]],"rooms":[{"n
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Jdawson","playing"],["Serra","lobby"],["Union","playing"]],"rooms":[{"names":["CPU_JB_Gol
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","character select"],["Jdawson","playing"],["Serra","lobby"],["Union","character select"]],"rooms":[{"n
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Jdawson","playing"],["Serra","lobby"],["Union","playing"]],"rooms":[{"names":["CPU_JB_Gol
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Jdawson","playing"],["Serra","lobby"],["Union","playing"],["pegglemaster573","lobby"]],"r
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Jdawson","character select"],["Serra","lobby"],["Union","playing"],["pegglemaste
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Jdawson","playing"],["Serra","lobby"],["Union","playing"],["pegglemaster573","lobby"]],"r
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Jdawson","character select"],["Serra","lobby"],["Union","playing"],["pegglemaste
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","character select"],["Jdawson","character select"],["Serra","lobby"],["Union","character sele
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","character select"],["Jdawson","lobby"],["Serra","lobby"],["Union","character select"],["pegglemaster573
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Jdawson","lobby"],["Serra","lobby"],["Union","playing"],["pegglemaster573","lobby"]],"rooms
 --- publish (the last 30 lines) ---
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] privacy (custom): every game is already checked

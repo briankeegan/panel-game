@@ -1,7 +1,4 @@
-run 50955836404, as of 2026-12-22T05:27:50Z
-engine rolled our stack back 0 times for late garbage this match
-match against: paneleitor
-match against id: 12114
+run 50955836404, as of 2026-12-22T05:29:54Z
 match over — bot won (pace: worst 0.19 frames off schedule); waiting for a rematch
 memory after match: rss 8128724 kB, threads 9, lua 42001 kB
 game about to start: both players are ready
@@ -149,6 +146,9 @@ game about to start: both players are ready
 set over: the room is closed, back in the lobby
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["ieiolbrb","playing"],["paneleitor","lobby"]],"rooms":[{"names":["CPU_UP_Bronze","ieiolbrb"]
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["ieiolbrb","playing"]],"rooms":[{"names":["CPU_UP_Bronze","ieiolbrb"],"wins":[1,0],"state":"
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","character select"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["ieiolbrb","character select"]],"rooms":[{"names":["CPU_UP_Bronze","ieiolbrb"],"win
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["ieiolbrb","playing"]],"rooms":[{"names":["CPU_UP_Bronze","ieiolbrb"],"wins":[2,0],"state":"
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","character select"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["ieiolbrb","character select"]],"rooms":[{"names":["CPU_UP_Bronze","ieiolbrb"],"win
 --- publish (the last 30 lines) ---
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] privacy (custom): every game is already checked

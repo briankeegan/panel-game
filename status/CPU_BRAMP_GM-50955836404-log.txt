@@ -1,10 +1,4 @@
-run 50955836404, as of 2026-12-22T05:34:04Z
-garbage landed: our stopWatch 521 clock 709, transits in flight before this frame {580}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 590 clock 778, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 1257 clock 1445, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 1263 clock 1451, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 1394 clock 1582, transits in flight before this frame {1394}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 1841 clock 2029, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+run 50955836404, as of 2026-12-22T05:36:08Z
 opponent topped out: clock 2190 stopWatch 2002 stop 0 pre-stop 72 shake 65 health 41, top rows r12=ggg000 r11=gggggg r10=gggggg
 opponent topped out: clock 2220 stopWatch 2032 stop 0 pre-stop 42 shake 35 health 41, top rows r12=ggg000 r11=gggggg r10=gggggg
 opponent topped out: clock 2250 stopWatch 2062 stop 0 pre-stop 12 shake 5 health 41, top rows r12=ggg000 r11=gggggg r10=gggggg
@@ -149,6 +143,12 @@ lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_J
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["ieiolbrb","playing"]],"rooms":[{"names":["CPU_UP_Bronze","ieiolbrb"],"wins":[0,0],"state":"
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","character select"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["ieiolbrb","character select"]],"rooms":[{"names":["CPU_UP_Bronze","ieiolbrb"],"win
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["ieiolbrb","playing"]],"rooms":[{"names":["CPU_UP_Bronze","ieiolbrb"],"wins":[1,0],"state":"
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["ieiolbrb","playing"],["lobby_bot","lobby"]],"rooms":[{"names":["CPU_UP_Bronze","ieiolbrb"],
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["ieiolbrb","playing"]],"rooms":[{"names":["CPU_UP_Bronze","ieiolbrb"],"wins":[1,0],"state":"
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","character select"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["ieiolbrb","character select"]],"rooms":[{"names":["CPU_UP_Bronze","ieiolbrb"],"win
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["ieiolbrb","playing"]],"rooms":[{"names":["CPU_UP_Bronze","ieiolbrb"],"wins":[2,0],"state":"
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","character select"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["ieiolbrb","character select"]],"rooms":[{"names":["CPU_UP_Bronze","ieiolbrb"],"win
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["ieiolbrb","playing"]],"rooms":[{"names":["CPU_UP_Bronze","ieiolbrb"],"wins":[3,0],"state":"
 --- publish (the last 30 lines) ---
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] privacy (custom): every game is already checked

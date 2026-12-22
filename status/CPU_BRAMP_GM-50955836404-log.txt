@@ -1,6 +1,4 @@
-run 50955836404, as of 2026-12-22T06:09:23Z
-garbage landed: our stopWatch 3742 clock 3930, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 4153 clock 4341, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+run 50955836404, as of 2026-12-22T06:11:29Z
 opponent topped out: clock 4530 stopWatch 4342 stop 84 pre-stop 0 shake 18 health 41, top rows r12=ggg000 r11=gggggg r10=gggggg
 opponent topped out: clock 4560 stopWatch 4372 stop 63 pre-stop 65 shake 0 health 41, top rows r12=ggg000 r11=gggggg r10=gggggg
 opponent topped out: clock 4590 stopWatch 4402 stop 63 pre-stop 35 shake 0 health 41, top rows r12=ggg000 r11=gggggg r10=gggggg
@@ -149,6 +147,8 @@ lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_J
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["ChaoticStrike","lobby"]],"rooms":[]}
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["ChaoticStrike","character select"]],"rooms":[{"names":["ChaoticStrike"],"wins":[0],"state":"c
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["ChaoticStrike","playing"]],"rooms":[{"names":["ChaoticStrike"],"wins":[0],"state":"playing","
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["ChaoticStrike","character select"]],"rooms":[{"names":["ChaoticStrike"],"wins":[1],"state":"c
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["ChaoticStrike","playing"]],"rooms":[{"names":["ChaoticStrike"],"wins":[1],"state":"playing","
 --- publish (the last 30 lines) ---
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] privacy (custom): every game is already checked

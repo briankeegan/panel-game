@@ -1,10 +1,4 @@
-run 50955836404, as of 2026-12-22T05:38:13Z
-opponent topped out: clock 2310 stopWatch 2122 stop 85 pre-stop 129 shake 5 health 41, top rows r12=ggggg0 r11=ggg000 r10=gggggg
-opponent topped out: clock 2340 stopWatch 2152 stop 85 pre-stop 99 shake 0 health 41, top rows r12=ggggg0 r11=ggg000 r10=gggggg
-opponent topped out: clock 2370 stopWatch 2182 stop 85 pre-stop 69 shake 0 health 41, top rows r12=ggggg0 r11=ggg000 r10=gggggg
-opponent topped out: clock 2400 stopWatch 2212 stop 85 pre-stop 39 shake 0 health 41, top rows r12=ggggg0 r11=ggg000 r10=gggggg
-opponent topped out: clock 2430 stopWatch 2242 stop 85 pre-stop 9 shake 0 health 41, top rows r12=ggggg0 r11=ggg000 r10=gggggg
-opponent topped out: clock 2460 stopWatch 2272 stop 130 pre-stop 98 shake 0 health 41, top rows r12=ggggg0 r11=ggg000 r10=gggggg
+run 50955836404, as of 2026-12-22T05:40:17Z
 garbage landed: our stopWatch 2300 clock 2488, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
 opponent topped out: clock 2490 stopWatch 2302 stop 130 pre-stop 68 shake 0 health 41, top rows r12=ggggg0 r11=ggg000 r10=gggggg
 opponent topped out: clock 2520 stopWatch 2332 stop 130 pre-stop 38 shake 0 health 41, top rows r12=ggggg0 r11=ggg000 r10=gggggg
@@ -149,6 +143,12 @@ lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_J
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["ieiolbrb","playing"]],"rooms":[{"names":["CPU_UP_Bronze","ieiolbrb"],"wins":[4,0],"state":"
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","character select"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["ieiolbrb","character select"]],"rooms":[{"names":["CPU_UP_Bronze","ieiolbrb"],"win
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["ieiolbrb","playing"]],"rooms":[{"names":["CPU_UP_Bronze","ieiolbrb"],"wins":[5,0],"state":"
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","character select"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["ieiolbrb","character select"]],"rooms":[{"names":["CPU_UP_Bronze","ieiolbrb"],"win
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["ieiolbrb","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","character select"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["ieiolbrb","character select"]],"rooms":[{"names":["CPU_UP_Bronze","ieiolbrb"],"win
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["ieiolbrb","playing"]],"rooms":[{"names":["CPU_UP_Bronze","ieiolbrb"],"wins":[0,0],"state":"
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","character select"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["ieiolbrb","character select"]],"rooms":[{"names":["CPU_UP_Bronze","ieiolbrb"],"win
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["ieiolbrb","playing"]],"rooms":[{"names":["CPU_UP_Bronze","ieiolbrb"],"wins":[1,0],"state":"
 --- publish (the last 30 lines) ---
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] privacy (custom): every game is already checked

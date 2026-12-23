@@ -1,34 +1,4 @@
-run 51199945186, as of 2026-12-23T03:06:43Z
-opponent topped out: clock 2010 stopWatch 1822 stop 0 pre-stop 0 shake 17 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-REPLAY {"settings":{"stacks":[{"stackBehaviours":{"allowManualRaise":true,"swapStallingMode":1,"swapStallingPunish":4,"passiveRaise":true},"inputMethod":"controller","inputs":"","stackType":1,"levelData":{"frameConstants":{"HOVER":6,"GARBAGE_HOVER":4,"FLASH":28,"FACE":10,"POP":7},"speedIncreaseMode"
-engine rolled our stack back 0 times for late garbage this match
-match against: Spyda1221_TTV
-match against id: 6775
-match over — bot won (pace: worst 0.21 frames off schedule); waiting for a rematch
-memory after match: rss 9292176 kB, threads 9, lua 26174 kB
-game about to start: both players are ready
-set over: the room is closed, back in the lobby
-lobby now: {"players":[["ALI666","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","playing"],["Kurisu","playing"],["SolVee","playing"],["Spyda122
-lobby now: {"players":[["ALI666","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","character select"],["Kurisu","playing"],["SolVee","character s
-lobby now: {"players":[["ALI666","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","playing"],["Kurisu","playing"],["SolVee","playing"],["Spyda122
-lobby now: {"players":[["ALI666","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","playing"],["Kurisu","playing"],["SolVee","playing"],["Spyda122
-lobby now: {"players":[["ALI666","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","playing"],["Kurisu","playing"],["SolVee","playing"],["Spyda122
-lobby now: {"players":[["ALI666","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","character select"],["Kurisu","playing"],["SolVee","character s
-lobby now: {"players":[["ALI666","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","playing"],["Kurisu","playing"],["SolVee","playing"],["Spyda122
-lobby now: {"players":[["ALI666","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","character select"],["Kurisu","playing"],["SolVee","character s
-lobby now: {"players":[["ALI666","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","playing"],["Kurisu","playing"],["SolVee","playing"],["Spyda122
-lobby now: {"players":[["ALI666","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","character select"],["Kurisu","playing"],["SolVee","character s
-lobby now: {"players":[["ALI666","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","lobby"],["Kurisu","playing"],["Spyda1221_TTV","lobby"]],"rooms
-lobby now: {"players":[["ALI666","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","character select"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","lobby"],["Kurisu","playing"],["Spyda1221_TTV","char
-lobby now: {"players":[["ALI666","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","lobby"],["Kurisu","playing"],["Spyda1221_TTV","lobby"]],"rooms
-game about to start: both players are ready
-match opponent: Spyda1221_TTV
-match start: building the match (seed nil, stage nil, opponent ?)
-match start: the match is built
-match start: the match is started
-match start: gambit: creating the link
-match start: gambit: the link is created
-match start: gambit: the link is starting the match
+run 51199945186, as of 2026-12-23T03:08:47Z
 match start: gambit: the link has started the match
 both ready — match starting
 garbage landed: our stopWatch 449 clock 637, transits in flight before this frame {449}, opponent copy 1 frames behind, rollbacks so far 0
@@ -149,15 +119,37 @@ garbage landed: our stopWatch 506 clock 694, transits in flight before this fram
 garbage landed: our stopWatch 766 clock 954, transits in flight before this frame {766}, opponent copy 1 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 1234 clock 1422, transits in flight before this frame {1273}, opponent copy 1 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 1274 clock 1462, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+opponent topped out: clock 1560 stopWatch 1372 stop 60 pre-stop 78 shake 29 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 1590 stopWatch 1402 stop 60 pre-stop 48 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 1590 stopWatch 1402 stop 60 pre-stop 48 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 1620 stopWatch 1432 stop 60 pre-stop 18 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+opponent topped out: clock 1680 stopWatch 1492 stop 18 pre-stop 0 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
+REPLAY {"settings":{"stacks":[{"stackBehaviours":{"allowManualRaise":true,"swapStallingMode":1,"swapStallingPunish":4,"passiveRaise":true},"inputMethod":"controller","inputs":"","stackType":1,"levelData":{"frameConstants":{"HOVER":6,"GARBAGE_HOVER":4,"FLASH":28,"FACE":10,"POP":7},"speedIncreaseMode"
+engine rolled our stack back 0 times for late garbage this match
+match against: Spyda1221_TTV
+match against id: 6775
+match over — bot won (pace: worst 0.24 frames off schedule); waiting for a rematch
+memory after match: rss 9292424 kB, threads 9, lua 25869 kB
+game about to start: both players are ready
+set over: the room is closed, back in the lobby
+lobby now: {"players":[["ALI666","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","playing"],["Kurisu","playing"],["Spyda1221_TTV","lobby"]],"r
+lobby now: {"players":[["ALI666","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","playing"],["Kurisu","playing"]],"rooms":[{"names":["ALI666",
+lobby now: {"players":[["ALI666","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","character select"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","character select"],["Kurisu","playing"]],"rooms":[{
+lobby now: {"players":[["ALI666","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","lobby"],["Kurisu","playing"]],"rooms":[{"names":["ALI666","Kur
+lobby now: {"players":[["ALI666","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","lobby"],["Kurisu","playing"],["NinSegaBros","lobby"]],"rooms":
+lobby now: {"players":[["ALI666","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","character select"],["Jdawson","lobby"],["Kurisu","playing"],["NinSegaBros","charac
+lobby now: {"players":[["ALI666","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Jdawson","lobby"],["Kurisu","playing"],["NinSegaBros","playing"]],"roo
+lobby now: {"players":[["ALI666","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Kurisu","playing"],["NinSegaBros","playing"]],"rooms":[{"names":["ALI6
+lobby now: {"players":[["ALI666","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Jdawson","lobby"],["Kurisu","playing"],["NinSegaBros","playing"]],"roo
+lobby now: {"players":[["ALI666","playing"],["CPU_JB_Gold","character select"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Jdawson","character select"],["Kurisu","playing"],["NinSega
+lobby now: {"players":[["ALI666","playing"],["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Jdawson","playing"],["Kurisu","playing"],["NinSegaBros","playing"]],
+lobby now: {"players":[["ALI666","playing"],["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","character select"],["Jdawson","playing"],["Kurisu","playing"],["NinSegaBros","ch
+lobby now: {"players":[["ALI666","playing"],["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Jdawson","playing"],["Kurisu","playing"],["NinSegaBros","playing"]],
+lobby now: {"players":[["ALI666","playing"],["CPU_JB_Gold","character select"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Jdawson","character select"],["Kurisu","playing"],["NinSega
+lobby now: {"players":[["ALI666","playing"],["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Jdawson","playing"],["Kurisu","playing"],["NinSegaBros","playing"]],
+lobby now: {"players":[["ALI666","playing"],["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","character select"],["Jdawson","playing"],["Kurisu","playing"],["NinSegaBros","ch
+lobby now: {"players":[["ALI666","playing"],["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Jdawson","playing"],["Kurisu","playing"],["NinSegaBros","playing"]],
 --- publish (the last 30 lines) ---
-[publish] privacy (custom): every game is already checked
-[publish] asked for the Cloudflare Pages copy
-[publish] published (attempt 1)
-live: {"state":"lobby","opp":null,"since":1797994474,"at":1797994474,"others":{"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","playing"],["Om
-live: {"state":"playing","opp":"Spyda1221_TTV","since":1797994484,"at":1797994484,"others":{"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","p
-[publish] 47 games finished so far; between two games of a set; the last publish 60 s ago
-[publish] publishing the games so far (47 finished)
-[publish] run 51199945186: 1 games added (GM, 095f1a77, 47 new replays)
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] privacy (custom): every game is already checked
 live: {"state":"lobby","opp":null,"since":1797994516,"at":1797994516,"others":{"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","playing"],["Om
@@ -180,3 +172,11 @@ live: {"state":"lobby","opp":null,"since":1797994697,"at":1797994697,"others":{"
 [publish] asked for the Cloudflare Pages copy
 [publish] published (attempt 1)
 live: {"state":"playing","opp":"Spyda1221_TTV","since":1797995178,"at":1797995178,"others":{"players":[["ALI666","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","
+live: {"state":"lobby","opp":null,"since":1797995208,"at":1797995208,"others":{"players":[["ALI666","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jda
+[publish] 50 games finished so far; the set is over; the last publish 495 s ago
+[publish] publishing the games so far (50 finished)
+[publish] run 51199945186: 1 games added (GM, 095f1a77, 50 new replays)
+[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
+[publish] privacy (custom): every game is already checked
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 1)

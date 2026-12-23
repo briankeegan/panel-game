@@ -33,6 +33,8 @@ site_open() {
 site_push() {
   local dir="$1" msg="$2" tree commit
   # players who do not share their games publicly stay off the page (dashboard/privacy.py); if the check cannot be made, nothing is published
+  # (the owner's hidden copy needs python's cryptography: installed once if the runner lacks it; without it the copy is skipped, never the publish)
+  python3 -c 'import cryptography' 2>/dev/null || python3 -m pip install -q --user cryptography >/dev/null 2>&1 || python3 -m pip install -q --break-system-packages cryptography >/dev/null 2>&1 || true
   python3 "$(dirname "${BASH_SOURCE[0]}")/privacy.py" "$dir" || return 1
   if [ -s "$dir/../site-prune.txt" ]; then sort -u "$dir/../site-prune.txt" | while read -r f; do git -C "$dir" update-index --force-remove -- "$f"; done; fi
   git -C "$dir" add --sparse -A      # --sparse: the replays are outside the sparse checkout, and without it a new one is silently left out

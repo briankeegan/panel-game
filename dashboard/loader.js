@@ -15,7 +15,30 @@
     .then((b) => (SET === 'ranmaru' ? b : b + SET + '/'));
   const getBase = () => (baseP = baseP || readBase().catch((e) => { baseP = null; throw e; }));
   const base = getBase().catch(() => (SET === 'ranmaru' ? 'data/' : '../data/'));
-  const name = (id) => (id === 'games' || id === 'versions') ? id + '.json' : id + '.json.gz';
+  const name = (id) => (id === 'games' || id === 'versions') ? id + '.json' : /^replay_H/.test(id) ? 'hid_' + id.slice(8) + '.bin' : id + '.json.gz';
+  // THE OWNER'S HIDDEN GAMES (dashboard/privacy.py, keep_hidden): with ?debug=<private key> in the address, the games kept off the page are
+  // decrypted here and shown with the rest (real name, account, replay). Without the key nothing changes: the files are unreadable.
+  const DEBUG = new URLSearchParams(location.search).get('debug') || '';
+  const OWNER = { x: 'ngKYJ65dLGUVJQsh44P4qSGliQsQs85jmm5z5UK5i_M', y: 'mFJ7mxOalF92Z6JvTfO9ktVU5IEdHk8WkusT0dGiFKY' };
+  let ownerKey = null;
+  const b64 = (t) => Uint8Array.from(atob(t), (c) => c.charCodeAt(0));
+  async function unseal(blob) {
+    const S = crypto.subtle;
+    ownerKey = ownerKey || S.importKey('jwk', { kty: 'EC', crv: 'P-256', x: OWNER.x, y: OWNER.y, d: DEBUG, ext: true }, { name: 'ECDH', namedCurve: 'P-256' }, false, ['deriveBits']);
+    const eph = await S.importKey('raw', b64(blob.e), { name: 'ECDH', namedCurve: 'P-256' }, false, []);
+    const bits = await S.deriveBits({ name: 'ECDH', public: eph }, await ownerKey, 256);
+    const hk = await S.importKey('raw', bits, 'HKDF', false, ['deriveKey']);
+    const key = await S.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt: new Uint8Array(32), info: new TextEncoder().encode('ranmaru-hidden-v1') }, hk, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    return new Uint8Array(await S.decrypt({ name: 'AES-GCM', iv: b64(blob.i) }, key, b64(blob.c)));
+  }
+  async function hiddenRows(b) {
+    try {
+      const r = await fetch(b + 'hid.json', { cache: 'no-store' }); if (!r.ok) return [];
+      const h = await r.json(), out = [];
+      for (const x of (h.rows || [])) { try { const g = JSON.parse(new TextDecoder().decode(await unseal(x))); g.hid = 1; out.push(g); } catch (e) { /* (not ours to read) */ } }
+      return out;
+    } catch (e) { console.error(e); return []; }
+  }
   const seen = {};   // the text each file had when last read: a re-read that finds the same text changes nothing
   // A FAILED FIRST READ IS TRIED AGAIN AT ONCE, quietly (1, 3, 6, 12, 20 s), before the page says it did not load: one dropped
   // request, or the data copy being replaced on Cloudflare (it is, after every game), no longer leaves the page saying so.
@@ -32,10 +55,13 @@
       if (r.status === 404 && SET !== 'ranmaru' && (id === 'games' || id === 'versions')) { cache[id] = { status: 'ok', data: [] }; fns.forEach((f) => f()); return; }
       if (!r.ok) throw new Error(url + ' ' + r.status);
       let text;
-      if (url.endsWith('.gz') && r.headers.get('content-encoding') !== 'gzip' && window.DecompressionStream) text = await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text();
+      if (url.endsWith('.bin')) text = await new Response(new Blob([await unseal(await r.json())]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+      else if (url.endsWith('.gz') && r.headers.get('content-encoding') !== 'gzip' && window.DecompressionStream) text = await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text();
       else text = await r.text();
       if (again && text === seen[id]) return;
       let data = JSON.parse(text);
+      // (?debug=<key>: the hidden games join the list, each in place of its anonymous row where that is still there)
+      if (id === 'games' && DEBUG && Array.isArray(data)) { const hr = await hiddenRows(b); if (hr.length) { const at = new Set(hr.map((g) => g.at)); data = data.filter((g) => !(g.pv === 0 && at.has(g.at))).concat(hr).sort((x, y) => String(x.at).localeCompare(String(y.at))); } }
       // games against bots (any CPU_ name: the custom bot, other players' CPUs) belong on the custom page only -- never in Ranmaru's
       // stats, records or awards
       if (id === 'games' && SET !== 'custom' && Array.isArray(data)) data = data.filter((g) => !/^CPU_/i.test(String(g.opp || '')));

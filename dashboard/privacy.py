@@ -63,6 +63,53 @@ def public_names_by_day(days, base=BASE):
     return out
 
 
+# THE OWNER'S HIDDEN COPY: a game kept off the page is still kept whole for the owner -- its row with the real name and account, and its
+# replay -- ENCRYPTED to the owner's public key below, so the public branch and data copy hold nothing readable. The page shows them only
+# with ?debug=<the private key> in its address (loader.js decrypts in the browser). Per item: an ephemeral P-256 key, ECDH with the owner's
+# key, HKDF-SHA256 (info "ranmaru-hidden-v1") to an AES-256-GCM key. data/<set>/hid.json: {"v": 1, "rows": [<encrypted row>, ...]}, appended;
+# data/<set>/hid_<token>.bin: the encrypted gzipped replay, the hidden row's "replay" being "H<token>". No key on this side: nothing to keep secret.
+OWNER_X, OWNER_Y = "ngKYJ65dLGUVJQsh44P4qSGliQsQs85jmm5z5UK5i_M", "mFJ7mxOalF92Z6JvTfO9ktVU5IEdHk8WkusT0dGiFKY"
+
+
+def _seal(data):
+    import base64
+    from cryptography.hazmat.primitives.asymmetric import ec
+    from cryptography.hazmat.primitives.kdf.hkdf import HKDF
+    from cryptography.hazmat.primitives import hashes, serialization
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    u = lambda s: int.from_bytes(base64.urlsafe_b64decode(s + "=" * (-len(s) % 4)), "big")
+    owner = ec.EllipticCurvePublicNumbers(u(OWNER_X), u(OWNER_Y), ec.SECP256R1()).public_key()
+    eph = ec.generate_private_key(ec.SECP256R1())
+    key = HKDF(algorithm=hashes.SHA256(), length=32, salt=None, info=b"ranmaru-hidden-v1").derive(eph.exchange(ec.ECDH(), owner))
+    iv = os.urandom(12)
+    e = eph.public_key().public_bytes(serialization.Encoding.X962, serialization.PublicFormat.UncompressedPoint)
+    b = lambda x: base64.b64encode(x).decode()
+    return {"e": b(e), "i": b(iv), "c": b(AESGCM(key).encrypt(iv, data, None))}
+
+
+def keep_hidden(site, rel, g):
+    """The owner's encrypted copy of one game about to be made anonymous (its row as it is, and its replay). Never stops a publish."""
+    try:
+        import hashlib
+        d = os.path.join(site, "data", rel); row = dict(g)
+        r = row.get("replay")
+        if r and os.path.exists(os.path.join(d, "replay_%s.json.gz" % r)):
+            tok = hashlib.sha256(("%s|%s|%s|%s" % (row.get("run"), row.get("at"), row.get("opp"), r)).encode()).hexdigest()[:16]
+            with open(os.path.join(d, "replay_%s.json.gz" % r), "rb") as f: blob = _seal(f.read())
+            json.dump(blob, open(os.path.join(d, "hid_%s.bin" % tok), "w"), separators=(",", ":"))
+            row["replay"] = "H" + tok
+        else:
+            row.pop("replay", None)
+        hp = os.path.join(d, "hid.json")
+        h = json.load(open(hp)) if os.path.exists(hp) else {"v": 1, "rows": []}
+        h["rows"].append(_seal(json.dumps(row, separators=(",", ":")).encode()))
+        json.dump(h, open(hp, "w"), separators=(",", ":"))
+        return True
+    except Exception as e:
+        print("privacy: the hidden copy of one game was not kept (%s)" % type(e).__name__)
+        return False
+
+
 def near(d):
     t = datetime.date.fromisoformat(d)
     return [(t + datetime.timedelta(days=k)).isoformat() for k in (-1, 0, 1)]
@@ -92,7 +139,7 @@ def main_set(site, rel, archive):
     if not todo: print("privacy%s: every game is already checked" % (" (" + rel.rstrip("/") + ")" if rel else "")); return 0
     days = {nd for g in todo for nd in near(g["date"])}
     evid = public_names_by_day(days, archive) if archive else {}
-    hidden = {}; shown = 0; dropped = []
+    hidden = {}; shown = 0; dropped = []; kept = 0
     # the numbers already given stay; a new player gets the next one. (Real names are never kept, so the same player in a LATER publish gets a new number.)
     nums = [int(m.group(1)) for g in games for m in [re.match(re.escape(ANON) + r" (\d+)$", str(g.get("opp", "")))] if m]
     nxt = max(nums, default=0) + 1; label = {}
@@ -104,6 +151,7 @@ def main_set(site, rel, archive):
         if any(name in evid.get(nd, ()) for nd in near(g["date"])):
             g["pv"] = 1; shown += 1
         else:
+            if keep_hidden(site, rel, g): kept += 1
             hidden[g["opp"]] = hidden.get(g["opp"], 0) + 1
             if g["opp"] not in label: label[g["opp"]] = "%s %d" % (ANON, nxt); nxt += 1
             g["opp"] = label[g["opp"]]; g["pv"] = 0; g.pop("pid", None)   # no account id either: it would tie the hidden games to the player
@@ -117,8 +165,8 @@ def main_set(site, rel, archive):
             p.write("".join("data/%s%s\n" % (rel, n) for n in dropped))
     json.dump(games, open(path, "w"), separators=(",", ":"))
     # (only counts are printed: the log of a public repository must not name the players kept off the page)
-    print("privacy%s: %d games checked, %d shown with the opponent's name, %d made anonymous (%d players), %d replays dropped"
-          % ((" (" + rel.rstrip("/") + ")" if rel else ""), len(todo), shown, len(todo) - shown, len(hidden), len(dropped)))
+    print("privacy%s: %d games checked, %d shown with the opponent's name, %d made anonymous (%d players), %d replays dropped, %d kept hidden"
+          % ((" (" + rel.rstrip("/") + ")" if rel else ""), len(todo), shown, len(todo) - shown, len(hidden), len(dropped), kept))
     return 0
 
 

@@ -1,13 +1,4 @@
-run 51359167531, as of 2026-12-23T19:07:27Z
-opponent topped out: clock 10860 stopWatch 10672 stop 92 pre-stop 193 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 10920 stopWatch 10732 stop 92 pre-stop 133 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 10950 stopWatch 10762 stop 92 pre-stop 103 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 10950 stopWatch 10762 stop 92 pre-stop 103 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 10980 stopWatch 10792 stop 92 pre-stop 73 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 11010 stopWatch 10822 stop 92 pre-stop 43 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 11040 stopWatch 10852 stop 92 pre-stop 13 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 11070 stopWatch 10882 stop 75 pre-stop 0 shake 57 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 11100 stopWatch 10912 stop 45 pre-stop 0 shake 27 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+run 51359167531, as of 2026-12-23T19:09:32Z
 garbage landed: our stopWatch 10931 clock 11119, transits in flight before this frame {10931}, opponent copy 1 frames behind, rollbacks so far 0
 opponent topped out: clock 11130 stopWatch 10942 stop 62 pre-stop 368 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 11160 stopWatch 10972 stop 62 pre-stop 338 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
@@ -149,6 +140,15 @@ lobby now: {"players":[["CPU_BRAMP_GM","playing"],["CPU_JB_Gold","lobby"],["CPU_
 lobby now: {"players":[["CPU_BRAMP_GM","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","playing"],["Mastershadow","playing"],["bramp","spectati
 custom: the queue is empty: logging out
 custom: staged (logged out) until someone is in the queue
+custom: Mastershadow is queued: their settings {"attack_first_margin":1000,"saves_pct":0,"attack_over_living":10,"attack_over_holding":true,"def_no_stall_under":false,"def_keep_next_break":false,"def_keep_window":false,"def_keep_window_under":false,"def_keep_panels_under":false,"def_keep_landing_win
+lobby now: {"players":[["CPU_BRAMP_GM","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","playing"],["LAZGamer","lobby"],["Mastershadow","spectat
+
+=== Bot 'CPU_Reckless' (gambit, L10, cursor 4/12, unranked) is idle in the lobby on panelattack.com:49569 ===
+    Open your client, CHALLENGE 'CPU_Reckless' in the lobby, and play — it auto-accepts.
+    Ctrl+C to stop.
+
+lobby now: {"players":[["CPU_BRAMP_GM","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","playing"],["LAZGamer","lobby"],["Mastershadow","spectat
+lobby now: {"players":[["CPU_BRAMP_GM","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","playing"],["LAZGamer","lobby"],["Mastershadow","spectat
 --- publish (the last 30 lines) ---
 [publish] 1 games finished so far; the set is over; the last publish 11604 s ago
 [publish] publishing the games so far (1 finished)

@@ -1,7 +1,4 @@
-run 51199945186, as of 2026-12-23T00:37:13Z
-match start: the match is built
-match start: the match is started
-match start: gambit: creating the link
+run 51199945186, as of 2026-12-23T00:39:18Z
 match start: gambit: the link is created
 match start: gambit: the link is starting the match
 match start: gambit: the link has started the match
@@ -149,14 +146,10 @@ match against id: 9527
 match over — bot won (pace: worst 0.24 frames off schedule); waiting for a rematch
 memory after match: rss 8466484 kB, threads 9, lua 40229 kB
 game about to start: both players are ready
+set over: the room is closed, back in the lobby
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","character select"],["CPU_UP_Silver","lobby"],["LMario79","character select"]],"rooms":[{"names":["CPU_UP_Newcomer","LMario79"],"w
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","playing"],["CPU_UP_Silver","lobby"],["LMario79","playing"]],"rooms":[{"names":["CPU_UP_Newcomer","LMario79"],"wins":[0,0],"state"
 --- publish (the last 30 lines) ---
-[publish] asked for the Cloudflare Pages copy
-[publish] published (attempt 1)
-live: {"state":"lobby","opp":null,"since":1797985105,"at":1797985105,"others":{"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Gasket","playing"],["Serra
-live: {"state":"playing","opp":"Serra","since":1797985110,"at":1797985110,"others":{"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Gasket","playing"],["
-[publish] 21 games finished so far; between two games of a set; the last publish 60 s ago
-[publish] publishing the games so far (21 finished)
-[publish] run 51199945186: 1 games added (GM, 095f1a77, 21 new replays)
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] privacy (custom): every game is already checked
 live: {"state":"lobby","opp":null,"since":1797985120,"at":1797985120,"others":{"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Gasket","playing"],["Serra
@@ -180,3 +173,10 @@ live: {"state":"lobby","opp":null,"since":1797985188,"at":1797985188,"others":{"
 [publish] published (attempt 1)
 live: {"state":"playing","opp":null,"since":1797986185,"at":1797986185,"others":{"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["LMario79","lobby"]],"roo
 live: {"state":"lobby","opp":null,"since":1797986226,"at":1797986226,"others":{"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["LMario79","lobby"]],"rooms
+[publish] 24 games finished so far; between two games of a set; the last publish 976 s ago
+[publish] publishing the games so far (24 finished)
+[publish] run 51199945186: 1 games added (GM, 095f1a77, 24 new replays)
+[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
+[publish] privacy (custom): every game is already checked
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 1)

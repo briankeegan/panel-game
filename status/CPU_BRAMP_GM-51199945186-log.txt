@@ -1,9 +1,4 @@
-run 51199945186, as of 2026-12-23T03:17:08Z
-garbage landed: our stopWatch 1654 clock 1842, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 1785 clock 1973, transits in flight before this frame {1785}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 1978 clock 2166, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 1985 clock 2173, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 1991 clock 2179, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+run 51199945186, as of 2026-12-23T03:19:13Z
 garbage landed: our stopWatch 1997 clock 2185, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 2005 clock 2193, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
 opponent topped out: clock 2250 stopWatch 2062 stop 0 pre-stop 411 shake 47 health 1, top rows r12=gggggg r11=gggggg r10=0ggggg
@@ -149,6 +144,11 @@ lobby now: {"players":[["ALI666","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Mas
 lobby now: {"players":[["ALI666","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Kurisu","playing"],["lobby_bot","lobby"]],"rooms":[{"names":["ALI666","K
 lobby now: {"players":[["ALI666","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Kurisu","playing"]],"rooms":[{"names":["ALI666","Kurisu"],"wins":[3,5],"
 lobby now: {"players":[["ALI666","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Kurisu","playing"],["eeeeyuke","lobby"]],"rooms":[{"names":["ALI666","Ku
+lobby now: {"players":[["ALI666","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Kurisu","character select"],["eeeeyuke","lobby"]],"rooms":[{"na
+lobby now: {"players":[["ALI666","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","character select"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Kurisu","character select"],["eeeeyuke","character s
+lobby now: {"players":[["ALI666","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Kurisu","character select"],["eeeeyuke","playing"]],"rooms":[
+lobby now: {"players":[["ALI666","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","character select"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Kurisu","character select"],["eeeeyuke","character s
+lobby now: {"players":[["ALI666","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Kurisu","character select"],["eeeeyuke","playing"]],"rooms":[
 --- publish (the last 30 lines) ---
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] privacy (custom): every game is already checked

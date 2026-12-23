@@ -1,22 +1,4 @@
-run 51359167531, as of 2026-12-23T18:46:41Z
-opponent topped out: clock 9960 stopWatch 9772 stop 90 pre-stop 261 shake 26 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 9990 stopWatch 9802 stop 90 pre-stop 231 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 10020 stopWatch 9832 stop 90 pre-stop 201 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 10050 stopWatch 9862 stop 90 pre-stop 171 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 10080 stopWatch 9892 stop 90 pre-stop 141 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 10110 stopWatch 9922 stop 90 pre-stop 111 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 10140 stopWatch 9952 stop 90 pre-stop 81 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 10140 stopWatch 9952 stop 90 pre-stop 81 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 10170 stopWatch 9982 stop 90 pre-stop 51 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 10200 stopWatch 10012 stop 90 pre-stop 21 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 10200 stopWatch 10012 stop 90 pre-stop 21 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 10230 stopWatch 10042 stop 81 pre-stop 0 shake 74 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 10260 stopWatch 10072 stop 60 pre-stop 359 shake 44 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-garbage landed: our stopWatch 10091 clock 10279, transits in flight before this frame {10101}, opponent copy 0 frames behind, rollbacks so far 0
-opponent topped out: clock 10290 stopWatch 10102 stop 60 pre-stop 329 shake 14 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-garbage landed: our stopWatch 10101 clock 10289, transits in flight before this frame {10101}, opponent copy 0 frames behind, rollbacks so far 0
-opponent topped out: clock 10320 stopWatch 10132 stop 60 pre-stop 299 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 10320 stopWatch 10132 stop 60 pre-stop 299 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+run 51359167531, as of 2026-12-23T18:48:46Z
 opponent topped out: clock 10350 stopWatch 10162 stop 60 pre-stop 269 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 10380 stopWatch 10192 stop 60 pre-stop 239 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 10410 stopWatch 10222 stop 60 pre-stop 209 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
@@ -149,6 +131,24 @@ lobby now: {"players":[["CPU_BRAMP_GM","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB
 lobby now: {"players":[["CPU_BRAMP_GM","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","playing"],["Mastershadow","lobby"]],"rooms":[{"names":["C
 custom: the queue is empty: logging out
 custom: staged (logged out) until someone is in the queue
+custom: Mastershadow is queued: their settings {"saves_pct":0,"attack_over_living":10,"attack_over_holding":true,"def_no_stall_under":false,"def_keep_next_break":false,"def_keep_window":false,"def_keep_window_under":false,"def_keep_panels_under":false,"def_keep_landing_window":false,"def_no_tower":f
+lobby now: {"players":[["CPU_BRAMP_GM","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","playing"],["Mastershadow","playing"]],"rooms":[{"names"
+
+=== Bot 'CPU_Reckless' (gambit, L10, cursor 4/12, unranked) is idle in the lobby on panelattack.com:49569 ===
+    Open your client, CHALLENGE 'CPU_Reckless' in the lobby, and play — it auto-accepts.
+    Ctrl+C to stop.
+
+lobby now: {"players":[["CPU_BRAMP_GM","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","playing"],["Mastershadow","playing"],["bramp","lobby"]]
+lobby now: {"players":[["CPU_BRAMP_GM","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","playing"],["Mastershadow","playing"],["bramp","spectati
+lobby now: {"players":[["CPU_BRAMP_GM","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","playing"],["Mastershadow","character select"],
+lobby now: {"players":[["CPU_BRAMP_GM","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","playing"],["Mastershadow","playing"],["bramp","spectati
+lobby now: {"players":[["CPU_BRAMP_GM","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","playing"],["Mastershadow","playing"],["bramp","lobby"]]
+lobby now: {"players":[["CPU_BRAMP_GM","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","playing"],["Mastershadow","playing"],["bramp","lobby"],
+lobby now: {"players":[["CPU_BRAMP_GM","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","playing"],["Mastershadow","playing"],["bramp","lobby"]]
+lobby now: {"players":[["CPU_BRAMP_GM","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","playing"],["Mastershadow","playing"],["bramp","spectati
+lobby now: {"players":[["CPU_BRAMP_GM","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","playing"],["Mastershadow","playing"],["bramp","lobby"]]
+lobby now: {"players":[["CPU_BRAMP_GM","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","playing"],["Mastershadow","playing"],["bramp","spectati
+lobby now: {"players":[["CPU_BRAMP_GM","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","playing"],["Mastershadow","playing"],["airplane_wifi","
 --- publish (the last 30 lines) ---
 [publish] 1 games finished so far; the set is over; the last publish 11604 s ago
 [publish] publishing the games so far (1 finished)

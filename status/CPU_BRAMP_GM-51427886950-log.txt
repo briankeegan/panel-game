@@ -1,6 +1,4 @@
-run 51427886950, as of 2026-12-23T23:51:50Z
-opponent topped out: clock 2520 stopWatch 2332 stop 0 pre-stop 0 shake 18 health 1, top rows r12=0ggggg r11=gggg00 r10=gggggg
-garbage landed: our stopWatch 2343 clock 2531, transits in flight before this frame {2343}, opponent copy 1 frames behind, rollbacks so far 0
+run 51427886950, as of 2026-12-23T23:53:54Z
 REPLAY {"settings":{"rules":{"stackWinConditions":[],"stackSetupModifications":[],"doCountdown":true,"stackOverConditions":{"HEALTH":0},"matchWinRuleset":[{"GAME_OVER_CLOCK":"HIGHEST"}],"matchEndConditions":{"STACKS_ACTIVE":1}},"panelSource":{"shockEnabled":true,"sourceType":3,"seed":4163980},"metad
 engine rolled our stack back 0 times for late garbage this match
 match against: LAZGamer
@@ -144,6 +142,8 @@ match over — bot won (pace: worst 0.26 frames off schedule); waiting for a rem
 memory after match: rss 7248612 kB, threads 9, lua 43956 kB
 game about to start: both players are ready
 set over: the room is closed, back in the lobby
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["MArt1And00m3r","playing"],["eeeeyuke","playing"],["javiLaptop","playing"]],"rooms":[{"names
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["MArt1And00m3r","character select"],["eeeeyuke","character select"],["javiLaptop","playing"]
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["MArt1And00m3r","playing"],["eeeeyuke","playing"],["javiLaptop","playing"]],"rooms":[{"names
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["MArt1And00m3r","character select"],["eeeeyuke","character select"],["javiLaptop","playing"]
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["MArt1And00m3r","playing"],["eeeeyuke","playing"],["javiLaptop","playing"]],"rooms":[{"names

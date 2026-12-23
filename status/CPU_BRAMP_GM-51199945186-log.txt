@@ -1,12 +1,4 @@
-run 51199945186, as of 2026-12-23T00:24:46Z
-garbage landed: our stopWatch 1090 clock 1278, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 1373 clock 1561, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 1378 clock 1566, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 1764 clock 1952, transits in flight before this frame {1764}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 2326 clock 2514, transits in flight before this frame {2351}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 2340 clock 2528, transits in flight before this frame {2351}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 2353 clock 2541, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 2680 clock 2868, transits in flight before this frame {2680}, opponent copy 1 frames behind, rollbacks so far 0
+run 51199945186, as of 2026-12-23T00:26:50Z
 garbage landed: our stopWatch 3405 clock 3593, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 3552 clock 3740, transits in flight before this frame {3552}, opponent copy 1 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 4281 clock 4469, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
@@ -149,6 +141,14 @@ lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_J
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Gasket","playing"],["LAZGamer","playing"],["Serra","playing"],["mux","playing"]],"rooms":[{"n
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Gasket","playing"],["LAZGamer","character select"],["Serra","character select"],["mux","playi
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Gasket","playing"],["LAZGamer","playing"],["Serra","playing"],["mux","playing"]],"rooms":[{"n
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Gasket","character select"],["LAZGamer","playing"],["Serra","playing"],["mux","character sele
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Gasket","lobby"],["LAZGamer","playing"],["Serra","playing"],["mux","lobby"]],"rooms":[{"names
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Gasket","lobby"],["LAZGamer","playing"],["Serra","playing"]],"rooms":[{"names":["Serra","LAZG
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["LAZGamer","playing"],["Serra","playing"]],"rooms":[{"names":["Serra","LAZGamer"],"wins":[0,1]
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["LAZGamer","playing"],["Serra","playing"],["lobby_bot","lobby"]],"rooms":[{"names":["Serra","L
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["LAZGamer","playing"],["Serra","playing"]],"rooms":[{"names":["Serra","LAZGamer"],"wins":[0,1]
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["LAZGamer","character select"],["Serra","character select"]],"rooms":[{"names":["Serra","LAZGa
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["LAZGamer","playing"],["Serra","playing"]],"rooms":[{"names":["Serra","LAZGamer"],"wins":[0,2]
 --- publish (the last 30 lines) ---
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] privacy (custom): every game is already checked

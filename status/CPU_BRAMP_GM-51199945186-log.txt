@@ -1,8 +1,4 @@
-run 51199945186, as of 2026-12-23T01:51:58Z
-opponent topped out: clock 13560 stopWatch 13372 stop 31 pre-stop 247 shake 0 health 121, top rows r12=0ggggg r11=gggggg r10=gggggg
-opponent topped out: clock 13590 stopWatch 13402 stop 31 pre-stop 217 shake 0 health 121, top rows r12=0ggggg r11=gggggg r10=gggggg
-opponent topped out: clock 13620 stopWatch 13432 stop 31 pre-stop 187 shake 0 health 121, top rows r12=0ggggg r11=gggggg r10=gggggg
-opponent topped out: clock 13650 stopWatch 13462 stop 31 pre-stop 157 shake 0 health 121, top rows r12=0ggggg r11=gggggg r10=gggggg
+run 51199945186, as of 2026-12-23T01:54:02Z
 opponent topped out: clock 13680 stopWatch 13492 stop 31 pre-stop 127 shake 0 health 121, top rows r12=0ggggg r11=gggggg r10=gggggg
 opponent topped out: clock 13710 stopWatch 13522 stop 31 pre-stop 97 shake 0 health 121, top rows r12=0ggggg r11=gggggg r10=gggggg
 opponent topped out: clock 13740 stopWatch 13552 stop 31 pre-stop 67 shake 0 health 121, top rows r12=0ggggg r11=gggggg r10=gggggg
@@ -149,9 +145,11 @@ game about to start: both players are ready
 set over: the room is closed, back in the lobby
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Jizmy","lobby"],["Union","playing"]],"rooms":[{"names":["CPU_UP_Silver","Union"],"wins":[37
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Union","playing"]],"rooms":[{"names":["CPU_UP_Silver","Union"],"wins":[37,38],"state":"play
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","character select"],["Union","character select"]],"rooms":[{"names":["CPU_UP_Silver","Union"],"wins":[38
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Union","playing"]],"rooms":[{"names":["CPU_UP_Silver","Union"],"wins":[38,38],"state":"play
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","character select"],["Union","character select"]],"rooms":[{"names":["CPU_UP_Silver","Union"],"wins":[39
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["Union","playing"]],"rooms":[{"names":["CPU_UP_Silver","Union"],"wins":[39,38],"state":"play
 --- publish (the last 30 lines) ---
-[publish] run 51199945186: 1 games added (GM, 095f1a77, 23 new replays)
-[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] privacy (custom): every game is already checked
 [publish] asked for the Cloudflare Pages copy
 [publish] published (attempt 1)
@@ -180,3 +178,5 @@ live: {"state":"lobby","opp":null,"since":1797990704,"at":1797990704,"others":{"
 [publish] run 51199945186: 1 games added (GM, 095f1a77, 26 new replays)
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] privacy (custom): every game is already checked
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 1)

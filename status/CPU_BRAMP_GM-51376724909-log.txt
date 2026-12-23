@@ -1,11 +1,4 @@
-run 51376724909, as of 2026-12-23T19:17:44Z
-garbage landed: our stopWatch 2656 clock 2844, transits in flight before this frame {2656}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 2880 stopWatch 2692 stop 60 pre-stop 114 shake 0 health 1, top rows r12=ggggg0 r11=0ggggg r10=ggg000
-opponent topped out: clock 2910 stopWatch 2722 stop 60 pre-stop 84 shake 0 health 1, top rows r12=ggggg0 r11=0ggggg r10=ggg000
-garbage landed: our stopWatch 2727 clock 2915, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 2940 stopWatch 2752 stop 60 pre-stop 54 shake 0 health 1, top rows r12=ggggg0 r11=0ggggg r10=ggg000
-opponent topped out: clock 2970 stopWatch 2782 stop 60 pre-stop 24 shake 0 health 1, top rows r12=ggggg0 r11=0ggggg r10=ggg000
-opponent topped out: clock 3000 stopWatch 2812 stop 54 pre-stop 0 shake 0 health 1, top rows r12=ggggg0 r11=0ggggg r10=ggg000
+run 51376724909, as of 2026-12-23T19:19:48Z
 opponent topped out: clock 3030 stopWatch 2842 stop 90 pre-stop 61 shake 0 health 1, top rows r12=ggggg0 r11=0ggggg r10=ggg000
 opponent topped out: clock 3060 stopWatch 2872 stop 90 pre-stop 31 shake 0 health 1, top rows r12=ggggg0 r11=0ggggg r10=ggg000
 opponent topped out: clock 3090 stopWatch 2902 stop 90 pre-stop 248 shake 0 health 1, top rows r12=ggggg0 r11=0ggggg r10=ggg000
@@ -149,6 +142,13 @@ lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_J
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_Reckless","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","playing"],["CPU_UP_Silver","lobby"],["DaphDestroyer","playing"],["Dyalon","spectating"],["Mastershadow
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_Reckless","character select"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","playing"],["CPU_UP_Silver","lobby"],["DaphDestroyer","playing"],["Dyalon","spectating"],["Mas
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_Reckless","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","playing"],["CPU_UP_Silver","lobby"],["DaphDestroyer","playing"],["Dyalon","spectating"],["Mastershadow
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_Reckless","character select"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","playing"],["CPU_UP_Silver","lobby"],["DaphDestroyer","playing"],["Dyalon","spectating"],["Mas
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_Reckless","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","playing"],["CPU_UP_Silver","lobby"],["DaphDestroyer","playing"],["Dyalon","spectating"],["Mastershadow
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_Reckless","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","playing"],["CPU_UP_Silver","lobby"],["DaphDestroyer","playing"],["Dyalon","spectating"],["Mastershadow
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_Reckless","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","character select"],["CPU_UP_Silver","lobby"],["DaphDestroyer","character select"],["Dyalon","spectatin
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_Reckless","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","character select"],["CPU_UP_Silver","lobby"],["DaphDestroyer","character select"],["Dyalon","spectatin
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_Reckless","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","spectating"],["Mastershadow","playing"],["bramp","lobby"]
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_Reckless","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","spectating"],["Mastershadow","playing"],["bramp","spectat
 --- publish (the last 30 lines) ---
 [publish] publishing the games so far (5 finished)
 [publish] run 51376724909: 1 games added (GM, 095f1a77, 5 new replays)

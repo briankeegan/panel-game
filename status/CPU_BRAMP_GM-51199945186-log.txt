@@ -1,6 +1,4 @@
-run 51199945186, as of 2026-12-23T00:20:37Z
-opponent topped out: clock 750 stopWatch 562 stop 62 pre-stop 23 shake 41 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 780 stopWatch 592 stop 55 pre-stop 0 shake 11 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+run 51199945186, as of 2026-12-23T00:22:41Z
 opponent topped out: clock 810 stopWatch 622 stop 94 pre-stop 33 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 840 stopWatch 652 stop 94 pre-stop 3 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 870 stopWatch 682 stop 82 pre-stop 51 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
@@ -149,14 +147,9 @@ set over: the room is closed, back in the lobby
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Gasket","playing"],["LAZGamer","playing"],["Serra","lobby"],["mux","playing"]],"rooms":[{"n
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","character select"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Gasket","playing"],["LAZGamer","character select"],["Serra","lobby"],["mux","playi
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Gasket","playing"],["LAZGamer","playing"],["Serra","lobby"],["mux","playing"]],"rooms":[{"n
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Gasket","character select"],["LAZGamer","playing"],["Serra","lobby"],["mux","character sele
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Gasket","playing"],["LAZGamer","playing"],["Serra","lobby"],["mux","playing"]],"rooms":[{"n
 --- publish (the last 30 lines) ---
-[publish] asked for the Cloudflare Pages copy
-[publish] published (attempt 1)
-live: {"state":"lobby","opp":null,"since":1797985024,"at":1797985024,"others":{"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Gasket","playing"],["Serra
-live: {"state":"playing","opp":"Serra","since":1797985029,"at":1797985029,"others":{"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Gasket","playing"],["
-[publish] 20 games finished so far; between two games of a set; the last publish 60 s ago
-[publish] publishing the games so far (20 finished)
-[publish] run 51199945186: 1 games added (GM, 095f1a77, 20 new replays)
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
 [publish] privacy (custom): every game is already checked
 [publish] asked for the Cloudflare Pages copy
@@ -180,3 +173,10 @@ live: {"state":"playing","opp":"Serra","since":1797985124,"at":1797985124,"other
 [publish] asked for the Cloudflare Pages copy
 [publish] published (attempt 1)
 live: {"state":"lobby","opp":null,"since":1797985188,"at":1797985188,"others":{"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Gasket","playing"],["Serra
+[publish] 23 games finished so far; the set is over; the last publish 60 s ago
+[publish] publishing the games so far (23 finished)
+[publish] run 51199945186: 1 games added (GM, 095f1a77, 23 new replays)
+[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped
+[publish] privacy (custom): every game is already checked
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 1)

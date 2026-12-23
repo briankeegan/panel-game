@@ -1748,7 +1748,7 @@ tr.gs-flash > td { animation: gsflash 2.4s ease-out; }
         u.addEventListener('click', (e) => { e.stopPropagation(); window.__cqUse(cs); u.textContent = 'Copied ✓'; setTimeout(() => { u.textContent = 'Use these'; }, 2000); });
         const t = document.createElement('span'); t.textContent = cell.textContent; cell.replaceChildren(u, t); };
       // each heading sorts the rows by its column: a click sorts (biggest / newest / A first for names), a second click flips it
-      const hr = tbl.createTHead().insertRow(); [['When', '', '', 'when'], ['Result', '', '', 'res'], ['Opponent', '', '', 'opp'], ['Levels', '', '', 'lv'], ['Mode', '', '', 'mode'], ['Length', 'n', '', 'len'], ['Garbage', 'n hide-s', 'How many rows high the garbage thrown at Ranmaru stacks (hover a game for chains and combos)', 'garb'], ['Version', 'hide-s', '', 'ver'], ['', 'n']].forEach(([h, c, ti, k]) => {
+      const hr = tbl.createTHead().insertRow(); [['When', '', '', 'when'], ['Result', '', '', 'res'], ['Opponent', '', '', 'opp'], ['Levels', 'hide-s', '', 'lv'], ['Mode', 'hide-s', '', 'mode'], ['Length', 'n', '', 'len'], ['Garbage', 'n hide-s', 'How many rows high the garbage thrown at Ranmaru stacks (hover a game for chains and combos)', 'garb'], ['Version', 'hide-s', '', 'ver'], ['', 'n']].forEach(([h, c, ti, k]) => {
         const th = document.createElement('th'); th.className = c; if (ti) th.title = ti; hr.appendChild(th);
         if (!k) { th.style.padding = '8px 10px'; return; }
         th.style.padding = '0';
@@ -1772,10 +1772,10 @@ tr.gs-flash > td { animation: gsflash 2.4s ease-out; }
         whenCell(tr, t, g);
         const rc = tr.insertCell(), pill = document.createElement('span'); pill.className = 'gw-res ' + resClass(g.res); pill.textContent = resText(g.res); rc.appendChild(pill);
         const oc = tr.insertCell(); oc.textContent = g.opp; oc.style.fontWeight = '500';
-        const evc = tr.insertCell();
+        const evc = tr.insertCell(); evc.className = 'hide-s';
         evc.textContent = Array.isArray(g.lv) ? g.lv[0] + ' v ' + g.lv[1] : '—'; evc.title = 'Ranmaru v opponent';
         if (CUSTOM) tr._cs = { txt: csTxt(g), cs: g.cs, btn: !cls };   // (the custom page: its settings, in their own column below; a set's row has the button)
-        const mdc = tr.insertCell(); mdc.textContent = modeLabel(g.mode);
+        const mdc = tr.insertCell(); mdc.className = 'hide-s'; mdc.textContent = modeLabel(g.mode);
         const lc = tr.insertCell(); lc.className = 'n'; lc.textContent = dur(g.secs);
         const gbc = tr.insertCell(); gbc.className = 'n hide-s'; gbc.textContent = garbTxt(g); gbc.title = garbTitle(g);
         const vc = tr.insertCell(); vc.className = 'hide-s'; vc.textContent = vLabel(g.sha); vc.style.color = 'var(--color-fg-muted)';
@@ -1802,10 +1802,10 @@ tr.gs-flash > td { animation: gsflash 2.4s ease-out; }
         const rc = tr.insertCell(), pill = document.createElement('span'); pill.className = 'gw-res ' + (w + l === 0 ? 'd' : l === 0 ? 'w' : l > w ? 'l' : 'o'); pill.innerHTML = '<span class="gs-rec">' + recTxt3(gs) + '</span>'; pill.title = w + ' won, ' + l + ' lost' + (l === 0 ? ': a sweep' : l > w ? ': lost the set' : ': won the set, dropped games'); rc.appendChild(pill);
         // (the set pill: green a sweep; orange won or tied but dropped games; red lost the set. Not blue or purple: those are the charts' version colours)
         const oc = tr.insertCell(); oc.textContent = newest.opp;
-        const evc = tr.insertCell();
+        const evc = tr.insertCell(); evc.className = 'hide-s';
         evc.textContent = lvs.length === 1 ? lvs[0] : 'mixed';
         if (CUSTOM) { const cts = [...new Set(gs.map(csTxt))]; tr._cs = { txt: cts.length === 1 ? cts[0] : 'mixed', cs: newest.cs, btn: true }; }
-        const mdc = tr.insertCell(); mdc.textContent = modes.length === 1 ? modes[0] : 'mixed';
+        const mdc = tr.insertCell(); mdc.className = 'hide-s'; mdc.textContent = modes.length === 1 ? modes[0] : 'mixed';
         const lc = tr.insertCell(); lc.className = 'n'; lc.textContent = dur(timed.reduce((t, g) => t + g.secs, 0)); lc.title = 'Time played in the set';
         const gbc = tr.insertCell(); gbc.className = 'n hide-s'; gbc.textContent = rowed.length ? String(Math.round(rowSum)) : land.length ? landSum + ' pcs' : '—'; gbc.title = rowed.length ? 'the garbage thrown at Ranmaru in the set stacks ' + Math.round(rowSum) + ' rows high, game by game' : '';
         const vc = tr.insertCell(); vc.className = 'hide-s'; vc.textContent = vs.length === 1 ? vLabel(vs[0]) : vs.length + ' versions'; vc.style.color = 'var(--color-fg-muted)';
@@ -1832,8 +1832,8 @@ tr.gs-flash > td { animation: gsflash 2.4s ease-out; }
         // the record, Ranmaru's: green won every game, orange won most but dropped some, red lost more than it won
         const rc = tr.insertCell(), pill = document.createElement('span'); pill.className = 'gw-res ' + (w + l === 0 ? 'd' : l === 0 ? 'w' : l > w ? 'l' : 'o'); pill.innerHTML = '<span class="gs-rec">' + recTxt3(gs) + '</span>'; pill.title = 'Ranmaru won ' + w + ', lost ' + l; rc.appendChild(pill);
         const oc = tr.insertCell(); oc.textContent = p.name; if (p.names.length > 1) oc.title = 'Also played as ' + p.names.slice(1).join(', ');
-        const evc = tr.insertCell(); evc.textContent = lvs.length === 1 ? lvs[0] : 'mixed';
-        const mdc = tr.insertCell(); mdc.textContent = modes.length === 1 ? modes[0] : 'mixed';
+        const evc = tr.insertCell(); evc.className = 'hide-s'; evc.textContent = lvs.length === 1 ? lvs[0] : 'mixed';
+        const mdc = tr.insertCell(); mdc.className = 'hide-s'; mdc.textContent = modes.length === 1 ? modes[0] : 'mixed';
         const lc = tr.insertCell(); lc.className = 'n'; lc.textContent = dur(timed.reduce((t, g) => t + g.secs, 0)); lc.title = 'Time played against Ranmaru';
         const gbc = tr.insertCell(); gbc.className = 'n hide-s'; gbc.textContent = rowed.length ? String(Math.round(mostRows)) : '—'; gbc.title = rowed.length ? 'their most garbage in one game: ' + Math.round(mostRows) + ' rows' : '';
         const vc = tr.insertCell(); vc.className = 'hide-s'; vc.textContent = vs.length === 1 ? vLabel(vs[0]) : vs.length + ' versions'; vc.style.color = 'var(--color-fg-muted)';
@@ -1862,10 +1862,14 @@ tr.gs-flash > td { animation: gsflash 2.4s ease-out; }
       if (groupPlayers) (recentMore ? topPlayers : topPlayers.slice(0, 10)).forEach(playerRow);
       else if (groupSets) (recentMore ? topSets : topSets.slice(0, 10)).forEach((set) => setRows(set, false, true));
       else recent.forEach((g) => gameRow(g));
-      // (the custom page: the settings column right after When, so "Use these" is near the left)
+      // THE COLUMN ORDER, the same in every table: who (the row's name) first, then the outcome, then when, then the numbers, then
+      // what rarely changes (levels, mode, version), then the action. Built in the old order and moved here, so the heading and every
+      // kind of row (game, set, player) move together. (A set's or player's line of stats is one cell and is left as it is.)
+      { const ORDER = [2, 1, 0, 5, 6, 3, 4, 7, 8], nh0 = tbl.rows[0].cells.length;
+        if (nh0 === ORDER.length) [...tbl.rows].forEach((r) => { if (r.cells.length !== nh0) return; const cs = [...r.cells]; ORDER.forEach((k) => r.appendChild(cs[k])); }); }
       // (the custom page: a Settings column right after When -- the summary and "Use these", near the left)
       if (CUSTOM) { const nh = tbl.rows[0].cells.length; [...tbl.rows].forEach((r, i) => { if (r.cells.length !== nh) return;
-        const c = document.createElement(i === 0 ? 'th' : 'td'); r.insertBefore(c, r.cells[1]);
+        const c = document.createElement(i === 0 ? 'th' : 'td'); r.insertBefore(c, r.cells[3]);
         if (i === 0) { const sp = document.createElement('span'); sp.className = 'gs-th nosort'; sp.textContent = 'Settings'; sp.style.cursor = 'default'; c.style.padding = '0'; c.appendChild(sp); return; }   // (looks like the other headings; not sortable)
         const x = r._cs; c.className = 'cq-nr'; c.textContent = x ? x.txt : '—'; if (x && x.btn) useBtn(c, x.cs); }); }
       const wrap = document.createElement('div'); wrap.className = recentMore ? 'gs-scroll gs-latest-box' : 'gs-scroll'; wrap.appendChild(tbl); fm.appendChild(wrap);
@@ -1887,7 +1891,6 @@ tr.gs-flash > td { animation: gsflash 2.4s ease-out; }
     // versions table
     const vcols = [
       { key: 'order', label: 'Version', cls: '', val: (r) => r.order, cell: (td, r) => { td.textContent = r.label; td.style.fontWeight = '600'; } },
-      { key: 'start', label: 'Started', cls: 'hide-s', val: (r) => r.start, cell: plain((r) => d3.utcFormat('%b %-d')(new Date(r.start))) },
       { key: 'subject', label: 'What changed', cls: 'sub hide-s', val: (r) => r.subject, cell: (td, r) => { td.textContent = r.subject; td.title = r.subject; } },
       { key: 'n', label: 'Games', num: true, val: (r) => r.n, cell: plain((r) => r.n) },
       { key: 'w', label: 'Won', num: true, val: (r) => r.w, cell: plain((r) => r.w) },
@@ -1896,6 +1899,7 @@ tr.gs-flash > td { animation: gsflash 2.4s ease-out; }
       { key: 'avgW', label: 'Avg win', num: true, cls: 'hide-s', val: (r) => r.avgW, cell: plain((r) => dur(r.avgW)) },
       { key: 'avgL', label: 'Avg loss', num: true, cls: 'hide-s', val: (r) => r.avgL, cell: plain((r) => dur(r.avgL)) },
       { key: 'max', label: 'Longest', num: true, cls: 'hide-s', val: (r) => r.max, cell: plain((r) => dur(r.max)) },
+      { key: 'start', label: 'Started', cls: 'hide-s', val: (r) => r.start, cell: plain((r) => d3.utcFormat('%b %-d')(new Date(r.start))) },
     ];
     // sub cells should look muted
     const qv = $('s-ver').value.trim().toLowerCase();
@@ -2039,19 +2043,19 @@ tr.gs-flash > td { animation: gsflash 2.4s ease-out; }
     $('loss-h').textContent = ls.length === 1 ? '1 loss' : ls.length + ' losses';
     $('c-loss').textContent = lsShown.length === ls.length ? '' : lsShown.length + ' of ' + ls.length + ' shown';
     table($('t-loss'), 'loss', [
+      { key: 'opp', label: 'Opponent', val: (r) => r.opp.toLowerCase(), cell: plain((r) => r.opp) },
+      { key: 'kind', label: 'Type', val: (r) => kind(r), cell: (td, r) => { const k = kind(r); txt(td, 'gs-chip' + (k === 'Stalemate' ? ' stalemate' : ''), k); } },
+      { key: 'idx', label: 'When', val: (r) => r.idx, cell: plain((r) => d3.utcFormat('%b %-d')(new Date(r.date)) + ' · ' + (dash.set === 'custom' ? ((r.cs && window.__cqSum && window.__cqSum(r.cs)) || 'Custom bot') : r.bot)) },
+      { key: 'secs', label: 'Length', num: true, val: (r) => r.secs, cell: plain((r) => dur(r.secs)) },
+      { key: 'top', label: 'Opponent topped out', num: true, cls: 'hide-s', val: (r) => r.top, cell: plain((r) => r.top == null ? '—' : r.top + '%') },
+      { key: 'land', label: 'Garbage landings', num: true, cls: 'hide-s', val: (r) => r.land, cell: plain((r) => r.land) },
+      { key: 'ver', label: 'Version', cls: 'hide-s', val: (r) => vLabel(r.sha), cell: plain((r) => vLabel(r.sha)) },
       { key: 'watch', label: 'Replay', val: (r) => r.replay ? 1 : 0, cell: (td, r) => {
           if (!r.replay) { td.textContent = '—'; return; }
           const b = document.createElement('button'); b.type = 'button'; b.className = 'gs-watch'; txt(b, '', '▶'); txt(b, 'gw-t', ' Watch');
           b.setAttribute('aria-label', 'Watch the loss to ' + r.opp);
           b.addEventListener('click', (e) => { e.stopPropagation(); openReplay(r, true); });
           td.appendChild(b); } },
-      { key: 'idx', label: 'When', val: (r) => r.idx, cell: plain((r) => d3.utcFormat('%b %-d')(new Date(r.date)) + ' · ' + (dash.set === 'custom' ? ((r.cs && window.__cqSum && window.__cqSum(r.cs)) || 'Custom bot') : r.bot)) },
-      { key: 'ver', label: 'Version', cls: 'hide-s', val: (r) => vLabel(r.sha), cell: plain((r) => vLabel(r.sha)) },
-      { key: 'opp', label: 'Opponent', val: (r) => r.opp.toLowerCase(), cell: plain((r) => r.opp) },
-      { key: 'secs', label: 'Length', num: true, val: (r) => r.secs, cell: plain((r) => dur(r.secs)) },
-      { key: 'top', label: 'Opponent topped out', num: true, cls: 'hide-s', val: (r) => r.top, cell: plain((r) => r.top == null ? '—' : r.top + '%') },
-      { key: 'land', label: 'Garbage landings', num: true, cls: 'hide-s', val: (r) => r.land, cell: plain((r) => r.land) },
-      { key: 'kind', label: 'Type', val: (r) => kind(r), cell: (td, r) => { const k = kind(r); txt(td, 'gs-chip' + (k === 'Stalemate' ? ' stalemate' : ''), k); } },
     ], lsShown, null, null);
     document.querySelectorAll('#t-loss tbody tr').forEach((tr) => { tr.style.cursor = 'default'; });
     const PD = URLSTATE.pending;       // a link to a game: show it even when the selection would hide it

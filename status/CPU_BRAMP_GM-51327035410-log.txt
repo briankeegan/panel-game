@@ -1,6 +1,4 @@
-run 51327035410, as of 2026-12-23T15:29:44Z
-REPLAY {"settings":{"panelSource":{"seed":5624627,"sourceType":3,"shockEnabled":true},"rules":{"doCountdown":true,"matchEndConditions":{"STACKS_ACTIVE":1},"matchWinRuleset":[{"GAME_OVER_CLOCK":"HIGHEST"}],"stackOverConditions":{"HEALTH":0},"stackWinConditions":[],"stackSetupModifications":[]},"repla
-engine rolled our stack back 0 times for late garbage this match
+run 51327035410, as of 2026-12-23T15:31:49Z
 match against: ponv
 match against id: 11771
 match over — bot won (pace: worst 0.13 frames off schedule); waiting for a rematch
@@ -149,6 +147,8 @@ lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","character selec
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","playing"]],"rooms":[{"names":["CPU_JB_Master","Dyalon"],"wins":[5,6],"state":"play
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","character select"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","character select"]],"rooms":[{"names":["CPU_JB_Master","Dyalon"],"wins":[
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","playing"]],"rooms":[{"names":["CPU_JB_Master","Dyalon"],"wins":[6,6],"state":"play
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","character select"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","character select"]],"rooms":[{"names":["CPU_JB_Master","Dyalon"],"wins":[
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dyalon","playing"]],"rooms":[{"names":["CPU_JB_Master","Dyalon"],"wins":[6,7],"state":"play
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1798027443,"at":1798027443,"others":{"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"]],"rooms":[]}}
 live: {"state":"playing","opp":"ponv","since":1798034621,"at":1798034621,"others":{"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["ponv","lobby"]],"rooms

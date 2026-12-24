@@ -1,10 +1,4 @@
-run 51547128759, as of 2026-12-24T11:07:44Z
-opponent topped out: clock 101400 stopWatch 101212 stop 105 pre-stop 0 shake 33 health 81, top rows r12=000ggg r11=gggggg r10=gggggg
-opponent topped out: clock 101430 stopWatch 101242 stop 75 pre-stop 0 shake 3 health 81, top rows r12=000ggg r11=gggggg r10=gggggg
-opponent topped out: clock 101460 stopWatch 101272 stop 45 pre-stop 0 shake 0 health 81, top rows r12=000ggg r11=gggggg r10=gggggg
-opponent topped out: clock 101490 stopWatch 101302 stop 15 pre-stop 0 shake 0 health 81, top rows r12=000ggg r11=gggggg r10=gggggg
-garbage landed: our stopWatch 101317 clock 101505, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 101550 stopWatch 101362 stop 13 pre-stop 25 shake 0 health 81, top rows r12=000ggg r11=gggggg r10=gggggg
+run 51547128759, as of 2026-12-24T11:09:49Z
 opponent topped out: clock 101580 stopWatch 101392 stop 8 pre-stop 0 shake 0 health 81, top rows r12=000ggg r11=gggggg r10=gggggg
 opponent topped out: clock 101610 stopWatch 101422 stop 160 pre-stop 61 shake 0 health 81, top rows r12=000ggg r11=gggggg r10=gggggg
 opponent topped out: clock 101640 stopWatch 101452 stop 160 pre-stop 31 shake 0 health 81, top rows r12=000ggg r11=gggggg r10=gggggg
@@ -149,6 +143,12 @@ lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_J
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["superSR","lobby"]],"rooms":[]}
 lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["superSR","character select"]],"rooms":[{"names":["CPU_JB_Gold","superSR"],"wins":[
 lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["superSR","playing"]],"rooms":[{"names":["CPU_JB_Gold","superSR"],"wins":[0,0],"state":"play
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["superSR","character select"]],"rooms":[{"names":["CPU_JB_Gold","superSR"],"wins":[
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["lobby_bot","lobby"],["superSR","character select"]],"rooms":[{"names":["CPU_JB_Gol
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["superSR","character select"]],"rooms":[{"names":["CPU_JB_Gold","superSR"],"wins":[
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["superSR","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","character select"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["superSR","character select"]],"rooms":[{"names":["CPU_JB_Master","superSR"],"wins"
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["superSR","playing"]],"rooms":[{"names":["CPU_JB_Master","superSR"],"wins":[0,0],"state":"pl
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1798102114,"at":1798102114,"others":null}
 live: {"state":"playing","opp":null,"since":1798108050,"at":1798108050,"others":{"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["superSR","lobby"]],"room

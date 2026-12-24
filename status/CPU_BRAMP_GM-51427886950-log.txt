@@ -1,11 +1,4 @@
-run 51427886950, as of 2026-12-24T00:23:01Z
-match start: gambit: creating the link
-match start: gambit: the link is created
-match start: gambit: the link is starting the match
-match start: gambit: the link has started the match
-both ready — match starting
-garbage landed: our stopWatch 556 clock 744, transits in flight before this frame {556}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 904 clock 1092, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+run 51427886950, as of 2026-12-24T00:25:05Z
 garbage landed: our stopWatch 908 clock 1096, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 1121 clock 1309, transits in flight before this frame {1121}, opponent copy 1 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 1490 clock 1678, transits in flight before this frame {1490}, opponent copy 1 frames behind, rollbacks so far 0
@@ -149,6 +142,13 @@ lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_J
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","character select"],["eeeeyuke","character select"]],"rooms":[{"names":["CPU_UP_Silver","eeeeyuke"],"win
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["eeeeyuke","playing"]],"rooms":[{"names":["CPU_UP_Silver","eeeeyuke"],"wins":[0,2],"state":"
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["MArt1And00m3r","lobby"],["eeeeyuke","playing"]],"rooms":[{"names":["CPU_UP_Silver","eeeeyuk
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["eeeeyuke","playing"]],"rooms":[{"names":["CPU_UP_Silver","eeeeyuke"],"wins":[0,2],"state":"
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","character select"],["eeeeyuke","character select"]],"rooms":[{"names":["CPU_UP_Silver","eeeeyuke"],"win
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","playing"],["eeeeyuke","playing"]],"rooms":[{"names":["CPU_UP_Silver","eeeeyuke"],"wins":[0,3],"state":"
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","character select"],["eeeeyuke","character select"]],"rooms":[{"names":["CPU_UP_Silver","eeeeyuke"],"win
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["eeeeyuke","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","character select"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["eeeeyuke","character select"]],"rooms":[{"names":["CPU_JB_Silver","eeeeyuke"],"win
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["eeeeyuke","playing"]],"rooms":[{"names":["CPU_JB_Silver","eeeeyuke"],"wins":[0,0],"state":"
 --- publish (the last 30 lines) ---
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped, 0 kept hidden
 [publish] privacy (custom): every game is already checked

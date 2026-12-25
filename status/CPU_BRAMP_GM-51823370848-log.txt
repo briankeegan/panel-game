@@ -1,10 +1,4 @@
-run 51823370848, as of 2026-12-25T21:13:02Z
-match start: gambit: creating the link
-match start: gambit: the link is created
-match start: gambit: the link is starting the match
-match start: gambit: the link has started the match
-both ready — match starting
-garbage landed: our stopWatch 287 clock 475, transits in flight before this frame {}, opponent copy 0 frames behind, rollbacks so far 0
+run 51823370848, as of 2026-12-25T21:15:07Z
 garbage landed: our stopWatch 836 clock 1024, transits in flight before this frame {836}, opponent copy 0 frames behind, rollbacks so far 0
 opponent topped out: clock 1140 stopWatch 952 stop 0 pre-stop 0 shake 54 health 41, top rows r12=0ggggg r11=ggggg0 r10=gggggg
 opponent topped out: clock 1170 stopWatch 982 stop 85 pre-stop 381 shake 24 health 41, top rows r12=0ggggg r11=ggggg0 r10=gggggg
@@ -149,6 +143,12 @@ lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","lobb
 lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["ThunderMaster","playing"],["borek91","playing"]],"rooms":[{"names":["CPU_JB_Gold","Jdawson"],"wins":[2,0],"state":"playing","start":1798233090},{"names":["borek91","ThunderMas
 lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","character select"],["ThunderMaster","playing"],["borek91","playing"]],"rooms":[{"names":["CPU_JB_Gold","Jdawson"],"wins":[3,0],"state":"character select"},{"names":["borek91","Th
 lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["ThunderMaster","playing"],["borek91","playing"]],"rooms":[{"names":["CPU_JB_Gold","Jdawson"],"wins":[3,0],"state":"playing","start":1798233126},{"names":["borek91","ThunderMas
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","character select"],["ThunderMaster","playing"],["borek91","playing"]],"rooms":[{"names":["CPU_JB_Gold","Jdawson"],"wins":[3,1],"state":"character select"},{"names":["borek91","Th
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["ThunderMaster","playing"],["borek91","playing"]],"rooms":[{"names":["CPU_JB_Gold","Jdawson"],"wins":[3,1],"state":"playing","start":1798233195},{"names":["borek91","ThunderMas
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","character select"],["ThunderMaster","playing"],["borek91","playing"]],"rooms":[{"names":["CPU_JB_Gold","Jdawson"],"wins":[3,2],"state":"character select"},{"names":["borek91","Th
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["ThunderMaster","playing"],["borek91","playing"]],"rooms":[{"names":["CPU_JB_Gold","Jdawson"],"wins":[3,2],"state":"playing","start":1798233226},{"names":["borek91","ThunderMas
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["ThunderMaster","character select"],["borek91","character select"]],"rooms":[{"names":["CPU_JB_Gold","Jdawson"],"wins":[3,2],"state":"playing","start":1798233226},{"names":["bo
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["ThunderMaster","playing"],["borek91","playing"]],"rooms":[{"names":["CPU_JB_Gold","Jdawson"],"wins":[3,2],"state":"playing","start":1798233226},{"names":["borek91","ThunderMas
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1798221377,"at":1798221377,"others":null}
 live: {"state":"playing","opp":"rexasaurusrexxx","since":1798232480,"at":1798232480,"others":{"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["ThunderMaster","playing"],["borek91","playing"],["rexasaurusrexxx","lobby"]],"rooms":[{"names":["borek91","ThunderMas

@@ -1,17 +1,4 @@
-run 51730151376, as of 2026-12-25T08:58:18Z
-opponent topped out: clock 9630 stopWatch 9442 stop 90 pre-stop 26 shake 0 health 1, top rows r12=gggg00 r11=ggg000 r10=gggggg
-opponent topped out: clock 9660 stopWatch 9472 stop 86 pre-stop 0 shake 0 health 1, top rows r12=gggg00 r11=ggg000 r10=gggggg
-opponent topped out: clock 9690 stopWatch 9502 stop 92 pre-stop 33 shake 0 health 1, top rows r12=gggg00 r11=ggg000 r10=gggggg
-opponent topped out: clock 9720 stopWatch 9532 stop 92 pre-stop 3 shake 0 health 1, top rows r12=gggg00 r11=ggg000 r10=gggggg
-opponent topped out: clock 9750 stopWatch 9562 stop 65 pre-stop 0 shake 49 health 1, top rows r12=gggggg r11=gggg00 r10=ggg000
-opponent topped out: clock 9780 stopWatch 9592 stop 35 pre-stop 0 shake 19 health 1, top rows r12=gggggg r11=gggg00 r10=ggg000
-opponent topped out: clock 9810 stopWatch 9622 stop 60 pre-stop 50 shake 0 health 1, top rows r12=gggggg r11=gggg00 r10=ggg000
-opponent topped out: clock 9840 stopWatch 9652 stop 60 pre-stop 20 shake 0 health 1, top rows r12=gggggg r11=gggg00 r10=ggg000
-garbage landed: our stopWatch 9672 clock 9860, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 9870 stopWatch 9682 stop 50 pre-stop 0 shake 0 health 1, top rows r12=gggggg r11=gggg00 r10=ggg000
-opponent topped out: clock 9930 stopWatch 9742 stop 29 pre-stop 279 shake 60 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-garbage landed: our stopWatch 9748 clock 9936, transits in flight before this frame {9756}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 9960 stopWatch 9772 stop 29 pre-stop 249 shake 30 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+run 51730151376, as of 2026-12-25T09:00:22Z
 opponent topped out: clock 9990 stopWatch 9802 stop 29 pre-stop 219 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 10020 stopWatch 9832 stop 29 pre-stop 189 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 10050 stopWatch 9862 stop 29 pre-stop 159 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
@@ -149,8 +136,20 @@ lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_J
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"]],"rooms":[]}
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["lobby_bot","lobby"]],"rooms":[]}
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["lobby_bot","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Tai","lobby"]],"rooms":[]}
+game about to start: both players are ready
+match opponent: Tai
+match start: building the match (seed nil, stage nil, opponent ?)
+match start: the match is built
+match start: the match is started
+match start: gambit: creating the link
+match start: gambit: the link is created
+match start: gambit: the link is starting the match
+match start: gambit: the link has started the match
+both ready — match starting
 --- publish (the last 30 lines) ---
-[publish] publishing the games so far (6 finished)
 [publish] run 51730151376: 1 games added (GM, 095f1a77, 6 new replays)
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped, 0 kept hidden
 [publish] privacy (custom): every game is already checked
@@ -180,3 +179,4 @@ live: {"state":"lobby","opp":null,"since":1798183325,"at":1798183325,"others":{"
 [publish] privacy (custom): every game is already checked
 [publish] asked for the Cloudflare Pages copy
 [publish] published (attempt 1)
+live: {"state":"playing","opp":"Tai","since":1798189218,"at":1798189218,"others":{"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Tai","lobby"]],"rooms":[]}}

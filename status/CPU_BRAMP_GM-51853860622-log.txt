@@ -1,8 +1,4 @@
-run 51853860622, as of 2026-12-25T23:32:04Z
-opponent topped out: clock 12000 stopWatch 11812 stop 94 pre-stop 61 shake 0 health 1, top rows r12=gggggg r11=006000 r10=013000
-garbage landed: our stopWatch 11823 clock 12011, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 11827 clock 12015, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 12030 stopWatch 11842 stop 94 pre-stop 31 shake 0 health 1, top rows r12=gggggg r11=006000 r10=013000
+run 51853860622, as of 2026-12-25T23:34:08Z
 opponent topped out: clock 12060 stopWatch 11872 stop 94 pre-stop 1 shake 0 health 1, top rows r12=gggggg r11=006000 r10=013000
 opponent topped out: clock 12090 stopWatch 11902 stop 65 pre-stop 0 shake 49 health 1, top rows r12=000ggg r11=gggggg r10=gggggg
 opponent topped out: clock 12120 stopWatch 11932 stop 35 pre-stop 0 shake 19 health 1, top rows r12=000ggg r11=gggggg r10=gggggg
@@ -149,6 +145,10 @@ lobby now: {"players":[["Bowser","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Mas
 lobby now: {"players":[["Bowser","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["Serra","lobby"],["bah_humbug","playing"],["ihmeu","playing"]],"rooms":[{"names":["Jdawson","ihmeu"],"wins":[0,1],"state":"playing","start":1798241396},{"nam
 lobby now: {"players":[["Bowser","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","character select"],["Serra","lobby"],["bah_humbug","playing"],["ihmeu","character select"]],"rooms":[{"names":["Jdawson","ihmeu"],"wins":[1,1],"state":"character select
 lobby now: {"players":[["Bowser","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["Serra","lobby"],["bah_humbug","playing"],["ihmeu","playing"]],"rooms":[{"names":["Jdawson","ihmeu"],"wins":[1,1],"state":"playing","start":1798241448},{"nam
+lobby now: {"players":[["Bowser","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["Serra","lobby"],["bah_humbug","character select"],["ihmeu","playing"]],"rooms":[{"names":["Jdawson","ihmeu"],"wins":[1,1],"state":"playing","start"
+lobby now: {"players":[["Bowser","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","character select"],["Serra","lobby"],["bah_humbug","character select"],["ihmeu","character select"]],"rooms":[{"names":["Jdawson","ihmeu"],"wins":[2,1],"state"
+lobby now: {"players":[["Bowser","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","character select"],["Serra","lobby"],["bah_humbug","playing"],["ihmeu","character select"]],"rooms":[{"names":["Jdawson","ihmeu"],"wins":[2,1],"state":"character select
+lobby now: {"players":[["Bowser","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["Serra","lobby"],["bah_humbug","playing"],["ihmeu","playing"]],"rooms":[{"names":["Jdawson","ihmeu"],"wins":[2,1],"state":"playing","start":1798241552},{"nam
 --- publish (the last 30 lines) ---
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped, 0 kept hidden
 [publish] privacy (custom): every game is already checked

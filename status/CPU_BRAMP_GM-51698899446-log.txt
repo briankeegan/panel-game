@@ -1,18 +1,4 @@
-run 51698899446, as of 2026-12-25T02:23:15Z
-both ready — match starting
-garbage landed: our stopWatch 343 clock 531, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 840 clock 1028, transits in flight before this frame {}, opponent copy 11 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 1493 clock 1681, transits in flight before this frame {1493}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 1710 stopWatch 1522 stop 120 pre-stop 219 shake 23 health 121, top rows r12=gggggg r11=0ggggg r10=ggg000
-opponent topped out: clock 1710 stopWatch 1522 stop 120 pre-stop 219 shake 23 health 121, top rows r12=gggggg r11=0ggggg r10=ggg000
-opponent topped out: clock 1740 stopWatch 1552 stop 120 pre-stop 189 shake 0 health 121, top rows r12=gggggg r11=0ggggg r10=ggg000
-opponent topped out: clock 1860 stopWatch 1672 stop 120 pre-stop 69 shake 0 health 121, top rows r12=gggggg r11=0ggggg r10=ggg000
-opponent topped out: clock 1950 stopWatch 1762 stop 99 pre-stop 0 shake 0 health 121, top rows r12=gggggg r11=031253 r10=153000
-opponent topped out: clock 1950 stopWatch 1762 stop 99 pre-stop 0 shake 0 health 121, top rows r12=gggggg r11=031253 r10=153000
-opponent topped out: clock 2010 stopWatch 1822 stop 180 pre-stop 54 shake 28 health 121, top rows r12=gggggg r11=gggggg r10=031000
-opponent topped out: clock 2010 stopWatch 1822 stop 180 pre-stop 54 shake 28 health 121, top rows r12=gggggg r11=gggggg r10=031000
-opponent topped out: clock 2040 stopWatch 1852 stop 180 pre-stop 24 shake 0 health 121, top rows r12=gggggg r11=gggggg r10=031000
-opponent topped out: clock 2040 stopWatch 1852 stop 180 pre-stop 24 shake 0 health 121, top rows r12=gggggg r11=gggggg r10=031000
+run 51698899446, as of 2026-12-25T02:25:20Z
 opponent topped out: clock 2070 stopWatch 1882 stop 174 pre-stop 0 shake 0 health 121, top rows r12=gggggg r11=gggggg r10=031000
 opponent topped out: clock 2070 stopWatch 1882 stop 174 pre-stop 0 shake 0 health 121, top rows r12=gggggg r11=gggggg r10=031000
 opponent topped out: clock 2070 stopWatch 1882 stop 174 pre-stop 0 shake 0 health 121, top rows r12=gggggg r11=gggggg r10=031000
@@ -149,6 +135,20 @@ match against id: 12255
 match over — bot won (pace: worst 0.23 frames off schedule); waiting for a rematch
 memory after match: rss 8919504 kB, threads 9, lua 26829 kB
 game about to start: both players are ready
+set over: the room is closed, back in the lobby
+level: CPU_BRAMP_GM plays level 10 (the set is over)
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","playing"],["Newbies","lobby"],["bramp","playing"],["javiLaptop","lobby"]],"rooms":[
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","playing"],["bramp","playing"],["javiLaptop","lobby"]],"rooms":[{"names":["Jdawson",
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","character select"],["bramp","character select"],["javiLaptop","lobby"]],"rooms":[{"
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","playing"],["bramp","playing"],["javiLaptop","lobby"]],"rooms":[{"names":["Jdawson",
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","playing"],["Ken","lobby"],["bramp","playing"],["javiLaptop","lobby"]],"rooms":[{"na
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","playing"],["Ken","spectating"],["bramp","playing"],["javiLaptop","lobby"]],"rooms":
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","character select"],["Ken","spectating"],["bramp","character select"],["javiLaptop",
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","character select"],["Ken","lobby"],["bramp","character select"],["javiLaptop","lobb
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","playing"],["Ken","lobby"],["bramp","playing"],["javiLaptop","lobby"]],"rooms":[{"na
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","playing"],["bramp","playing"],["javiLaptop","lobby"]],"rooms":[{"names":["Jdawson",
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","playing"],["Ken","lobby"],["bramp","playing"],["javiLaptop","lobby"]],"rooms":[{"na
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","playing"],["Ken","spectating"],["bramp","playing"],["javiLaptop","lobby"]],"rooms":
 --- publish (the last 30 lines) ---
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped, 0 kept hidden
 [publish] privacy (custom): every game is already checked

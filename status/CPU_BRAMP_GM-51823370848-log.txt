@@ -1,10 +1,4 @@
-run 51823370848, as of 2026-12-25T21:19:16Z
-opponent topped out: clock 1530 stopWatch 1342 stop 85 pre-stop 21 shake 0 health 41, top rows r12=0ggggg r11=ggggg0 r10=gggggg
-opponent topped out: clock 1560 stopWatch 1372 stop 76 pre-stop 0 shake 0 health 41, top rows r12=041212 r11=215420 r10=gggggg
-opponent topped out: clock 1680 stopWatch 1492 stop 73 pre-stop 0 shake 0 health 41, top rows r12=ggg000 r11=041210 r10=215422
-opponent topped out: clock 1710 stopWatch 1522 stop 65 pre-stop 52 shake 0 health 41, top rows r12=ggg000 r11=041210 r10=215422
-opponent topped out: clock 1740 stopWatch 1552 stop 65 pre-stop 22 shake 0 health 41, top rows r12=ggg000 r11=041210 r10=215422
-garbage landed: our stopWatch 1554 clock 1742, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+run 51823370848, as of 2026-12-25T21:21:20Z
 garbage landed: our stopWatch 1561 clock 1749, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
 opponent topped out: clock 1770 stopWatch 1582 stop 57 pre-stop 0 shake 14 health 41, top rows r12=gggg00 r11=ggg000 r10=041210
 opponent topped out: clock 1800 stopWatch 1612 stop 27 pre-stop 0 shake 0 health 41, top rows r12=gggg00 r11=ggg000 r10=041210
@@ -149,6 +143,12 @@ lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","lobb
 lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["ThunderMaster","playing"],["borek91","playing"]],"rooms":[{"names":["CPU_JB_Gold","Jdawson"],"wins":[5,0],"state":"playing","start":1798233504},{"names":["borek91","ThunderMas
 lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","character select"],["ThunderMaster","playing"],["borek91","playing"]],"rooms":[{"names":["CPU_JB_Gold","Jdawson"],"wins":[6,0],"state":"character select"},{"names":["borek91","Th
 lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["ThunderMaster","playing"],["borek91","playing"]],"rooms":[{"names":["CPU_JB_Gold","Jdawson"],"wins":[6,0],"state":"playing","start":1798233548},{"names":["borek91","ThunderMas
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","character select"],["ThunderMaster","playing"],["borek91","playing"]],"rooms":[{"names":["CPU_JB_Gold","Jdawson"],"wins":[7,0],"state":"character select"},{"names":["borek91","Th
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","lobby"],["ThunderMaster","playing"],["borek91","playing"]],"rooms":[{"names":["borek91","ThunderMaster"],"wins":[3,0],"state":"playing","start":1798233254}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","lobby"],["ThunderMaster","character select"],["borek91","character select"]],"rooms":[{"names":["borek91","ThunderMaster"],"wins":[4,0],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","lobby"],["ThunderMaster","playing"],["borek91","playing"]],"rooms":[{"names":["borek91","ThunderMaster"],"wins":[4,0],"state":"playing","start":1798233586}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","lobby"],["ThunderMaster","playing"],["borek91","playing"],["lobby_bot","lobby"]],"rooms":[{"names":["borek91","ThunderMaster"],"wins":[4,0],"state":"playing","start":1798233586}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","lobby"],["ThunderMaster","playing"],["borek91","playing"]],"rooms":[{"names":["borek91","ThunderMaster"],"wins":[4,0],"state":"playing","start":1798233586}]}
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1798221377,"at":1798221377,"others":null}
 live: {"state":"playing","opp":"rexasaurusrexxx","since":1798232480,"at":1798232480,"others":{"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["ThunderMaster","playing"],["borek91","playing"],["rexasaurusrexxx","lobby"]],"rooms":[{"names":["borek91","ThunderMas

@@ -1,16 +1,4 @@
-run 51730151376, as of 2026-12-25T07:58:16Z
-opponent topped out: clock 7830 stopWatch 7642 stop 60 pre-stop 67 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
-opponent topped out: clock 7860 stopWatch 7672 stop 60 pre-stop 37 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
-opponent topped out: clock 7890 stopWatch 7702 stop 60 pre-stop 7 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
-opponent topped out: clock 7920 stopWatch 7732 stop 90 pre-stop 60 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
-opponent topped out: clock 7950 stopWatch 7762 stop 90 pre-stop 30 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
-opponent topped out: clock 7980 stopWatch 7792 stop 90 pre-stop 58 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
-opponent topped out: clock 8010 stopWatch 7822 stop 92 pre-stop 37 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
-opponent topped out: clock 8040 stopWatch 7852 stop 92 pre-stop 7 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
-garbage landed: our stopWatch 8120 clock 8308, transits in flight before this frame {8154}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 8123 clock 8311, transits in flight before this frame {8154}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 8340 stopWatch 8152 stop 35 pre-stop 0 shake 19 health 1, top rows r12=ggggg0 r11=0ggggg r10=ggggg0
-opponent topped out: clock 8370 stopWatch 8182 stop 5 pre-stop 0 shake 9 health 1, top rows r12=0ggggg r11=ggggg0 r10=0ggggg
+run 51730151376, as of 2026-12-25T08:00:20Z
 opponent topped out: clock 8400 stopWatch 8212 stop 0 pre-stop 388 shake 8 health 1, top rows r12=ggggg0 r11=0ggggg r10=ggggg0
 opponent topped out: clock 8460 stopWatch 8272 stop 0 pre-stop 328 shake 0 health 1, top rows r12=ggggg0 r11=0ggggg r10=ggggg0
 opponent topped out: clock 8490 stopWatch 8302 stop 0 pre-stop 298 shake 0 health 1, top rows r12=ggggg0 r11=0ggggg r10=ggggg0
@@ -149,6 +137,18 @@ lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","lobb
 lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["eeeeyuke","playing"]],"rooms":[{"names":["CPU_JB_Gold","eeeeyuke"],"wins":[8,5],"state":"playing","start":1798185363}]}
 lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["eeeeyuke","character select"]],"rooms":[{"names":["CPU_JB_Gold","eeeeyuke"],"wins":[9,5],"state":"character select"}]}
 lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["eeeeyuke","playing"]],"rooms":[{"names":["CPU_JB_Gold","eeeeyuke"],"wins":[9,5],"state":"playing","start":1798185392}]}
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["eeeeyuke","character select"]],"rooms":[{"names":["CPU_JB_Gold","eeeeyuke"],"wins":[10,5],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["eeeeyuke","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["eeeeyuke","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","character select"],["eeeeyuke","character select"]],"rooms":[{"names":["CPU_JB_Silver","eeeeyuke"],"wins":[0,0],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["eeeeyuke","playing"]],"rooms":[{"names":["CPU_JB_Silver","eeeeyuke"],"wins":[0,0],"state":"playing","start":1798185514}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","character select"],["eeeeyuke","character select"]],"rooms":[{"names":["CPU_JB_Silver","eeeeyuke"],"wins":[1,0],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["eeeeyuke","playing"]],"rooms":[{"names":["CPU_JB_Silver","eeeeyuke"],"wins":[1,0],"state":"playing","start":1798185559}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["eeeeyuke","playing"],["lobby_bot","lobby"]],"rooms":[{"names":["CPU_JB_Silver","eeeeyuke"],"wins":[1,0],"state":"playing","start":1798185559}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["eeeeyuke","playing"]],"rooms":[{"names":["CPU_JB_Silver","eeeeyuke"],"wins":[1,0],"state":"playing","start":1798185559}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","character select"],["eeeeyuke","character select"]],"rooms":[{"names":["CPU_JB_Silver","eeeeyuke"],"wins":[2,0],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["eeeeyuke","playing"]],"rooms":[{"names":["CPU_JB_Silver","eeeeyuke"],"wins":[2,0],"state":"playing","start":1798185580}]}
 --- publish (the last 30 lines) ---
 [publish] publishing the games so far (6 finished)
 [publish] run 51730151376: 1 games added (GM, 095f1a77, 6 new replays)

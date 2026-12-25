@@ -1,6 +1,4 @@
-run 51730151376, as of 2026-12-25T08:06:33Z
-opponent topped out: clock 9000 stopWatch 8812 stop 94 pre-stop 36 shake 0 health 1, top rows r12=gggggg r11=000020 r10=006410
-opponent topped out: clock 9030 stopWatch 8842 stop 94 pre-stop 6 shake 0 health 1, top rows r12=gggggg r11=000020 r10=006410
+run 51730151376, as of 2026-12-25T08:08:37Z
 garbage landed: our stopWatch 8846 clock 9034, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
 opponent topped out: clock 9060 stopWatch 8872 stop 71 pre-stop 58 shake 50 health 1, top rows r12=gggggg r11=gggggg r10=006020
 opponent topped out: clock 9090 stopWatch 8902 stop 71 pre-stop 28 shake 20 health 1, top rows r12=gggggg r11=gggggg r10=006020
@@ -149,6 +147,8 @@ lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_J
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["eeeeyuke","playing"]],"rooms":[{"names":["CPU_JB_Silver","eeeeyuke"],"wins":[6,4],"state":"playing","start":1798185959}]}
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","character select"],["eeeeyuke","character select"]],"rooms":[{"names":["CPU_JB_Silver","eeeeyuke"],"wins":[7,4],"state":"character select"}]}
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["eeeeyuke","playing"]],"rooms":[{"names":["CPU_JB_Silver","eeeeyuke"],"wins":[7,4],"state":"playing","start":1798185992}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","character select"],["eeeeyuke","character select"]],"rooms":[{"names":["CPU_JB_Silver","eeeeyuke"],"wins":[8,4],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["eeeeyuke","playing"]],"rooms":[{"names":["CPU_JB_Silver","eeeeyuke"],"wins":[8,4],"state":"playing","start":1798186055}]}
 --- publish (the last 30 lines) ---
 [publish] publishing the games so far (6 finished)
 [publish] run 51730151376: 1 games added (GM, 095f1a77, 6 new replays)

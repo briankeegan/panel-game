@@ -1,15 +1,4 @@
-run 51853860622, as of 2026-12-25T23:03:06Z
-opponent topped out: clock 8430 stopWatch 8242 stop 0 pre-stop 360 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
-garbage landed: our stopWatch 8248 clock 8436, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 8252 clock 8440, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 8460 stopWatch 8272 stop 0 pre-stop 330 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
-opponent topped out: clock 8490 stopWatch 8302 stop 0 pre-stop 300 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
-opponent topped out: clock 8520 stopWatch 8332 stop 0 pre-stop 270 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
-opponent topped out: clock 8550 stopWatch 8362 stop 0 pre-stop 240 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
-opponent topped out: clock 8580 stopWatch 8392 stop 0 pre-stop 210 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
-opponent topped out: clock 8610 stopWatch 8422 stop 0 pre-stop 180 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
-opponent topped out: clock 8640 stopWatch 8452 stop 0 pre-stop 150 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
-opponent topped out: clock 8670 stopWatch 8482 stop 0 pre-stop 120 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
+run 51853860622, as of 2026-12-25T23:05:10Z
 opponent topped out: clock 8700 stopWatch 8512 stop 0 pre-stop 90 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
 opponent topped out: clock 8730 stopWatch 8542 stop 0 pre-stop 60 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
 opponent topped out: clock 8760 stopWatch 8572 stop 0 pre-stop 30 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
@@ -149,6 +138,17 @@ game about to start: both players are ready
 set over: the room is closed, back in the lobby
 lobby now: {"players":[["Bowser","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["IROEK","playing"],["Jdawson","playing"],["Omnivox","lobby"],["Serra","lobby"],["bah_humbug","lobby"]],"rooms":[{"names":["Jdawson","IROEK"],"wins":[0,0],"state":"playing","start":1
 lobby now: {"players":[["Bowser","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["IROEK","playing"],["Jdawson","playing"],["Omnivox","lobby"],["Serra","lobby"],["bah_humbug","character select"]],"rooms":[{"names":["Jdawson","IROEK"],"wins":[0,0],"stat
+lobby now: {"players":[["Bowser","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["IROEK","playing"],["Jdawson","playing"],["Omnivox","lobby"],["Serra","lobby"],["bah_humbug","playing"]],"rooms":[{"names":["Jdawson","IROEK"],"wins":[0,0],"state":"playing","star
+lobby now: {"players":[["Bowser","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["IROEK","character select"],["Jdawson","character select"],["Omnivox","lobby"],["Serra","lobby"],["bah_humbug","playing"]],"rooms":[{"names":["Jdawson","IROEK"],"wins":[1,0],"stat
+lobby now: {"players":[["Bowser","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["IROEK","character select"],["Jdawson","character select"],["Omnivox","character select"],["Serra","lobby"],["bah_humbug","playing"]],"rooms":[{"names":["Jdawson","IROEK"],"wins":
+lobby now: {"players":[["Bowser","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["IROEK","playing"],["Jdawson","playing"],["Omnivox","character select"],["Serra","lobby"],["bah_humbug","playing"]],"rooms":[{"names":["Jdawson","IROEK"],"wins":[1,0],"state":"pla
+lobby now: {"players":[["Bowser","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["IROEK","playing"],["Jdawson","playing"],["Omnivox","character select"],["Serra","lobby"],["bah_humbug","character select"]],"rooms":[{"names":["Jdawson","IROEK"],"wins":
+lobby now: {"players":[["Bowser","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["IROEK","playing"],["Jdawson","playing"],["Omnivox","character select"],["Serra","lobby"],["bah_humbug","playing"]],"rooms":[{"names":["Jdawson","IROEK"],"wins":[1,0],"state":"pla
+lobby now: {"players":[["Bowser","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["IROEK","playing"],["Jdawson","playing"],["Omnivox","playing"],["Serra","lobby"],["bah_humbug","playing"]],"rooms":[{"names":["Jdawson","IROEK"],"wins":[1,0],"state":"playing","st
+lobby now: {"players":[["Bowser","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["IROEK","character select"],["Jdawson","character select"],["Omnivox","playing"],["Serra","lobby"],["bah_humbug","playing"]],"rooms":[{"names":["Jdawson","IROEK"],"wins":[2,0],"st
+lobby now: {"players":[["Bowser","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["IROEK","playing"],["Jdawson","playing"],["Omnivox","playing"],["Serra","lobby"],["bah_humbug","playing"]],"rooms":[{"names":["Jdawson","IROEK"],"wins":[2,0],"state":"playing","st
+lobby now: {"players":[["Bowser","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["IROEK","playing"],["Jdawson","playing"],["Omnivox","playing"],["Serra","lobby"],["bah_humbug","character select"]],"rooms":[{"names":["Jdawson","IROEK"],"wins":[2,0],"st
+lobby now: {"players":[["Bowser","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["IROEK","playing"],["Jdawson","playing"],["Omnivox","playing"],["Serra","lobby"],["bah_humbug","playing"]],"rooms":[{"names":["Jdawson","IROEK"],"wins":[2,0],"state":"playing","st
 --- publish (the last 30 lines) ---
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped, 0 kept hidden
 [publish] privacy (custom): every game is already checked

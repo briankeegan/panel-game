@@ -1,4 +1,4 @@
-run 51823370848, as of 2026-12-25T18:02:32Z
+run 51823370848, as of 2026-12-25T18:04:36Z
 lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["bramp","playing"]],"rooms":[{"names":["CPU_JB_Gold","bramp"],"wins":[4,2],"state":"playing","start":1798221334}]}
 
 === Bot 'CPU_BRAMP_GM' (gambit, L10, cursor 4/12, unranked) is idle in the lobby on panelattack.com:49569 ===
@@ -27,5 +27,9 @@ lobby now: {"players":[["Bowser","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Maste
 lobby now: {"players":[["Bowser","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["bramp","lobby"]],"rooms":[]}
 lobby now: {"players":[["Bowser","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["bramp","character select"]],"rooms":[{"names":["Bowser","bramp"],"wins":[0,0],"state":"character select"}]}
 lobby now: {"players":[["Bowser","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["bramp","playing"]],"rooms":[{"names":["Bowser","bramp"],"wins":[0,0],"state":"playing","start":1798221725}]}
+lobby now: {"players":[["Bowser","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["bramp","character select"]],"rooms":[{"names":["Bowser","bramp"],"wins":[1,0],"state":"character select"}]}
+lobby now: {"players":[["Bowser","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["bramp","playing"]],"rooms":[{"names":["Bowser","bramp"],"wins":[1,0],"state":"playing","start":1798221755}]}
+lobby now: {"players":[["Bowser","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["bramp","character select"]],"rooms":[{"names":["Bowser","bramp"],"wins":[1,1],"state":"character select"}]}
+lobby now: {"players":[["Bowser","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["bramp","playing"]],"rooms":[{"names":["Bowser","bramp"],"wins":[1,1],"state":"playing","start":1798221805}]}
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1798221377,"at":1798221377,"others":null}

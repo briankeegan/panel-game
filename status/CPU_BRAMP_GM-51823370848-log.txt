@@ -1,8 +1,4 @@
-run 51823370848, as of 2026-12-25T19:33:37Z
-lobby now: {"players":[["Bowser","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["bah_humbug","playing"]],"rooms":[{"names":["bah_humbug","Bowser"],"wins":[11,5],"state":"playing","start":1798223474}]}
-lobby now: {"players":[["Bowser","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["bah_humbug","character select"]],"rooms":[{"names":["bah_humbug","Bowser"],"wins":[12,5],"state":"character select"}]}
-lobby now: {"players":[["Bowser","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["bah_humbug","playing"]],"rooms":[{"names":["bah_humbug","Bowser"],"wins":[12,5],"state":"playing","start":1798223521}]}
-lobby now: {"players":[["Bowser","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["bah_humbug","character select"]],"rooms":[{"names":["bah_humbug","Bowser"],"wins":[13,5],"state":"character select"}]}
+run 51823370848, as of 2026-12-25T19:35:42Z
 lobby now: {"players":[["Bowser","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["bah_humbug","playing"]],"rooms":[{"names":["bah_humbug","Bowser"],"wins":[13,5],"state":"playing","start":1798223561}]}
 lobby now: {"players":[["Bowser","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["bah_humbug","character select"]],"rooms":[{"names":["bah_humbug","Bowser"],"wins":[14,5],"state":"character select"}]}
 lobby now: {"players":[["Bowser","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["bah_humbug","playing"]],"rooms":[{"names":["bah_humbug","Bowser"],"wins":[14,5],"state":"playing","start":1798223610}]}
@@ -149,5 +145,9 @@ lobby now: {"players":[["Bowser","character select"],["CPU_JB_Gold","lobby"],["C
 lobby now: {"players":[["Bowser","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["bah_humbug","lobby"],["eeeeyuke","playing"],["javiLaptop","lobby"]],"rooms":[{"names":["Bowser","eeeeyuke"],"wins":[8,2],"state":"playing","start":1798227148}]}
 lobby now: {"players":[["Bowser","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["bah_humbug","spectating"],["eeeeyuke","playing"],["javiLaptop","lobby"]],"rooms":[{"names":["Bowser","eeeeyuke"],"wins":[8,2],"state":"playing","start":1798227148}]}
 lobby now: {"players":[["Bowser","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["eeeeyuke","playing"],["javiLaptop","lobby"]],"rooms":[{"names":["Bowser","eeeeyuke"],"wins":[8,2],"state":"playing","start":1798227148}]}
+lobby now: {"players":[["Bowser","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["eeeeyuke","character select"],["javiLaptop","lobby"]],"rooms":[{"names":["Bowser","eeeeyuke"],"wins":[9,2],"state":"character select"}]}
+lobby now: {"players":[["Bowser","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["eeeeyuke","playing"],["javiLaptop","lobby"]],"rooms":[{"names":["Bowser","eeeeyuke"],"wins":[9,2],"state":"playing","start":1798227234}]}
+lobby now: {"players":[["Bowser","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["eeeeyuke","character select"],["javiLaptop","lobby"]],"rooms":[{"names":["Bowser","eeeeyuke"],"wins":[10,2],"state":"character select"}]}
+lobby now: {"players":[["Bowser","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["eeeeyuke","playing"],["javiLaptop","lobby"]],"rooms":[{"names":["Bowser","eeeeyuke"],"wins":[10,2],"state":"playing","start":1798227275}]}
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1798221377,"at":1798221377,"others":null}

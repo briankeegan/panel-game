@@ -1,30 +1,4 @@
-run 52010984432, as of 2026-12-26T23:43:32Z
-lobby now: {"players":[["Dyalon","playing"],["Mastershadow","playing"],["some_noob","spectating"]],"rooms":[{"names":["Dyalon","Mastershadow"],"wins":[3,3],"state":"playing","start":1798325602}]}
-lobby now: {"players":[["Dyalon","character select"],["Mastershadow","character select"],["some_noob","spectating"]],"rooms":[{"names":["Dyalon","Mastershadow"],"wins":[4,3],"state":"character select"}]}
-lobby now: {"players":[["Dyalon","playing"],["Mastershadow","playing"],["some_noob","spectating"]],"rooms":[{"names":["Dyalon","Mastershadow"],"wins":[4,3],"state":"playing","start":1798325748}]}
-lobby now: {"players":[["Dyalon","character select"],["Mastershadow","character select"],["some_noob","spectating"]],"rooms":[{"names":["Dyalon","Mastershadow"],"wins":[5,3],"state":"character select"}]}
-lobby now: {"players":[["Dyalon","lobby"],["Mastershadow","lobby"],["some_noob","lobby"]],"rooms":[]}
-lobby now: {"players":[["Dyalon","lobby"],["some_noob","lobby"]],"rooms":[]}
-lobby now: {"players":[["some_noob","lobby"]],"rooms":[]}
-lobby now: {"players":[],"rooms":[]}
-lobby now: {"players":[["lobby_bot","lobby"]],"rooms":[]}
-lobby now: {"players":[],"rooms":[]}
-lobby now: {"players":[["lobby_bot","lobby"]],"rooms":[]}
-lobby now: {"players":[],"rooms":[]}
-lobby now: {"players":[["lobby_bot","lobby"]],"rooms":[]}
-lobby now: {"players":[],"rooms":[]}
-lobby now: {"players":[["lobby_bot","lobby"]],"rooms":[]}
-lobby now: {"players":[],"rooms":[]}
-lobby now: {"players":[["MArt1And00m3r","lobby"]],"rooms":[]}
-lobby now: {"players":[],"rooms":[]}
-lobby now: {"players":[["LAZGamer","lobby"]],"rooms":[]}
-game about to start: both players are ready
-match opponent: LAZGamer
-match start: building the match (seed nil, stage nil, opponent ?)
-match start: the match is built
-match start: the match is started
-match start: gambit: creating the link
-match start: gambit: the link is created
+run 52010984432, as of 2026-12-26T23:45:36Z
 match start: gambit: the link is starting the match
 match start: gambit: the link has started the match
 both ready — match starting
@@ -149,6 +123,32 @@ opponent topped out: clock 6600 stopWatch 6412 stop 91 pre-stop 83 shake 0 healt
 opponent topped out: clock 6630 stopWatch 6442 stop 91 pre-stop 53 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 6660 stopWatch 6472 stop 91 pre-stop 23 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 garbage landed: our stopWatch 6644 clock 6832, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 7877 clock 8065, transits in flight before this frame {7877,7886}, opponent copy 1 frames behind, rollbacks so far 0
+opponent topped out: clock 8550 stopWatch 8362 stop 24 pre-stop 0 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=634612
+opponent topped out: clock 8580 stopWatch 8392 stop 0 pre-stop 0 shake 2 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
+opponent topped out: clock 8610 stopWatch 8422 stop 0 pre-stop 114 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
+opponent topped out: clock 8640 stopWatch 8452 stop 0 pre-stop 84 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
+opponent topped out: clock 8670 stopWatch 8482 stop 0 pre-stop 54 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
+opponent topped out: clock 8700 stopWatch 8512 stop 0 pre-stop 24 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
+opponent topped out: clock 8730 stopWatch 8542 stop 90 pre-stop 59 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
+opponent topped out: clock 8760 stopWatch 8572 stop 90 pre-stop 29 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
+opponent topped out: clock 8820 stopWatch 8632 stop 59 pre-stop 0 shake 0 health 1, top rows r12=gggg00 r11=gggggg r10=gggggg
+opponent topped out: clock 8850 stopWatch 8662 stop 31 pre-stop 99 shake 0 health 1, top rows r12=gggg00 r11=gggggg r10=gggggg
+opponent topped out: clock 8880 stopWatch 8692 stop 31 pre-stop 69 shake 0 health 1, top rows r12=gggg00 r11=gggggg r10=gggggg
+opponent topped out: clock 8910 stopWatch 8722 stop 31 pre-stop 41 shake 0 health 1, top rows r12=gggg00 r11=gggggg r10=gggggg
+opponent topped out: clock 8940 stopWatch 8752 stop 31 pre-stop 11 shake 0 health 1, top rows r12=gggg00 r11=gggggg r10=gggggg
+opponent topped out: clock 8970 stopWatch 8782 stop 90 pre-stop 50 shake 0 health 1, top rows r12=gggg00 r11=ggg000 r10=gggggg
+opponent topped out: clock 9000 stopWatch 8812 stop 90 pre-stop 20 shake 0 health 1, top rows r12=gggg00 r11=ggg000 r10=gggggg
+opponent topped out: clock 9030 stopWatch 8842 stop 92 pre-stop 57 shake 0 health 1, top rows r12=gggg00 r11=ggg000 r10=gggggg
+opponent topped out: clock 9060 stopWatch 8872 stop 92 pre-stop 27 shake 0 health 1, top rows r12=gggg00 r11=ggg000 r10=gggggg
+opponent topped out: clock 9150 stopWatch 8962 stop 42 pre-stop 46 shake 0 health 1, top rows r12=0gggg0 r11=gggggg r10=gggg00
+opponent topped out: clock 9180 stopWatch 8992 stop 42 pre-stop 16 shake 0 health 1, top rows r12=0gggg0 r11=gggggg r10=gggg00
+opponent topped out: clock 9210 stopWatch 9022 stop 90 pre-stop 55 shake 0 health 1, top rows r12=0gggg0 r11=gggggg r10=gggg00
+garbage landed: our stopWatch 12710 clock 12898, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 13473 clock 13661, transits in flight before this frame {13473}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 14070 clock 14258, transits in flight before this frame {14076}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 14099 clock 14287, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 14140 clock 14328, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1798320655,"at":1798320655,"others":{"players":[["Dyalon","playing"],["MArt1And00m3r","playing"],["Mastershadow","character select"],["Tai","character select"],["Yyza","playing"],["bramp","playing"],["gamersX459","playing"],["javiLaptop","playing"],["some_no
 live: {"state":"playing","opp":"javiLaptop","since":1798321129,"at":1798321129,"others":{"players":[["Dyalon","playing"],["MArt1And00m3r","playing"],["Mastershadow","playing"],["Tai","playing"],["Yyza","playing"],["bramp","playing"],["gamersX459","lobby"],["javiLaptop","lobby"],["some_noob","spectat

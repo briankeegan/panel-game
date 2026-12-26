@@ -1,7 +1,4 @@
-run 51989879887, as of 2026-12-26T20:20:28Z
-opponent topped out: clock 7830 stopWatch 7642 stop 139 pre-stop 0 shake 0 health 46, top rows r12=515000 r11=024520 r10=231414
-garbage landed: our stopWatch 7650 clock 7838, transits in flight before this frame {7650}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 7860 stopWatch 7672 stop 127 pre-stop 83 shake 50 health 46, top rows r12=gggggg r11=gggggg r10=015000
+run 51989879887, as of 2026-12-26T20:22:32Z
 opponent topped out: clock 7890 stopWatch 7702 stop 127 pre-stop 53 shake 20 health 46, top rows r12=gggggg r11=gggggg r10=015000
 opponent topped out: clock 7920 stopWatch 7732 stop 127 pre-stop 23 shake 0 health 46, top rows r12=gggggg r11=gggggg r10=015000
 opponent topped out: clock 7950 stopWatch 7762 stop 120 pre-stop 0 shake 0 health 46, top rows r12=gggggg r11=gggggg r10=015000
@@ -149,6 +146,9 @@ match over — bot won (pace: worst 0.31 frames off schedule); waiting for a rem
 memory after match: rss 9631108 kB, threads 9, lua 44548 kB
 game about to start: both players are ready
 set over: the room is closed, back in the lobby
+lobby now: {"players":[],"rooms":[]}
+lobby now: {"players":[["lobby_bot","lobby"]],"rooms":[]}
+lobby now: {"players":[],"rooms":[]}
 --- publish (the last 30 lines) ---
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped, 0 kept hidden
 [publish] privacy (custom): every game is already checked

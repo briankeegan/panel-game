@@ -1,15 +1,4 @@
-run 51989879887, as of 2026-12-26T19:02:19Z
-garbage landed: our stopWatch 6747 clock 6935, transits in flight before this frame {6765}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 6960 stopWatch 6772 stop 40 pre-stop 0 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
-opponent topped out: clock 6990 stopWatch 6802 stop 29 pre-stop 229 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
-opponent topped out: clock 7020 stopWatch 6832 stop 29 pre-stop 199 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
-opponent topped out: clock 7050 stopWatch 6862 stop 29 pre-stop 169 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
-opponent topped out: clock 7080 stopWatch 6892 stop 29 pre-stop 139 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
-opponent topped out: clock 7110 stopWatch 6922 stop 29 pre-stop 109 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
-opponent topped out: clock 7140 stopWatch 6952 stop 29 pre-stop 79 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
-opponent topped out: clock 7170 stopWatch 6982 stop 29 pre-stop 49 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
-opponent topped out: clock 7200 stopWatch 7012 stop 29 pre-stop 19 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
-garbage landed: our stopWatch 7228 clock 7416, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+run 51989879887, as of 2026-12-26T19:04:23Z
 garbage landed: our stopWatch 7232 clock 7420, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
 opponent topped out: clock 7470 stopWatch 7282 stop 44 pre-stop 0 shake 42 health 1, top rows r12=0ggggg r11=ggggg0 r10=gggggg
 opponent topped out: clock 7500 stopWatch 7312 stop 14 pre-stop 0 shake 12 health 1, top rows r12=gggggg r11=0ggggg r10=ggggg0
@@ -149,6 +138,17 @@ lobby now: {"players":[["LAZGamer","lobby"]],"rooms":[]}
 lobby now: {"players":[],"rooms":[]}
 lobby now: {"players":[["lobby_bot","lobby"]],"rooms":[]}
 lobby now: {"players":[],"rooms":[]}
+lobby now: {"players":[["fennec","lobby"]],"rooms":[]}
+game about to start: both players are ready
+match opponent: fennec
+match start: building the match (seed nil, stage nil, opponent ?)
+match start: the match is built
+match start: the match is started
+match start: gambit: creating the link
+match start: gambit: the link is created
+match start: gambit: the link is starting the match
+match start: gambit: the link has started the match
+both ready — match starting
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1798309872,"at":1798309872,"others":null}
 live: {"state":"playing","opp":"LAZGamer","since":1798310908,"at":1798310908,"others":{"players":[["LAZGamer","lobby"]],"rooms":[]}}
@@ -160,3 +160,4 @@ live: {"state":"lobby","opp":null,"since":1798311148,"at":1798311148,"others":{"
 [publish] privacy (custom): every game is already checked
 [publish] asked for the Cloudflare Pages copy
 [publish] published (attempt 1)
+live: {"state":"playing","opp":null,"since":1798311857,"at":1798311857,"others":{"players":[["fennec","lobby"]],"rooms":[]}}

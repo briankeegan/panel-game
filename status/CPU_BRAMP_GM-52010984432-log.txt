@@ -1,16 +1,4 @@
-run 52010984432, as of 2026-12-26T21:49:36Z
-garbage landed: our stopWatch 3872 clock 4060, transits in flight before this frame {3872}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 4080 stopWatch 3892 stop 25 pre-stop 32 shake 0 health 1, top rows r12=gggggg r11=0ggggg r10=gggggg
-opponent topped out: clock 4140 stopWatch 3952 stop 6 pre-stop 50 shake 0 health 1, top rows r12=gggggg r11=0ggggg r10=gggggg
-opponent topped out: clock 4140 stopWatch 3952 stop 6 pre-stop 50 shake 0 health 1, top rows r12=gggggg r11=0ggggg r10=gggggg
-opponent topped out: clock 4170 stopWatch 3982 stop 6 pre-stop 20 shake 0 health 1, top rows r12=gggggg r11=0ggggg r10=gggggg
-opponent topped out: clock 4350 stopWatch 4162 stop 41 pre-stop 56 shake 29 health 1, top rows r12=gggggg r11=gggggg r10=0ggggg
-opponent topped out: clock 4350 stopWatch 4162 stop 41 pre-stop 56 shake 29 health 1, top rows r12=gggggg r11=gggggg r10=0ggggg
-opponent topped out: clock 4440 stopWatch 4252 stop 7 pre-stop 0 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
-REPLAY {"settings":{"garbageFlows":[{"recipients":[2],"source":1},{"recipients":[1],"source":2}],"metadata":{"stageId":"pa_stages_wind","ranked":false,"gameModeName":"VS","completed":false,"timestamp":1798321128,"stacks":[{"publicId":12194,"panelId":"panelhd_basic_mizunoketsuban","name":"CPU_BRAMP_G
-engine rolled our stack back 0 times for late garbage this match
-match against: javiLaptop
-match against id: 10757
+run 52010984432, as of 2026-12-26T21:51:40Z
 match over — bot won (pace: worst 0.19 frames off schedule); waiting for a rematch
 memory after match: rss 4310680 kB, threads 9, lua 41006 kB
 game about to start: both players are ready
@@ -149,6 +137,18 @@ lobby now: {"players":[["Dyalon","playing"],["MArt1And00m3r","character select"]
 lobby now: {"players":[["Dyalon","playing"],["MArt1And00m3r","playing"],["Mastershadow","playing"],["Tai","spectating"],["Yyza","playing"],["bramp","playing"],["gamersX459","playing"],["javiLaptop","playing"],["some_noob","spectating"]],"rooms":[{"names":["MArt1And00m3r","bramp"],"wins":[34,0],"stat
 lobby now: {"players":[["Dyalon","playing"],["MArt1And00m3r","playing"],["Mastershadow","playing"],["Tai","spectating"],["Yyza","playing"],["bramp","playing"],["gamersX459","character select"],["javiLaptop","playing"],["some_noob","spectating"]],"rooms":[{"names":["MArt1And00m3r","bramp"],"wins":[34
 lobby now: {"players":[["Dyalon","playing"],["MArt1And00m3r","playing"],["Mastershadow","playing"],["Tai","spectating"],["Yyza","playing"],["bramp","playing"],["gamersX459","lobby"],["javiLaptop","playing"],["some_noob","spectating"]],"rooms":[{"names":["MArt1And00m3r","bramp"],"wins":[34,0],"state"
+lobby now: {"players":[["Dyalon","playing"],["MArt1And00m3r","playing"],["Mastershadow","playing"],["Tai","spectating"],["Yyza","playing"],["bramp","playing"],["gamersX459","spectating"],["javiLaptop","playing"],["some_noob","spectating"]],"rooms":[{"names":["MArt1And00m3r","bramp"],"wins":[34,0],"s
+lobby now: {"players":[["Dyalon","character select"],["MArt1And00m3r","playing"],["Mastershadow","playing"],["Tai","spectating"],["Yyza","character select"],["bramp","playing"],["gamersX459","spectating"],["javiLaptop","playing"],["some_noob","spectating"]],"rooms":[{"names":["MArt1And00m3r","bramp"
+lobby now: {"players":[["Dyalon","character select"],["MArt1And00m3r","character select"],["Mastershadow","playing"],["Tai","spectating"],["Yyza","character select"],["bramp","character select"],["gamersX459","spectating"],["javiLaptop","playing"],["some_noob","spectating"]],"rooms":[{"names":["MArt
+lobby now: {"players":[["Dyalon","character select"],["MArt1And00m3r","playing"],["Mastershadow","playing"],["Tai","spectating"],["Yyza","character select"],["bramp","playing"],["gamersX459","spectating"],["javiLaptop","playing"],["some_noob","spectating"]],"rooms":[{"names":["MArt1And00m3r","bramp"
+lobby now: {"players":[["Dyalon","playing"],["MArt1And00m3r","playing"],["Mastershadow","playing"],["Tai","spectating"],["Yyza","playing"],["bramp","playing"],["gamersX459","spectating"],["javiLaptop","playing"],["some_noob","spectating"]],"rooms":[{"names":["MArt1And00m3r","bramp"],"wins":[35,0],"s
+lobby now: {"players":[["Dyalon","playing"],["MArt1And00m3r","playing"],["Mastershadow","character select"],["Tai","spectating"],["Yyza","playing"],["bramp","playing"],["gamersX459","spectating"],["javiLaptop","character select"],["some_noob","spectating"]],"rooms":[{"names":["MArt1And00m3r","bramp"
+lobby now: {"players":[["Dyalon","playing"],["MArt1And00m3r","playing"],["Mastershadow","playing"],["Tai","spectating"],["Yyza","playing"],["bramp","playing"],["gamersX459","spectating"],["javiLaptop","playing"],["some_noob","spectating"]],"rooms":[{"names":["MArt1And00m3r","bramp"],"wins":[35,0],"s
+lobby now: {"players":[["Dyalon","playing"],["MArt1And00m3r","character select"],["Mastershadow","playing"],["Tai","spectating"],["Yyza","playing"],["bramp","character select"],["gamersX459","spectating"],["javiLaptop","playing"],["some_noob","spectating"]],"rooms":[{"names":["MArt1And00m3r","bramp"
+lobby now: {"players":[["Dyalon","playing"],["MArt1And00m3r","playing"],["Mastershadow","playing"],["Tai","spectating"],["Yyza","playing"],["bramp","playing"],["gamersX459","spectating"],["javiLaptop","playing"],["some_noob","spectating"]],"rooms":[{"names":["MArt1And00m3r","bramp"],"wins":[36,0],"s
+lobby now: {"players":[["Dyalon","playing"],["MArt1And00m3r","playing"],["Mastershadow","playing"],["Tai","spectating"],["Yyza","playing"],["bramp","playing"],["gamersX459","spectating"],["javiLaptop","playing"],["some_noob","lobby"]],"rooms":[{"names":["MArt1And00m3r","bramp"],"wins":[36,0],"state"
+lobby now: {"players":[["Dyalon","playing"],["MArt1And00m3r","character select"],["Mastershadow","playing"],["Tai","spectating"],["Yyza","playing"],["bramp","character select"],["gamersX459","spectating"],["javiLaptop","playing"],["some_noob","lobby"]],"rooms":[{"names":["MArt1And00m3r","bramp"],"wi
+lobby now: {"players":[["Dyalon","playing"],["MArt1And00m3r","playing"],["Mastershadow","playing"],["Tai","spectating"],["Yyza","playing"],["bramp","playing"],["gamersX459","spectating"],["javiLaptop","playing"],["some_noob","lobby"]],"rooms":[{"names":["MArt1And00m3r","bramp"],"wins":[37,0],"state"
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1798320655,"at":1798320655,"others":{"players":[["Dyalon","playing"],["MArt1And00m3r","playing"],["Mastershadow","character select"],["Tai","character select"],["Yyza","playing"],["bramp","playing"],["gamersX459","playing"],["javiLaptop","playing"],["some_no
 live: {"state":"playing","opp":"javiLaptop","since":1798321129,"at":1798321129,"others":{"players":[["Dyalon","playing"],["MArt1And00m3r","playing"],["Mastershadow","playing"],["Tai","playing"],["Yyza","playing"],["bramp","playing"],["gamersX459","lobby"],["javiLaptop","lobby"],["some_noob","spectat

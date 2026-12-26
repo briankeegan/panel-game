@@ -1,6 +1,4 @@
-run 52010802691, as of 2026-12-26T22:49:16Z
-opponent topped out: clock 1020 stopWatch 832 stop 60 pre-stop 49 shake 75 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-garbage landed: our stopWatch 972 clock 1160, transits in flight before this frame {972}, opponent copy 0 frames behind, rollbacks so far 0
+run 52010802691, as of 2026-12-26T22:51:21Z
 opponent topped out: clock 1800 stopWatch 1612 stop 60 pre-stop 10 shake 48 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 1860 stopWatch 1672 stop 94 pre-stop 351 shake 32 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 1920 stopWatch 1732 stop 94 pre-stop 291 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
@@ -149,6 +147,8 @@ lobby now: {"players":[["CPU_BRAMP_GM","lobby"],["Dyalon","playing"],["Mastersha
 lobby now: {"players":[["CPU_BRAMP_GM","lobby"],["Dyalon","playing"],["Mastershadow","playing"],["bramp","lobby"],["some_noob","spectating"]],"rooms":[{"names":["Dyalon","Mastershadow"],"wins":[3,0],"state":"playing","start":1798325185}]}
 lobby now: {"players":[["CPU_BRAMP_GM","lobby"],["Dyalon","character select"],["Mastershadow","character select"],["bramp","lobby"],["some_noob","spectating"]],"rooms":[{"names":["Dyalon","Mastershadow"],"wins":[3,1],"state":"character select"}]}
 lobby now: {"players":[["CPU_BRAMP_GM","lobby"],["Dyalon","playing"],["Mastershadow","playing"],["bramp","lobby"],["some_noob","spectating"]],"rooms":[{"names":["Dyalon","Mastershadow"],"wins":[3,1],"state":"playing","start":1798325329}]}
+custom: the queue is empty: logging out
+custom: staged (logged out) until someone is in the queue
 --- publish (the last 30 lines) ---
 [publish] 1 games finished so far; between two games of a set; the last publish 4774 s ago
 [publish] publishing the games so far (1 finished)

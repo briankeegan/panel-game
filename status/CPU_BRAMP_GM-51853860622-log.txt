@@ -1,9 +1,4 @@
-run 51853860622, as of 2026-12-26T00:48:48Z
-opponent topped out: clock 570 stopWatch 382 stop 60 pre-stop 58 shake 0 health 1, top rows r12=000003 r11=600004 r10=200025
-opponent topped out: clock 600 stopWatch 412 stop 60 pre-stop 28 shake 0 health 1, top rows r12=000003 r11=600004 r10=200025
-opponent topped out: clock 630 stopWatch 442 stop 58 pre-stop 0 shake 0 health 1, top rows r12=000003 r11=600004 r10=200025
-opponent topped out: clock 660 stopWatch 472 stop 28 pre-stop 0 shake 0 health 1, top rows r12=000003 r11=600004 r10=200005
-garbage landed: our stopWatch 477 clock 665, transits in flight before this frame {503}, opponent copy 1 frames behind, rollbacks so far 0
+run 51853860622, as of 2026-12-26T00:50:53Z
 garbage landed: our stopWatch 485 clock 673, transits in flight before this frame {503}, opponent copy 1 frames behind, rollbacks so far 0
 opponent topped out: clock 690 stopWatch 502 stop 2 pre-stop 55 shake 0 health 1, top rows r12=000003 r11=600004 r10=200005
 garbage landed: our stopWatch 503 clock 691, transits in flight before this frame {503}, opponent copy 1 frames behind, rollbacks so far 0
@@ -149,6 +144,11 @@ lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_J
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Serra","lobby"]],"rooms":[]}
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Serra","lobby"],["lobby_bot","lobby"]],"rooms":[]}
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Serra","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Serra","lobby"],["Yyza","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Serra","lobby"],["Yyza","lobby"],["lobby_bot","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Serra","lobby"],["Yyza","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","character select"],["CPU_JB_Silver","lobby"],["Serra","lobby"],["Yyza","character select"]],"rooms":[{"names":["CPU_JB_Master","Yyza"],"wins":[0,0],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["Serra","lobby"],["Yyza","playing"]],"rooms":[{"names":["CPU_JB_Master","Yyza"],"wins":[0,0],"state":"playing","start":1798246241}]}
 --- publish (the last 30 lines) ---
 [publish] publishing the games so far (50 finished)
 [publish] run 51853860622: 1 games added (GM, 095f1a77, 50 new replays)

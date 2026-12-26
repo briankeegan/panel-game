@@ -1,8 +1,4 @@
-run 51906838564, as of 2026-12-26T07:28:12Z
-memory after match: rss 4355320 kB, threads 9, lua 41683 kB
-game about to start: both players are ready
-match opponent: Tai
-match start: building the match (seed nil, stage nil, opponent ?)
+run 51906838564, as of 2026-12-26T07:30:17Z
 match start: the match is built
 match start: the match is started
 match start: gambit: creating the link
@@ -149,6 +145,10 @@ lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_J
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["eeeeyuke","playing"]],"rooms":[{"names":["CPU_JB_Silver","eeeeyuke"],"wins":[3,5],"state":"playing","start":1798269994}]}
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","character select"],["eeeeyuke","character select"]],"rooms":[{"names":["CPU_JB_Silver","eeeeyuke"],"wins":[3,6],"state":"character select"}]}
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["eeeeyuke","playing"]],"rooms":[{"names":["CPU_JB_Silver","eeeeyuke"],"wins":[3,6],"state":"playing","start":1798270034}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","character select"],["eeeeyuke","character select"]],"rooms":[{"names":["CPU_JB_Silver","eeeeyuke"],"wins":[3,7],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["eeeeyuke","playing"]],"rooms":[{"names":["CPU_JB_Silver","eeeeyuke"],"wins":[3,7],"state":"playing","start":1798270144}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","character select"],["eeeeyuke","character select"]],"rooms":[{"names":["CPU_JB_Silver","eeeeyuke"],"wins":[4,7],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["eeeeyuke","playing"]],"rooms":[{"names":["CPU_JB_Silver","eeeeyuke"],"wins":[4,7],"state":"playing","start":1798270212}]}
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1798265365,"at":1798265365,"others":null}
 live: {"state":"playing","opp":"Tai","since":1798266875,"at":1798266875,"others":{"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["JamBox","playing"],["Tai","lobby"],["eeeeyuke","playing"]],"rooms":[{"names":["CPU_JB_Gold","eeeeyuke"],"wins":[2,0],"state":

@@ -104,7 +104,11 @@ end
 function M.matches(entry, name)
   if type(entry) ~= "string" or type(name) ~= "string" or entry == "" then return false end
   local e, n = entry:lower(), name:lower()
-  return n == e or (#e >= 3 and n:find(e, 1, true) ~= nil)
+  if n == e then return true end
+  -- (a CPU is never a person's partial match: "bramp" once matched CPU_BRAMP_GM, and the bot played GM in bramp's set. A CPU
+  -- is served only when the queue names it, on the ?bots=true page)
+  if n:find("^cpu_") or n:find("_cpu$") then return false end
+  return #e >= 3 and n:find(e, 1, true) ~= nil
 end
 local wasInRoom, wasMatch, serving = false, false, nil
 local setDone = false   -- a set was played in this process: the next one gets a fresh process
@@ -132,8 +136,11 @@ function M.tick(bot)
   -- THEIR TURN: the bot challenges them (they only have to accept), again every CHALLENGE_EVERY s while it is unanswered and they
   -- are free in the lobby. They can still challenge it themselves.
   if want and s.phase == "turn" and not bot.inRoom and not bot.match and bot.challenge and now - lastChallenge >= CHALLENGE_EVERY then
+    -- (the exact name first; a partial match only when nobody has the exact name)
+    local exact = false
+    for _, p in pairs(bot.lobbyPlayers or {}) do if type(p) == "table" and type(p.name) == "string" and p.name:lower() == want:lower() then exact = true end end
     for _, p in pairs(bot.lobbyPlayers or {}) do
-      if type(p) == "table" and p.name ~= bot.name and p.state == "lobby" and M.matches(want, p.name) then
+      if type(p) == "table" and p.name ~= bot.name and p.state == "lobby" and M.matches(want, p.name) and (not exact or p.name:lower() == want:lower()) then
         lastChallenge = now; print("custom: challenging " .. p.name)
         local ok, ids = pcall(require, "common.data.GameModes")
         bot:challenge(p.publicId, ok and ids and ids.IDs and ids.IDs.TWO_PLAYER_VS, p.name)

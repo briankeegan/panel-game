@@ -1,10 +1,4 @@
-run 51881137331, as of 2026-12-26T04:04:46Z
-lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","lobby"]],"rooms":[]}
-lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","character select"],["CPU_JB_Silver","lobby"],["Jdawson","character select"]],"rooms":[{"names":["CPU_JB_Master","Jdawson"],"wins":[0,0],"state":"character select"}]}
-lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["Jdawson","playing"]],"rooms":[{"names":["CPU_JB_Master","Jdawson"],"wins":[0,0],"state":"playing","start":1798254858}]}
-lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","character select"],["CPU_JB_Silver","lobby"],["Jdawson","character select"]],"rooms":[{"names":["CPU_JB_Master","Jdawson"],"wins":[1,0],"state":"character select"}]}
-lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["Jdawson","playing"]],"rooms":[{"names":["CPU_JB_Master","Jdawson"],"wins":[1,0],"state":"playing","start":1798254986}]}
-lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","character select"],["CPU_JB_Silver","lobby"],["Jdawson","character select"]],"rooms":[{"names":["CPU_JB_Master","Jdawson"],"wins":[2,0],"state":"character select"}]}
+run 51881137331, as of 2026-12-26T04:06:50Z
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["Jdawson","playing"]],"rooms":[{"names":["CPU_JB_Master","Jdawson"],"wins":[2,0],"state":"playing","start":1798255039}]}
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","character select"],["CPU_JB_Silver","lobby"],["Jdawson","character select"]],"rooms":[{"names":["CPU_JB_Master","Jdawson"],"wins":[3,0],"state":"character select"}]}
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["Jdawson","playing"]],"rooms":[{"names":["CPU_JB_Master","Jdawson"],"wins":[3,0],"state":"playing","start":1798255067}]}
@@ -149,6 +143,12 @@ lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_J
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["bramp","playing"]],"rooms":[{"names":["Jdawson","bramp"],"wins":[13,7],"state":"playing","start":1798257816}]}
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","character select"],["bramp","character select"]],"rooms":[{"names":["Jdawson","bramp"],"wins":[14,7],"state":"character select"}]}
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["bramp","playing"]],"rooms":[{"names":["Jdawson","bramp"],"wins":[14,7],"state":"playing","start":1798257876}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","character select"],["bramp","character select"]],"rooms":[{"names":["Jdawson","bramp"],"wins":[15,7],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["bramp","playing"]],"rooms":[{"names":["Jdawson","bramp"],"wins":[15,7],"state":"playing","start":1798257904}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","character select"],["bramp","character select"]],"rooms":[{"names":["Jdawson","bramp"],"wins":[16,7],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["bramp","playing"]],"rooms":[{"names":["Jdawson","bramp"],"wins":[16,7],"state":"playing","start":1798257965}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","character select"],["bramp","character select"]],"rooms":[{"names":["Jdawson","bramp"],"wins":[16,8],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["bramp","playing"]],"rooms":[{"names":["Jdawson","bramp"],"wins":[16,8],"state":"playing","start":1798257995}]}
 --- publish (the last 30 lines) ---
 [publish] privacy (custom): every game is already checked
 [publish] asked for the Cloudflare Pages copy

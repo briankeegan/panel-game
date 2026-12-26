@@ -1,5 +1,4 @@
-run 51989879887, as of 2026-12-26T18:54:01Z
-opponent topped out: clock 6870 stopWatch 6682 stop 90 pre-stop 40 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+run 51989879887, as of 2026-12-26T18:56:05Z
 opponent topped out: clock 6900 stopWatch 6712 stop 90 pre-stop 10 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 6930 stopWatch 6742 stop 70 pre-stop 0 shake 10 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
 garbage landed: our stopWatch 6747 clock 6935, transits in flight before this frame {6765}, opponent copy 1 frames behind, rollbacks so far 0
@@ -149,6 +148,7 @@ game about to start: both players are ready
 set over: the room is closed, back in the lobby
 lobby now: {"players":[],"rooms":[]}
 lobby now: {"players":[["LAZGamer","lobby"]],"rooms":[]}
+lobby now: {"players":[],"rooms":[]}
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1798309872,"at":1798309872,"others":null}
 live: {"state":"playing","opp":"LAZGamer","since":1798310908,"at":1798310908,"others":{"players":[["LAZGamer","lobby"]],"rooms":[]}}

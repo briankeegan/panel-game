@@ -1,12 +1,4 @@
-run 51881137331, as of 2026-12-26T03:25:27Z
-garbage landed: our stopWatch 1528 clock 1716, transits in flight before this frame {1528}, opponent copy 0 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 2124 clock 2312, transits in flight before this frame {2139}, opponent copy 0 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 2128 clock 2316, transits in flight before this frame {2139}, opponent copy 0 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 2145 clock 2333, transits in flight before this frame {}, opponent copy 16 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 2497 clock 2685, transits in flight before this frame {}, opponent copy 0 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 2505 clock 2693, transits in flight before this frame {}, opponent copy 0 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 2609 clock 2797, transits in flight before this frame {2633}, opponent copy 0 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 2616 clock 2804, transits in flight before this frame {2633}, opponent copy 0 frames behind, rollbacks so far 0
+run 51881137331, as of 2026-12-26T03:27:31Z
 garbage landed: our stopWatch 2633 clock 2821, transits in flight before this frame {2633}, opponent copy 0 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 2854 clock 3042, transits in flight before this frame {}, opponent copy 0 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 3034 clock 3222, transits in flight before this frame {3034}, opponent copy 0 frames behind, rollbacks so far 0
@@ -149,6 +141,14 @@ lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","character selec
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["Jdawson","playing"]],"rooms":[{"names":["CPU_JB_Master","Jdawson"],"wins":[8,0],"state":"playing","start":1798255459}]}
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","character select"],["CPU_JB_Silver","lobby"],["Jdawson","character select"]],"rooms":[{"names":["CPU_JB_Master","Jdawson"],"wins":[9,0],"state":"character select"}]}
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["Jdawson","playing"]],"rooms":[{"names":["CPU_JB_Master","Jdawson"],"wins":[9,0],"state":"playing","start":1798255490}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","character select"],["CPU_JB_Silver","lobby"],["Jdawson","character select"]],"rooms":[{"names":["CPU_JB_Master","Jdawson"],"wins":[10,0],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","character select"],["CPU_JB_Silver","lobby"],["Jdawson","character select"]],"rooms":[{"names":["CPU_JB_Master","Jdawson"],"wins":[0,0],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["Jdawson","playing"]],"rooms":[{"names":["CPU_JB_Master","Jdawson"],"wins":[0,0],"state":"playing","start":1798255575}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","character select"],["CPU_JB_Silver","lobby"],["Jdawson","character select"]],"rooms":[{"names":["CPU_JB_Master","Jdawson"],"wins":[1,0],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["Jdawson","playing"]],"rooms":[{"names":["CPU_JB_Master","Jdawson"],"wins":[1,0],"state":"playing","start":1798255621}]}
 --- publish (the last 30 lines) ---
 [publish] privacy (custom): every game is already checked
 [publish] asked for the Cloudflare Pages copy

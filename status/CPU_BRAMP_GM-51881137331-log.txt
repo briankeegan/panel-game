@@ -1,8 +1,4 @@
-run 51881137331, as of 2026-12-26T03:23:23Z
-opponent topped out: clock 900 stopWatch 712 stop 90 pre-stop 12 shake 14 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-garbage landed: our stopWatch 1180 clock 1368, transits in flight before this frame {1218}, opponent copy 0 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 1220 clock 1408, transits in flight before this frame {}, opponent copy 0 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 1428 clock 1616, transits in flight before this frame {}, opponent copy 0 frames behind, rollbacks so far 0
+run 51881137331, as of 2026-12-26T03:25:27Z
 garbage landed: our stopWatch 1528 clock 1716, transits in flight before this frame {1528}, opponent copy 0 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 2124 clock 2312, transits in flight before this frame {2139}, opponent copy 0 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 2128 clock 2316, transits in flight before this frame {2139}, opponent copy 0 frames behind, rollbacks so far 0
@@ -149,6 +145,10 @@ lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","character selec
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["Jdawson","playing"]],"rooms":[{"names":["CPU_JB_Master","Jdawson"],"wins":[6,0],"state":"playing","start":1798255258}]}
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","character select"],["CPU_JB_Silver","lobby"],["Jdawson","character select"]],"rooms":[{"names":["CPU_JB_Master","Jdawson"],"wins":[7,0],"state":"character select"}]}
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["Jdawson","playing"]],"rooms":[{"names":["CPU_JB_Master","Jdawson"],"wins":[7,0],"state":"playing","start":1798255317}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","character select"],["CPU_JB_Silver","lobby"],["Jdawson","character select"]],"rooms":[{"names":["CPU_JB_Master","Jdawson"],"wins":[8,0],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["Jdawson","playing"]],"rooms":[{"names":["CPU_JB_Master","Jdawson"],"wins":[8,0],"state":"playing","start":1798255459}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","character select"],["CPU_JB_Silver","lobby"],["Jdawson","character select"]],"rooms":[{"names":["CPU_JB_Master","Jdawson"],"wins":[9,0],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["Jdawson","playing"]],"rooms":[{"names":["CPU_JB_Master","Jdawson"],"wins":[9,0],"state":"playing","start":1798255490}]}
 --- publish (the last 30 lines) ---
 [publish] privacy (custom): every game is already checked
 [publish] asked for the Cloudflare Pages copy

@@ -1,10 +1,4 @@
-run 51881137331, as of 2026-12-26T05:52:29Z
-lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","character select"],["bramp","character select"]],"rooms":[{"names":["Jdawson","bramp"],"wins":[4,3],"state":"character select"}]}
-lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["bramp","playing"]],"rooms":[{"names":["Jdawson","bramp"],"wins":[4,3],"state":"playing","start":1798257323}]}
-lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","character select"],["bramp","character select"]],"rooms":[{"names":["Jdawson","bramp"],"wins":[5,3],"state":"character select"}]}
-lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["bramp","playing"]],"rooms":[{"names":["Jdawson","bramp"],"wins":[5,3],"state":"playing","start":1798257353}]}
-lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","character select"],["bramp","character select"]],"rooms":[{"names":["Jdawson","bramp"],"wins":[5,4],"state":"character select"}]}
-lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["bramp","playing"]],"rooms":[{"names":["Jdawson","bramp"],"wins":[5,4],"state":"playing","start":1798257401}]}
+run 51881137331, as of 2026-12-26T05:54:33Z
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","character select"],["bramp","character select"]],"rooms":[{"names":["Jdawson","bramp"],"wins":[5,5],"state":"character select"}]}
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["bramp","playing"]],"rooms":[{"names":["Jdawson","bramp"],"wins":[5,5],"state":"playing","start":1798257419}]}
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","character select"],["bramp","character select"]],"rooms":[{"names":["Jdawson","bramp"],"wins":[6,5],"state":"character select"}]}
@@ -149,6 +143,12 @@ lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_J
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Emeraldas","character select"],["Waffless","character select"]],"rooms":[{"names":["Emeraldas"],"wins":[0],"state":"character select"},{"names":["Waffless"],"wins":[0],"state":"character select"}]}
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Emeraldas","lobby"],["Waffless","character select"]],"rooms":[{"names":["Waffless"],"wins":[0],"state":"character select"}]}
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Emeraldas","spectating"],["Waffless","character select"]],"rooms":[{"names":["Waffless"],"wins":[0],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Emeraldas","lobby"],["Waffless","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Waffless","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["WafflessGrungler","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Emeraldas","lobby"],["WafflessGrungler","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Emeraldas","character select"],["WafflessGrungler","character select"]],"rooms":[{"names":["Emeraldas","WafflessGrungler"],"wins":[0,0],"state":"character select"}]}
 --- publish (the last 30 lines) ---
 [publish] privacy (custom): every game is already checked
 [publish] asked for the Cloudflare Pages copy

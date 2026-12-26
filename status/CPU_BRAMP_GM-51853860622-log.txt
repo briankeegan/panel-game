@@ -1,6 +1,4 @@
-run 51853860622, as of 2026-12-26T01:38:29Z
-opponent topped out: clock 7380 stopWatch 7192 stop 14 pre-stop 46 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 7410 stopWatch 7222 stop 14 pre-stop 16 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+run 51853860622, as of 2026-12-26T01:40:33Z
 opponent topped out: clock 7440 stopWatch 7252 stop 90 pre-stop 54 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 7470 stopWatch 7282 stop 90 pre-stop 24 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 garbage landed: our stopWatch 7303 clock 7491, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
@@ -149,6 +147,8 @@ lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","character selec
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","character select"],["CPU_JB_Silver","lobby"],["Jdawson","lobby"],["Serra","spectating"],["Tai","character select"]],"rooms":[{"names":["CPU_JB_Master","Tai"],"wins":[3,2],"state":"character select"}]}
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","lobby"],["Serra","lobby"],["Tai","lobby"]],"rooms":[]}
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","lobby"],["Serra","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","character select"],["Jdawson","character select"],["Serra","lobby"]],"rooms":[{"names":["CPU_JB_Silver","Jdawson"],"wins":[0,0],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["Jdawson","playing"],["Serra","lobby"]],"rooms":[{"names":["CPU_JB_Silver","Jdawson"],"wins":[0,0],"state":"playing","start":1798249209}]}
 --- publish (the last 30 lines) ---
 [publish] publishing the games so far (50 finished)
 [publish] run 51853860622: 1 games added (GM, 095f1a77, 50 new replays)

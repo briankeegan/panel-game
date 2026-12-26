@@ -1,8 +1,4 @@
-run 51989879887, as of 2026-12-26T20:55:39Z
-opponent topped out: clock 9180 stopWatch 8992 stop 58 pre-stop 56 shake 0 health 51, top rows r12=ggggg0 r11=0ggggg r10=000ggg
-garbage landed: our stopWatch 8995 clock 9183, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 9210 stopWatch 9022 stop 58 pre-stop 26 shake 0 health 51, top rows r12=ggggg0 r11=0ggggg r10=000ggg
-opponent topped out: clock 9240 stopWatch 9052 stop 54 pre-stop 0 shake 0 health 51, top rows r12=ggggg0 r11=0ggggg r10=000ggg
+run 51989879887, as of 2026-12-26T20:57:43Z
 opponent topped out: clock 9270 stopWatch 9082 stop 92 pre-stop 54 shake 45 health 51, top rows r12=gggggg r11=ggggg0 r10=0ggggg
 opponent topped out: clock 9300 stopWatch 9112 stop 92 pre-stop 24 shake 15 health 51, top rows r12=gggggg r11=ggggg0 r10=0ggggg
 opponent topped out: clock 9330 stopWatch 9142 stop 86 pre-stop 0 shake 0 health 51, top rows r12=gggggg r11=ggggg0 r10=0ggggg
@@ -149,6 +145,10 @@ lobby now: {"players":[["eeeeyuke","character select"],["gamersX459","character 
 lobby now: {"players":[["eeeeyuke","playing"],["gamersX459","playing"]],"rooms":[{"names":["gamersX459","eeeeyuke"],"wins":[2,5],"state":"playing","start":1798318420}]}
 lobby now: {"players":[["eeeeyuke","character select"],["gamersX459","character select"]],"rooms":[{"names":["gamersX459","eeeeyuke"],"wins":[3,5],"state":"character select"}]}
 lobby now: {"players":[["eeeeyuke","playing"],["gamersX459","playing"]],"rooms":[{"names":["gamersX459","eeeeyuke"],"wins":[3,5],"state":"playing","start":1798318509}]}
+lobby now: {"players":[["eeeeyuke","character select"],["gamersX459","character select"]],"rooms":[{"names":["gamersX459","eeeeyuke"],"wins":[4,5],"state":"character select"}]}
+lobby now: {"players":[["eeeeyuke","playing"],["gamersX459","playing"]],"rooms":[{"names":["gamersX459","eeeeyuke"],"wins":[4,5],"state":"playing","start":1798318571}]}
+lobby now: {"players":[["eeeeyuke","character select"],["gamersX459","character select"]],"rooms":[{"names":["gamersX459","eeeeyuke"],"wins":[4,6],"state":"character select"}]}
+lobby now: {"players":[["eeeeyuke","playing"],["gamersX459","playing"]],"rooms":[{"names":["gamersX459","eeeeyuke"],"wins":[4,6],"state":"playing","start":1798318615}]}
 --- publish (the last 30 lines) ---
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped, 0 kept hidden
 [publish] privacy (custom): every game is already checked

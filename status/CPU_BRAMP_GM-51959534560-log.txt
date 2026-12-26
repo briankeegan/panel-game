@@ -1,4 +1,4 @@
-run 51959534560, as of 2026-12-26T16:11:14Z
+run 51959534560, as of 2026-12-26T16:13:19Z
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"]],"rooms":[]}
 
 === Bot 'CPU_BRAMP_GM' (gambit, L10, cursor 4/12, unranked) is idle in the lobby on panelattack.com:49569 ===
@@ -74,5 +74,39 @@ lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_J
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","character select"],["bramp","character select"]],"rooms":[{"names":["CPU_JB_Silver","bramp"],"wins":[1,3],"state":"character select"}]}
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["bramp","playing"]],"rooms":[{"names":["CPU_JB_Silver","bramp"],"wins":[1,3],"state":"playing","start":1798301473}]}
 lobby now: {"players":[["Azy2","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["bramp","playing"]],"rooms":[{"names":["CPU_JB_Silver","bramp"],"wins":[1,3],"state":"playing","start":1798301473}]}
+lobby now: {"players":[["Azy2","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["bramp","playing"],["lobby_bot","lobby"]],"rooms":[{"names":["CPU_JB_Silver","bramp"],"wins":[1,3],"state":"playing","start":1798301473}]}
+lobby now: {"players":[["Azy2","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["bramp","playing"]],"rooms":[{"names":["CPU_JB_Silver","bramp"],"wins":[1,3],"state":"playing","start":1798301473}]}
+lobby now: {"players":[["Azy2","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","character select"],["bramp","character select"]],"rooms":[{"names":["CPU_JB_Silver","bramp"],"wins":[2,3],"state":"character select"}]}
+lobby now: {"players":[["Azy2","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["bramp","playing"]],"rooms":[{"names":["CPU_JB_Silver","bramp"],"wins":[2,3],"state":"playing","start":1798301527}]}
+game about to start: both players are ready
+match opponent: Azy2
+match start: building the match (seed nil, stage nil, opponent ?)
+match start: the match is built
+match start: the match is started
+match start: gambit: creating the link
+match start: gambit: the link is created
+match start: gambit: the link is starting the match
+match start: gambit: the link has started the match
+both ready — match starting
+garbage landed: our stopWatch 508 clock 696, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 526 clock 714, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+opponent topped out: clock 780 stopWatch 592 stop 48 pre-stop 0 shake 49 health 1, top rows r12=gggggg r11=gggggg r10=420000
+opponent topped out: clock 780 stopWatch 592 stop 48 pre-stop 0 shake 49 health 1, top rows r12=gggggg r11=gggggg r10=420000
+opponent topped out: clock 810 stopWatch 622 stop 94 pre-stop 33 shake 19 health 1, top rows r12=gggggg r11=gggggg r10=420000
+opponent topped out: clock 840 stopWatch 652 stop 94 pre-stop 50 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=420000
+opponent topped out: clock 870 stopWatch 682 stop 98 pre-stop 40 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=420000
+opponent topped out: clock 900 stopWatch 712 stop 98 pre-stop 10 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=020000
+opponent topped out: clock 930 stopWatch 742 stop 78 pre-stop 0 shake 9 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
+garbage landed: our stopWatch 813 clock 1001, transits in flight before this frame {813}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 859 clock 1047, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1233 clock 1421, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1515 clock 1703, transits in flight before this frame {1566}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 1566 clock 1754, transits in flight before this frame {1566}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 2332 clock 2520, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 2536 clock 2724, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 2613 clock 2801, transits in flight before this frame {2613}, opponent copy 1 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 3490 clock 3678, transits in flight before this frame {}, opponent copy 3 frames behind, rollbacks so far 0
+garbage landed: our stopWatch 3505 clock 3693, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1798295263,"at":1798295263,"others":{"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"]],"rooms":[]}}
+live: {"state":"playing","opp":null,"since":1798301537,"at":1798301537,"others":{"players":[["Azy2","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["bramp","playing"]],"rooms":[{"names":["CPU_JB_Silver","bramp"],"wins":[2,3],"state":"playing","start":179830152

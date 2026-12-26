@@ -1,11 +1,4 @@
-run 51989879887, as of 2026-12-26T21:06:00Z
-opponent topped out: clock 3990 stopWatch 3802 stop 60 pre-stop 15 shake 23 health 1, top rows r12=gggggg r11=434563 r10=gggggg
-opponent topped out: clock 4020 stopWatch 3832 stop 45 pre-stop 0 shake 0 health 1, top rows r12=gggggg r11=434563 r10=gggggg
-opponent topped out: clock 4050 stopWatch 3862 stop 15 pre-stop 0 shake 0 health 1, top rows r12=gggggg r11=434563 r10=gggggg
-opponent topped out: clock 4080 stopWatch 3892 stop 60 pre-stop 139 shake 0 health 1, top rows r12=gggggg r11=434563 r10=gggggg
-opponent topped out: clock 4110 stopWatch 3922 stop 60 pre-stop 109 shake 0 health 1, top rows r12=gggggg r11=434563 r10=gggggg
-opponent topped out: clock 4140 stopWatch 3952 stop 60 pre-stop 79 shake 0 health 1, top rows r12=gggggg r11=434563 r10=gggggg
-opponent topped out: clock 4170 stopWatch 3982 stop 60 pre-stop 49 shake 0 health 1, top rows r12=gggggg r11=434563 r10=gggggg
+run 51989879887, as of 2026-12-26T21:08:05Z
 garbage landed: our stopWatch 3995 clock 4183, transits in flight before this frame {4031}, opponent copy 1 frames behind, rollbacks so far 0
 opponent topped out: clock 4200 stopWatch 4012 stop 60 pre-stop 19 shake 0 health 1, top rows r12=gggggg r11=434563 r10=gggggg
 opponent topped out: clock 4230 stopWatch 4042 stop 60 pre-stop 172 shake 0 health 1, top rows r12=gggggg r11=434563 r10=gggggg
@@ -149,6 +142,13 @@ lobby now: {"players":[["Dyalon","playing"],["LAZGamer","spectating"],["eeeeyuke
 lobby now: {"players":[["Dyalon","playing"],["LAZGamer","spectating"],["eeeeyuke","character select"],["gamersX459","character select"],["javiLaptop","playing"]],"rooms":[{"names":["Dyalon"],"wins":[0],"state":"playing","start":1798319093},{"names":["gamersX459","eeeeyuke"],"wins":[11,8],"state":"ch
 lobby now: {"players":[["Dyalon","playing"],["LAZGamer","spectating"],["eeeeyuke","playing"],["gamersX459","playing"],["javiLaptop","playing"]],"rooms":[{"names":["Dyalon"],"wins":[0],"state":"playing","start":1798319093},{"names":["gamersX459","eeeeyuke"],"wins":[11,8],"state":"playing","start":179
 lobby now: {"players":[["Dyalon","character select"],["LAZGamer","spectating"],["eeeeyuke","playing"],["gamersX459","playing"],["javiLaptop","playing"]],"rooms":[{"names":["Dyalon"],"wins":[1],"state":"character select"},{"names":["gamersX459","eeeeyuke"],"wins":[11,8],"state":"playing","start":1798
+lobby now: {"players":[["Dyalon","lobby"],["LAZGamer","lobby"],["eeeeyuke","playing"],["gamersX459","playing"],["javiLaptop","playing"]],"rooms":[{"names":["gamersX459","eeeeyuke"],"wins":[11,8],"state":"playing","start":1798319144},{"names":["javiLaptop"],"wins":[1],"state":"playing","start":179831
+lobby now: {"players":[["Dyalon","character select"],["LAZGamer","character select"],["eeeeyuke","playing"],["gamersX459","playing"],["javiLaptop","playing"]],"rooms":[{"names":["Dyalon","LAZGamer"],"wins":[0,0],"state":"character select"},{"names":["gamersX459","eeeeyuke"],"wins":[11,8],"state":"pl
+lobby now: {"players":[["Dyalon","playing"],["LAZGamer","playing"],["eeeeyuke","playing"],["gamersX459","playing"],["javiLaptop","playing"]],"rooms":[{"names":["Dyalon","LAZGamer"],"wins":[0,0],"state":"playing","start":1798319171},{"names":["gamersX459","eeeeyuke"],"wins":[11,8],"state":"playing","
+lobby now: {"players":[["Dyalon","playing"],["LAZGamer","playing"],["eeeeyuke","playing"],["gamersX459","playing"],["javiLaptop","paused"]],"rooms":[{"names":["Dyalon","LAZGamer"],"wins":[0,0],"state":"playing","start":1798319171},{"names":["gamersX459","eeeeyuke"],"wins":[11,8],"state":"playing","s
+lobby now: {"players":[["Dyalon","playing"],["LAZGamer","playing"],["eeeeyuke","character select"],["gamersX459","character select"],["javiLaptop","paused"]],"rooms":[{"names":["Dyalon","LAZGamer"],"wins":[0,0],"state":"playing","start":1798319171},{"names":["gamersX459","eeeeyuke"],"wins":[11,9],"s
+lobby now: {"players":[["Dyalon","playing"],["LAZGamer","playing"],["eeeeyuke","playing"],["gamersX459","playing"],["javiLaptop","paused"]],"rooms":[{"names":["Dyalon","LAZGamer"],"wins":[0,0],"state":"playing","start":1798319171},{"names":["gamersX459","eeeeyuke"],"wins":[11,9],"state":"playing","s
+lobby now: {"players":[["Dyalon","playing"],["LAZGamer","playing"],["Mastershadow","lobby"],["eeeeyuke","playing"],["gamersX459","playing"],["javiLaptop","paused"]],"rooms":[{"names":["Dyalon","LAZGamer"],"wins":[0,0],"state":"playing","start":1798319171},{"names":["gamersX459","eeeeyuke"],"wins":[1
 --- publish (the last 30 lines) ---
 live: {"state":"playing","opp":"LAZGamer","since":1798318884,"at":1798318884,"others":{"players":[["LAZGamer","lobby"],["eeeeyuke","playing"],["gamersX459","playing"]],"rooms":[{"names":["gamersX459","eeeeyuke"],"wins":[6,7],"state":"playing","start":1798318801}]}}
 [publish] 36 games finished so far; between two games of a set; the last publish 2522 s ago

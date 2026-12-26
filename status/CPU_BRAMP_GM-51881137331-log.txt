@@ -1,4 +1,4 @@
-run 51881137331, as of 2026-12-26T02:19:13Z
+run 51881137331, as of 2026-12-26T02:21:17Z
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["ChaoticStrike","playing"],["Jdawson","playing"]],"rooms":[{"names":["CPU_JB_Master","Jdawson"],"wins":[0,0],"state":"playing","start":1798250627},{"names":["ChaoticStrike"],"wins":[0],"state":"play
 
 === Bot 'CPU_BRAMP_GM' (gambit, L10, cursor 4/12, unranked) is idle in the lobby on panelattack.com:49569 ===
@@ -60,6 +60,10 @@ lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","character selec
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["Jdawson","playing"]],"rooms":[{"names":["CPU_JB_Master","Jdawson"],"wins":[0,0],"state":"playing","start":1798251464}]}
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","character select"],["CPU_JB_Silver","lobby"],["Jdawson","character select"]],"rooms":[{"names":["CPU_JB_Master","Jdawson"],"wins":[1,0],"state":"character select"}]}
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Yyza","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["lobby_bot","lobby"]],"rooms":[]}
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"]],"rooms":[]}
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1798250679,"at":1798250679,"others":null}

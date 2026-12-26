@@ -1,4 +1,4 @@
-run 51906838564, as of 2026-12-26T06:15:42Z
+run 51906838564, as of 2026-12-26T06:17:46Z
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Emeraldas","playing"],["WafflessGrungler","playing"]],"rooms":[{"names":["WafflessGrungler","Emeraldas"],"wins":[0,0],"state":"playing","start":1798265361}]}
 
 === Bot 'CPU_BRAMP_GM' (gambit, L10, cursor 4/12, unranked) is idle in the lobby on panelattack.com:49569 ===
@@ -28,5 +28,8 @@ lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","character select"],["CPU_JB_Silver","lobby"],["Tai","character select"]],"rooms":[{"names":["CPU_JB_Master","Tai"],"wins":[1,1],"state":"character select"}]}
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["Tai","playing"]],"rooms":[{"names":["CPU_JB_Master","Tai"],"wins":[1,1],"state":"playing","start":1798265652}]}
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","character select"],["CPU_JB_Silver","lobby"],["Tai","character select"]],"rooms":[{"names":["CPU_JB_Master","Tai"],"wins":[2,1],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["Tai","playing"]],"rooms":[{"names":["CPU_JB_Master","Tai"],"wins":[2,1],"state":"playing","start":1798265743}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","character select"],["CPU_JB_Silver","lobby"],["Tai","character select"]],"rooms":[{"names":["CPU_JB_Master","Tai"],"wins":[3,1],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["Tai","playing"]],"rooms":[{"names":["CPU_JB_Master","Tai"],"wins":[3,1],"state":"playing","start":1798265865}]}
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1798265365,"at":1798265365,"others":null}

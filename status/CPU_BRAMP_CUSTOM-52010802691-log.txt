@@ -1,4 +1,4 @@
-run 52010802691, as of 2026-12-26T22:43:05Z
+run 52010802691, as of 2026-12-26T22:45:08Z
 custom: staged (logged out) until someone is in the queue
 custom: bramp is queued: their settings {"endgame_grab":0,"break_reserve":0,"reserve_margin":0,"break_first":false,"attack_first_margin":1000,"saves_pct":0,"attack_over_living":10,"attack_over_holding":true,"def_no_stall_under":false,"def_keep_next_break":false,"def_keep_window":false,"def_keep_wind
 lobby now: {"players":[["CPU_BRAMP_GM","lobby"],["Dyalon","playing"],["MArt1And00m3r","playing"],["Mastershadow","playing"],["Tai","playing"],["Yyza","playing"],["bramp","playing"],["gamersX459","playing"],["javiLaptop","playing"],["some_noob","lobby"]],"rooms":[{"names":["MArt1And00m3r","bramp"],"w
@@ -43,5 +43,28 @@ lobby now: {"players":[["CPU_BRAMP_GM","lobby"],["Dyalon","playing"],["MArt1And0
 lobby now: {"players":[["CPU_BRAMP_GM","lobby"],["Dyalon","playing"],["MArt1And00m3r","playing"],["Mastershadow","playing"],["Tai","lobby"],["Yyza","playing"],["bramp","playing"],["gamersX459","playing"],["javiLaptop","playing"],["some_noob","lobby"]],"rooms":[{"names":["MArt1And00m3r","bramp"],"win
 custom: the queue is empty: logging out
 custom: staged (logged out) until someone is in the queue
+custom: bramp is queued: their settings {"full_board":false,"opening_raise":9,"losses_equal_beyond":0,"danger_breaks":0,"tower_limit":11,"endgame_grab":0,"break_reserve":0,"reserve_margin":0,"break_first":false,"attack_first_margin":1000,"opener_pause":0,"saving_below":0,"saves_pct":0,"attack_over_l
+lobby now: {"players":[["CPU_BRAMP_GM","lobby"],["Dyalon","playing"],["Mastershadow","playing"],["Tai","playing"],["Yyza","playing"],["some_noob","spectating"]],"rooms":[{"names":["Dyalon","Mastershadow"],"wins":[2,0],"state":"playing","start":1798324963},{"names":["Yyza","Tai"],"wins":[3,2],"state"
+
+=== Bot 'CPU_Reckless' (gambit, L10, cursor 4/12, unranked) is idle in the lobby on panelattack.com:49569 ===
+    Open your client, CHALLENGE 'CPU_Reckless' in the lobby, and play — it auto-accepts.
+    Ctrl+C to stop.
+
+lobby now: {"players":[["CPU_BRAMP_GM","lobby"],["Dyalon","playing"],["Mastershadow","playing"],["Tai","playing"],["Yyza","playing"],["bramp","lobby"],["some_noob","spectating"]],"rooms":[{"names":["Dyalon","Mastershadow"],"wins":[2,0],"state":"playing","start":1798324963},{"names":["Yyza","Tai"],"w
+custom: challenging bramp
+custom settings: {"full_board":false,"opening_raise":9,"losses_equal_beyond":0,"danger_breaks":0,"tower_limit":11,"endgame_grab":0,"break_reserve":0,"reserve_margin":0,"break_first":false,"attack_first_margin":1000,"opener_pause":0,"saving_below":0,"saves_pct":0,"attack_over_living":10,"attack_over_
+custom set: first to 5, at 0-0
+custom: {"type":"accepted","name":"bramp","seq":1}
+game about to start: both players are ready
+match opponent: bramp
+match start: building the match (seed nil, stage nil, opponent ?)
+match start: the match is built
+match start: the match is started
+match start: gambit: creating the link
+match start: gambit: the link is created
+match start: gambit: the link is starting the match
+match start: gambit: the link has started the match
+both ready — match starting
+custom: {"type":"start","name":"bramp","seq":2}
 --- publish (the last 30 lines) ---
 

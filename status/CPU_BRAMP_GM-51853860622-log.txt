@@ -1,13 +1,4 @@
-run 51853860622, as of 2026-12-26T00:26:01Z
-opponent topped out: clock 2100 stopWatch 1912 stop 12 pre-stop 53 shake 0 health 1, top rows r12=ggggg0 r11=ggg000 r10=gggggg
-opponent topped out: clock 2130 stopWatch 1942 stop 12 pre-stop 23 shake 0 health 1, top rows r12=ggggg0 r11=ggg000 r10=gggggg
-garbage landed: our stopWatch 2264 clock 2452, transits in flight before this frame {2266}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 2269 clock 2457, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 2460 stopWatch 2272 stop 28 pre-stop 0 shake 15 health 1, top rows r12=000ggg r11=gggggg r10=316000
-opponent topped out: clock 2490 stopWatch 2302 stop 0 pre-stop 0 shake 0 health 1, top rows r12=000ggg r11=gggggg r10=316000
-opponent topped out: clock 2520 stopWatch 2332 stop 0 pre-stop 0 shake 63 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 2550 stopWatch 2362 stop 0 pre-stop 0 shake 33 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 2580 stopWatch 2392 stop 0 pre-stop 0 shake 3 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+run 51853860622, as of 2026-12-26T00:28:05Z
 REPLAY {"mine":1,"settings":{"replayVersion":3,"garbageFlows":[{"source":1,"recipients":[2]},{"source":2,"recipients":[1]}],"panelSource":{"sourceType":3,"seed":6554147,"shockEnabled":true},"stacks":[{"inputMethod":"controller","levelData":{"startingSpeed":32,"shockFrequency":41,"shockCap":3,"colors
 engine rolled our stack back 0 times for late garbage this match
 match against: Serra
@@ -149,6 +140,15 @@ game about to start: both players are ready
 set over: the room is closed, back in the lobby
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["LAZGamer","playing"],["Serra","lobby"],["Sparkpad","playing"],["eeeeyuke","playing"]],"rooms":[{"names":["CPU_JB_Silver","Sparkpad"],"wins":[0,6],"state":"playing","start":1798244597},{"names":["LA
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","character select"],["LAZGamer","playing"],["Serra","lobby"],["Sparkpad","character select"],["eeeeyuke","playing"]],"rooms":[{"names":["CPU_JB_Silver","Sparkpad"],"wins":[0,7],"state":"character select"},{"nam
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","character select"],["LAZGamer","character select"],["Serra","lobby"],["Sparkpad","character select"],["eeeeyuke","character select"]],"rooms":[{"names":["CPU_JB_Silver","Sparkpad"],"wins":[0,7],"state":"charac
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["LAZGamer","character select"],["Serra","lobby"],["Sparkpad","lobby"],["eeeeyuke","character select"]],"rooms":[{"names":["LAZGamer","eeeeyuke"],"wins":[28,5],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["LAZGamer","character select"],["Serra","lobby"],["eeeeyuke","character select"]],"rooms":[{"names":["LAZGamer","eeeeyuke"],"wins":[28,5],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["LAZGamer","playing"],["Serra","lobby"],["eeeeyuke","playing"]],"rooms":[{"names":["LAZGamer","eeeeyuke"],"wins":[28,5],"state":"playing","start":1798244764}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["LAZGamer","character select"],["Serra","lobby"],["eeeeyuke","character select"]],"rooms":[{"names":["LAZGamer","eeeeyuke"],"wins":[29,5],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["LAZGamer","playing"],["Serra","lobby"],["eeeeyuke","playing"]],"rooms":[{"names":["LAZGamer","eeeeyuke"],"wins":[29,5],"state":"playing","start":1798244781}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["LAZGamer","character select"],["Serra","lobby"],["eeeeyuke","character select"]],"rooms":[{"names":["LAZGamer","eeeeyuke"],"wins":[30,5],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["LAZGamer","lobby"],["Serra","lobby"],["eeeeyuke","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["LAZGamer","lobby"],["Serra","lobby"]],"rooms":[]}
 --- publish (the last 30 lines) ---
 [publish] publishing the games so far (50 finished)
 [publish] run 51853860622: 1 games added (GM, 095f1a77, 50 new replays)

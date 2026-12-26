@@ -1,4 +1,4 @@
-run 51959534560, as of 2026-12-26T14:58:49Z
+run 51959534560, as of 2026-12-26T15:00:53Z
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"]],"rooms":[]}
 
 === Bot 'CPU_BRAMP_GM' (gambit, L10, cursor 4/12, unranked) is idle in the lobby on panelattack.com:49569 ===
@@ -19,5 +19,11 @@ lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_J
 lobby now: {"players":[["Bowser","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Phate","lobby"]],"rooms":[]}
 lobby now: {"players":[["Bowser","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Phate","character select"]],"rooms":[{"names":["Phate","Bowser"],"wins":[0,0],"state":"character select"}]}
 lobby now: {"players":[["Bowser","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Phate","playing"]],"rooms":[{"names":["Phate","Bowser"],"wins":[0,0],"state":"playing","start":1798297081}]}
+lobby now: {"players":[["Bowser","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Phate","character select"]],"rooms":[{"names":["Phate","Bowser"],"wins":[0,1],"state":"character select"}]}
+lobby now: {"players":[["Bowser","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Phate","playing"]],"rooms":[{"names":["Phate","Bowser"],"wins":[0,1],"state":"playing","start":1798297136}]}
+lobby now: {"players":[["Bowser","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Phate","character select"]],"rooms":[{"names":["Phate","Bowser"],"wins":[0,2],"state":"character select"}]}
+lobby now: {"players":[["Bowser","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Phate","playing"]],"rooms":[{"names":["Phate","Bowser"],"wins":[0,2],"state":"playing","start":1798297203}]}
+lobby now: {"players":[["Bowser","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Phate","character select"]],"rooms":[{"names":["Phate","Bowser"],"wins":[0,3],"state":"character select"}]}
+lobby now: {"players":[["Bowser","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Phate","playing"]],"rooms":[{"names":["Phate","Bowser"],"wins":[0,3],"state":"playing","start":1798297248}]}
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1798295263,"at":1798295263,"others":{"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"]],"rooms":[]}}

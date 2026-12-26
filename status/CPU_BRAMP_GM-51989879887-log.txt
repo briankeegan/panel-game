@@ -1,6 +1,4 @@
-run 51989879887, as of 2026-12-26T19:31:19Z
-opponent topped out: clock 6480 stopWatch 6292 stop 28 pre-stop 0 shake 21 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 6510 stopWatch 6322 stop 60 pre-stop 157 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+run 51989879887, as of 2026-12-26T19:33:23Z
 opponent topped out: clock 6540 stopWatch 6352 stop 60 pre-stop 127 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 garbage landed: our stopWatch 6361 clock 6549, transits in flight before this frame {}, opponent copy 3 frames behind, rollbacks so far 0
 opponent topped out: clock 6570 stopWatch 6382 stop 60 pre-stop 97 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
@@ -146,6 +144,8 @@ game about to start: both players are ready
 set over: the room is closed, back in the lobby
 lobby now: {"players":[],"rooms":[]}
 lobby now: {"players":[["PuzzleLeagueGBA","lobby"]],"rooms":[]}
+lobby now: {"players":[],"rooms":[]}
+lobby now: {"players":[["lobby_bot","lobby"]],"rooms":[]}
 lobby now: {"players":[],"rooms":[]}
 lobby now: {"players":[["lobby_bot","lobby"]],"rooms":[]}
 lobby now: {"players":[],"rooms":[]}

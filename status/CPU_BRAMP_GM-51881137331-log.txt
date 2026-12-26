@@ -1,12 +1,4 @@
-run 51881137331, as of 2026-12-26T04:00:38Z
-opponent topped out: clock 1830 stopWatch 1642 stop 70 pre-stop 0 shake 26 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 1860 stopWatch 1672 stop 40 pre-stop 0 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 1890 stopWatch 1702 stop 10 pre-stop 0 shake 5 health 1, top rows r12=gggg00 r11=gggggg r10=gggggg
-REPLAY {"mine":1,"settings":{"stacks":[{"inputMethod":"controller","stackType":1,"inputs":"","levelData":{"frameConstants":{"HOVER":6,"GARBAGE_HOVER":4,"FLASH":28,"FACE":10,"POP":7},"startingSpeed":32,"speedIncreaseMode":1,"stop":{"coefficient":2,"dangerCoefficient":2,"formula":1,"comboConstant":22,
-engine rolled our stack back 0 times for late garbage this match
-match against: Jdawson
-match against id: 10592
-match over — bot won (pace: worst 0.30 frames off schedule); waiting for a rematch
+run 51881137331, as of 2026-12-26T04:02:42Z
 memory after match: rss 7455668 kB, threads 9, lua 41640 kB
 game about to start: both players are ready
 set over: the room is closed, back in the lobby
@@ -149,6 +141,14 @@ lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_J
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["bramp","playing"]],"rooms":[{"names":["Jdawson","bramp"],"wins":[9,5],"state":"playing","start":1798257609}]}
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","character select"],["bramp","character select"]],"rooms":[{"names":["Jdawson","bramp"],"wins":[9,6],"state":"character select"}]}
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["bramp","playing"]],"rooms":[{"names":["Jdawson","bramp"],"wins":[9,6],"state":"playing","start":1798257637}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["bramp","playing"],["lobby_bot","lobby"]],"rooms":[{"names":["Jdawson","bramp"],"wins":[9,6],"state":"playing","start":1798257637}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["bramp","playing"]],"rooms":[{"names":["Jdawson","bramp"],"wins":[9,6],"state":"playing","start":1798257637}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","character select"],["bramp","character select"]],"rooms":[{"names":["Jdawson","bramp"],"wins":[10,6],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["bramp","playing"]],"rooms":[{"names":["Jdawson","bramp"],"wins":[10,6],"state":"playing","start":1798257663}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","character select"],["bramp","character select"]],"rooms":[{"names":["Jdawson","bramp"],"wins":[10,7],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["bramp","playing"]],"rooms":[{"names":["Jdawson","bramp"],"wins":[10,7],"state":"playing","start":1798257693}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","character select"],["bramp","character select"]],"rooms":[{"names":["Jdawson","bramp"],"wins":[11,7],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["bramp","playing"]],"rooms":[{"names":["Jdawson","bramp"],"wins":[11,7],"state":"playing","start":1798257711}]}
 --- publish (the last 30 lines) ---
 [publish] privacy (custom): every game is already checked
 [publish] asked for the Cloudflare Pages copy

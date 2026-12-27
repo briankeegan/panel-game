@@ -1,18 +1,4 @@
-run 52149245192, as of 2026-12-27T18:35:33Z
-opponent topped out: clock 1620 stopWatch 1432 stop 0 pre-stop 60 shake 63 health 51, top rows r12=gggggg r11=gggggg r10=ggggg0
-opponent topped out: clock 1650 stopWatch 1462 stop 0 pre-stop 30 shake 33 health 51, top rows r12=gggggg r11=gggggg r10=ggggg0
-opponent topped out: clock 1680 stopWatch 1492 stop 0 pre-stop 0 shake 3 health 51, top rows r12=gggggg r11=gggggg r10=512320
-opponent topped out: clock 2040 stopWatch 1852 stop 106 pre-stop 0 shake 10 health 51, top rows r12=gggg00 r11=gggggg r10=gggggg
-garbage landed: our stopWatch 1903 clock 2091, transits in flight before this frame {1903}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 2310 stopWatch 2122 stop 92 pre-stop 26 shake 38 health 51, top rows r12=gggggg r11=gggggg r10=gggg00
-opponent topped out: clock 2370 stopWatch 2182 stop 58 pre-stop 0 shake 43 health 51, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 2400 stopWatch 2212 stop 28 pre-stop 0 shake 13 health 51, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 2430 stopWatch 2242 stop 0 pre-stop 0 shake 0 health 48, top rows r12=gggggg r11=gggggg r10=gggggg
-garbage landed: our stopWatch 2271 clock 2459, transits in flight before this frame {}, opponent copy 2 frames behind, rollbacks so far 0
-opponent topped out: clock 2460 stopWatch 2272 stop 0 pre-stop 0 shake 0 health 36, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 2490 stopWatch 2302 stop 0 pre-stop 0 shake 0 health 11, top rows r12=gggggg r11=gggggg r10=gggggg
-REPLAY {"mine":1,"settings":{"garbageFlows":[{"recipients":[2],"source":1},{"recipients":[1],"source":2}],"metadata":{"stacks":[{"panelId":"panelhd_basic_mizunoketsuban","publicId":12194,"name":"CPU_BRAMP_GM","stackIndex":1,"characterId":"pa_characters_dragon","level":10,"wins":0},{"panelId":"pacci"
-engine rolled our stack back 0 times for late garbage this match
+run 52149245192, as of 2026-12-27T18:37:38Z
 match against: Sobxed
 match against id: 12262
 match over — bot won (pace: worst 0.21 frames off schedule); waiting for a rematch
@@ -149,6 +135,20 @@ lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_J
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","character select"],["GMKitti","character select"],["Legshot","character select"],["bramp","character select"]],"rooms":[{"names":["CPU_JB_Silver","bramp"],"wins":[7,4],"state":"character select"},{"names":["Le
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["GMKitti","character select"],["Legshot","character select"],["bramp","playing"]],"rooms":[{"names":["CPU_JB_Silver","bramp"],"wins":[7,4],"state":"playing","start":1798396465},{"names":["Legshot","
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["GMKitti","playing"],["Legshot","playing"],["bramp","playing"]],"rooms":[{"names":["CPU_JB_Silver","bramp"],"wins":[7,4],"state":"playing","start":1798396465},{"names":["Legshot","GMKitti"],"wins":[
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","character select"],["GMKitti","playing"],["Legshot","playing"],["bramp","character select"]],"rooms":[{"names":["CPU_JB_Silver","bramp"],"wins":[8,4],"state":"character select"},{"names":["Legshot","GMKitti"],
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["GMKitti","playing"],["Legshot","playing"],["bramp","lobby"]],"rooms":[{"names":["Legshot","GMKitti"],"wins":[45,17],"state":"playing","start":1798396467}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["GMKitti","character select"],["Legshot","character select"],["bramp","lobby"]],"rooms":[{"names":["Legshot","GMKitti"],"wins":[45,18],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["GMKitti","character select"],["Legshot","character select"],["bramp","spectating"]],"rooms":[{"names":["Legshot","GMKitti"],"wins":[45,18],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["GMKitti","playing"],["Legshot","playing"],["bramp","spectating"]],"rooms":[{"names":["Legshot","GMKitti"],"wins":[45,18],"state":"playing","start":1798396563}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["GMKitti","playing"],["Legshot","playing"],["bramp","lobby"]],"rooms":[{"names":["Legshot","GMKitti"],"wins":[45,18],"state":"playing","start":1798396563}]}
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["GMKitti","playing"],["Legshot","playing"],["bramp","character select"]],"rooms":[{"names":["CPU_JB_Gold","bramp"],"wins":[0,0],"state":"character select"},{"names":["Legshot","GMKitti"],"w
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["GMKitti","playing"],["Legshot","playing"],["bramp","playing"]],"rooms":[{"names":["CPU_JB_Gold","bramp"],"wins":[0,0],"state":"playing","start":1798396569},{"names":["Legshot","GMKitti"],"wins":[45
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["GMKitti","character select"],["Legshot","character select"],["bramp","playing"]],"rooms":[{"names":["CPU_JB_Gold","bramp"],"wins":[0,0],"state":"playing","start":1798396569},{"names":["Legshot","GM
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["GMKitti","playing"],["Legshot","playing"],["bramp","playing"]],"rooms":[{"names":["CPU_JB_Gold","bramp"],"wins":[0,0],"state":"playing","start":1798396569},{"names":["Legshot","GMKitti"],"wins":[46
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["GMKitti","character select"],["Legshot","character select"],["bramp","playing"]],"rooms":[{"names":["CPU_JB_Gold","bramp"],"wins":[0,0],"state":"playing","start":1798396569},{"names":["Legshot","GM
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["GMKitti","playing"],["Legshot","playing"],["bramp","playing"]],"rooms":[{"names":["CPU_JB_Gold","bramp"],"wins":[0,0],"state":"playing","start":1798396569},{"names":["Legshot","GMKitti"],"wins":[47
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["GMKitti","playing"],["Legshot","playing"],["bramp","character select"]],"rooms":[{"names":["CPU_JB_Gold","bramp"],"wins":[1,0],"state":"character select"},{"names":["Legshot","GMKitti"],"w
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["GMKitti","playing"],["Legshot","playing"],["bramp","playing"]],"rooms":[{"names":["CPU_JB_Gold","bramp"],"wins":[1,0],"state":"playing","start":1798396631},{"names":["Legshot","GMKitti"],"wins":[47
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1798394786,"at":1798394786,"others":null}
 live: {"state":"playing","opp":null,"since":1798395063,"at":1798395063,"others":{"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["Dark_NinjaX_PC","playing"],["GMKitti","playing"],["Legshot","playing"],["Sobxed","lobby"],["bramp","playing"]],"rooms":[{"name

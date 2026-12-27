@@ -1,8 +1,4 @@
-run 52010984432, as of 2026-12-27T00:33:13Z
-opponent topped out: clock 10590 stopWatch 10402 stop 60 pre-stop 52 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-garbage landed: our stopWatch 10430 clock 10618, transits in flight before this frame {10430}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 10680 stopWatch 10492 stop 22 pre-stop 0 shake 18 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 10710 stopWatch 10522 stop 10 pre-stop 41 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+run 52010984432, as of 2026-12-27T00:35:18Z
 opponent topped out: clock 10740 stopWatch 10552 stop 10 pre-stop 11 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 10770 stopWatch 10582 stop 90 pre-stop 50 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 10860 stopWatch 10672 stop 50 pre-stop 0 shake 0 health 1, top rows r12=00gggg r11=gggggg r10=gggggg
@@ -148,6 +144,10 @@ lobby now: {"players":[["Azy2","lobby"],["ponpon","lobby"]],"rooms":[]}
 lobby now: {"players":[["ponpon","lobby"]],"rooms":[]}
 lobby now: {"players":[],"rooms":[]}
 lobby now: {"players":[["lobby_bot","lobby"]],"rooms":[]}
+lobby now: {"players":[],"rooms":[]}
+lobby now: {"players":[["Glasfeu","lobby"]],"rooms":[]}
+lobby now: {"players":[],"rooms":[]}
+lobby now: {"players":[["Sprig_Spectating","lobby"]],"rooms":[]}
 lobby now: {"players":[],"rooms":[]}
 --- publish (the last 30 lines) ---
 [publish] run 52010984432: 1 games added (GM, 095f1a77, 7 new replays)

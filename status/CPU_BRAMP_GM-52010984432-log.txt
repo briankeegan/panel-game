@@ -1,6 +1,4 @@
-run 52010984432, as of 2026-12-27T00:10:27Z
-opponent topped out: clock 4650 stopWatch 4462 stop 98 pre-stop 179 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=000121
-garbage landed: our stopWatch 4468 clock 4656, transits in flight before this frame {4468,4515}, opponent copy 1 frames behind, rollbacks so far 0
+run 52010984432, as of 2026-12-27T00:12:31Z
 opponent topped out: clock 4680 stopWatch 4492 stop 98 pre-stop 149 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=000121
 opponent topped out: clock 4710 stopWatch 4522 stop 98 pre-stop 119 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=000121
 opponent topped out: clock 4740 stopWatch 4552 stop 98 pre-stop 89 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=000121
@@ -148,6 +146,8 @@ lobby now: {"players":[],"rooms":[]}
 lobby now: {"players":[["gt","lobby"]],"rooms":[]}
 lobby now: {"players":[],"rooms":[]}
 lobby now: {"players":[["gt","lobby"]],"rooms":[]}
+lobby now: {"players":[],"rooms":[]}
+lobby now: {"players":[["lobby_bot","lobby"]],"rooms":[]}
 lobby now: {"players":[],"rooms":[]}
 --- publish (the last 30 lines) ---
 [publish] publishing the games so far (4 finished)

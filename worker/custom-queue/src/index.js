@@ -308,7 +308,7 @@ export class Queue {
     if (p === '/api/stop') {
       const c = s.cur;
       if (!c || !has(c.name) || c.phase !== 'playing') return json({ error: name + ' is not playing a set right now.' }, 400);
-      if (!/^CPU_/i.test(c.name)) return json({ error: 'Only a bot\'s set can be stopped here.' }, 400);
+      // (any set, a player's own or a bot's: only from the browser that queued it)
       if (!mine(c)) return json({ error: 'Only the browser that queued ' + name + ' can stop its set.' }, 403);
       // now: end the game being played too (the bot leaves the room at once: the queue moved on under it)
       if (b.now) { this.note('left', c.name, c.name + '\'s set was ended at ' + c.pw + '-' + c.bw + ' in a first to ' + c.games); s.cur = null; return json(this.view()); }

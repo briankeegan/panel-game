@@ -4300,8 +4300,8 @@ function projectPlan(G, seq, cursor) {
                  : 'The bot is coming into the lobby; the minute starts once it is there.') + '</div></div>';
     } else {
       nowEl.classList.toggle('mine', same(c.name, me));
-      // a bot's set, queued from this browser (?bots=true): it can be stopped (the game being played finishes first)
-      const canStop = BOTS && /^CPU_/i.test(c.name) && tokOf(c.name);
+      // a set queued from this browser, the player's own or a bot's (?bots=true): it can be stopped after this game, or ended now
+      const canStop = BOTS && tokOf(c.name);
       nowEl.innerHTML = '<div style="flex:1"><div class="big">' + esc(c.name) + ' ' + c.pw + ' – ' + c.bw + ' <span class="sub">bot</span></div><div class="sub">First to ' + c.games + ' · game ' + (c.played + 1) + ' · ' + esc(summary(c.settings)) +
         (c.stop ? ' · <b>Stopping after this game</b>' : '') + '</div></div>' +
         (canStop ? '<div class="cq-actions"><button type="button" class="cq-btn" id="cq-stop"' + (c.stop ? ' disabled' : '') + '>' + (c.stop ? 'Stopping…' : 'Stop the set') + '</button>' +

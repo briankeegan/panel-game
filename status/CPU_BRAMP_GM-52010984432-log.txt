@@ -1,8 +1,4 @@
-run 52010984432, as of 2026-12-27T00:31:09Z
-opponent topped out: clock 10500 stopWatch 10312 stop 92 pre-stop 27 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 10530 stopWatch 10342 stop 89 pre-stop 0 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-garbage landed: our stopWatch 10344 clock 10532, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 10560 stopWatch 10372 stop 59 pre-stop 0 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+run 52010984432, as of 2026-12-27T00:33:13Z
 opponent topped out: clock 10590 stopWatch 10402 stop 60 pre-stop 52 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 garbage landed: our stopWatch 10430 clock 10618, transits in flight before this frame {10430}, opponent copy 1 frames behind, rollbacks so far 0
 opponent topped out: clock 10680 stopWatch 10492 stop 22 pre-stop 0 shake 18 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
@@ -149,12 +145,11 @@ memory after match: rss 7821296 kB, threads 9, lua 44512 kB
 game about to start: both players are ready
 set over: the room is closed, back in the lobby
 lobby now: {"players":[["Azy2","lobby"],["ponpon","lobby"]],"rooms":[]}
+lobby now: {"players":[["ponpon","lobby"]],"rooms":[]}
+lobby now: {"players":[],"rooms":[]}
+lobby now: {"players":[["lobby_bot","lobby"]],"rooms":[]}
+lobby now: {"players":[],"rooms":[]}
 --- publish (the last 30 lines) ---
-[publish] asked for the Cloudflare Pages copy
-[publish] published (attempt 1)
-live: {"state":"lobby","opp":null,"since":1798329110,"at":1798329110,"others":{"players":[["LAZGamer","lobby"]],"rooms":[]}}
-[publish] 7 games finished so far; the set is over; the last publish 90 s ago
-[publish] publishing the games so far (7 finished)
 [publish] run 52010984432: 1 games added (GM, 095f1a77, 7 new replays)
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped, 0 kept hidden
 [publish] privacy (custom): every game is already checked
@@ -180,3 +175,8 @@ live: {"state":"playing","opp":"Azy2","since":1798331135,"at":1798331135,"others
 live: {"state":"lobby","opp":null,"since":1798331457,"at":1798331457,"others":{"players":[["Azy2","lobby"]],"rooms":[]}}
 [publish] 12 games finished so far; the set is over; the last publish 256 s ago
 [publish] publishing the games so far (12 finished)
+[publish] run 52010984432: 1 games added (GM, 095f1a77, 12 new replays)
+[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped, 0 kept hidden
+[publish] privacy (custom): every game is already checked
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 1)

@@ -1,6 +1,4 @@
-run 52010984432, as of 2026-12-27T00:02:10Z
-opponent topped out: clock 4470 stopWatch 4282 stop 94 pre-stop 28 shake 34 health 1, top rows r12=gggggg r11=000121 r10=gggggg
-opponent topped out: clock 4500 stopWatch 4312 stop 92 pre-stop 0 shake 4 health 1, top rows r12=gggggg r11=000121 r10=gggggg
+run 52010984432, as of 2026-12-27T00:04:14Z
 opponent topped out: clock 4530 stopWatch 4342 stop 98 pre-stop 35 shake 54 health 1, top rows r12=gggggg r11=gggggg r10=000121
 opponent topped out: clock 4560 stopWatch 4372 stop 98 pre-stop 269 shake 24 health 1, top rows r12=gggggg r11=gggggg r10=000121
 opponent topped out: clock 4590 stopWatch 4402 stop 98 pre-stop 239 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=000121
@@ -146,6 +144,8 @@ match over — bot won (pace: worst 0.20 frames off schedule); waiting for a rem
 memory after match: rss 7446864 kB, threads 9, lua 44149 kB
 game about to start: both players are ready
 set over: the room is closed, back in the lobby
+lobby now: {"players":[],"rooms":[]}
+lobby now: {"players":[["lobby_bot","lobby"]],"rooms":[]}
 lobby now: {"players":[],"rooms":[]}
 lobby now: {"players":[["lobby_bot","lobby"]],"rooms":[]}
 lobby now: {"players":[],"rooms":[]}

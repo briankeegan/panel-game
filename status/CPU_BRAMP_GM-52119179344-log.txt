@@ -1,9 +1,4 @@
-run 52119179344, as of 2026-12-27T16:33:00Z
-lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"]],"rooms":[]}
-
-=== Bot 'CPU_BRAMP_GM' (gambit, L10, cursor 4/12, unranked) is idle in the lobby on panelattack.com:49569 ===
-    Open your client, CHALLENGE 'CPU_BRAMP_GM' in the lobby, and play — it auto-accepts.
-    Ctrl+C to stop.
+run 52119179344, as of 2026-12-27T16:35:05Z
 
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["lobby_bot","lobby"]],"rooms":[]}
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"]],"rooms":[]}
@@ -148,5 +143,11 @@ lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_J
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Dark_NinjaX_PC","lobby"]],"rooms":[]}
 lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Dark_NinjaX_PC","character select"]],"rooms":[{"names":["CPU_JB_Gold","Dark_NinjaX_PC"],"wins":[0,0],"state":"character select"}]}
 lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Dark_NinjaX_PC","playing"]],"rooms":[{"names":["CPU_JB_Gold","Dark_NinjaX_PC"],"wins":[0,0],"state":"playing","start":1798389135}]}
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Dark_NinjaX_PC","playing"],["lobby_bot","lobby"]],"rooms":[{"names":["CPU_JB_Gold","Dark_NinjaX_PC"],"wins":[0,0],"state":"playing","start":1798389135}]}
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Dark_NinjaX_PC","playing"]],"rooms":[{"names":["CPU_JB_Gold","Dark_NinjaX_PC"],"wins":[0,0],"state":"playing","start":1798389135}]}
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Dark_NinjaX_PC","character select"]],"rooms":[{"names":["CPU_JB_Gold","Dark_NinjaX_PC"],"wins":[1,0],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Dark_NinjaX_PC","playing"]],"rooms":[{"names":["CPU_JB_Gold","Dark_NinjaX_PC"],"wins":[1,0],"state":"playing","start":1798389230}]}
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Dark_NinjaX_PC","character select"]],"rooms":[{"names":["CPU_JB_Gold","Dark_NinjaX_PC"],"wins":[2,0],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Dark_NinjaX_PC","playing"]],"rooms":[{"names":["CPU_JB_Gold","Dark_NinjaX_PC"],"wins":[2,0],"state":"playing","start":1798389267}]}
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1798380112,"at":1798380112,"others":{"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"]],"rooms":[]}}

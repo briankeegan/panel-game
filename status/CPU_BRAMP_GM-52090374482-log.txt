@@ -1,4 +1,4 @@
-run 52090374482, as of 2026-12-27T11:03:41Z
+run 52090374482, as of 2026-12-27T11:05:45Z
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"]],"rooms":[]}
 
 === Bot 'CPU_BRAMP_GM' (gambit, L10, cursor 4/12, unranked) is idle in the lobby on panelattack.com:49569 ===
@@ -66,6 +66,8 @@ lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_J
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["chaotic","lobby"]],"rooms":[]}
 lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["chaotic","character select"]],"rooms":[{"names":["chaotic","CPU_JB_Gold"],"wins":[0,0],"state":"character select"}]}
 lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["chaotic","playing"]],"rooms":[{"names":["chaotic","CPU_JB_Gold"],"wins":[0,0],"state":"playing","start":1798369412}]}
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["chaotic","character select"]],"rooms":[{"names":["chaotic","CPU_JB_Gold"],"wins":[1,0],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["chaotic","playing"]],"rooms":[{"names":["chaotic","CPU_JB_Gold"],"wins":[1,0],"state":"playing","start":1798369541}]}
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1798365456,"at":1798365456,"others":{"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"]],"rooms":[]}}
 live: {"state":"playing","opp":"Andrej","since":1798368642,"at":1798368642,"others":{"players":[["Andrej","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"]],"rooms":[]}}

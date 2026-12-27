@@ -1,4 +1,4 @@
-run 52119179344, as of 2026-12-27T16:08:09Z
+run 52119179344, as of 2026-12-27T16:10:13Z
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"]],"rooms":[]}
 
 === Bot 'CPU_BRAMP_GM' (gambit, L10, cursor 4/12, unranked) is idle in the lobby on panelattack.com:49569 ===
@@ -99,5 +99,9 @@ lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_J
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["Dark_NinjaX_PC","playing"]],"rooms":[{"names":["Dark_NinjaX_PC","CPU_JB_Silver"],"wins":[0,0],"state":"playing","start":1798387502}]}
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","character select"],["Dark_NinjaX_PC","character select"]],"rooms":[{"names":["Dark_NinjaX_PC","CPU_JB_Silver"],"wins":[0,1],"state":"character select"}]}
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["Dark_NinjaX_PC","playing"]],"rooms":[{"names":["Dark_NinjaX_PC","CPU_JB_Silver"],"wins":[0,1],"state":"playing","start":1798387550}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","character select"],["Dark_NinjaX_PC","character select"]],"rooms":[{"names":["Dark_NinjaX_PC","CPU_JB_Silver"],"wins":[1,1],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["Dark_NinjaX_PC","playing"]],"rooms":[{"names":["Dark_NinjaX_PC","CPU_JB_Silver"],"wins":[1,1],"state":"playing","start":1798387717}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","character select"],["Dark_NinjaX_PC","character select"]],"rooms":[{"names":["Dark_NinjaX_PC","CPU_JB_Silver"],"wins":[1,2],"state":"character select"}]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["Dark_NinjaX_PC","playing"]],"rooms":[{"names":["Dark_NinjaX_PC","CPU_JB_Silver"],"wins":[1,2],"state":"playing","start":1798387772}]}
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1798380112,"at":1798380112,"others":{"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"]],"rooms":[]}}

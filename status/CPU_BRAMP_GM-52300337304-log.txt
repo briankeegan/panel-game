@@ -1,8 +1,4 @@
-run 52300337304, as of 2026-12-28T16:07:09Z
-opponent topped out: clock 61800 stopWatch 61612 stop 79 pre-stop 0 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=200000
-opponent topped out: clock 61860 stopWatch 61672 stop 19 pre-stop 0 shake 0 health 1, top rows r12=0ggggg r11=gggggg r10=gggggg
-garbage landed: our stopWatch 61776 clock 61964, transits in flight before this frame {}, opponent copy 2 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 61865 clock 62053, transits in flight before this frame {}, opponent copy 2 frames behind, rollbacks so far 0
+run 52300337304, as of 2026-12-28T16:09:14Z
 opponent topped out: clock 62130 stopWatch 61942 stop 0 pre-stop 0 shake 28 health 1, top rows r12=gggggg r11=013235 r10=gggggg
 garbage landed: our stopWatch 62007 clock 62195, transits in flight before this frame {}, opponent copy 2 frames behind, rollbacks so far 0
 garbage landed: our stopWatch 62057 clock 62245, transits in flight before this frame {62098}, opponent copy 2 frames behind, rollbacks so far 0
@@ -149,9 +145,25 @@ set over: the room is closed, back in the lobby
 lobby now: {"players":[["Bowser","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["CPU_vs_CPU_BRAMP","lobby"],["javiLaptop","character select"]],"
 lobby now: {"players":[["Bowser","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["javiLaptop","character select"]],"rooms":[{"names":["javiLaptop
 lobby now: {"players":[["Bowser","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["javiLaptop","playing"]],"rooms":[{"names":["javiLaptop","Bowser"],"wins"
+lobby now: {"players":[["Bowser","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["javiLaptop","character select"]],"rooms":[{"names":["javiLaptop
+lobby now: {"players":[["Bowser","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["javiLaptop","playing"]],"rooms":[{"names":["javiLaptop","Bowser"],"wins"
+lobby now: {"players":[["Bowser","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["javiLaptop","character select"]],"rooms":[{"names":["javiLaptop
+lobby now: {"players":[["Bowser","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["javiLaptop","playing"]],"rooms":[{"names":["javiLaptop","Bowser"],"wins"
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1798463063,"at":1798463063,"others":null}
 live: {"state":"playing","opp":"CPU_vs_CPU_BRAMP","since":1798472841,"at":1798472841,"others":{"players":[["Bowser","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver
 live: {"state":"lobby","opp":null,"since":1798474013,"at":1798474013,"others":{"players":[["Bowser","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["CPU
 [publish] 1 games finished so far; between two games of a set; the last publish 10959 s ago
 [publish] publishing the games so far (1 finished)
+[publish] run 52300337304: 1 games added (GM, 095f1a77, 1 new replays)
+[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped, 0 kept hidden
+[publish] privacy (custom): every game is already checked
+[publish] To https://github.com/briankeegan/panel-game
+[publish]  ! [remote rejected] f722f168e41ffb66f42daa63b0eca1daa2ce9c5f -> stats-data (cannot lock ref 'refs/heads/stats-data': is at 56463f5b0a65a31f91188029c6905dec319b2cc0 but expected 5e10760a9cdad8c3c17da6c82be438ccedd5a16b)
+[publish] error: failed to push some refs to 'https://github.com/briankeegan/panel-game'
+[publish] push failed (attempt 1)
+[publish] run 52300337304: 1 games added (GM, 095f1a77, 1 new replays)
+[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped, 0 kept hidden
+[publish] privacy (custom): every game is already checked
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 2)

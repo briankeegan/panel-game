@@ -1,14 +1,4 @@
-run 52227200354, as of 2026-12-28T06:03:22Z
-opponent topped out: clock 13170 stopWatch 12982 stop 24 pre-stop 9 shake 0 health 1, top rows r12=ggggg0 r11=0ggggg r10=ggggg0
-opponent topped out: clock 13200 stopWatch 13012 stop 62 pre-stop 107 shake 53 health 1, top rows r12=gggggg r11=064130 r10=025610
-garbage landed: our stopWatch 13011 clock 13199, transits in flight before this frame {}, opponent copy 0 frames behind, rollbacks so far 0
-opponent topped out: clock 13200 stopWatch 13012 stop 62 pre-stop 107 shake 53 health 1, top rows r12=gggggg r11=064130 r10=025610
-garbage landed: our stopWatch 13039 clock 13227, transits in flight before this frame {}, opponent copy 0 frames behind, rollbacks so far 0
-opponent topped out: clock 13230 stopWatch 13042 stop 62 pre-stop 77 shake 23 health 1, top rows r12=gggggg r11=064130 r10=025610
-garbage landed: our stopWatch 13053 clock 13241, transits in flight before this frame {}, opponent copy 0 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 13057 clock 13245, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 13260 stopWatch 13072 stop 62 pre-stop 47 shake 0 health 1, top rows r12=gggggg r11=064130 r10=025610
-opponent topped out: clock 13260 stopWatch 13072 stop 62 pre-stop 47 shake 0 health 1, top rows r12=gggggg r11=064130 r10=025610
+run 52227200354, as of 2026-12-28T06:05:27Z
 opponent topped out: clock 13320 stopWatch 13132 stop 94 pre-stop 54 shake 0 health 1, top rows r12=gggggg r11=000030 r10=000110
 opponent topped out: clock 13350 stopWatch 13162 stop 94 pre-stop 24 shake 0 health 1, top rows r12=gggggg r11=000030 r10=000110
 opponent topped out: clock 13350 stopWatch 13162 stop 94 pre-stop 24 shake 0 health 1, top rows r12=gggggg r11=000030 r10=000110
@@ -149,6 +139,16 @@ lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_J
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["JamBox","lobby"],["Tai","lobby"],["some_noob","lobby"]],"rooms":[]}
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["JamBox","lobby"],["Tai","lobby"],["some_noob","lobby"],["spritz_touch","lobby"]],"rooms":[]}
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["JamBox","lobby"],["Tai","character select"],["some_noob","lobby"],["spritz_touch","character 
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["JamBox","lobby"],["Tai","playing"],["some_noob","lobby"],["spritz_touch","playing"]],"rooms":
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["JamBox","lobby"],["Tai","playing"],["some_noob","spectating"],["spritz_touch","playing"]],"ro
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["JamBox","lobby"],["Tai","character select"],["some_noob","spectating"],["spritz_touch","chara
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["JamBox","lobby"],["Tai","playing"],["some_noob","spectating"],["spritz_touch","playing"]],"ro
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["JamBox","lobby"],["Tai","playing"],["lobby_bot","lobby"],["some_noob","spectating"],["spritz_
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["JamBox","lobby"],["Tai","playing"],["some_noob","spectating"],["spritz_touch","playing"]],"ro
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["JamBox","lobby"],["Tai","character select"],["some_noob","spectating"],["spritz_touch","chara
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["JamBox","lobby"],["Tai","playing"],["some_noob","spectating"],["spritz_touch","playing"]],"ro
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["JamBox","lobby"],["Tai","character select"],["some_noob","spectating"],["spritz_touch","chara
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["JamBox","lobby"],["Tai","playing"],["some_noob","spectating"],["spritz_touch","playing"]],"ro
 --- publish (the last 30 lines) ---
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped, 0 kept hidden
 [publish] privacy (custom): every game is already checked

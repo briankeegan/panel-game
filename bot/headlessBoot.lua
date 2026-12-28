@@ -34,7 +34,9 @@ package.loaded["utf8"] = require("lua-utf8")
 -- Globals the net layer + engine read (normally set by client bootstrap).
 json = require("common.lib.dkjson")     -- used by Request/NetworkProtocol/ServerQueue
 require("client.src.server_queue")       -- defines global ServerQueue
-require("client.src.TimeQueue")          -- defines global TimeQueue
+-- (TimeQueue: upstream deleted it as dead code -- panel-attack PR #926, Dec 2026 -- and nothing uses it any more; older builds still
+-- have it, so it is loaded only where it exists. A hard require stopped every new bot at boot.)
+pcall(require, "client.src.TimeQueue")
 require("client.src.globals")            -- engine constants (GARBAGE_TRANSIT_TIME, LOOSE_SYNC_GARBAGE, ...)
 
 -- Response writes GAME.crashTrace on a coroutine error; give it a home.

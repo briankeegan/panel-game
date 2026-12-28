@@ -1,15 +1,4 @@
-run 52227200354, as of 2026-12-28T06:05:27Z
-opponent topped out: clock 13320 stopWatch 13132 stop 94 pre-stop 54 shake 0 health 1, top rows r12=gggggg r11=000030 r10=000110
-opponent topped out: clock 13350 stopWatch 13162 stop 94 pre-stop 24 shake 0 health 1, top rows r12=gggggg r11=000030 r10=000110
-opponent topped out: clock 13350 stopWatch 13162 stop 94 pre-stop 24 shake 0 health 1, top rows r12=gggggg r11=000030 r10=000110
-opponent topped out: clock 13380 stopWatch 13192 stop 88 pre-stop 0 shake 0 health 1, top rows r12=gggggg r11=000030 r10=000110
-opponent topped out: clock 13380 stopWatch 13192 stop 88 pre-stop 0 shake 0 health 1, top rows r12=gggggg r11=000030 r10=000110
-opponent topped out: clock 13410 stopWatch 13222 stop 58 pre-stop 0 shake 50 health 1, top rows r12=gggggg r11=gggggg r10=000100
-opponent topped out: clock 13440 stopWatch 13252 stop 60 pre-stop 64 shake 20 health 1, top rows r12=gggggg r11=gggggg r10=000100
-opponent topped out: clock 13500 stopWatch 13312 stop 60 pre-stop 4 shake 40 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 13500 stopWatch 13312 stop 60 pre-stop 4 shake 40 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 13530 stopWatch 13342 stop 60 pre-stop 181 shake 10 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-garbage landed: our stopWatch 13357 clock 13545, transits in flight before this frame {13400}, opponent copy 0 frames behind, rollbacks so far 0
+run 52227200354, as of 2026-12-28T06:07:32Z
 opponent topped out: clock 13560 stopWatch 13372 stop 60 pre-stop 151 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 13590 stopWatch 13402 stop 60 pre-stop 121 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 13620 stopWatch 13432 stop 60 pre-stop 91 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
@@ -149,6 +138,17 @@ lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_J
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["JamBox","lobby"],["Tai","playing"],["some_noob","spectating"],["spritz_touch","playing"]],"ro
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["JamBox","lobby"],["Tai","character select"],["some_noob","spectating"],["spritz_touch","chara
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["JamBox","lobby"],["Tai","playing"],["some_noob","spectating"],["spritz_touch","playing"]],"ro
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["JamBox","lobby"],["Tai","playing"],["some_noob","lobby"],["spritz_touch","playing"]],"rooms":
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["JamBox","lobby"],["Tai","playing"],["spritz_touch","playing"]],"rooms":[{"names":["Tai","spri
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["JamBox","lobby"],["Tai","character select"],["spritz_touch","character select"]],"rooms":[{"n
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["JamBox","lobby"],["Tai","playing"],["spritz_touch","playing"]],"rooms":[{"names":["Tai","spri
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["JamBox","lobby"],["Tai","character select"],["spritz_touch","character select"]],"rooms":[{"n
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["JamBox","lobby"],["Tai","playing"],["spritz_touch","playing"]],"rooms":[{"names":["Tai","spri
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["JamBox","lobby"],["Mastok","lobby"],["Tai","playing"],["spritz_touch","playing"]],"rooms":[{"
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Ignited","lobby"],["JamBox","lobby"],["Mastok","lobby"],["Tai","playing"],["spritz_touch","pl
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Ignited","lobby"],["JamBox","lobby"],["Mastok","lobby"],["Tai","character select"],["spritz_t
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Ignited","character select"],["JamBox","lobby"],["Mastok","character select"],["Tai","charact
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Ignited","character select"],["JamBox","lobby"],["Mastok","character select"],["Tai","playing
 --- publish (the last 30 lines) ---
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped, 0 kept hidden
 [publish] privacy (custom): every game is already checked

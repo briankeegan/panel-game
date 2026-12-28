@@ -1,21 +1,4 @@
-run 52227200354, as of 2026-12-28T06:26:11Z
-opponent topped out: clock 17250 stopWatch 17062 stop 56 pre-stop 121 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 17280 stopWatch 17092 stop 56 pre-stop 91 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 17310 stopWatch 17122 stop 56 pre-stop 61 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 17310 stopWatch 17122 stop 56 pre-stop 61 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 17340 stopWatch 17152 stop 56 pre-stop 31 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 17370 stopWatch 17182 stop 56 pre-stop 1 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 17490 stopWatch 17302 stop 52 pre-stop 0 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=000004
-opponent topped out: clock 17490 stopWatch 17302 stop 52 pre-stop 0 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=000004
-opponent topped out: clock 17520 stopWatch 17332 stop 22 pre-stop 0 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=000004
-opponent topped out: clock 17520 stopWatch 17332 stop 22 pre-stop 0 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=000004
-REPLAY {"mine":1,"settings":{"stacks":[{"levelData":{"adjacentDenialFrequency":1,"stop":{"formula":1,"comboConstant":22,"chainConstant":56,"dangerConstant":88,"coefficient":2,"dangerCoefficient":2},"speedIncreaseMode":1,"frameConstants":{"GARBAGE_HOVER":4,"FLASH":28,"FACE":10,"POP":7,"HOVER":6},"sta
-engine rolled our stack back 0 times for late garbage this match
-match against: Tai
-match against id: 7012
-match over — bot won (pace: worst 0.32 frames off schedule); waiting for a rematch
-memory after match: rss 6486644 kB, threads 9, lua 45615 kB
-game about to start: both players are ready
+run 52227200354, as of 2026-12-28T06:28:15Z
 set over: the room is closed, back in the lobby
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["JamBox","playing"],["Tai","lobby"],["some_noob","spectating"],["spritz_touch","spectating"],[
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["JamBox","playing"],["some_noob","spectating"],["spritz_touch","spectating"],["yeethay","playi
@@ -149,6 +132,23 @@ lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU
 lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Ignited","character select"],["JamBox","lobby"],["Mastok","character select"],["ih
 lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Ignited","playing"],["JamBox","lobby"],["Mastok","playing"],["ihmeu","character se
 lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Ignited","playing"],["JamBox","lobby"],["Mastok","playing"],["ihmeu","playing"]],"rooms":[{
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Ignited","character select"],["JamBox","lobby"],["Mastok","character select"],["ihmeu","pla
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Ignited","playing"],["JamBox","lobby"],["Mastok","playing"],["ihmeu","playing"]],"rooms":[{
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Ignited","playing"],["JamBox","lobby"],["Mastok","playing"],["ihmeu","character se
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Ignited","playing"],["JamBox","lobby"],["Mastok","playing"],["ihmeu","playing"]],"rooms":[{
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Ignited","character select"],["JamBox","lobby"],["Mastok","character select"],["ihmeu","pla
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Ignited","playing"],["JamBox","lobby"],["Mastok","playing"],["ihmeu","playing"]],"rooms":[{
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Ignited","playing"],["JamBox","lobby"],["Mastok","playing"],["ihmeu","character se
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Ignited","playing"],["JamBox","lobby"],["Mastok","playing"],["ihmeu","playing"]],"rooms":[{
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Ignited","playing"],["JamBox","lobby"],["Mastok","playing"],["ihmeu","character se
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Ignited","playing"],["JamBox","lobby"],["Mastok","playing"],["ihmeu","playing"]],"rooms":[{
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Ignited","character select"],["JamBox","lobby"],["Mastok","character select"],["ihmeu","pla
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Ignited","playing"],["JamBox","lobby"],["Mastok","playing"],["ihmeu","playing"]],"rooms":[{
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Ignited","character select"],["JamBox","lobby"],["Mastok","character select"],["ihmeu","pla
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Ignited","character select"],["JamBox","lobby"],["Mastok","character select"],["ih
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Ignited","playing"],["JamBox","lobby"],["Mastok","playing"],["ihmeu","character se
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Ignited","playing"],["JamBox","lobby"],["Mastok","playing"],["ihmeu","lobby"]],"rooms":[{"nam
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Ignited","playing"],["JamBox","lobby"],["Mastok","playing"]],"rooms":[{"names":["Mastok","Ign
 --- publish (the last 30 lines) ---
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped, 0 kept hidden
 [publish] privacy (custom): every game is already checked

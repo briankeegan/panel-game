@@ -1,6 +1,4 @@
-run 52300337304, as of 2026-12-28T16:15:28Z
-opponent topped out: clock 62820 stopWatch 62632 stop 24 pre-stop 3 shake 0 health 1, top rows r12=ggggg0 r11=gggggg r10=gggggg
-opponent topped out: clock 62850 stopWatch 62662 stop 0 pre-stop 0 shake 5 health 1, top rows r12=ggg000 r11=ggggg0 r10=gggggg
+run 52300337304, as of 2026-12-28T16:17:32Z
 garbage landed: our stopWatch 62719 clock 62907, transits in flight before this frame {}, opponent copy 3 frames behind, rollbacks so far 0
 opponent topped out: clock 62910 stopWatch 62722 stop 60 pre-stop 148 shake 0 health 1, top rows r12=ggg000 r11=ggggg0 r10=gggggg
 opponent topped out: clock 62910 stopWatch 62722 stop 60 pre-stop 148 shake 0 health 1, top rows r12=ggg000 r11=ggggg0 r10=gggggg
@@ -148,6 +146,8 @@ lobby now: {"players":[["Bowser","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Mas
 lobby now: {"players":[["Bowser","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["javiLaptop","character select"]],"rooms":[{"names":["javiLaptop
 lobby now: {"players":[["Bowser","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["javiLaptop","playing"]],"rooms":[{"names":["javiLaptop","Bowser"],"wins"
 lobby now: {"players":[["Bowser","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["javiLaptop","playing"],["lobby_bot","lobby"]],"rooms":[{"names":["javiLa
+lobby now: {"players":[["Bowser","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["javiLaptop","playing"]],"rooms":[{"names":["javiLaptop","Bowser"],"wins"
+lobby now: {"players":[["Bowser","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["javiLaptop","character select"]],"rooms":[{"names":["javiLaptop
 lobby now: {"players":[["Bowser","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["javiLaptop","playing"]],"rooms":[{"names":["javiLaptop","Bowser"],"wins"
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1798463063,"at":1798463063,"others":null}

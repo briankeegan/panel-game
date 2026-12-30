@@ -1,19 +1,4 @@
-run 52818476019, as of 2026-12-30T22:33:01Z
-opponent topped out: clock 1770 stopWatch 1582 stop 60 pre-stop 9 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 1800 stopWatch 1612 stop 92 pre-stop 85 shake 0 health 1, top rows r12=341365 r11=gggggg r10=253436
-opponent topped out: clock 1830 stopWatch 1642 stop 92 pre-stop 55 shake 0 health 1, top rows r12=341365 r11=gggggg r10=253436
-opponent topped out: clock 1860 stopWatch 1672 stop 92 pre-stop 25 shake 0 health 1, top rows r12=341365 r11=gggggg r10=253436
-opponent topped out: clock 1890 stopWatch 1702 stop 87 pre-stop 0 shake 0 health 1, top rows r12=gggggg r11=341365 r10=gggggg
-opponent topped out: clock 1920 stopWatch 1732 stop 67 pre-stop 56 shake 37 health 1, top rows r12=gggggg r11=341365 r10=gggggg
-opponent topped out: clock 1950 stopWatch 1762 stop 67 pre-stop 26 shake 7 health 1, top rows r12=gggggg r11=341365 r10=gggggg
-garbage landed: our stopWatch 1766 clock 1954, transits in flight before this frame {1766}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 1980 stopWatch 1792 stop 63 pre-stop 0 shake 0 health 1, top rows r12=gggggg r11=341365 r10=gggggg
-opponent topped out: clock 2010 stopWatch 1822 stop 33 pre-stop 0 shake 27 health 1, top rows r12=ggggg0 r11=gggggg r10=gggggg
-garbage landed: our stopWatch 1872 clock 2060, transits in flight before this frame {1872}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 2280 stopWatch 2092 stop 1 pre-stop 0 shake 3 health 1, top rows r12=ggg000 r11=ggggg0 r10=gggggg
-REPLAY {"inputs":[["A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","
-engine rolled our stack back 0 times for late garbage this match
-match against: Serra
+run 52818476019, as of 2026-12-30T22:35:06Z
 match against id: 578
 match over — bot won (pace: worst 0.28 frames off schedule); waiting for a rematch
 memory after match: rss 9640660 kB, threads 9, lua 37262 kB
@@ -149,6 +134,21 @@ lobby now: {"players":[["ALI666","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Mas
 lobby now: {"players":[["ALI666","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Kurisu","playing"],["Serra","lobby"],["Union","playing"]],"rooms":[{"n
 lobby now: {"players":[["ALI666","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","character select"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Kurisu","playing"],["Serra","lobby"],["Union","character sele
 lobby now: {"players":[["ALI666","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Kurisu","playing"],["Serra","lobby"],["Union","playing"]],"rooms":[{"n
+lobby now: {"players":[["ALI666","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Gfrd","lobby"],["Kurisu","playing"],["Serra","lobby"],["Union","playin
+lobby now: {"players":[["ALI666","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Kurisu","playing"],["Serra","lobby"],["Union","playing"]],"rooms":[{"n
+lobby now: {"players":[["ALI666","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Gfrd","lobby"],["Kurisu","playing"],["Serra","lobby"],["Union","playin
+lobby now: {"players":[["ALI666","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","character select"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Gfrd","character select"],["Kurisu","playing"],["Serra","lo
+lobby now: {"players":[["ALI666","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Gfrd","playing"],["Kurisu","playing"],["Serra","lobby"],["Union","pl
+lobby now: {"players":[["ALI666","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Gfrd","playing"],["Kurisu","character select"],["Serra","lo
+lobby now: {"players":[["ALI666","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","character select"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Gfrd","playing"],["Kurisu","character select"],["S
+lobby now: {"players":[["ALI666","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","character select"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Gfrd","playing"],["Kurisu","playing"],["Serra","lobby"],["U
+lobby now: {"players":[["ALI666","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Gfrd","playing"],["Kurisu","playing"],["Serra","lobby"],["Union","pl
+lobby now: {"players":[["ALI666","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Gfrd","playing"],["Kurisu","character select"],["Serra","lo
+lobby now: {"players":[["ALI666","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Gfrd","playing"],["Kurisu","playing"],["Serra","lobby"],["Union","pl
+lobby now: {"players":[["ALI666","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","character select"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Gfrd","character select"],["Kurisu","playing"],["Serra","lo
+lobby now: {"players":[["ALI666","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Gfrd","playing"],["Kurisu","playing"],["Serra","lobby"],["Union","pl
+lobby now: {"players":[["ALI666","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Gfrd","playing"],["Kurisu","character select"],["Serra","lo
+lobby now: {"players":[["ALI666","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","playing"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Gfrd","playing"],["Kurisu","playing"],["Serra","lobby"],["Union","pl
 --- publish (the last 30 lines) ---
 [publish] 63 games finished so far; between two games of a set; the last publish 60 s ago
 [publish] publishing the games so far (63 finished)

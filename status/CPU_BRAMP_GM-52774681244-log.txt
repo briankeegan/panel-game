@@ -1,6 +1,4 @@
-run 52774681244, as of 2026-12-30T17:57:04Z
-garbage landed: our stopWatch 10981 clock 11169, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 11250 stopWatch 11062 stop 0 pre-stop 0 shake 59 health 1, top rows r12=gggggg r11=ggg000 r10=gggggg
+run 52774681244, as of 2026-12-30T17:59:08Z
 opponent topped out: clock 11280 stopWatch 11092 stop 0 pre-stop 287 shake 29 health 1, top rows r12=gggggg r11=ggg000 r10=gggggg
 opponent topped out: clock 11310 stopWatch 11122 stop 0 pre-stop 257 shake 0 health 1, top rows r12=gggggg r11=ggg000 r10=gggggg
 opponent topped out: clock 11340 stopWatch 11152 stop 0 pre-stop 227 shake 0 health 1, top rows r12=gggggg r11=ggg000 r10=gggggg
@@ -147,6 +145,8 @@ match over — bot won (pace: worst 0.26 frames off schedule); waiting for a rem
 memory after match: rss 6890612 kB, threads 9, lua 45333 kB
 game about to start: both players are ready
 set over: the room is closed, back in the lobby
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Spritz","lobby"],["lobby_bot","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Spritz","lobby"]],"rooms":[]}
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Spritz","lobby"],["lobby_bot","lobby"]],"rooms":[]}
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Spritz","lobby"]],"rooms":[]}
 --- publish (the last 30 lines) ---

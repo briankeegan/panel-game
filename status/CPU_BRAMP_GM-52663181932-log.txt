@@ -1,11 +1,4 @@
-run 52663181932, as of 2026-12-30T03:47:55Z
-garbage landed: our stopWatch 5655 clock 5843, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 5661 clock 5849, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 5850 stopWatch 5662 stop 0 pre-stop 80 shake 23 health 1, top rows r12=gggggg r11=gggggg r10=gggg00
-opponent topped out: clock 5880 stopWatch 5692 stop 0 pre-stop 50 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggg00
-opponent topped out: clock 5910 stopWatch 5722 stop 0 pre-stop 57 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggg00
-opponent topped out: clock 5940 stopWatch 5752 stop 0 pre-stop 27 shake 72 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 5970 stopWatch 5782 stop 0 pre-stop 0 shake 42 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
+run 52663181932, as of 2026-12-30T03:49:59Z
 opponent topped out: clock 6000 stopWatch 5812 stop 0 pre-stop 0 shake 12 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 REPLAY {"mine":1,"settings":{"replayVersion":3,"garbageFlows":[{"source":1,"recipients":[2]},{"source":2,"recipients":[1]}],"panelSource":{"seed":660010,"shockEnabled":true,"sourceType":3},"stacks":[{"stackBehaviours":{"passiveRaise":true,"allowManualRaise":true,"swapStallingMode":1,"swapStallingPun
 engine rolled our stack back 0 times for late garbage this match
@@ -149,6 +142,13 @@ lobby now: {"players":[["Azy2","playing"],["CPU_JB_Gold","playing"],["CPU_JB_Mas
 lobby now: {"players":[["Azy2","playing"],["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Ken","playing"],["Myuu","playing"]],"rooms":[{"names":["CPU_JB_Gold","Ke
 lobby now: {"players":[["Azy2","character select"],["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Ken","playing"],["Myuu","character select"]],"rooms":[{"names":
 lobby now: {"players":[["Azy2","playing"],["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Ken","playing"],["Myuu","playing"]],"rooms":[{"names":["CPU_JB_Gold","Ke
+lobby now: {"players":[["Azy2","playing"],["CPU_JB_Gold","character select"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Ken","character select"],["Myuu","playing"]],"rooms":[{"names":
+lobby now: {"players":[["Azy2","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Ken","lobby"],["Myuu","playing"]],"rooms":[{"names":["Myuu","Azy2"],"wins"
+lobby now: {"players":[["Azy2","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Myuu","playing"]],"rooms":[{"names":["Myuu","Azy2"],"wins":[8,5],"state":"
+lobby now: {"players":[["Azy2","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Myuu","character select"]],"rooms":[{"names":["Myuu","Azy2"],"win
+lobby now: {"players":[["Azy2","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Myuu","playing"]],"rooms":[{"names":["Myuu","Azy2"],"wins":[9,5],"state":"
+lobby now: {"players":[["Azy2","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Myuu","character select"]],"rooms":[{"names":["Myuu","Azy2"],"win
+lobby now: {"players":[["Azy2","playing"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Myuu","playing"]],"rooms":[{"names":["Myuu","Azy2"],"wins":[10,5],"state":
 --- publish (the last 30 lines) ---
 [publish] privacy (custom): every game is already checked
 [publish] asked for the Cloudflare Pages copy

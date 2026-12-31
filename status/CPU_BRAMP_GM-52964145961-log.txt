@@ -1,16 +1,4 @@
-run 52964145961, as of 2026-12-31T13:51:47Z
-opponent topped out: clock 990 stopWatch 802 stop 60 pre-stop 26 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-garbage landed: our stopWatch 1898 clock 2086, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 1905 clock 2093, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 1911 clock 2099, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 2160 stopWatch 1972 stop 0 pre-stop 0 shake 57 health 1, top rows r12=gggggg r11=gggggg r10=000005
-opponent topped out: clock 2190 stopWatch 2002 stop 90 pre-stop 36 shake 27 health 1, top rows r12=gggggg r11=gggggg r10=000005
-opponent topped out: clock 2220 stopWatch 2032 stop 90 pre-stop 6 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=000005
-opponent topped out: clock 2250 stopWatch 2062 stop 92 pre-stop 45 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=000005
-opponent topped out: clock 2280 stopWatch 2092 stop 92 pre-stop 15 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=000005
-opponent topped out: clock 2310 stopWatch 2122 stop 77 pre-stop 0 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=000005
-opponent topped out: clock 2340 stopWatch 2152 stop 47 pre-stop 0 shake 57 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 2370 stopWatch 2182 stop 19 pre-stop 204 shake 45 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
+run 52964145961, as of 2026-12-31T13:53:51Z
 garbage landed: our stopWatch 2198 clock 2386, transits in flight before this frame {2198}, opponent copy 1 frames behind, rollbacks so far 0
 opponent topped out: clock 2400 stopWatch 2212 stop 19 pre-stop 174 shake 15 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
 opponent topped out: clock 2430 stopWatch 2242 stop 19 pre-stop 144 shake 0 health 1, top rows r12=ggg000 r11=gggggg r10=gggggg
@@ -149,6 +137,18 @@ lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_J
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dark_NinjaX_PC","lobby"],["Serra","lobby"],["marcel","playing"]],"rooms":[{"names":["marcel"]
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","character select"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dark_NinjaX_PC","character select"],["Serra","lobby"],["marcel","playing"]],"rooms
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dark_NinjaX_PC","playing"],["Serra","lobby"],["marcel","playing"]],"rooms":[{"names":["CPU_
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dark_NinjaX_PC","playing"],["Serra","lobby"],["marcel","playing"],["ponpon","lobby"]],"room
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dark_NinjaX_PC","playing"],["Serra","lobby"],["marcel","playing"]],"rooms":[{"names":["CPU_
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","character select"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dark_NinjaX_PC","character select"],["Serra","lobby"],["marcel","playing"]],"rooms
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dark_NinjaX_PC","playing"],["Serra","lobby"],["marcel","playing"]],"rooms":[{"names":["CPU_
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","character select"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dark_NinjaX_PC","character select"],["Serra","lobby"],["marcel","playing"]],"rooms
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dark_NinjaX_PC","playing"],["Serra","lobby"],["marcel","playing"]],"rooms":[{"names":["CPU_
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","character select"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dark_NinjaX_PC","character select"],["Serra","lobby"],["marcel","playing"]],"rooms
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dark_NinjaX_PC","playing"],["Serra","lobby"],["marcel","playing"]],"rooms":[{"names":["CPU_
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","character select"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dark_NinjaX_PC","character select"],["Serra","lobby"],["marcel","playing"]],"rooms
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dark_NinjaX_PC","playing"],["Serra","lobby"],["marcel","playing"]],"rooms":[{"names":["CPU_
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dark_NinjaX_PC","playing"],["Serra","lobby"],["marcel","character select"]],"rooms":[{"name
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Dark_NinjaX_PC","playing"],["Serra","lobby"],["marcel","lobby"]],"rooms":[{"names":["CPU_JB
 --- publish (the last 30 lines) ---
 live: {"state":"playing","opp":"Serra","since":1798724653,"at":1798724653,"others":{"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Serra","lobby"]],"roo
 [publish] run 52964145961: 1 games added (GM, 095f1a77, 26 new replays)

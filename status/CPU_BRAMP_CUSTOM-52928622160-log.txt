@@ -1,0 +1,9 @@
+run 52928622160, as of 2026-12-31T08:09:30Z
+luajit: ./bot/BotClient.lua:37: attempt to index field 'opponentInput' (a nil value)
+stack traceback:
+	./bot/BotClient.lua:37: in main chunk
+	[C]: in function 'require'
+	bot/playBot.lua:15: in main chunk
+	[C]: at 0x55f1b6528730
+--- publish (the last 30 lines) ---
+

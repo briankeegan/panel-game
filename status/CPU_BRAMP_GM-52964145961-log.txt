@@ -1,9 +1,4 @@
-run 52964145961, as of 2026-12-31T16:33:47Z
-match start: gambit: creating the link
-match start: gambit: the link is created
-match start: gambit: the link is starting the match
-match start: gambit: the link has started the match
-both ready — match starting
+run 52964145961, as of 2026-12-31T16:35:51Z
 garbage landed: our stopWatch 466 clock 654, transits in flight before this frame {466}, opponent copy 1 frames behind, rollbacks so far 0
 opponent topped out: clock 660 stopWatch 472 stop 60 pre-stop 86 shake 62 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
 garbage landed: our stopWatch 473 clock 661, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
@@ -149,6 +144,11 @@ lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_J
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","character select"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["NinSegaBros","character select"]],"rooms":[{"names":["CPU_JB_Silver","NinSegaBros"
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["NinSegaBros","playing"]],"rooms":[{"names":["CPU_JB_Silver","NinSegaBros"],"wins":[4,2],"st
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","character select"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["NinSegaBros","character select"]],"rooms":[{"names":["CPU_JB_Silver","NinSegaBros"
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["NinSegaBros","playing"]],"rooms":[{"names":["CPU_JB_Silver","NinSegaBros"],"wins":[5,2],"st
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","character select"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["NinSegaBros","character select"]],"rooms":[{"names":["CPU_JB_Silver","NinSegaBros"
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["NinSegaBros","playing"]],"rooms":[{"names":["CPU_JB_Silver","NinSegaBros"],"wins":[6,2],"st
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","character select"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["NinSegaBros","character select"]],"rooms":[{"names":["CPU_JB_Silver","NinSegaBros"
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","playing"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["NinSegaBros","playing"]],"rooms":[{"names":["CPU_JB_Silver","NinSegaBros"],"wins":[7,2],"st
 --- publish (the last 30 lines) ---
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped, 0 kept hidden
 [publish] privacy (custom): every game is already checked

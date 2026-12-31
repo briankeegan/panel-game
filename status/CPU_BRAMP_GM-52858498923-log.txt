@@ -1,24 +1,4 @@
-run 52858498923, as of 2026-12-31T02:56:24Z
-opponent topped out: clock 20460 stopWatch 20272 stop 140 pre-stop 100 shake 0 health 5, top rows r12=041340 r11=052523 r10=531415
-garbage landed: our stopWatch 20292 clock 20480, transits in flight before this frame {}, opponent copy 2 frames behind, rollbacks so far 0
-opponent topped out: clock 20490 stopWatch 20302 stop 140 pre-stop 70 shake 0 health 5, top rows r12=041340 r11=052523 r10=531415
-opponent topped out: clock 20520 stopWatch 20332 stop 140 pre-stop 40 shake 0 health 5, top rows r12=041340 r11=052523 r10=531415
-opponent topped out: clock 20550 stopWatch 20362 stop 140 pre-stop 10 shake 0 health 5, top rows r12=041340 r11=052523 r10=531415
-opponent topped out: clock 20580 stopWatch 20392 stop 120 pre-stop 0 shake 64 health 5, top rows r12=gggggg r11=000300 r10=541500
-opponent topped out: clock 20610 stopWatch 20422 stop 150 pre-stop 58 shake 34 health 5, top rows r12=gggggg r11=000300 r10=041500
-opponent topped out: clock 20790 stopWatch 20602 stop 102 pre-stop 0 shake 16 health 41, top rows r12=gggggg r11=gggggg r10=000300
-opponent topped out: clock 20820 stopWatch 20632 stop 72 pre-stop 0 shake 0 health 41, top rows r12=gggggg r11=gggggg r10=000300
-opponent topped out: clock 20850 stopWatch 20662 stop 51 pre-stop 65 shake 0 health 41, top rows r12=gggggg r11=gggggg r10=000300
-opponent topped out: clock 20880 stopWatch 20692 stop 51 pre-stop 35 shake 0 health 41, top rows r12=gggggg r11=gggggg r10=000300
-opponent topped out: clock 20910 stopWatch 20722 stop 51 pre-stop 5 shake 0 health 41, top rows r12=gggggg r11=gggggg r10=000300
-opponent topped out: clock 21030 stopWatch 20842 stop 52 pre-stop 0 shake 26 health 41, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 21060 stopWatch 20872 stop 22 pre-stop 0 shake 0 health 41, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 21090 stopWatch 20902 stop 2 pre-stop 64 shake 0 health 41, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 21120 stopWatch 20932 stop 2 pre-stop 34 shake 0 health 41, top rows r12=gggggg r11=gggggg r10=gggggg
-garbage landed: our stopWatch 20976 clock 21164, transits in flight before this frame {}, opponent copy 2 frames behind, rollbacks so far 0
-opponent topped out: clock 21180 stopWatch 20992 stop 85 pre-stop 56 shake 50 health 41, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 21180 stopWatch 20992 stop 85 pre-stop 56 shake 50 health 41, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 21180 stopWatch 20992 stop 85 pre-stop 56 shake 50 health 41, top rows r12=gggggg r11=gggggg r10=gggggg
+run 52858498923, as of 2026-12-31T02:58:28Z
 opponent topped out: clock 21210 stopWatch 21022 stop 85 pre-stop 26 shake 20 health 41, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 21240 stopWatch 21052 stop 81 pre-stop 0 shake 0 health 41, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 21270 stopWatch 21082 stop 140 pre-stop 52 shake 44 health 41, top rows r12=gggggg r11=gggggg r10=gggggg
@@ -149,15 +129,27 @@ opponent topped out: clock 25500 stopWatch 25312 stop 0 pre-stop 0 shake 0 healt
 garbage landed: our stopWatch 25327 clock 25515, transits in flight before this frame {}, opponent copy 2 frames behind, rollbacks so far 0
 opponent topped out: clock 25530 stopWatch 25342 stop 0 pre-stop 0 shake 0 health 15, top rows r12=0ggggg r11=gggggg r10=0gggg0
 opponent topped out: clock 25560 stopWatch 25372 stop 0 pre-stop 0 shake 0 health 2, top rows r12=0ggggg r11=gggggg r10=0gggg0
+REPLAY {"inputs":[["A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","
+engine rolled our stack back 0 times for late garbage this match
+match against: Ivonne_Pop
+match against id: 12276
+match over — bot won (pace: worst 0.35 frames off schedule); waiting for a rematch
+memory after match: rss 8643552 kB, threads 9, lua 42416 kB
+game about to start: both players are ready
+set over: the room is closed, back in the lobby
+lobby now: {"players":[["Azy2","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Ivonne_Pop","lobby"],["Jdawson","playing"],["Ken","playing"],["keroma","playing"],["tubular","playing"]],"rooms":[{"names":["Ken","Jdawson"],"wins":[2,0],"state":"playing","start":17
+lobby now: {"players":[["Azy2","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Ivonne_Pop","spectating"],["Jdawson","playing"],["Ken","playing"],["keroma","playing"],["tubular","playing"]],"rooms":[{"names":["Ken","Jdawson"],"wins":[2,0],"state":"playing","star
+lobby now: {"players":[["Azy2","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Ivonne_Pop","spectating"],["Jdawson","character select"],["Ken","character select"],["keroma","playing"],["tubular","playing"]],"rooms":[{"names":["Ken","Jdawson"],"wins":[3,0],"stat
+lobby now: {"players":[["Azy2","lobby"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Ivonne_Pop","spectating"],["Jdawson","playing"],["Ken","playing"],["keroma","playing"],["tubular","playing"]],"rooms":[{"names":["Ken","Jdawson"],"wins":[3,0],"state":"playing","star
+lobby now: {"players":[["Azy2","spectating"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Ivonne_Pop","spectating"],["Jdawson","playing"],["Ken","playing"],["keroma","playing"],["tubular","playing"]],"rooms":[{"names":["Ken","Jdawson"],"wins":[3,0],"state":"playing",
+lobby now: {"players":[["Azy2","spectating"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Ivonne_Pop","spectating"],["Jdawson","character select"],["Ken","character select"],["keroma","playing"],["tubular","playing"]],"rooms":[{"names":["Ken","Jdawson"],"wins":[4,0],
+lobby now: {"players":[["Azy2","spectating"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Ivonne_Pop","spectating"],["Jdawson","playing"],["Ken","playing"],["keroma","playing"],["tubular","playing"]],"rooms":[{"names":["Ken","Jdawson"],"wins":[4,0],"state":"playing",
+lobby now: {"players":[["Azy2","spectating"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Ivonne_Pop","lobby"],["Jdawson","playing"],["Ken","playing"],["keroma","playing"],["tubular","playing"]],"rooms":[{"names":["Ken","Jdawson"],"wins":[4,0],"state":"playing","star
+lobby now: {"players":[["Azy2","spectating"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["Ken","playing"],["keroma","playing"],["tubular","playing"]],"rooms":[{"names":["Ken","Jdawson"],"wins":[4,0],"state":"playing","start":1798685831},{"names"
+lobby now: {"players":[["Azy2","spectating"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","character select"],["Ken","character select"],["keroma","playing"],["tubular","playing"]],"rooms":[{"names":["Ken","Jdawson"],"wins":[5,0],"state":"character select"},
+lobby now: {"players":[["Azy2","spectating"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","playing"],["Ken","playing"],["keroma","playing"],["tubular","playing"]],"rooms":[{"names":["Ken","Jdawson"],"wins":[5,0],"state":"playing","start":1798685884},{"names"
+lobby now: {"players":[["Azy2","spectating"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Jdawson","character select"],["Ken","character select"],["keroma","playing"],["tubular","playing"]],"rooms":[{"names":["Ken","Jdawson"],"wins":[6,0],"state":"character select"},
 --- publish (the last 30 lines) ---
-[publish] asked for the Cloudflare Pages copy
-[publish] published (attempt 1)
-live: {"state":"lobby","opp":null,"since":1798676596,"at":1798676596,"others":{"players":[["ALI666","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"
-live: {"state":"playing","opp":"Serra","since":1798676600,"at":1798676600,"others":{"players":[["ALI666","character select"],["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","l
-[publish] 34 games finished so far; between two games of a set; the last publish 60 s ago
-[publish] publishing the games so far (34 finished)
-[publish] run 52858498923: 2 games added (GM, 095f1a77, 34 new replays)
-[publish] privacy: 2 games checked, 2 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped, 0 kept hidden
 [publish] privacy (custom): every game is already checked
 [publish] asked for the Cloudflare Pages copy
 [publish] published (attempt 1)
@@ -180,3 +172,11 @@ live: {"state":"playing","opp":null,"since":1798685358,"at":1798685358,"others":
 [publish] asked for the Cloudflare Pages copy
 [publish] published (attempt 1)
 live: {"state":"playing","opp":"Ivonne_Pop","since":1798685594,"at":1798685594,"others":{"players":[["Azy2","lobby"],["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Ivonne_Pop","lobby"],["Jdawson","playing"],["Ken","playing"],["SolVee","playing"],["keroma","playing"],
+live: {"state":"lobby","opp":null,"since":1798685786,"at":1798685786,"others":{"players":[["Azy2","lobby"],["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["Ivonne_Pop","lobby"],["Jdawson","playing"],["Ken","playing"],["SolVee","playing"],["keroma","playing"],["tubular"
+[publish] 37 games finished so far; the set is over; the last publish 421 s ago
+[publish] publishing the games so far (37 finished)
+[publish] run 52858498923: 1 games added (GM, 095f1a77, 37 new replays)
+[publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped, 0 kept hidden
+[publish] privacy (custom): every game is already checked
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 1)

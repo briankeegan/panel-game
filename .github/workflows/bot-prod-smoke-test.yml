@@ -355,7 +355,11 @@ jobs:
           if [ -n "$PIN" ]; then
             ref="$PIN"; why="pinned by the upstream_ref input"
           elif [ '${{ env.SERVER_EFF }}' = "$PROD_SERVER" ]; then
-            ref="$UPSTREAM_REF"; why="latest $UPSTREAM_REF (the game the main server runs)"
+            # the newest RELEASED beta (a beta-<date> tag), never beta's head: unreleased work is not on the server yet. On Dec 31
+            # beta's head moved to network version 007 (PR #942) while the server still ran 006, and every new bot failed at login.
+            rel=$(git ls-remote --tags "$UPSTREAM_REPO" 'refs/tags/beta-*' | awk '{print $2}' | grep -v '\^{}$' | sed 's#^refs/tags/##' | sort | tail -1)
+            if [ -n "$rel" ]; then ref="refs/tags/$rel"; why="the newest released beta, $rel (the game the main server runs)"
+            else ref="$UPSTREAM_REF"; why="latest $UPSTREAM_REF (no beta-* release tag found)"; fi
           elif git ls-remote --exit-code --tags "$UPSTREAM_REPO" "refs/tags/$UPSTREAM_DEPLOYED_TAG" >/dev/null; then
             ref="refs/tags/$UPSTREAM_DEPLOYED_TAG"; why="the $UPSTREAM_DEPLOYED_TAG tag (the last deploy)"
           else

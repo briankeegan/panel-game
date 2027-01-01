@@ -1,5 +1,6 @@
 run 53210488016
 bot CPU_BRAMP_GM
-bot wrote: 1798843350 skipped
-runner: AMD EPYC 9V45 96-Core Processor (attempt 6)
-sent: 2027-01-01T22:42:30Z
+bot wrote: 1798843370 setup
+step: Runner check (only the CPU model a deployed bot plays on)
+wait: not waiting
+sent: 2027-01-01T22:42:50Z

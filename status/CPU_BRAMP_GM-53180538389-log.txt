@@ -1,11 +1,4 @@
-run 53180538389, as of 2027-01-01T20:18:34Z
-opponent topped out: clock 9840 stopWatch 9652 stop 0 pre-stop 20 shake 0 health 1, top rows r12=000ggg r11=gggggg r10=gggggg
-garbage landed: our stopWatch 9781 clock 9969, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 9928 clock 10116, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
-garbage landed: our stopWatch 10221 clock 10409, transits in flight before this frame {10247}, opponent copy 1 frames behind, rollbacks so far 0
-opponent topped out: clock 10710 stopWatch 10522 stop 4 pre-stop 0 shake 0 health 1, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 10740 stopWatch 10552 stop 0 pre-stop 0 shake 71 health 1, top rows r12=000ggg r11=gggggg r10=gggggg
-garbage landed: our stopWatch 10572 clock 10760, transits in flight before this frame {}, opponent copy 1 frames behind, rollbacks so far 0
+run 53180538389, as of 2027-01-01T20:20:38Z
 opponent topped out: clock 10770 stopWatch 10582 stop 0 pre-stop 0 shake 41 health 1, top rows r12=000ggg r11=gggggg r10=gggggg
 opponent topped out: clock 10800 stopWatch 10612 stop 0 pre-stop 283 shake 11 health 1, top rows r12=000ggg r11=gggggg r10=gggggg
 opponent topped out: clock 10830 stopWatch 10642 stop 0 pre-stop 253 shake 0 health 1, top rows r12=000ggg r11=gggggg r10=gggggg
@@ -149,6 +142,13 @@ lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_J
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","lobby"],["ThunderMaster","lobby"],["borek91","lobby"],["miezekatze89","playing"]]
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","lobby"],["ThunderMaster","character select"],["borek91","character select"],["mie
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","lobby"],["ThunderMaster","playing"],["borek91","playing"],["miezekatze89","playin
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","lobby"],["ThunderMaster","playing"],["borek91","playing"],["miezekatze89","playin
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","lobby"],["ThunderMaster","playing"],["borek91","playing"],["miezekatze
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","lobby"],["ThunderMaster","playing"],["borek91","playing"],["miezekatze89","play
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","character select"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","lobby"],["ThunderMaster","playing"],["borek91","playing"],["miezekatze
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","lobby"],["ThunderMaster","playing"],["borek91","playing"],["miezekatze89","play
+lobby now: {"players":[["CPU_JB_Gold","character select"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","lobby"],["ThunderMaster","playing"],["borek91","playing"],["miezekatze
+lobby now: {"players":[["CPU_JB_Gold","playing"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","playing"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Jdawson","lobby"],["ThunderMaster","playing"],["borek91","playing"],["miezekatze89","play
 --- publish (the last 30 lines) ---
 [publish] publishing the games so far (19 finished)
 [publish] run 53180538389: 1 games added (GM, f9c4226b, 19 new replays)

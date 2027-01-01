@@ -1,8 +1,45 @@
-run 53097595620, as of 2027-01-01T06:19:22Z
+run 53097595620, as of 2027-01-01T06:21:26Z
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"]],"rooms":[]}
 
 === Bot 'CPU_BRAMP_GM' (gambit, L10, cursor 4/12, unranked) is idle in the lobby on panelattack.com:49569 ===
     Open your client, CHALLENGE 'CPU_BRAMP_GM' in the lobby, and play — it auto-accepts.
     Ctrl+C to stop.
+
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["DrainerTopia","lobby"]],"rooms":[]}
+game about to start: both players are ready
+match opponent: DrainerTopia
+match start: building the match (seed nil, stage nil, opponent ?)
+match start: the match is built
+match start: the match is started
+match start: gambit: creating the link
+match start: gambit: the link is created
+match start: gambit: the link is starting the match
+match start: gambit: the link has started the match
+both ready — match starting
+01/01/27 06:20:39.929  WARN:bot[CPU_BRAMP_GM]: match aborted -- my clock 365 (365 inputs), opponent clock 119 (119 inputs)
+the server closed the room mid-game (DrainerTopia's connection failed) at our clock 365, the opponent's 119
+set over: the room is closed, back in the lobby
+match against: DrainerTopia
+REPLAY {"inputs":[["A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","
+match against id: 12282
+match over — bot aborted (pace: worst 0.12 frames off schedule); waiting for a rematch
+memory after match: rss 2462620 kB, threads 9, lua 39123 kB
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["DrainerTopia","lobby"]],"rooms":[]}
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","character select"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["DrainerTopia","character select"]],"rooms":[{"names":["CPU_JB_Master","DrainerTopi
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["DrainerTopia","playing"]],"rooms":[{"names":["CPU_JB_Master","DrainerTopia"],"wins":[0,0],"
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["DrainerTopia","playing"],["lobby_bot","lobby"]],"rooms":[{"names":["CPU_JB_Master","Drainer
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["DrainerTopia","playing"]],"rooms":[{"names":["CPU_JB_Master","DrainerTopia"],"wins":[0,0],"
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","character select"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["DrainerTopia","character select"]],"rooms":[{"names":["CPU_JB_Master","DrainerTopi
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["DrainerTopia","playing"]],"rooms":[{"names":["CPU_JB_Master","DrainerTopia"],"wins":[0,0],"
 --- publish (the last 30 lines) ---
 live: {"state":"lobby","opp":null,"since":1798784111,"at":1798784111,"others":null}
+live: {"state":"playing","opp":null,"since":1798784434,"at":1798784434,"others":{"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["DrainerTopia","lobby"]],
+live: {"state":"lobby","opp":null,"since":1798784450,"at":1798784450,"others":{"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","lobby"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["DrainerTopia","lobby"]],"r
+[publish] 1 games finished so far; the set is over; the last publish 346 s ago
+[publish] publishing the games so far (1 finished)
+[publish] run 53097595620: 1 games added (GM, f9c4226b, 1 new replays)
+[publish] privacy: 1 games checked, 0 shown with the opponent's name, 1 made anonymous (1 players), 1 replays dropped, 1 kept hidden
+[publish] privacy (custom): every game is already checked
+[publish] asked for the Cloudflare Pages copy
+[publish] published (attempt 1)

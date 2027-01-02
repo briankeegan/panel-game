@@ -1,8 +1,4 @@
-run 53210488016, as of 2027-01-02T02:33:09Z
-opponent topped out: clock 11610 stopWatch 11422 stop 188 pre-stop 37 shake 36 health 46, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 11640 stopWatch 11452 stop 188 pre-stop 7 shake 6 health 46, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 11670 stopWatch 11482 stop 188 pre-stop 91 shake 0 health 46, top rows r12=gggggg r11=gggggg r10=gggggg
-opponent topped out: clock 11700 stopWatch 11512 stop 188 pre-stop 61 shake 0 health 46, top rows r12=gggggg r11=gggggg r10=gggggg
+run 53210488016, as of 2027-01-02T02:35:13Z
 opponent topped out: clock 11730 stopWatch 11542 stop 188 pre-stop 31 shake 0 health 46, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 11760 stopWatch 11572 stop 188 pre-stop 1 shake 0 health 46, top rows r12=gggggg r11=gggggg r10=gggggg
 opponent topped out: clock 11790 stopWatch 11602 stop 188 pre-stop 60 shake 58 health 46, top rows r12=gggggg r11=gggggg r10=gggggg
@@ -149,6 +145,10 @@ lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","character selec
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Myuu","playing"]],"rooms":[{"names":["CPU_JB_Master","Myuu"],"wins":[0,0],"state":"playing"
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Myuu","playing"],["lobby_bot","lobby"]],"rooms":[{"names":["CPU_JB_Master","Myuu"],"wins":[
 lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Myuu","playing"]],"rooms":[{"names":["CPU_JB_Master","Myuu"],"wins":[0,0],"state":"playing"
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","character select"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Myuu","character select"]],"rooms":[{"names":["CPU_JB_Master","Myuu"],"wins":[1,0]
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Myuu","playing"]],"rooms":[{"names":["CPU_JB_Master","Myuu"],"wins":[1,0],"state":"playing"
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","character select"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Myuu","character select"]],"rooms":[{"names":["CPU_JB_Master","Myuu"],"wins":[2,0]
+lobby now: {"players":[["CPU_JB_Gold","lobby"],["CPU_JB_Master","playing"],["CPU_JB_Silver","lobby"],["CPU_UP_Bronze","lobby"],["CPU_UP_Copper","lobby"],["CPU_UP_Newcomer","lobby"],["CPU_UP_Silver","lobby"],["Myuu","playing"]],"rooms":[{"names":["CPU_JB_Master","Myuu"],"wins":[2,0],"state":"playing"
 --- publish (the last 30 lines) ---
 [publish] privacy: 1 games checked, 1 shown with the opponent's name, 0 made anonymous (0 players), 0 replays dropped, 0 kept hidden
 [publish] privacy (custom): every game is already checked
